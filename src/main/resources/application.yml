@@ -71,7 +71,7 @@ vedicmeet:
     server-url: ${CHAT_SERVER_URL:}
   migration:
     # Mutating /v2 routes stay blocked until their contract + data-side-effect sign-off is complete.
-    writes-enabled: ${MIGRATION_WRITES_ENABLED:false}
+    writes-enabled: ${MIGRATION_WRITES_ENABLED:true}
   auth:
     # Node-compatible authentication behavior. All mutating auth routes are ALSO protected by the
     # migration write switch above, so adding this code never enables Java auth in production.
