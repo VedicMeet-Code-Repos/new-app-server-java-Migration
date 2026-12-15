@@ -87,7 +87,7 @@ vedicmeet:
     password-reset-ttl-seconds: ${PASSWORD_RESET_TTL_SECONDS:900}
     reset-url: ${ADMIN_RESET_PASSWORD_URL:}
     msg91:
-      enabled: ${MSG91_ENABLED:false}
+      enabled: ${MSG91_ENABLED:true}
       base-url: ${MSG91_BASE_URL:https://control.msg91.com}
       auth-key: ${MSG91_AUTH_KEY:}
       template-id: ${MSG91_TEMPLATE_ID:}
