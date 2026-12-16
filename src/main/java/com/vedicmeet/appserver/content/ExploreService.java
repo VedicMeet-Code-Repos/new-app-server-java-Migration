@@ -1,6 +1,5 @@
 package com.vedicmeet.appserver.content;
 
-import com.vedicmeet.appserver.cache.CacheService;
 import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
@@ -16,30 +15,18 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Faithful port of Node ExploreService.listExplore (utils/classes/explore.js),
- * served by GET /v1/explore (authed: user OR consultant).
- *
- * The heavy, static pipeline stages (consultant/comments lookups, media URL rewrite,
- * final projection) are the EXACT Mongo JSON from Node, parsed via Document.parse with
- * only the media base URL templated in. The caller-specific stages (the $match filter
- * and the isLiked/isBookmark checks, which embed user._id as an ObjectId) are built
- * programmatically. This maximizes fidelity while keeping the dynamic parts correct.
- *
- * Same cache rule as Node: cache only when there is no search, 5-minute TTL, keyed by
- * user id. Same { list, total } result via a $facet.
+ * Port of the mobile Explore routes in Node's utils/classes/explore.js.
+ * Explore reads intentionally bypass cache, matching production and ensuring
+ * refreshes reflect engagement actions immediately.
  */
 @Service
 public class ExploreService {
 
-    private static final long CACHE_TTL_SECONDS = 5 * 60; // 5 minutes, as in Node
-
     private final MongoTemplate mongo;
-    private final CacheService cache;
     private final AppConstants constants;
 
-    public ExploreService(MongoTemplate mongo, CacheService cache, AppConstants constants) {
+    public ExploreService(MongoTemplate mongo, AppConstants constants) {
         this.mongo = mongo;
-        this.cache = cache;
         this.constants = constants;
     }
 
@@ -52,9 +39,8 @@ public class ExploreService {
      *
      * Node quirks preserved:
      *   - actionType "notRecommand" writes the misspelled DB field "notRecommed".
-     *   - "comments" does {@code commentModel.create(input)} with {@code input.userId = user._id};
-     *     the NATIVE driver stores every field as provided and does NOT apply Mongoose schema
-     *     casting/stripping (e.g. exploreId stays a String). Flagged for the harness doc-assertion.
+     *   - Mongoose casts comment exploreId and userId to ObjectIds; the native-driver port does so
+     *     explicitly before inserting the comment document.
      */
     public void action(Map<String, Object> input, Document user) {
         ObjectId userId = user.getObjectId("_id");
@@ -153,20 +139,13 @@ public class ExploreService {
         int skipIndex = (page - 1) * limit;
         String searchStr = search == null ? "" : search;
 
-        String cacheKey = searchStr.isEmpty()
-                ? "explore:list:" + userId.toHexString() + ":" + page + ":" + limit
-                : null;
-        if (cacheKey != null) {
-            Map<String, Object> cached = cache.get(cacheKey, Map.class);
-            if (cached != null) {
-                return cached;
-            }
-        }
-
         // --- $match params (dynamic: embeds user._id) ---
         Document params = new Document("status", true)
                 .append("notIntrest", new Document("$nin", Arrays.asList(userId)))
-                .append("notRecommed", new Document("$nin", Arrays.asList(userId)));
+                .append("notRecommed", new Document("$nin", Arrays.asList(userId)))
+                .append("$expr", new Document("$eq", Arrays.asList(
+                        new Document("$size", new Document("$ifNull",
+                                Arrays.asList("$report", java.util.Collections.emptyList()))), 0)));
         if (exploreId != null && !exploreId.isEmpty()) {
             params.append("_id", new ObjectId(exploreId));
         }
@@ -177,17 +156,27 @@ public class ExploreService {
                     new Document("hastag", new Document("$regex", ".*" + s + ".*").append("$options", "i"))));
         }
 
-        List<Document> pipeline = new ArrayList<>();
-        pipeline.add(new Document("$match", params));
-        pipeline.add(parse(LOOKUP_CONSULTANTS));
-        pipeline.add(parse(ADDFIELDS_CONSULTANT));
-        pipeline.add(parse(PROJECT_DROP_JOIN));
-        pipeline.add(parse(LOOKUP_COMMENTS));
-        pipeline.add(isInAddField("isLiked", userId, "$likes.userId"));
-        pipeline.add(isInAddField("isBookmark", userId, "$bookmark"));
-        pipeline.add(parse(ADDFIELDS_MEDIA));
-        pipeline.add(parse(FINAL_PROJECT));
-        pipeline.add(new Document("$facet", new Document()
+        List<Document> pipeline = Arrays.asList(
+                new Document("$match", params),
+                isInAddField("isLiked", userId, "$likes.userId"),
+                isInAddField("isBookmark", userId, "$bookmark"),
+                new Document("$addFields", new Document("media.url",
+                        new Document("$concat", Arrays.asList(constants.mediaUrl, "$media.url")))
+                        .append("media.music", new Document("$cond", Arrays.asList(
+                                new Document("$ifNull", Arrays.asList("$media.music", false)),
+                                new Document("$concat", Arrays.asList(constants.mediaUrl, "$media.music")),
+                                "$media.music")))),
+                new Document("$project", new Document("title", 1)
+                        .append("hastag", 1)
+                        .append("description", 1)
+                        .append("media", 1)
+                        .append("createdAt", 1)
+                        .append("isLiked", 1)
+                        .append("isBookmark", 1)
+                        .append("videoThumbnail", new Document("$cond", Arrays.asList(
+                                new Document("$eq", Arrays.asList("$videoThumbnail", "")), "",
+                                new Document("$concat", Arrays.asList(constants.mediaUrl, "$videoThumbnail")))))),
+                new Document("$facet", new Document()
                 .append("list", Arrays.asList(
                         new Document("$sort", new Document("createdAt", -1)),
                         new Document("$skip", skipIndex),
@@ -213,10 +202,158 @@ public class ExploreService {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("list", list);
         result.put("total", total);
+        return result;
+    }
 
-        if (cacheKey != null) {
-            cache.set(cacheKey, result, CACHE_TTL_SECONDS);
+    public Map<String, Object> getLikesAndComments(ObjectId userId, String exploreId,
+                                                    Integer pageParam, Integer limitParam, String typeParam) {
+        int page = pageParam == null ? 1 : pageParam;
+        int limit = limitParam == null ? 10 : limitParam;
+        int skipIndex = (page - 1) * limit;
+        ObjectId id = new ObjectId(exploreId);
+        if (col(Collections.EXPLORES).find(new Document("_id", id)).first() == null) {
+            throw new RuntimeException("EXPLORE_NOT_EXIST");
         }
+
+        String type = typeParam == null ? "COMMENT" : typeParam;
+        List<Document> pipeline;
+        String collection;
+        if ("LIKE".equals(type)) {
+            collection = Collections.EXPLORES;
+            pipeline = Arrays.asList(
+                    new Document("$match", new Document("_id", id)),
+                    new Document("$project", new Document("likes", 1).append("_id", 0)),
+                    new Document("$facet", new Document()
+                            .append("total", Arrays.asList(
+                                    new Document("$addFields", new Document("totalLikes",
+                                            new Document("$size", new Document("$ifNull",
+                                                    Arrays.asList("$likes", java.util.Collections.emptyList()))))),
+                                    new Document("$project", new Document("totalLikes", 1))))
+                            .append("list", Arrays.asList(
+                                    new Document("$unwind", "$likes"),
+                                    new Document("$lookup", new Document("from", Collections.USERS)
+                                            .append("let", new Document("userId", "$likes.userId"))
+                                            .append("pipeline", userDetailsPipeline())
+                                            .append("as", "userDetails")),
+                                    new Document("$unwind", "$userDetails"),
+                                    new Document("$sort", new Document("likes.date", -1)),
+                                    new Document("$skip", skipIndex),
+                                    new Document("$limit", limit),
+                                    new Document("$project", new Document("userDetails", 1)
+                                            .append("data", "$likes.date"))))));
+        } else if ("COMMENT".equals(type)) {
+            collection = Collections.COMMENTS;
+            pipeline = Arrays.asList(
+                    new Document("$match", new Document("exploreId", id)),
+                    new Document("$facet", new Document()
+                            .append("total", Arrays.asList(new Document("$count", "total")))
+                            .append("list", Arrays.asList(
+                                    new Document("$lookup", new Document("from", Collections.USERS)
+                                            .append("let", new Document("userId", "$userId"))
+                                            .append("pipeline", userDetailsPipeline())
+                                            .append("as", "userDetails")),
+                                    new Document("$unwind", "$userDetails"),
+                                    new Document("$addFields", new Document("isLiked",
+                                            new Document("$in", Arrays.asList(userId,
+                                                    new Document("$ifNull", Arrays.asList("$likes",
+                                                            java.util.Collections.emptyList())))))),
+                                    new Document("$project", new Document("userDetails", 1)
+                                            .append("createdAt", 1)
+                                            .append("comment", 1)
+                                            .append("status", 1)
+                                            .append("reply", 1)
+                                            .append("isLiked", 1)),
+                                    new Document("$sort", new Document("createdAt", -1)),
+                                    new Document("$skip", skipIndex),
+                                    new Document("$limit", limit)))));
+        } else {
+            return new LinkedHashMap<>();
+        }
+
+        List<Document> rows = col(collection).aggregate(pipeline).into(new ArrayList<>());
+        Document facet = rows.isEmpty() ? new Document() : rows.get(0);
+        List<Document> list = facet.getList("list", Document.class, new ArrayList<>());
+        long total = 0;
+        List<Document> totalRows = facet.getList("total", Document.class, new ArrayList<>());
+        if (!totalRows.isEmpty()) {
+            Number value = totalRows.get(0).get("totalLikes", Number.class);
+            if (value == null) value = totalRows.get(0).get("total", Number.class);
+            if (value != null) total = value.longValue();
+        }
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("total", total);
+        result.put("list", list);
+        if ("COMMENT".equals(type)) {
+            result.put("commentList", list);
+        }
+        return result;
+    }
+
+    private List<Document> userDetailsPipeline() {
+        return Arrays.asList(
+                new Document("$match", new Document("$expr",
+                        new Document("$eq", Arrays.asList("$$userId", "$_id")))),
+                new Document("$project", new Document("name", 1)
+                        .append("email", 1)
+                        .append("profileImage", new Document("$cond", Arrays.asList(
+                                new Document("$eq", Arrays.asList("$image", "")), "",
+                                new Document("$concat", Arrays.asList(constants.mediaUrl, "$image")))))));
+    }
+
+    public Map<String, Object> bookmarkList(ObjectId userId, String mediaType, Integer pageParam,
+                                            Integer limitParam, String search) {
+        int page = pageParam == null ? 1 : pageParam;
+        int limit = limitParam == null ? 10 : limitParam;
+        int skipIndex = (page - 1) * limit;
+        Document params = new Document("status", true)
+                .append("bookmark", new Document("$in", Arrays.asList(userId)))
+                .append("media.type", mediaType);
+        if (search != null && !search.isEmpty()) {
+            String s = search.trim();
+            params.append("$or", Arrays.asList(
+                    new Document("title", new Document("$regex", ".*" + s + ".*").append("$options", "i")),
+                    new Document("hastag", new Document("$regex", ".*" + s + ".*").append("$options", "i"))));
+        }
+        List<Document> pipeline = Arrays.asList(
+                new Document("$match", params),
+                new Document("$addFields", new Document("media.url",
+                        new Document("$concat", Arrays.asList(constants.mediaUrl, "$media.url")))),
+                new Document("$project", new Document("title", 1)
+                        .append("description", 1)
+                        .append("media", 1)
+                        .append("createdAt", 1)
+                        .append("isLiked", 1)
+                        .append("isBookmark", 1)
+                        .append("media.videoId", 1)
+                        .append("videoThumbnail", new Document("$cond", Arrays.asList(
+                                new Document("$eq", Arrays.asList("$videoThumbnail", "")), "",
+                                new Document("$concat", Arrays.asList(constants.mediaUrl, "$videoThumbnail")))))),
+                new Document("$facet", new Document()
+                        .append("list", Arrays.asList(new Document("$sort", new Document("createdAt", -1)),
+                                new Document("$skip", skipIndex), new Document("$limit", limit)))
+                        .append("count", Arrays.asList(new Document("$count", "total")))));
+
+        List<Document> rows = col(Collections.EXPLORES).aggregate(pipeline).into(new ArrayList<>());
+        Document facet = rows.isEmpty() ? new Document() : rows.get(0);
+        List<Document> list = facet.getList("list", Document.class, new ArrayList<>());
+        List<Document> count = facet.getList("count", Document.class, new ArrayList<>());
+        Number total = count.isEmpty() ? null : count.get(0).get("total", Number.class);
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("list", list);
+        result.put("total", total == null ? 0 : total.longValue());
+        return result;
+    }
+
+    public Map<String, Object> getCommentAndLikesCount(String exploreId) {
+        ObjectId id = new ObjectId(exploreId);
+        Document explore = col(Collections.EXPLORES).find(new Document("_id", id)).first();
+        if (explore == null) throw new RuntimeException("EXPLORE_NOT_EXIST");
+        List<?> likes = explore.getList("likes", Object.class, java.util.Collections.emptyList());
+        long commentsCount = col(Collections.COMMENTS).countDocuments(new Document("exploreId", id));
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("likesCounts", likes.size());
+        result.put("commentsCounts", commentsCount);
         return result;
     }
 

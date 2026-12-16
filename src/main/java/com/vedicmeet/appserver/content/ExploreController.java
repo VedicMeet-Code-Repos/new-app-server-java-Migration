@@ -22,8 +22,7 @@ import java.util.Map;
 
 /**
  * Port of Node modules/explore.js `GET /v1/explore` (authed via `authorization` =
- * user OR consultant). The action/comments/bookmark/counts routes in the Node file
- * are writes or extra reads outside this first slice.
+ * user OR consultant).
  *
  * Resolves the caller's document (for user._id) via AuthUserService, mirroring how
  * Node's middleware attaches req.user.
@@ -60,11 +59,52 @@ public class ExploreController {
         }
     }
 
-    /**
-     * PUT /action — Prompt C write (diff-pending). Node validateRequest(actionSchema) decrypts
-     * reqData into the body; we accept an encrypted {@code reqData} field (preferred) or the plain
-     * decrypted fields directly.
-     */
+    @GetMapping("/comments")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> comments(@CurrentUser AuthPrincipal principal,
+                                   @RequestParam String exploreId,
+                                   @RequestParam(required = false) Integer page,
+                                   @RequestParam(required = false) Integer limit,
+                                   @RequestParam(required = false) String type) {
+        try {
+            Document caller = authUserService.load(principal);
+            return ApiResponse.ok("Explore action performed successfully",
+                    exploreService.getLikesAndComments(caller.getObjectId("_id"), exploreId, page, limit, type));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    @GetMapping("/bookmark_list")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> bookmarkList(@CurrentUser AuthPrincipal principal,
+                                       @RequestParam String mediaType,
+                                       @RequestParam(required = false) Integer page,
+                                       @RequestParam(required = false) Integer limit,
+                                       @RequestParam(required = false) String search) {
+        try {
+            Document caller = authUserService.load(principal);
+            return ApiResponse.ok("Explore bookmark list fetched successfully",
+                    exploreService.bookmarkList(caller.getObjectId("_id"), mediaType, page, limit, search));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    @GetMapping("/counts")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> counts(@CurrentUser AuthPrincipal principal,
+                                 @RequestParam String exploreId) {
+        try {
+            authUserService.load(principal);
+            return ApiResponse.ok("Explore counts fetched successfully",
+                    exploreService.getCommentAndLikesCount(exploreId));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /** The Node action route is a mutation and remains behind the migration write gate. */
     @PutMapping("/action")
     @MigrationWrite
     @RequireRole({Role.USER, Role.CONSULTANT})
