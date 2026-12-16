@@ -41,19 +41,16 @@ public class BannerService {
     private final CacheService cache;
     private final AppConstants constants;
     private final BoostTimeService boostTimeService;
-    private final BannerMetricsService metricsService;
     private final OfferService offerService;
     private final int bannerCount;
 
     public BannerService(MongoTemplate mongo, CacheService cache, AppConstants constants,
-                         BoostTimeService boostTimeService, BannerMetricsService metricsService,
-                         OfferService offerService,
+                         BoostTimeService boostTimeService, OfferService offerService,
                          @Value("${BANNER_COUNT:5}") int bannerCount) {
         this.mongo = mongo;
         this.cache = cache;
         this.constants = constants;
         this.boostTimeService = boostTimeService;
-        this.metricsService = metricsService;
         this.offerService = offerService;
         this.bannerCount = bannerCount;
     }
@@ -128,9 +125,6 @@ public class BannerService {
                             .append("lastPriceChangeDate", 1).append("isChatLive", 1)
                             .append("isCallLive", 1).append("isVideoLive", 1)).first();
 
-            Map<String, Object> metrics = metricsService.loadConsultantBannerMetrics(consIdStr, consId);
-            returnObject.put("bannerData", metricsService.buildConsultantBannerData(metrics));
-
             returnObject.put("activeFixedSessions", activeFixedSessions);
             returnObject.put("list", list);
             returnObject.put("noticeCount", noticeCount);
@@ -147,52 +141,43 @@ public class BannerService {
             ObjectId userId = user.getObjectId("_id");
             String userOid = userId.toHexString();
 
-            Document userMasterSettings = mongo.getCollection(Collections.SEED_MASTERS)
-                    .find(new Document("for", "userMasterSettings"))
-                    .projection(new Document("data", 1).append("_id", 0)).first();
-            Document settingsData = userMasterSettings == null ? null : (Document) userMasterSettings.get("data");
-            List<Object> dynamicBannerList = settingsData == null ? null : (List<Object>) settingsData.get("bannerList");
-            Object introVideoUrl = settingsData == null ? null : settingsData.get("introVideoUrl");
-            Object videoReviewsFromMaster = settingsData == null ? null : settingsData.get("videoReviews");
-
-            if (dynamicBannerList != null && !dynamicBannerList.isEmpty()) {
-                list = (List<Document>) (List<?>) dynamicBannerList;
-            } else {
-                List<Object> problems = (List<Object>) user.get("problems");
-                if (problems != null) {
-                    java.util.Set<String> problemHex = new java.util.HashSet<>();
-                    for (Object p : problems) problemHex.add(new ObjectId(p.toString()).toHexString());
-                    List<Document> filtered = new ArrayList<>();
-                    for (Document item : list) {
-                        Object cat = item.get("categoryId");
-                        if (cat instanceof Document c && c.get("_id") != null
-                                && problemHex.contains(c.get("_id").toString())) {
-                            filtered.add(item);
-                        }
+            List<Object> problems = (List<Object>) user.get("problems");
+            if (problems != null) {
+                java.util.Set<String> problemHex = new java.util.HashSet<>();
+                for (Object p : problems) problemHex.add(new ObjectId(p.toString()).toHexString());
+                List<Document> filtered = new ArrayList<>();
+                for (Document item : list) {
+                    Object cat = item.get("categoryId");
+                    if (cat instanceof Document c && c.get("_id") != null
+                            && problemHex.contains(c.get("_id").toString())) {
+                        filtered.add(item);
                     }
-                    java.util.Collections.shuffle(filtered); // Node shuffleArray (non-deterministic)
-                    list = filtered.subList(0, Math.min(bannerCount, filtered.size()));
                 }
+                java.util.Collections.shuffle(filtered);
+                list = filtered.subList(0, Math.min(bannerCount, filtered.size()));
             }
 
             Document masterData = mongo.getCollection(Collections.MASTERS).find(new Document())
                     .projection(new Document("_id", 0).append("masterCoupon", 1)).first();
 
-            String matchLanguagesJson = buildMatchLanguagesJson(language);
-
             List<Document> populatConsultant = mongo.getCollection(Collections.CONSULTANTS)
-                    .aggregate(parsePipeline(POPULAR_CONSULTANT.replace("__MATCH_LANGUAGES__", matchLanguagesJson)))
+                    .aggregate(parsePipeline(NODE_POPULAR_CONSULTANT))
                     .into(new ArrayList<>());
 
+            List<Document> community = mongo.getCollection(Collections.COMMUNITIES)
+                    .aggregate(parsePipeline(COMMUNITY_HOME)).into(new ArrayList<>());
+
             List<Document> explore = mongo.getCollection(Collections.EXPLORES)
-                    .aggregate(parsePipeline(EXPLORE_ONE.replace("__USER_OID__", userOid)))
+                    .aggregate(parsePipeline(NODE_EXPLORE_HOME.replace("__USER_OID__", userOid)))
                     .into(new ArrayList<>());
 
             List<Document> promocodeList = mongo.getCollection(Collections.COUPONS)
                     .aggregate(parsePipeline(PROMOCODE)).into(new ArrayList<>());
 
-            List<Document> textFeedbackList = mongo.getCollection(Collections.FEEDBACKS)
+            List<Document> feedbackList = mongo.getCollection(Collections.FEEDBACKS)
                     .aggregate(parsePipeline(TEXT_FEEDBACK)).into(new ArrayList<>());
+            long totalCompleteOrder = mongo.getCollection(Collections.CONSULTANT_FORM_REQUESTS)
+                    .countDocuments(new Document("isConsultantCompleted", "complete"));
 
             Map<String, Object> newUserInPlatform = new LinkedHashMap<>();
             newUserInPlatform.put("isNew", false);
@@ -232,17 +217,17 @@ public class BannerService {
 
             returnObject.put("list", list);
             returnObject.put("populatConsultant", populatConsultant);
-            returnObject.put("community", new ArrayList<>());
+            returnObject.put("community", community);
             returnObject.put("explore", explore != null ? explore : new ArrayList<>());
             returnObject.put("promocode", promocodeList);
-            returnObject.put("feedbackList", videoReviewsFromMaster);
-            returnObject.put("textFeedbackList", textFeedbackList);
-            returnObject.put("totalCompleteOrder", 0);
-            if (introVideoUrl != null) {
-                returnObject.put("introVideoUrl", introVideoUrl);
-            }
+            returnObject.put("feedbackList", feedbackList);
+            returnObject.put("totalCompleteOrder", totalCompleteOrder);
             returnObject.put("userMembership", userMembership);
             returnObject.put("newUserInPlatform", newUserInPlatform);
+
+            mongo.getCollection(Collections.CONSULTANT_FORM_REQUESTS).updateMany(
+                    new Document("userId", userId).append("isConsultantCompleted", "progress"),
+                    new Document("$set", new Document("isConsultantCompleted", "cancel")));
         }
 
         return returnObject;
@@ -505,6 +490,95 @@ public class BannerService {
           { "$unwind": "$userDetails" },
           { "$sort": { "createdAt": -1 } },
           { "$limit": 6 }
+        ]
+        """;
+
+    private static final String COMMUNITY_HOME = """
+        [
+          { "$match": { "status": true, "isDeleted": false, "isAdminVerify": true } },
+          { "$project": {
+            "title": 1,
+            "communityImage": { "$cond": [
+              { "$eq": ["$image", ""] }, "",
+              { "$concat": ["__MEDIA_URL__", "$image"] }
+            ] },
+            "createdAt": 1
+          } },
+          { "$sort": { "_id": -1 } }
+        ]
+        """;
+
+    private static final String NODE_EXPLORE_HOME = """
+        [
+          { "$match": {
+            "status": true,
+            "notIntrest": { "$nin": [ { "$oid": "__USER_OID__" } ] },
+            "notRecommed": { "$nin": [ { "$oid": "__USER_OID__" } ] },
+            "media.url": { "$ne": null },
+            "$expr": { "$eq": [
+              { "$size": { "$ifNull": ["$report", []] } }, 0
+            ] }
+          } },
+          { "$addFields": {
+            "isLiked": { "$in": [ { "$oid": "__USER_OID__" }, "$likes.userId" ] },
+            "isBookmark": { "$in": [ { "$oid": "__USER_OID__" }, "$bookmark" ] },
+            "media.url": { "$concat": ["__MEDIA_URL__", "$media.url"] }
+          } },
+          { "$project": {
+            "title": 1, "hastag": 1, "description": 1, "media": 1,
+            "createdAt": 1, "isLiked": 1, "isBookmark": 1,
+            "videoThumbnail": { "$cond": [
+              { "$eq": ["$videoThumbnail", ""] }, "",
+              { "$concat": ["__MEDIA_URL__", "$videoThumbnail"] }
+            ] }
+          } },
+          { "$sort": { "_id": -1 } },
+          { "$limit": 5 }
+        ]
+        """;
+
+    private static final String NODE_POPULAR_CONSULTANT = """
+        [
+          { "$match": { "status": true, "isDeleted": false, "isAdminVerify": true } },
+          { "$lookup": { "from": "review_and_ratings", "let": { "consultantId": "$_id" },
+            "pipeline": [
+              { "$match": { "$expr": { "$eq": ["$$consultantId", "$consultantId"] } } },
+              { "$group": { "_id": null, "average": { "$avg": "$rating" } } },
+              { "$project": { "_id": 0, "average": { "$round": ["$average", 1] } } }
+            ], "as": "consRating" } },
+          { "$lookup": { "from": "coupons", "let": { "consultantId": "$_id" },
+            "pipeline": [
+              { "$match": { "$expr": { "$and": [
+                { "$in": ["$$consultantId", "$consultantId"] },
+                { "$eq": ["$status", true] },
+                { "$eq": ["$couponType", "OFFERS"] }
+              ] } } },
+              { "$project": { "userType": 1, "couponDiscount": 1 } }
+            ], "as": "offers" } },
+          { "$project": {
+            "name": { "$cond": [ { "$eq": ["$accountName", ""] }, "$name", "$accountName" ] },
+            "email": "$details.email",
+            "price": "$price.default",
+            "profileImage": { "$cond": [ { "$eq": ["$profileImage", ""] }, "",
+              { "$cond": [ { "$regexMatch": { "input": "$profileImage", "regex": "^https?://" } },
+                "$profileImage", { "$concat": ["__MEDIA_URL__", "$profileImage"] } ] } ] },
+            "createdAt": 1,
+            "isChatLive": "$sessionsStatus.isChatLive",
+            "isCallLive": "$sessionsStatus.isVoiceLive",
+            "isVideoLive": "$sessionsStatus.isVideoLive",
+            "isOnline": "$isOnline",
+            "score": 1,
+            "boostOnProfile": "$boostSessionsStatus.isChatLive",
+            "rating": { "$cond": { "if": { "$eq": [ { "$size": "$consRating" }, 0 ] },
+              "then": 0, "else": { "$avg": "$consRating.average" } } },
+            "offer": { "$cond": { "if": { "$gt": [ { "$size": "$offers" }, 0 ] },
+              "then": { "$map": { "input": "$offers", "as": "offer",
+                "in": { "userType": "$$offer.userType", "couponDiscount": "$$offer.couponDiscount" } } },
+              "else": null } }
+          } },
+          { "$sort": { "isChatLive": -1, "isCallLive": -1, "isVideoLive": -1,
+            "boostOnProfile": -1, "rating": -1 } },
+          { "$limit": 5 }
         ]
         """;
 }
