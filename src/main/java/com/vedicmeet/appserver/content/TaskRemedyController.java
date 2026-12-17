@@ -6,6 +6,7 @@ import com.vedicmeet.appserver.security.AuthUserService;
 import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
+import com.vedicmeet.appserver.web.JoiValidation;
 import org.bson.Document;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -39,13 +40,19 @@ public class TaskRemedyController {
 
     @PostMapping("/add") @MigrationWrite
     public Map<String, Object> add(@CurrentUser AuthPrincipal principal,
-                                   @RequestBody Map<String, Object> body) {
+                                   @RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireStringMax(body, "title", 100);
+        String typeOfReminder = JoiValidation.requireEnum(body, "typeOfReminder", "task", "remedy");
+        if (!JoiValidation.present(body, "dates")) throw JoiValidation.required("dates");
+        if (!JoiValidation.present(body, "timings")) throw JoiValidation.required("timings");
+        if ("remedy".equals(typeOfReminder)) JoiValidation.requireString(body, "orderNotesRemedyId");
         return call("Task added successfully", () -> service.addTask(body, text(body, "userType"), actor(principal)));
     }
 
     @PutMapping("/update") @MigrationWrite
     public Map<String, Object> update(@CurrentUser AuthPrincipal principal,
-                                      @RequestBody Map<String, Object> body) {
+                                      @RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireString(body, "taskRemedyId");
         return call("Task updated successfully", () -> {
             service.editTask(body, text(body, "userType"), actor(principal)); return null;
         });
@@ -59,7 +66,10 @@ public class TaskRemedyController {
 
     @PutMapping("/check_uncheck") @MigrationWrite
     public ResponseEntity<Map<String, Object>> check(@CurrentUser AuthPrincipal principal,
-                                                      @RequestBody Map<String, Object> body) {
+                                                      @RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireString(body, "taskRemedyId");
+        JoiValidation.requireString(body, "timeId");
+        JoiValidation.requireNumber(body, "status");
         try {
             service.checkUncheck(text(body, "taskRemedyId"), text(body, "timeId"),
                     body.get("status") instanceof Number n ? n : null, actor(principal));
@@ -70,7 +80,8 @@ public class TaskRemedyController {
     }
 
     @DeleteMapping("/delete") @MigrationWrite
-    public Map<String, Object> delete(@RequestBody Map<String, Object> body) {
+    public Map<String, Object> delete(@RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireString(body, "taskRemedyId");
         return call("Task deleted successfully", () -> service.deleteTask(text(body, "taskRemedyId")));
     }
 
@@ -128,10 +139,12 @@ public class TaskRemedyController {
 
     @GetMapping("/order_task_remedy")
     public Map<String, Object> orderRemedies(@CurrentUser AuthPrincipal principal,
-                                             @RequestParam String type,
+                                             @RequestParam(required = false) String type,
                                              @RequestParam(required = false) String consultantRequestFormId,
                                              @RequestParam(required = false) Integer page,
                                              @RequestParam(required = false) Integer limit) {
+        JoiValidation.requireEnumParam("type", type, "NOTES", "REMEDY");
+        if (consultantRequestFormId == null) throw JoiValidation.required("consultantRequestFormId");
         return call("Order task remedy list fetched successfully", () -> service.orderRemedies(
                 actor(principal), actorType(principal), type, consultantRequestFormId, page, limit));
     }

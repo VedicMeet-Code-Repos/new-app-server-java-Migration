@@ -20,8 +20,10 @@ import java.math.BigDecimal;
  *   - user debit floors at 0 ({@code if (userUpdateCoinsNow < 0) userUpdateCoinsNow = 0}).
  *   - consultant credit treats a missing/blank balance as 0.
  *
- * NOT wired to any route. The ledger row + notifications that Node fires alongside these are
- * settlement/call-lifecycle concerns (Prompt E) and are intentionally out of this slice.
+ * These are internal encrypted-wallet arithmetic helpers, not verified API behavior.
+ * The legacy support refund does NOT invoke the refund mutators: pinned Node calls an
+ * unbound helper before any write. Its shared migration port deliberately has no writes.
+ * The approved scheduled-cancellation refund uses its own transaction protocol.
  */
 @Service
 public class AesWalletService {
@@ -47,6 +49,22 @@ public class AesWalletService {
     public double creditConsultantCoins(Object consultantId, double pay) {
         double remaining = readCoins(store.findConsultantCoinsCipher(consultantId));
         double updated = remaining + pay;
+        store.setConsultantCoinsCipher(consultantId, crypto.encrypt(jsNumber(updated)));
+        return updated;
+    }
+
+    /** Unwired arithmetic helper. Not the source-compatible support or scheduled refund flow. */
+    public double refundCreditUserCoins(Object userId, double refund) {
+        double remaining = readCoins(store.findUserCoinsCipher(userId));
+        double updated = remaining + refund;
+        store.setUserCoinsCipher(userId, crypto.encrypt(jsNumber(updated)));
+        return updated;
+    }
+
+    /** Unwired arithmetic helper; no clamp, but not an authorized API-level refund operation. */
+    public double refundDebitConsultantCoins(Object consultantId, double amount) {
+        double remaining = readCoins(store.findConsultantCoinsCipher(consultantId));
+        double updated = remaining - amount;
         store.setConsultantCoinsCipher(consultantId, crypto.encrypt(jsNumber(updated)));
         return updated;
     }

@@ -6,6 +6,7 @@ import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.session.SessionBookingStore;
+import com.vedicmeet.appserver.session.QuickQueryDistributionService;
 import com.vedicmeet.appserver.support.ChatServerClient;
 import org.bson.Document;
 import org.bson.conversions.Bson;
@@ -27,6 +28,7 @@ class ConsultantSessionAssignmentServiceTest {
     private ChatServerClient chat;
     private ConsultantSessionAssignmentService service;
     private Document actor;
+    private QuickQueryDistributionService quickQueries;
 
     @BeforeEach
     @SuppressWarnings("unchecked")
@@ -39,9 +41,10 @@ class ConsultantSessionAssignmentServiceTest {
         when(mongo.getCollection(Collections.FIXED_SESSION_WAITLISTS)).thenReturn(fixed);
         when(mongo.getCollection(Collections.CONSULTANTS)).thenReturn(consultants);
         chat = mock(ChatServerClient.class);
+        quickQueries = mock(QuickQueryDistributionService.class);
         service = new ConsultantSessionAssignmentService(mongo, chat,
                 mock(SessionBookingStore.class), mock(CallIntegrationOutboxService.class),
-                mock(MongoTransactionManager.class));
+                mock(MongoTransactionManager.class), quickQueries);
         actor = new Document("_id", new ObjectId()).append("accountName", "Astrologer A");
     }
 
@@ -87,6 +90,25 @@ class ConsultantSessionAssignmentServiceTest {
         assertFalse(result.success());
         assertEquals("ALREADY_ACCEPTED_BY_OTHER", result.code());
         assertTrue(result.message().contains("Astrologer B"));
+        verifyNoInteractions(chat);
+    }
+
+    @Test
+    void acceptQueryRejectsConsultantAtDailyLimitBeforeClaiming() {
+        Document query = new Document("_id", new ObjectId()).append("used_for", "query")
+                .append("status", "completed").append("session_info", new Document("dayKey", "2026-11-17"));
+        find(waitlists, query);
+        when(quickQueries.maximumPerDayQuery("2026-11-17")).thenReturn(1);
+        when(waitlists.countDocuments(any(Bson.class))).thenReturn(1L);
+
+        ConsultantSessionAssignmentService.AssignmentResult result =
+                service.acceptQuery(actor, query.getObjectId("_id").toHexString());
+
+        assertFalse(result.success());
+        assertEquals("DAILY_QUERY_LIMIT_REACHED", result.code());
+        assertEquals("You have reached your daily limit for queries.", result.message());
+        verify(waitlists, never()).findOneAndUpdate(any(Bson.class), any(Bson.class),
+                any(FindOneAndUpdateOptions.class));
         verifyNoInteractions(chat);
     }
 

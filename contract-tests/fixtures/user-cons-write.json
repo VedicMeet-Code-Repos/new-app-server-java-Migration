@@ -1,0 +1,20 @@
+[
+  {
+    "name": "user_cons_leave_a_message",
+    "nodePath": "/api/v1/user/cons/consultant_leave_a_message?consultantId=${CONSULTANT_ID}",
+    "javaPath": "/v2/v1/user/cons/consultant_leave_a_message?consultantId=${CONSULTANT_ID}",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "consultantLeaveAMessage (Node modules/user/cons.js L786), user-side mirror of consultant/support.js. GATED @MigrationWrite. Flow: waitlist.findOne({user_id,consultant_id,status:'completed'}) NO sort (faithful); if none => {success:false, 'You have not completed your first consultation...'}. Else POST chat-server /chats/create-thread-leave-message { user:self(raw image), cons:other(accountName, https-guarded mediaUrl image) }; upsert consultantLeaveAMessageMapping with userMessageLimit/consMessageLimit = 4 (user-side quirk; cons-side uses 5), thread_id + waitlist_id. Returns {success:true, data:{threadId}}. threadId/mapping _id/timestamps volatile — ignore in diff.",
+    "ignore": ["data.threadId"]
+  },
+  {
+    "name": "user_cons_leave_a_message_notify",
+    "nodePath": "/api/v1/user/cons/consultant_leave_a_message?consultantId=${CONSULTANT_ID}&isLeaveAMessage=1",
+    "javaPath": "/v2/v1/user/cons/consultant_leave_a_message?consultantId=${CONSULTANT_ID}&isLeaveAMessage=1",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "Same as above but with the push-notification branch. FAITHFUL(node-quirk): the Node guard is `isLeaveAMessage && isLeaveAMessage == true` (JS loose-equality) so ONLY a numeric 1 fires the push — '1' DOES fire, 'true' does NOT. Push routes to the CONSULTANT (targetType 'cons', template USER_LEAVE_A_MESSAGE_CONSULTANT, body has a leading space and uses the USER's name). The push rides the gated APP_PUSH_NOTIFICATION integration-outbox seam, so response body is unchanged — only the enqueued side-effect differs. Response-diff is identical to the non-notify fixture.",
+    "ignore": ["data.threadId"]
+  }
+]

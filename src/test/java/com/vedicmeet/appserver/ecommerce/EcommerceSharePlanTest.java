@@ -1,0 +1,22 @@
+package com.vedicmeet.appserver.ecommerce;
+import org.bson.Document;
+import org.bson.types.ObjectId;
+import org.junit.jupiter.api.*;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static com.vedicmeet.appserver.ecommerce.CheckoutFixture.*;
+import static com.vedicmeet.appserver.ecommerce.EcommerceSharePlan.*;
+
+class EcommerceSharePlanTest {
+    Document order(){return new HistoryFixture.Rig(HistoryFixture.fixture("PAID credited false held true")).order();}
+    @Test void sourceFailedBranchesTakePriorityOverPaymentStatus(){for(String state:List.of("CANCELLED","RETURNED","RTO","cancelled")){var order=order();order.put("orderStatus",state);assertEquals(Action.RELEASE_HOLD,action(order));order.put("consultantShareCredited",true);assertEquals(Action.REVERSE,action(order));}}
+    @Test void normalPaidAlreadyCreditedAndSubHalfShareDoNotCreateAnotherCredit(){var order=order();assertEquals(Action.CREDIT,action(order));order.put("consultantShareCredited",true);assertEquals(Action.NONE,action(order));order.put("consultantShareAmount",0.49);assertEquals(Action.NONE,action(order));}
+    @Test void releaseDoesNotInventReversalFlagOrCreditTimestamp(){var fields=changes(order(),Action.RELEASE_HOLD,NOW);assertEquals(false,fields.get("consultantShareHeld"));assertEquals(NOW,fields.get("consultantShareReleasedAt"));assertFalse(fields.containsKey("consultantShareCreditedAt"));assertFalse(fields.containsKey("consultantShareCredited"));}
+    @Test void oneOutstandingCreditIsNeededForReversalAndZeroNetForRecredit(){var order=order();var credit=ledger(order,Action.CREDIT,new ObjectId(),NOW);var debit=ledger(order,Action.REVERSE,new ObjectId(),NOW);assertDoesNotThrow(()->evidence(order,Action.CREDIT,List.of()));assertDoesNotThrow(()->evidence(order,Action.REVERSE,List.of(credit)));assertDoesNotThrow(()->evidence(order,Action.CREDIT,List.of(credit,debit)));assertThrows(EcommerceValues.Rejected.class,()->evidence(order,Action.CREDIT,List.of(credit)));assertThrows(EcommerceValues.Rejected.class,()->evidence(order,Action.REVERSE,List.of()));}
+    @Test void anotherConsultantOwnerAmountSourceOrOrderCannotBeUsedAsOpeningEvidence(){var order=order();for(String field:List.of("consultantId","userType","transactionType","coins","meta")){Document bad=ledger(order,Action.CREDIT,new ObjectId(),NOW);bad.put(field,switch(field){case "consultantId"->new ObjectId();case "transactionType"->2;case "coins"->12.5;case "meta"->new Document("source","wrong");default->"user";});assertThrows(EcommerceValues.Rejected.class,()->evidence(order,Action.REVERSE,List.of(bad)),field);}}
+    @Test void boundedEvidenceAndInvalidAmountsOrGenerationsAreReviewNotFabricatedMoney(){var order=order();assertThrows(EcommerceValues.Rejected.class,()->evidence(order,Action.CREDIT,Collections.nCopies(501,new Document())));for(Object bad:List.of(Double.POSITIVE_INFINITY,"corrupt")){order.put("consultantShareAmount",bad);assertThrows(EcommerceValues.Rejected.class,()->action(order));}for(Object bad:List.of(-1,1.5,"bad",Double.POSITIVE_INFINITY,Double.NaN)){order.put(GENERATION,bad);assertThrows(EcommerceValues.Rejected.class,()->generation(order));}}
+    @Test void sourceNanOrZeroFallbackNeverCreatesCoins(){var order=order();order.put("consultantShareAmount",Double.NaN);assertEquals(0,coins(order));assertEquals(Action.NONE,action(order));}
+    @Test void nativeLegacyFlagsUseMongooseBooleanMeaningsNotJavaObjectIdentity(){for(Object value:List.of(true,1,1L,1d,"true","1","yes"))assertTrue(flag(value));for(Object value:List.of(false,0,0L,0d,"false","0","no"))assertFalse(flag(value));assertThrows(EcommerceValues.Rejected.class,()->flag("unknown"));}
+    @Test void aTransferLedgerCannotMasqueradeAsAnOrderCommission(){var order=order();var row=ledger(order,Action.CREDIT,new ObjectId(),NOW);row.put("isConsTransfer",true);assertThrows(EcommerceValues.Rejected.class,()->evidence(order,Action.REVERSE,List.of(row)));}
+    @Test void stringLegacyOrderIdsAreAcceptedWithoutIgnoringMetadataConflicts(){var order=order();Document credit=ledger(order,Action.CREDIT,new ObjectId(),NOW);Document meta=credit.get("meta",Document.class);meta.put("orderId",order.getObjectId("_id").toHexString());assertDoesNotThrow(()->evidence(order,Action.REVERSE,List.of(credit)));meta.put("couponCode","ANOTHER");assertThrows(EcommerceValues.Rejected.class,()->evidence(order,Action.REVERSE,List.of(credit)));}
+}

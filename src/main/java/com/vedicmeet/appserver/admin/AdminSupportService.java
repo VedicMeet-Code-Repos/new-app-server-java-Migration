@@ -1,18 +1,12 @@
 package com.vedicmeet.appserver.admin;
 
-import com.mongodb.client.model.FindOneAndUpdateOptions;
-import com.mongodb.client.model.ReturnDocument;
-import com.mongodb.client.model.UpdateOptions;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
-import com.vedicmeet.appserver.crypto.CryptoUtil;
+import com.vedicmeet.appserver.support.LegacySupportRefundService;
 import com.vedicmeet.appserver.support.ChatServerClient;
 import com.vedicmeet.appserver.support.SupportService;
 import org.bson.Document;
-import org.bson.types.ObjectId;
-import org.springframework.data.mongodb.MongoTransactionManager;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
@@ -29,18 +23,15 @@ public class AdminSupportService {
     private final AdminMongoSupport db;
     private final SupportService support;
     private final ChatServerClient chat;
-    private final CryptoUtil crypto;
-    private final TransactionTemplate transactions;
+    private final LegacySupportRefundService legacyRefund;
 
     public AdminSupportService(MongoTemplate mongo, AdminMongoSupport db, SupportService support,
-                               ChatServerClient chat, CryptoUtil crypto,
-                               MongoTransactionManager transactionManager) {
+                               ChatServerClient chat, LegacySupportRefundService legacyRefund) {
         this.mongo = mongo;
         this.db = db;
         this.support = support;
         this.chat = chat;
-        this.crypto = crypto;
-        this.transactions = new TransactionTemplate(transactionManager);
+        this.legacyRefund = legacyRefund;
     }
 
     public Map<String, Object> masters(Map<String, String> query) {
@@ -128,42 +119,9 @@ public class AdminSupportService {
         return db.updateById(Collections.CUSTOMER_SUPPORT_QUERIES, queryId, changes, "QUERY_NOT_EXIST");
     }
 
-    /** Atomic replacement for Node's two independent wallet promises. */
+    /** Same observed failure as mobile support; never add a Java-only balance update. */
     public Document refund(Map<String, Object> input) {
-        String requestId = firstText(input, "consultantformrequestId", "waitlistId");
-        String supportId = optional(input, "customerSupportId");
-        if ("admin".equals(input.get("requestFrom")) && supportId != null)
-            db.requireById(Collections.CUSTOMER_SUPPORT_QUERIES, supportId, "INVALID_CUSTOMER_SUPPORT_ID");
-        Document before = db.requireById(Collections.CONSULTANT_FORM_REQUESTS, requestId, "INVALID_ORDER_HISTORY_ID");
-        if (Boolean.TRUE.equals(before.get("isAmountRefunded"))) throw new IllegalStateException("AMOUNT_ALREADY_REFUNDED");
-
-        Document result = transactions.execute(tx -> {
-            Date now = new Date();
-            Document claimed = mongo.getCollection(Collections.CONSULTANT_FORM_REQUESTS).findOneAndUpdate(
-                    new Document("_id", db.id(requestId)).append("isAmountRefunded", new Document("$ne", true)),
-                    new Document("$set", new Document("isAmountRefunded", true).append("refundDetail",
-                            new Document("refundAmount", number(before.get("totalAmountPayToConsultant"))
-                                    + number(before.get("totalAmountPayToPlateform")))
-                                    .append("refundDate", now).append("refundReason", input.get("refundReason"))
-                                    .append("refundedBy", input.getOrDefault("requestFrom", "admin")))),
-                    new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
-            if (claimed == null) throw new IllegalStateException("AMOUNT_ALREADY_REFUNDED");
-
-            Object userId = db.id(claimed.get("userId"));
-            Object consultantId = db.id(claimed.get("consultantId"));
-            double consultantAmount = number(claimed.get("totalAmountPayToConsultant"));
-            double refundAmount = consultantAmount + number(claimed.get("totalAmountPayToPlateform"));
-            adjustWallet(userId, null, refundAmount, true);
-            adjustWallet(null, consultantId, -consultantAmount, false);
-            mongo.getCollection(Collections.USERS).updateOne(new Document("_id", userId), new Document("$inc", new Document("wallet", refundAmount)));
-            mongo.getCollection(Collections.CONSULTANTS).updateOne(new Document("_id", consultantId), new Document("$inc", new Document("wallet", -consultantAmount)));
-            mongo.getCollection(Collections.WALLET_TRANSACTIONS).insertMany(List.of(
-                    ledger(claimed, userId, consultantId, "user", refundAmount, 0, now),
-                    ledger(claimed, userId, consultantId, "cons", consultantAmount, 0, now)));
-            return claimed;
-        });
-        if (result == null) throw new IllegalStateException("REFUND_FAILED");
-        return result;
+        return legacyRefund.refund(input);
     }
 
     public void deleteMaster(String supportId) {
@@ -201,24 +159,6 @@ public class AdminSupportService {
                 "page", page, "limit", limit, "totalPages", (long) Math.ceil(total / (double) Math.max(1, limit)));
     }
 
-    private void adjustWallet(Object userId, Object consultantId, double delta, boolean user) {
-        Document filter = user ? new Document("userId", userId) : new Document("consultantId", consultantId);
-        Document wallet = mongo.getCollection(Collections.WALLETS).find(filter).first();
-        if (wallet == null) throw new IllegalStateException("WALLET_NOT_EXIST");
-        double current = decrypt(wallet.get("coins"));
-        mongo.getCollection(Collections.WALLETS).updateOne(filter,
-                new Document("$set", new Document("coins", crypto.encrypt(jsNumber(current + delta))).append("updatedAt", new Date())));
-    }
-
-    private Document ledger(Document request, Object userId, Object consultantId, String userType,
-                            double amount, int transactionType, Date now) {
-        return new Document("_id", new ObjectId()).append("userId", userId).append("consultantId", consultantId)
-                .append("transactionFor", "refund").append("userType", userType)
-                .append("totalAmountPayToPlateform", 0).append("coins", amount).append("amount", amount)
-                .append("transactionType", transactionType).append("requestId", request.get("_id"))
-                .append("createdAt", now).append("updatedAt", now);
-    }
-
     @SuppressWarnings("unchecked")
     private void enrichQueries(Map<String, Object> result) {
         List<Document> list = (List<Document>) result.getOrDefault("list", List.of());
@@ -250,14 +190,8 @@ public class AdminSupportService {
         return "#QUERY_" + (number + 1);
     }
 
-    private String firstText(Map<String, Object> input, String first, String second) {
-        String value = optional(input, first); return notBlank(value) ? value : AdminResponses.text(input, second);
-    }
     private String optional(Map<String, Object> input, String key) { Object v = input == null ? null : input.get(key); return v == null ? null : String.valueOf(v); }
     private int integer(String raw, int fallback) { try { return raw == null ? fallback : Integer.parseInt(raw); } catch (Exception ignored) { return fallback; } }
-    private double number(Object raw) { try { return raw instanceof Number n ? n.doubleValue() : Double.parseDouble(String.valueOf(raw)); } catch (Exception ignored) { return 0; } }
-    private double decrypt(Object raw) { try { return raw == null ? 0 : Double.parseDouble(crypto.decrypt(String.valueOf(raw))); } catch (Exception ignored) { return 0; } }
-    private String jsNumber(double v) { return v == Math.rint(v) ? Long.toString((long) v) : Double.toString(v); }
     private boolean notBlank(String value) { return value != null && !value.isBlank(); }
     private Object first(Object a, Object b) { return a == null || String.valueOf(a).isBlank() ? b : a; }
 }

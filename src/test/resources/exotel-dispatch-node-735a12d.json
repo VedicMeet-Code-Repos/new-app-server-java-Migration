@@ -1,0 +1,246 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "oracle": "Extracted handleExotelWebhook, synthetic state/effect recorders; not downstream side-effect execution",
+  "cases": [
+    {
+      "state": "consultant_answered",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "accept:consultant"
+      ]
+    },
+    {
+      "state": "consultant_answered",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "accept:consultant"
+      ]
+    },
+    {
+      "state": "user_answered",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "accept:consultant",
+        "accept:user"
+      ]
+    },
+    {
+      "state": "user_answered",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "accept:user"
+      ]
+    },
+    {
+      "state": "call_completed",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "complete:0"
+      ]
+    },
+    {
+      "state": "call_completed",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "complete:0"
+      ]
+    },
+    {
+      "state": "user_missed",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "missed"
+      ]
+    },
+    {
+      "state": "user_missed",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "missed"
+      ]
+    },
+    {
+      "state": "consultant_missed",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "missed"
+      ]
+    },
+    {
+      "state": "consultant_missed",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "missed"
+      ]
+    },
+    {
+      "state": "user_declined",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "cancel:user"
+      ]
+    },
+    {
+      "state": "user_declined",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "cancel:user"
+      ]
+    },
+    {
+      "state": "consultant_declined",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "cancel:consultant"
+      ]
+    },
+    {
+      "state": "consultant_declined",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "cancel:consultant"
+      ]
+    },
+    {
+      "state": "terminal_failed",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "cancel:both"
+      ]
+    },
+    {
+      "state": "terminal_failed",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": [
+        "cancel:both"
+      ]
+    },
+    {
+      "state": "user_ringing",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "user_ringing",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "consultant_ringing",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "consultant_ringing",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "unknown",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "unknown",
+      "redisStatus": "partially_accepted",
+      "waitlistStatus": "initiated",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "user_missed",
+      "redisStatus": "accepted",
+      "waitlistStatus": "progress",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "consultant_missed",
+      "redisStatus": "accepted",
+      "waitlistStatus": "progress",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "user_declined",
+      "redisStatus": "accepted",
+      "waitlistStatus": "progress",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "consultant_declined",
+      "redisStatus": "accepted",
+      "waitlistStatus": "progress",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "terminal_failed",
+      "redisStatus": "accepted",
+      "waitlistStatus": "progress",
+      "seconds": 0,
+      "expectedActions": []
+    },
+    {
+      "state": "call_completed",
+      "redisStatus": "initiated",
+      "waitlistStatus": "initiated",
+      "seconds": 120,
+      "expectedActions": [
+        "complete:120"
+      ]
+    },
+    {
+      "state": "call_completed",
+      "redisStatus": "accepted",
+      "waitlistStatus": "progress",
+      "seconds": 120,
+      "expectedActions": [
+        "complete:120"
+      ]
+    }
+  ]
+}

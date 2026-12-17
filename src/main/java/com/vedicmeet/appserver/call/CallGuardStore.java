@@ -14,6 +14,8 @@ import org.bson.Document;
  * separate concern to port under its own review.
  */
 public interface CallGuardStore {
+    /** Tracked /book work cannot reach any initiation effect before its original chat HTTP returned. */
+    default void requireBookingIntake(String roomId,String userId,String consultantId) {}
 
     /** user.findOne({_id, isDeleted:false}) — null if missing/deleted. */
     Document loadUser(String userId);
@@ -46,6 +48,11 @@ public interface CallGuardStore {
     /** waitlist.updateOne({_id:roomId}, {$set:{status:'canceled'}, $push:{logs:{callStatus:log}}}). */
     void cancelWaitlist(String roomId, String logMessage);
 
+    /** Node uses findOneAndUpdate for this branch, which also fires waitlist tracking hooks. */
+    default void cancelInsufficientBalanceWaitlist(String roomId) {
+        cancelWaitlist(roomId, "cancelled due to insufficient balance");
+    }
+
     /** waitlist.updateOne({_id:roomId,status:'waiting'}, {$set:{status:'missed'}, $push:{logs:{callStatus:log}}}). */
     void setMissed(String roomId, String logMessage);
 
@@ -54,4 +61,8 @@ public interface CallGuardStore {
 
     /** Happy path: set the redis call hash + waitlist 'initiated' + emit socket + notify. Seam. */
     void openCall(String roomId, String userId, String consultantId, String callMode);
+
+    default void openCallAs(String callBy, String roomId, String userId, String consultantId, String callMode) {
+        openCall(roomId, userId, consultantId, callMode);
+    }
 }

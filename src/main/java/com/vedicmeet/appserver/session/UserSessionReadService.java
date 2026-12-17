@@ -68,10 +68,9 @@ public class UserSessionReadService {
         Object userObjectId = user.get("_id");
         String deviceUuid = latestString(nested(user, "device", "uuid"));
 
-        // Node can accidentally broaden this query when uuid is undefined. Java fails safe: no
-        // device means no completed-on-this-device result rather than a cross-user count.
-        long completedOnDevice = deviceUuid == null ? 0 : collection(Collections.WAITLISTS)
-                .countDocuments(new Document("deviceUsedToken", deviceUuid).append("status", "completed"));
+        // Node prod (735a12d): count by device when the user has one, else by user_id.
+        long completedOnDevice = collection(Collections.WAITLISTS)
+                .countDocuments(completedWaitlistQuery(deviceUuid, userId));
         long walletTopups = collection(Collections.WALLET_TRANSACTIONS)
                 .countDocuments(new Document("userId", userObjectId).append("transactionFor", "topup"));
         boolean onCall = collection(Collections.WAITLISTS)
@@ -125,7 +124,7 @@ public class UserSessionReadService {
                         new Document("input", "$profileImage").append("regex", "^https?://")))))))
                 .append("then", new Document("$concat", List.of(constants.mediaUrl, "$profileImage")))
                 .append("else", "$profileImage"));
-        return collection(Collections.WAITLISTS).aggregate(List.of(
+        List<Document> rows = collection(Collections.WAITLISTS).aggregate(List.of(
                 new Document("$sort", new Document("createdAt", -1)),
                 new Document("$match", new Document("user_id", userId)),
                 new Document("$addFields", new Document("consultant_id", new Document("$toObjectId", "$consultant_id"))),
@@ -136,6 +135,15 @@ public class UserSessionReadService {
                                 .append("sessionsStatus", 1))))
                         .append("as", "consultant"))
         )).into(new ArrayList<>());
+        // Response-only compatibility: Exotel is stored as chat, but displayed as call.
+        for (Document row : rows) {
+            if (row.get("session_info") instanceof Document session
+                    && "exotel".equalsIgnoreCase(String.valueOf(session.get("callModeCourier")).trim())
+                    && "chat".equals(session.get("mode"))) {
+                session.put("mode", "call");
+            }
+        }
+        return rows;
     }
 
     /** Node GET consultant-follow-up-messages L1346-1403. */
@@ -194,13 +202,18 @@ public class UserSessionReadService {
                                         new Document("$eq", List.of("$_id",
                                                 new Document("$toObjectId", "$$consultantId")))))))))
                         .append("as", "consultant")),
-                new Document("$addFields", new Document("consultant", new Document("$cond", List.of(
+                new Document("$addFields", new Document("consultant", new Document("$cond", Arrays.asList(
                         new Document("$eq", Arrays.asList("$consultant_id_str", null)), null,
                         new Document("$arrayElemAt", List.of("$consultant", 0)))))),
                 new Document("$project", new Document("consultant_id_str", 0))
         )).into(new ArrayList<>());
         if (rows.isEmpty()) return null;
-        Document query = rows.get(0);
+        Document query = new Document(rows.get(0));
+        Object assigned = query.get("consultant_id");
+        boolean accepted = assigned != null && !assigned.toString().isEmpty();
+        Object status = query.get("status");
+        query.put("status", accepted ? "completed"
+                : status == null || status.toString().isEmpty() ? "pending" : status);
         Map<String, Object> result = new LinkedHashMap<>(query);
         result.put("waitlist", query);
         return result;
@@ -243,9 +256,34 @@ public class UserSessionReadService {
         return value instanceof Document document ? document.get(child) : null;
     }
 
+    /** Node getDeviceUsedToken: last uuid of the list, or the uuid string itself. */
     private String latestString(Object value) {
+        if (value instanceof String text) return text.isEmpty() ? null : text;
         if (!(value instanceof List<?> list) || list.isEmpty()) return null;
         Object latest = list.get(list.size() - 1);
         return latest == null ? null : latest.toString();
+    }
+
+    /** Node waitlist-status completedWaitlistQuery. */
+    static Document completedWaitlistQuery(String deviceUsedToken, String userId) {
+        return deviceUsedToken != null
+                ? new Document("deviceUsedToken", deviceUsedToken).append("status", "completed")
+                : new Document("user_id", userId).append("status", "completed");
+    }
+
+    /** Node DEFAULT_WAITLIST_STATUS_DATA, sent with every failed waitlist-status answer. */
+    static Map<String, Object> defaultWaitlistStatusData() {
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("totalWalletTransactions", 0);
+        data.put("totalConsultationTaken", 0);
+        data.put("isFirstChatAlreadyTakenAndCancelledByUser", false);
+        data.put("consultancyAccessbilities", null);
+        data.put("alreadyTakenConsultancies", new ArrayList<>());
+        data.put("canceledORMissedConsultancies", new ArrayList<>());
+        data.put("isUserOnCall", false);
+        data.put("userMasterSettings", null);
+        data.put("isUserAlreadyHasPlaystoreReview", true);
+        data.put("firstMinimumConsultancyMinutes", null);
+        return data;
     }
 }

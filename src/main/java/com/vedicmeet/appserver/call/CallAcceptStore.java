@@ -31,7 +31,7 @@ public interface CallAcceptStore {
     AcceptanceClaim claimAcceptance(String roomId, String acceptorId, boolean reconnect, long acceptedAtMillis);
 
     /** callInitated.findOneAndUpdate — mark isAcceptedByUser / isAcceptedByConsultant. */
-    void markAccepted(String userId, String consultantId);
+    void markAccepted(String roomId,String userId,String consultantId,Map<String,String> originalClaim);
 
     /** namespace('app').to(room).emit(event, payload). */
     void emit(String room, String event, Object payload);
@@ -40,13 +40,20 @@ public interface CallAcceptStore {
     void pushWaitlistLog(String roomId, String actionBy, String callStatus);
 
     /** cancelTimer(getTimerKey(roomId)) — the missed-call timer. */
-    void cancelMissedTimer(String roomId);
+    void cancelMissedTimer(String roomId,String attemptId);
 
     /**
      * waitlist.findOneAndUpdate → status 'progress' + timeLap.startTime + log 'started', {new:true}.
      * Returns the updated entry (requested_time, threadId, session_info, coupon, used_for).
      */
     Document progressWaitlist(String roomId);
+
+    default Document progressWaitlist(String roomId,Map<String,String> call,String secondAcceptor) {
+        return progressWaitlist(roomId);
+    }
+
+    /** Recover an already committed progress transition without starting its billing time again. */
+    default Document recoverCommittedProgress(String roomId,Map<String,String> expectedCall) { return null; }
 
     /** scheduleTimer("&lt;roomId&gt;:duration", durationSeconds, CALL_TIMEOUT payload) — the billing clock. */
     void startDurationTimer(String roomId, long durationSeconds);
@@ -62,4 +69,8 @@ public interface CallAcceptStore {
      * could not be completed. Implementations must only revert the same second-acceptor claim.
      */
     void rollbackSecondAcceptance(String roomId, String secondAcceptorId);
+
+    default void rollbackSecondAcceptance(String roomId,String secondAcceptorId,Map<String,String> expectedCall) {
+        rollbackSecondAcceptance(roomId,secondAcceptorId);
+    }
 }

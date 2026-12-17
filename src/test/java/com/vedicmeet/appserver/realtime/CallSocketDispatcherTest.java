@@ -32,8 +32,8 @@ class CallSocketDispatcherTest {
         b.progressSession = new Document("_id", "R").append("user_id", "U1").append("consultant_id", "C1");
         var out = new CallSocketDispatcher(b).cancelCall(CallSocketDispatcher.CONSULTANT, "C1", "R", true);
         assertEquals(CallSocketDispatcher.CancelResult.SESSION_CONSULTANT_TIMEOUT, out);
-        assertEquals("accepted", b.status);
-        assertEquals("R|U1|C1|null|cons", b.timeout);
+        assertEquals("R|C1|true", b.scheduledTerminal);
+        assertNull(b.timeout, "scheduled completion must use the bound transactional terminal, not an ordinary timeout");
     }
 
     @Test
@@ -87,6 +87,19 @@ class CallSocketDispatcherTest {
         assertEquals("Call ended", ack.message);
         assertEquals("SETTLED", ack.data);
         assertEquals("W|U1|C1|ended|user", b.timeout);
+    }
+
+    @Test void secondEarlyConsultantEndUsesTerminalRatherThanBlindlyForceAccepting(){
+        Fake b=new Fake();b.actorWaitlist=new Document("_id","W").append("used_for","session").append("user_id","U1").append("consultant_id","C1")
+                .append("session_info",new Document("sessionMeta",new Document("sessionTimeInMinutes",15).append("isConsultantCancelled",true)));
+        var ack=new CallSocketDispatcher(b).endCall(CallSocketDispatcher.CONSULTANT,"C1","W",60);
+        assertTrue(ack.success);assertEquals("W|C1|false",b.scheduledTerminal);assertNull(b.timeout);assertFalse(b.sessionRetryCalled);
+    }
+    @Test void atBookedBoundaryNodeRequiresOrdinaryAcceptedCompletionNotForcedPartialSettlement(){
+        Fake b=new Fake();b.actorWaitlist=new Document("_id","W").append("used_for","session").append("user_id","U1").append("consultant_id","C1")
+                .append("session_info",new Document("sessionMeta",new Document("sessionTimeInMinutes",15).append("isConsultantCancelled",true)));
+        var ack=new CallSocketDispatcher(b).endCall(CallSocketDispatcher.CONSULTANT,"C1","W",900);
+        assertTrue(ack.success);assertEquals("W|U1|C1|ended|consultant",b.timeout);assertNull(b.scheduledTerminal);assertFalse(b.sessionRetryCalled);
     }
 
     @Test
@@ -152,7 +165,7 @@ class CallSocketDispatcherTest {
     }
 
     static class Fake implements CallSocketBackend {
-        String accept, cancel, timeout, status, lastEmitEvent, deletedCallData, lastTimerKey;
+        String accept, cancel, timeout, scheduledTerminal, lastEmitEvent, deletedCallData, lastTimerKey;
         Object timeoutReturn;
         Document progressSession, actorWaitlist, completedWaitlistTime, waitlistTime;
         Map<String, String> callData = Map.of();
@@ -167,9 +180,9 @@ class CallSocketDispatcherTest {
         @Override public void cancelCall(String r, String u, String c) { cancel = r + "|" + u + "|" + c; }
         @Override public Document findProgressSessionForConsultant(String r, String c) { return progressSession; }
         @Override public Document findProgressWaitlistForActor(String r, String ut, String a) { return actorWaitlist; }
-        @Override public void hsetStatus(String r, String s) { status = s; }
-        @Override public Object handleCallTimeout(String r, String u, String c, String cs, String by) { timeout = r + "|" + u + "|" + c + "|" + cs + "|" + by; return timeoutReturn; }
-        @Override public void initiateSessionCallToConsultant(Document w) { sessionRetryCalled = true; }
+        @Override public Object finishScheduledSession(Document w, String actor, boolean cancel) { scheduledTerminal = w.get("_id") + "|" + actor + "|" + cancel; return timeoutReturn; }
+        @Override public Object handleCallTimeout(Document row,String cs,String by) { timeout = row.get("_id") + "|" + row.get("user_id") + "|" + row.get("consultant_id") + "|" + cs + "|" + by; return timeoutReturn; }
+        @Override public void initiateSessionCallToConsultant(Document w,String actor) { sessionRetryCalled = true; }
         @Override public Map<String, String> getCallData(String r) { return callData; }
         @Override public boolean isWaitlistCompleted(String r) { return waitlistCompleted; }
         @Override public void deleteCallData(String r) { deletedCallData = r; }

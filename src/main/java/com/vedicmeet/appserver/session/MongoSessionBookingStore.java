@@ -1,6 +1,7 @@
 package com.vedicmeet.appserver.session;
 
 import com.mongodb.MongoWriteException;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
@@ -21,25 +22,46 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
+import java.time.Clock;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /** Mongo implementation with Java-only leases and an atomic booking transaction. */
 @Repository
 public class MongoSessionBookingStore implements SessionBookingStore {
 
     private static final List<String> ACTIVE_USER_STATUSES =
-            List.of("waiting", "blocked", "missed", "progress", "initiated");
+            List.of("waiting", "blocked", "missed", "progress", "initiated", "partially_accepted");
     private static final List<String> ACTIVE_QUEUE_STATUSES =
-            List.of("waiting", "progress", "initiated");
+            List.of("waiting", "progress", "initiated", "partially_accepted");
 
     private final MongoTemplate mongo;
     private final SessionBookingPricingService pricing;
     private final CallIntegrationOutboxService outbox;
+    private final Clock clock;
+    private WaitlistEntryTrackingService waitlistTracking;
 
-    public MongoSessionBookingStore(MongoTemplate mongo, SessionBookingPricingService pricing,
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
+    }
+
+    @Autowired public MongoSessionBookingStore(MongoTemplate mongo, SessionBookingPricingService pricing,
                                     CallIntegrationOutboxService outbox) {
+        this(mongo,pricing,outbox,Clock.systemUTC());
+    }
+    public MongoSessionBookingStore(MongoTemplate mongo,SessionBookingPricingService pricing,CallIntegrationOutboxService outbox,Clock clock){
         this.mongo = mongo;
         this.pricing = pricing;
         this.outbox = outbox;
+        this.clock=clock;
+    }
+
+    public void verifySafety(){
+        if(!mongo.getCollectionNames().containsAll(Set.of(Collections.JAVA_BOOKING_CLAIMS,Collections.USERS,Collections.CONSULTANTS,Collections.USER_CONS_RELS,Collections.WAITLISTS,Collections.CONSULTANT_SLOTS_BOOKS,Collections.WALLET_TRANSACTIONS,Collections.JAVA_INTEGRATION_OUTBOX)))throw new IllegalStateException("BOOKING_COLLECTION_REVIEW_REQUIRED");
+        for(Document index:mongo.getCollection(Collections.JAVA_BOOKING_CLAIMS).listIndexes())if(index.containsKey("expireAfterSeconds"))throw new IllegalStateException("BOOKING_CLAIM_RETENTION_REVIEW_REQUIRED");
     }
 
     @Override
@@ -89,8 +111,9 @@ public class MongoSessionBookingStore implements SessionBookingStore {
     @Override
     public Lease acquire(String key, Duration ttl) {
         String token = UUID.randomUUID().toString();
-        Date now = new Date();
-        Date expires = Date.from(Instant.now().plus(ttl));
+        if(key==null||key.isBlank()||ttl==null||ttl.isZero()||ttl.isNegative()||ttl.compareTo(Duration.ofMinutes(5))>0)throw new IllegalArgumentException("BOOKING_LEASE_INVALID");
+        Date now = new Date(clock.millis());
+        Date expires = new Date(Math.addExact(clock.millis(),ttl.toMillis()));
         Document claim = new Document("_id", key).append("token", token)
                 .append("expiresAt", expires).append("createdAt", now).append("updatedAt", now);
         try {
@@ -109,6 +132,7 @@ public class MongoSessionBookingStore implements SessionBookingStore {
 
     @Override
     public void release(Lease lease) {
+        if(lease!=null&&(lease.key()==null||lease.key().isBlank()||lease.token()==null||lease.token().isBlank()))throw new IllegalArgumentException("BOOKING_LEASE_INVALID");
         if (lease != null) mongo.getCollection(Collections.JAVA_BOOKING_CLAIMS)
                 .deleteOne(new Document("_id", lease.key()).append("token", lease.token()));
     }
@@ -117,9 +141,18 @@ public class MongoSessionBookingStore implements SessionBookingStore {
     @Transactional(transactionManager = "mongoTransactionManager")
     public PersistResult persist(Document waitlist, SessionBookingPricingService.Quote quote,
                                  ScheduledCharge scheduledCharge, boolean modeLive,
-                                 String userName, String consultantName) {
+                                 String userName, String consultantName, BookingCommitAuthority authority) {
+        if(!TransactionSynchronizationManager.isActualTransactionActive()||!TransactionSynchronizationManager.hasResource(mongo.getMongoDatabaseFactory()))throw new IllegalStateException("BOOKING_TRANSACTION_REQUIRED");
+        if(authority==null)throw new IllegalStateException("BOOKING_AUTHORITY_INVALID");authority.requireBinding(waitlist);
+        Date now=new Date(clock.millis());fence(authority.userLease(),now);fence(authority.consultantLease(),now);
         String userId = waitlist.getString("user_id");
         String consultantId = waitlist.getString("consultant_id");
+        Document user=loadUser(userId),consultant=loadConsultant(consultantId);
+        if(user==null)throw new IllegalStateException("User not found!");if(consultant==null)throw new IllegalStateException("Consultant not found!");
+        authority.requireCurrent(user,consultant);
+        if(isUserBlocked(user.get("_id"),consultant.get("_id")))throw new IllegalStateException("Consultant is blocked for you!");
+        if(quote==null||!Double.isFinite(quote.basePrice())||!Double.isFinite(quote.price())||!Double.isFinite(quote.requiredBalance())||quote.basePrice()<=0||quote.price()<0||quote.requiredBalance()<0)throw new IllegalStateException("BOOKING_STATE_REVIEW_REQUIRED");
+        if(scheduledCharge==null&&quote.minimumBalanceMissing())throw new IllegalStateException("Insufficient balance! Minimum balance required is "+quote.requiredBalance()+" coins");
         if (hasActiveWaitlist(userId)) throw new IllegalStateException("You are already in waitlist!");
 
         long queueBefore = mongo.getCollection(Collections.WAITLISTS).countDocuments(
@@ -128,17 +161,26 @@ public class MongoSessionBookingStore implements SessionBookingStore {
 
         if (scheduledCharge != null) reserveScheduledSession(waitlist, scheduledCharge, consultantName);
 
-        pricing.consume(quote);
+        // Production 735a12d snapshots the offer here, but finalizes usage only on completion.
+        // Consuming at booking would spend eligibility on canceled/missed consultations.
         mongo.getCollection(Collections.WAITLISTS).insertOne(waitlist);
+        if (waitlistTracking != null) waitlistTracking.saved(waitlist);
 
+        // Must commit with the booking, including scheduled debit/slot/ledger. A process stop
+        // after commit must not erase the intake delivery obligation.
+        Document intake=BookingChatFormDeliveryService.payload(waitlist,authority.chatForm()).append("originPolicy",BookingIntakeOrder.ORIGIN_POLICY);
+        // Durable binding-only origin survives lost outbox work; not an expiring short lease.
         boolean initiate = scheduledCharge == null && queueBefore == 0 && modeLive;
+        Document origin=BookingResponsePublication.registration(BookingIntakeOrder.registration(waitlist,intake,now),initiate);
+        Document callPayload=null;
+        if(initiate){Document session=doc(waitlist.get("session_info"));callPayload=new Document("waitlistId",text(waitlist.get("_id")))
+                .append("userId",userId).append("consultantId",consultantId).append("callMode",session.getString("requestedMode")==null?session.getString("mode"):session.getString("requestedMode"))
+                .append("responsePolicy",BookingResponsePublication.POLICY).append("responseId",origin.get("responseId"));BookingResponsePublication.bindCall(origin,callPayload);}
+        mongo.getCollection(Collections.JAVA_BOOKING_CLAIMS).insertOne(origin);
+        outbox.enqueue("BOOKING_CHAT_FORM:" + waitlist.get("_id"), BookingChatFormDeliveryService.TYPE,intake);
+
         if (initiate) {
-            Document session = doc(waitlist.get("session_info"));
-            outbox.enqueue("CALL_INITIATE:" + waitlist.get("_id"), "CALL_INITIATE",
-                    new Document("waitlistId", text(waitlist.get("_id")))
-                            .append("userId", userId).append("consultantId", consultantId)
-                            .append("callMode", session.getString("requestedMode") == null
-                                    ? session.getString("mode") : session.getString("requestedMode")));
+            outbox.enqueue("CALL_INITIATE:" + waitlist.get("_id"), "CALL_INITIATE",callPayload);
         }
         outbox.enqueue("BOOKING_POST:" + waitlist.get("_id"), "BOOKING_POST_PROCESSING",
                 new Document("waitlistId", text(waitlist.get("_id"))).append("userId", userId)
@@ -152,10 +194,8 @@ public class MongoSessionBookingStore implements SessionBookingStore {
         return new PersistResult(response, queueBefore, initiate);
     }
 
-    @Override
-    public void enqueueChatFormRetry(String waitlistId, String threadId, Document form) {
-        outbox.enqueue("BOOKING_CHAT_FORM:" + waitlistId, "BOOKING_CHAT_FORM",
-                new Document("waitlistId", waitlistId).append("threadId", threadId).append("form", form));
+    private void fence(Lease lease,Date now){
+        if(mongo.getCollection(Collections.JAVA_BOOKING_CLAIMS).updateOne(new Document("_id",lease.key()).append("token",lease.token()).append("expiresAt",new Document("$gt",now)),new Document("$inc",new Document("bookingCommitFence",1)).append("$set",new Document("updatedAt",now))).getMatchedCount()!=1)throw new IllegalStateException("BOOKING_LEASE_LOST_RETRY");
     }
 
     private void reserveScheduledSession(Document waitlist, ScheduledCharge charge, String consultantName) {

@@ -6,7 +6,6 @@ import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.call.CallLifecycleService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.notification.PushNotificationService;
-import com.vedicmeet.appserver.support.ChatServerClient;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.Test;
@@ -36,20 +35,18 @@ class BookingIntegrationServiceTest {
     @Test
     void chatFormJobUsesPersistedThreadAndForm() {
         Fixture f = fixture();
-        when(f.chat.feedFirstMessageForm(anyMap())).thenReturn(Map.of("success", true));
         Document form = new Document("question", "career");
 
         f.service.feedChatForm(job("BOOKING_CHAT_FORM", new Document("threadId", "T")
                 .append("form", form)));
 
-        verify(f.chat).feedFirstMessageForm(argThat(payload -> "T".equals(payload.get("threadId"))
-                && form.equals(payload.get("form"))));
+        verify(f.forms).deliver(argThat(job->"T".equals(job.payload().get("threadId"))&&form.equals(job.payload().get("form"))));
     }
 
     @Test
-    void rejectedChatFormRemainsRetryableByOutboxWorker() {
+    void uncertainFormDeliveryPropagatesReviewRatherThanAcknowledgingIt() {
         Fixture f = fixture();
-        when(f.chat.feedFirstMessageForm(anyMap())).thenReturn(Map.of("success", false));
+        doThrow(new BookingChatFormDeliveryService.ReviewRequired("BOOKING_CHAT_DELIVERY_OUTCOME_UNKNOWN")).when(f.forms).deliver(any());
 
         assertThrows(IllegalStateException.class, () -> f.service.feedChatForm(
                 job("BOOKING_CHAT_FORM", new Document("threadId", "T")
@@ -99,10 +96,14 @@ class BookingIntegrationServiceTest {
     @SuppressWarnings("unchecked")
     private static Fixture fixture() {
         MongoTemplate mongo = mock(MongoTemplate.class);
+        @SuppressWarnings("unchecked") MongoCollection<Document> origins=mock(MongoCollection.class);
+        when(mongo.getCollection(Collections.JAVA_BOOKING_CLAIMS)).thenReturn(origins);
+        findResult(origins,null); // this fixture represents an old, unversioned continuation
         CallIntegrationOutboxService outbox = mock(CallIntegrationOutboxService.class);
+        when(outbox.currentClaim(any())).thenAnswer(i->{var j=i.getArgument(0,CallIntegrationOutboxService.ClaimedJob.class);return new Document("_id",j.id()).append("type",j.type()).append("payload",j.payload());});
         CallLifecycleService calls = mock(CallLifecycleService.class);
         PushNotificationService push = mock(PushNotificationService.class);
-        ChatServerClient chat = mock(ChatServerClient.class);
+        BookingChatFormDeliveryService forms = mock(BookingChatFormDeliveryService.class);
         MongoCollection<Document> users = mock(MongoCollection.class);
         MongoCollection<Document> consultants = mock(MongoCollection.class);
         MongoCollection<Document> notifications = mock(MongoCollection.class);
@@ -111,8 +112,8 @@ class BookingIntegrationServiceTest {
         when(mongo.getCollection(Collections.CONSULTANTS)).thenReturn(consultants);
         when(mongo.getCollection(Collections.NOTIFICATION_RECORDS)).thenReturn(notifications);
         when(mongo.getCollection(Collections.EXPLORES)).thenReturn(explores);
-        return new Fixture(new BookingIntegrationService(mongo, outbox, calls, push, chat),
-                outbox, calls, push, chat, users, consultants, notifications);
+        return new Fixture(new BookingIntegrationService(mongo, outbox, calls, push, forms),
+                outbox, calls, push, forms, users, consultants, notifications);
     }
 
     @SuppressWarnings("unchecked")
@@ -131,7 +132,7 @@ class BookingIntegrationServiceTest {
                            CallIntegrationOutboxService outbox,
                            CallLifecycleService calls,
                            PushNotificationService push,
-                           ChatServerClient chat,
+                           BookingChatFormDeliveryService forms,
                            MongoCollection<Document> users,
                            MongoCollection<Document> consultants,
                            MongoCollection<Document> notifications) {}

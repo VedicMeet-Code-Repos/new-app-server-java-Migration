@@ -17,7 +17,8 @@ import java.util.List;
 /**
  * Production {@link ReconciliationStore}. Mirrors the Node worker's Mongo ops. Provider status is
  * independently fetched through fail-closed gateway adapters, and successful reconciliation routes
- * through the idempotent, transactional {@link PaymentConfirmService}.
+ * through candidate-bound provider proof and the transactional {@link PaymentConfirmService}.
+ * Snapshot/retry/status CAS deliberately tightens Node's ID-only updates; no terminal reopening.
  */
 @Repository
 public class MongoReconciliationStore implements ReconciliationStore {
@@ -26,14 +27,14 @@ public class MongoReconciliationStore implements ReconciliationStore {
     private static final int BATCH_SIZE = 50;
 
     private final MongoTemplate mongo;
-    private final PaymentConfirmService confirmService;
+    private final VerifiedPaymentConfirmationService confirmService;
     private final PhonePeGatewayClient phonePe;
     private final PaytmGatewayClient paytm;
     private final MetaConversionsClient meta;
 
     public MongoReconciliationStore(
             MongoTemplate mongo,
-            PaymentConfirmService confirmService,
+            VerifiedPaymentConfirmationService confirmService,
             PhonePeGatewayClient phonePe,
             PaytmGatewayClient paytm,
             MetaConversionsClient meta) {
@@ -61,31 +62,42 @@ public class MongoReconciliationStore implements ReconciliationStore {
     }
 
     @Override
-    public void incrementRetryCount(Object transactionId) {
-        mongo.getCollection(Collections.TRANSACTIONS).updateOne(idFilter(transactionId),
-                new Document("$inc", new Document("metaEventRetryCount", 1)));
+    public boolean claimPoll(Document candidate) {
+        Long retry = retry(candidate);
+        if (retry == null || !eligible(candidate)) return false;
+        Document filter = financialFilter(candidate)
+                .append("metaEventFired",new Document("$ne",true))
+                .append("metaEventRetryCount",new Document("$eq",candidate.get("metaEventRetryCount")).append("$lt",MAX_RETRIES));
+        return mongo.getCollection(Collections.TRANSACTIONS).updateOne(filter,
+                new Document("$inc",new Document("metaEventRetryCount",1))).getMatchedCount() == 1;
     }
 
     @Override
     public ReconStatus phonePeStatus(String orderId) {
-        return phonePe.status(orderId);
+        ProviderPaymentStatus result=phonePe.statusDetails(orderId);
+        return result!=null&&result.available()&&result.status()!=null?result.status():ReconStatus.ERROR;
     }
 
     @Override
     public ReconStatus paytmStatus(String orderId) {
-        return paytm.status(orderId);
+        ProviderPaymentStatus result=paytm.statusDetails(orderId);
+        return result!=null&&result.available()&&result.status()!=null?result.status():ReconStatus.ERROR;
     }
 
     @Override
-    public void markTransactionFailed(Object transactionId) {
-        mongo.getCollection(Collections.TRANSACTIONS).updateOne(idFilter(transactionId),
+    public void markTransactionFailed(Document candidate) {
+        Long retry=retry(candidate);
+        if(retry==null||!eligible(candidate))return;
+        mongo.getCollection(Collections.TRANSACTIONS).updateOne(financialFilter(candidate).append("metaEventRetryCount",retry+1),
                 new Document("$set", new Document("status", "FAILED")));
     }
 
     @Override
-    public void confirmPayment(String orderId, String userId, String paymentId) {
-        confirmService.confirmPayment(orderId, paymentId != null ? paymentId : orderId, false);
+    public void confirmPayment(Document candidate) {
+        confirmService.reconciliation(candidate);
     }
+
+    @Override public void confirmPayment(Document candidate,ReconciliationExecution execution){confirmService.reconciliation(candidate,execution);}
 
     @Override
     public boolean isMetaEventFired(Object transactionId) {
@@ -94,9 +106,10 @@ public class MongoReconciliationStore implements ReconciliationStore {
     }
 
     @Override
-    public boolean claimMetaEvent(Object transactionId) {
+    public boolean claimMetaEvent(Document candidate) {
         Document updated = mongo.getCollection(Collections.TRANSACTIONS).findOneAndUpdate(
-                idFilter(transactionId).append("metaEventFired", new Document("$ne", true)),
+                financialFilter(candidate).append("status", new Document("$in", List.of("COMPLETED", "paid")))
+                        .append("metaEventFired", new Document("$ne", true)),
                 new Document("$set", new Document("metaEventFired", true).append("metaEventFiredAt", new java.util.Date())),
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
         return updated != null;
@@ -114,14 +127,26 @@ public class MongoReconciliationStore implements ReconciliationStore {
 
     private String userIdentifier(Object userId) {
         Document user = mongo.getCollection(Collections.USERS)
-                .find(idFilter(userId)).projection(new Document("details.phone", 1)
-                        .append("details.email", 1).append("email", 1)).first();
+                .find(idFilter(userId)).projection(new Document("details.phone", 1)).first();
         if (user == null) return userId == null ? null : String.valueOf(userId);
         Document details = user.get("details") instanceof Document value ? value : new Document();
         Object phone = details.get("phone");
         if (phone != null && !String.valueOf(phone).isBlank()) return String.valueOf(phone);
-        Object email = details.get("email") == null ? user.get("email") : details.get("email");
-        return email == null ? String.valueOf(userId) : String.valueOf(email);
+        return String.valueOf(userId);
+    }
+
+    private Document financialFilter(Document candidate){return PaymentConfirmationSnapshot.capture(candidate).claimFilter();}
+    private Long retry(Document candidate){
+        if(candidate==null||!(candidate.get("metaEventRetryCount") instanceof Number n))return null;
+        double value=n.doubleValue();
+        return Double.isFinite(value)&&value>=0&&value<MAX_RETRIES&&value==Math.rint(value)?(long)value:null;
+    }
+    private boolean eligible(Document candidate){
+        if(!(candidate.get("_id") instanceof ObjectId)||!(candidate.get("userId") instanceof ObjectId)
+                ||!"INITIATED".equals(candidate.get("status"))||Boolean.TRUE.equals(candidate.get("metaEventFired"))
+                ||!(candidate.get("orderId") instanceof String order)||order.isBlank())return false;
+        Object gateway=candidate.get("paymentGateway");
+        return "phonepe".equals(gateway)||"paytm".equals(gateway)||((gateway==null||"".equals(gateway))&&!order.startsWith("order_"));
     }
 
     private Document idFilter(Object transactionId) {

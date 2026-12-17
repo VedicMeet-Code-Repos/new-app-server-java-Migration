@@ -20,7 +20,8 @@ import java.util.Map;
 
 /** Node-compatible routes under {@code /v1/user/new_community}. */
 @RestController
-@RequestMapping("/v2/v1/user/new_community")
+// Node dual-mounts the full user module on /user and /v1/user (rest-apis/index.js:19-20).
+@RequestMapping({"/v2/user/new_community", "/v2/v1/user/new_community"})
 @RequireRole({Role.USER, Role.CONSULTANT})
 public class NewCommunityController {
     private final NewCommunityService service;

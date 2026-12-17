@@ -1,0 +1,31 @@
+{
+  "overall_functional_parity": "NOT_CERTIFIED",
+  "build_directory": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-shipping-notice-final-20261116",
+  "default_suite": {
+    "tests": 10806,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 380,
+    "status": "PASSED"
+  },
+  "datastore_suite": {
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 0,
+    "status": "NOT_RUN"
+  },
+  "node_vs_java_http_socket_e2e": "NOT_RUN",
+  "provider_sandbox_delivery": "NOT_RUN",
+  "production_like_load_soak": "NOT_RUN",
+  "source_commit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "static_discovery": {
+    "node_routes": 785,
+    "java_mappings": 747,
+    "consultation_routes": 69,
+    "consultation_mapped": 69,
+    "note": "Static presence is not verified functional behavior."
+  }
+}

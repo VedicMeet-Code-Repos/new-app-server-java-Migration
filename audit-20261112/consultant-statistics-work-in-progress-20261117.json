@@ -1,0 +1,53 @@
+{
+  "status": "MERGED_AND_POSTMERGE_TESTED_DEFAULT_SUITES_PASS_NATIVE_UNVERIFIED_CURRENT_TREE_MOVED",
+  "source_commit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "source_statistics_sha256": "41bc64696e53bf5d38b471403a77532a70c87b2069b7a8daebf5b9c8f3d96229",
+  "working_copy": "C:/Users/tiwaris5/vedicmeet-build/snapshots/consultant-statistics-20261117-1313",
+  "baseline_copy_verified_files": 1129,
+  "baseline_captured_at": "2026-11-17T13:13:58.3328924+05:30",
+  "original_project": "C:/Users/tiwaris5/OneDrive - Reed Elsevier Group ICO Reed Elsevier Inc/CLAUDE Projects/Vedicmeet/new-app-server-java",
+  "initial_delivery_before_component_merge": [
+    "ConsultantStatisticsPlan.java",
+    "tools/generate-consultant-statistics-fixtures.cjs",
+    "src/main/resources/consultant-statistics-pipelines-735a12d.json",
+    "src/test/resources/consultant-statistics-node-735a12d.json"
+  ],
+  "implemented_verified_in_isolated_copy_and_merged": [
+    "ConsultantStatisticsStore transactional ordered publication and period fence",
+    "ConsultantStatisticsService default-off gates and flush-before-daily aggregation",
+    "ConsultantOnlineTimeService strict statistics flush authority methods",
+    "LegacyCronScheduler daily aggregate and new weekly UTC schedule",
+    "AppConstants Java-only statistics fence collection",
+    "application.yml default-off flags/review and blank statistics owner",
+    "run-consultation-qa.ps1 synthetic statistics overrides",
+    "Four new default-suite test classes plus scheduler DI update",
+    "Five native Mongo tests appended to ConsultationDatastoreTest"
+  ],
+  "source_oracle_cases": 42,
+  "native_methods_written_in_working_copy": 334,
+  "native_business_methods_executed": 0,
+  "focused_verification": {"tests":266,"failures":0,"errors":0,"skipped":0,"finished_at":"2026-11-17T13:30:33+05:30","duration":"2m02s"},
+  "focused_log": "audit-20261112/maven-consultant-statistics-focused2-20261117.log",
+  "full_suite_log": "audit-20261112/maven-consultant-statistics-verified-20261117.log",
+  "full_suite": {"tests":11782,"failures":0,"errors":0,"skipped":0,"suites":414,"finished_at":"2026-11-17T13:37:45+05:30","duration":"5m58s","stable_inputs_and_path_set":1139},
+  "verified_snapshot_manifest_sha256": "47231A3A79F8D4FB983CDCB46D545C303A89D2D69E41BA254BE941E3EFEE47A5",
+  "native_log": "audit-20261112/maven-consultant-statistics-datastore-20261117.log",
+  "native_verification": {"compiled":true,"tests":1,"failures":0,"errors":1,"skipped":0,"business_methods_executed":0,"written_unexecuted":334,"reason":"No valid local Docker environment in BeforeAll","finished_at":"2026-11-17T13:39:36+05:30"},
+  "merged_at": "2026-11-17T13:44:17+05:30",
+  "combined_tree_log": "audit-20261112/maven-consultant-statistics-combined-20261117.log",
+  "combined_tree_result": {"tests":11793,"failures":0,"errors":0,"skipped":0,"suites":419,"finished_at":"2026-11-17T13:52:22+05:30","duration":"6m49s","source_inputs_stable":false,"changed_during_run":["AdminCouponsV2ServiceTest.java","NotificationOpenController.java","ConsultationFollowUpNotificationService.java","ConsultationFollowUpNotificationNodeParityTest.java","OfferControllerNodeParityTest.java"]},
+  "merge_comparison": {"files":17,"byte_identical":16,"preserved_extra_changes":"LegacyCronSchedulerTest retains an existing WaitlistEntryTrackingService mock/import"},
+  "docker_prerequisite": "Docker Desktop and CLI installed but stopped. Async approval requested to start local engine because existing containers could restart; no response/start yet.",
+  "first_compile_failure_fixed": "Ambiguous Window import from Mongo driver versus ConsultantStatisticsPlan.Window; no assertions weakened",
+  "combined_shared_tree_prior_run": {
+    "tests": 11556,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "finished_at": "2026-11-17T13:12:21+05:30",
+    "source_inputs_stable": false,
+    "changed_during_run": ["QuickQueryDistributionService.java", "QuickQueryDistributionServiceTest.java"],
+    "evidence_log": "audit-20261112/maven-combined-online-time-current-20261117.log"
+  },
+  "restrictions": "Never modify original Node/mobile/chat/payment repos or Git. No production/shared DB/Redis/providers. Do not edit source/test/config/fixtures/tools during own builds. Preserve other writer edits; merge only additive verified changes when shared builds stop. No ownership or execution flags enabled."
+}

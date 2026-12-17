@@ -1,0 +1,911 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "sources": [
+    "utils/classes/call.js",
+    "rest-apis/modules/user/session.js"
+  ],
+  "scope": "Extracted mode, timer and payload expressions. Phone normalization is a synthetic identity stub; not a provider or whole-service test.",
+  "expressionSha256": "bbf6ce2afbef9d515850626967392efc4189b98149dd18a85adcc49cbf10186f",
+  "cases": [
+    {
+      "label": "chat/livekit/user",
+      "mode": "chat",
+      "callBy": "user",
+      "audioCourier": "livekit",
+      "storedMode": "chat",
+      "requestedMode": "chat",
+      "usedFor": "private_call",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "chat",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "autoAccept": "true"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "chat/livekit/cons",
+      "mode": "chat",
+      "callBy": "cons",
+      "audioCourier": "livekit",
+      "storedMode": "chat",
+      "requestedMode": "chat",
+      "usedFor": "private_call",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "chat",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "userId": "U-TEST",
+          "autoAccept": "true"
+        }
+      }
+    },
+    {
+      "label": "chat/livekit/system",
+      "mode": "chat",
+      "callBy": "system",
+      "audioCourier": "livekit",
+      "storedMode": "chat",
+      "requestedMode": "chat",
+      "usedFor": "private_call",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "chat",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "audio/livekit/user",
+      "mode": "audio",
+      "callBy": "user",
+      "audioCourier": "livekit",
+      "storedMode": "audio",
+      "requestedMode": "audio",
+      "usedFor": "private_call",
+      "storedCourier": "livekit",
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "audio",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "audio",
+          "autoAccept": "true"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "audio",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "audio/livekit/cons",
+      "mode": "audio",
+      "callBy": "cons",
+      "audioCourier": "livekit",
+      "storedMode": "audio",
+      "requestedMode": "audio",
+      "usedFor": "private_call",
+      "storedCourier": "livekit",
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "audio",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "audio",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "audio",
+          "userId": "U-TEST",
+          "autoAccept": "true"
+        }
+      }
+    },
+    {
+      "label": "audio/livekit/system",
+      "mode": "audio",
+      "callBy": "system",
+      "audioCourier": "livekit",
+      "storedMode": "audio",
+      "requestedMode": "audio",
+      "usedFor": "private_call",
+      "storedCourier": "livekit",
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "audio",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "audio",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "audio",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "audio/exotel/user",
+      "mode": "audio",
+      "callBy": "user",
+      "audioCourier": "exotel",
+      "storedMode": "chat",
+      "requestedMode": "audio",
+      "usedFor": "private_call",
+      "storedCourier": "exotel",
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "chat",
+        "timeout": 30,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "autoAccept": "true"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "audio/exotel/cons",
+      "mode": "audio",
+      "callBy": "cons",
+      "audioCourier": "exotel",
+      "storedMode": "chat",
+      "requestedMode": "audio",
+      "usedFor": "private_call",
+      "storedCourier": "exotel",
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "chat",
+        "timeout": 30,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "userId": "U-TEST",
+          "autoAccept": "true"
+        }
+      }
+    },
+    {
+      "label": "audio/exotel/system",
+      "mode": "audio",
+      "callBy": "system",
+      "audioCourier": "exotel",
+      "storedMode": "chat",
+      "requestedMode": "audio",
+      "usedFor": "private_call",
+      "storedCourier": "exotel",
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "chat",
+        "timeout": 30,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "chat",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "video/livekit/user",
+      "mode": "video",
+      "callBy": "user",
+      "audioCourier": "livekit",
+      "storedMode": "video",
+      "requestedMode": "video",
+      "usedFor": "private_call",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "video",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "video",
+          "autoAccept": "true"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "video",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "video/livekit/cons",
+      "mode": "video",
+      "callBy": "cons",
+      "audioCourier": "livekit",
+      "storedMode": "video",
+      "requestedMode": "video",
+      "usedFor": "private_call",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "video",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "video",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "video",
+          "userId": "U-TEST",
+          "autoAccept": "true"
+        }
+      }
+    },
+    {
+      "label": "video/livekit/system",
+      "mode": "video",
+      "callBy": "system",
+      "audioCourier": "livekit",
+      "storedMode": "video",
+      "requestedMode": "video",
+      "usedFor": "private_call",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "video",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "video",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "video",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "session/livekit/user",
+      "mode": "session",
+      "callBy": "system",
+      "audioCourier": "livekit",
+      "storedMode": "chat",
+      "requestedMode": "session-book",
+      "usedFor": "session",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "session",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "session",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "session",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "session/livekit/cons",
+      "mode": "session",
+      "callBy": "system",
+      "audioCourier": "livekit",
+      "storedMode": "chat",
+      "requestedMode": "session-book",
+      "usedFor": "session",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "session",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "session",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "session",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    },
+    {
+      "label": "session/livekit/system",
+      "mode": "session",
+      "callBy": "system",
+      "audioCourier": "livekit",
+      "storedMode": "chat",
+      "requestedMode": "session-book",
+      "usedFor": "session",
+      "storedCourier": null,
+      "user": {
+        "name": "Test User",
+        "userId": "U-TEST",
+        "device": {
+          "fcmToken": [
+            "test-user"
+          ]
+        },
+        "details": {
+          "phone": "9000000001",
+          "phonePrefix": "91"
+        }
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "device": {
+          "fcmToken": [
+            "test-cons"
+          ]
+        },
+        "details": {
+          "phone": "9000000002",
+          "phonePrefix": "91"
+        }
+      },
+      "expected": {
+        "wireMode": "session",
+        "timeout": 60,
+        "user": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test Consultant",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "session",
+          "autoAccept": "false"
+        },
+        "consultant": {
+          "sentAt": 1700000000000,
+          "type": "incoming_call",
+          "callId": "6a0000000000000000000001",
+          "callerName": "Test User",
+          "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+          "sessionId": "6a0000000000000000000001",
+          "callMode": "session",
+          "userId": "U-TEST",
+          "autoAccept": "false"
+        }
+      }
+    }
+  ]
+}

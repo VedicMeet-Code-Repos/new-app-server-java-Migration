@@ -36,10 +36,20 @@ public class UserSessionCallService {
 
     public Document callStatus(String userId, String type, String appState) {
         if ("cancel".equals(type)) {
-            Document initiated = mongo.getCollection(Collections.CALL_INITIATED).findOneAndDelete(
-                    new Document("userId", userId).append("isAcceptedByUser", false));
+            Document initiated = mongo.getCollection(Collections.CALL_INITIATED).find(
+                    new Document("userId", userId).append("isAcceptedByUser", false).append("owner","java")).first();
+            if(initiated!=null && (!"java".equals(initiated.get("owner")) || !userId.equals(initiated.get("userId"))))
+                throw new IllegalStateException("INITIATION_BINDING_CHANGED");
             String roomId = roomId(initiated);
-            if (roomId != null) cancel.cancelCall(roomId, userId, null);
+            if (roomId != null) {
+                if(initiated.get("_id")==null || !(initiated.get("attemptId") instanceof String attempt) || attempt.isBlank())
+                    throw new IllegalStateException("INITIATION_BINDING_MISSING");
+                // Persist the durable terminal before deleting its lookup record. Failure leaves
+                // the SAME pending push available for retry rather than losing cancellation.
+                if(cancel.cancelPendingAttempt(roomId, userId, null,attempt)==null)throw new IllegalStateException("CANCELLATION_OUTCOME_MISSING");
+                mongo.getCollection(Collections.CALL_INITIATED).findOneAndDelete(new Document("_id",initiated.get("_id"))
+                        .append("userId",userId).append("owner","java").append("attemptId",attempt).append("roomId",roomId).append("isAcceptedByUser",false));
+            }
             return null;
         }
 

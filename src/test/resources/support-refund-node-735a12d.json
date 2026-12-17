@@ -1,0 +1,2165 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "scope": "Actual pinned refund/helper methods, Mongoose schemas/casting and CryptoJS with fake read models. Missing dataEncryption is NOT injected. No running Node or datastore proof.",
+  "helperMissing": true,
+  "cases": [
+    {
+      "name": "consultant-valid-wallets",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "options": {},
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "ReferenceError",
+          "message": "dataEncryption is not defined"
+        },
+        "reads": [
+          {
+            "collection": "consultantformrequests",
+            "filter": {
+              "_id": {
+                "$oid": "507f1f77bcf86cd799439013"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "consultantId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              }
+            }
+          }
+        ],
+        "writes": []
+      }
+    },
+    {
+      "name": "admin-valid-wallets",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "options": {},
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "ReferenceError",
+          "message": "dataEncryption is not defined"
+        },
+        "reads": [
+          {
+            "collection": "customerSupportQueries",
+            "filter": {
+              "_id": "507f1f77bcf86cd799439013"
+            }
+          },
+          {
+            "collection": "consultantformrequests",
+            "filter": {
+              "_id": {
+                "$oid": "507f1f77bcf86cd799439013"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "consultantId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              }
+            }
+          }
+        ],
+        "writes": []
+      }
+    },
+    {
+      "name": "already-refunded",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "options": {
+        "refunded": true
+      },
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20,
+        "isAmountRefunded": true
+      },
+      "expected": {
+        "error": {
+          "name": "Error",
+          "message": "AMOUNT_ALREADY_REFUNDED"
+        },
+        "reads": [
+          {
+            "collection": "consultantformrequests",
+            "filter": {
+              "_id": {
+                "$oid": "507f1f77bcf86cd799439013"
+              }
+            }
+          }
+        ],
+        "writes": []
+      }
+    },
+    {
+      "name": "missing-form",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "options": {
+        "noForm": true
+      },
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "Error",
+          "message": "INVALID_ORDER_HISTORY_ID"
+        },
+        "reads": [
+          {
+            "collection": "consultantformrequests",
+            "filter": {
+              "_id": {
+                "$oid": "507f1f77bcf86cd799439013"
+              }
+            }
+          }
+        ],
+        "writes": []
+      }
+    },
+    {
+      "name": "missing-support",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "options": {
+        "noSupport": true
+      },
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "Error",
+          "message": "INVALID_CUSTOMER_SUPPORT_ID"
+        },
+        "reads": [
+          {
+            "collection": "customerSupportQueries",
+            "filter": {
+              "_id": "507f1f77bcf86cd799439013"
+            }
+          }
+        ],
+        "writes": []
+      }
+    },
+    {
+      "name": "user-source-method",
+      "input": {
+        "requestFrom": "user",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "options": {},
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "Error",
+          "message": "INVALID_ORDER_HISTORY_ID"
+        },
+        "reads": [],
+        "writes": []
+      }
+    },
+    {
+      "name": "missing-user-wallet",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "options": {
+        "noUserWallet": true
+      },
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'coins')"
+        },
+        "reads": [
+          {
+            "collection": "consultantformrequests",
+            "filter": {
+              "_id": {
+                "$oid": "507f1f77bcf86cd799439013"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "consultantId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              }
+            }
+          }
+        ],
+        "writes": []
+      }
+    },
+    {
+      "name": "missing-cons-wallet",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "options": {
+        "noConsWallet": true
+      },
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'coins')"
+        },
+        "reads": [
+          {
+            "collection": "consultantformrequests",
+            "filter": {
+              "_id": {
+                "$oid": "507f1f77bcf86cd799439013"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "consultantId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              }
+            }
+          }
+        ],
+        "writes": []
+      }
+    },
+    {
+      "name": "both-wallets-missing",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "options": {
+        "noUserWallet": true,
+        "noConsWallet": true
+      },
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "TypeError",
+          "message": "Cannot read properties of null (reading 'coins')"
+        },
+        "reads": [
+          {
+            "collection": "consultantformrequests",
+            "filter": {
+              "_id": {
+                "$oid": "507f1f77bcf86cd799439013"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              }
+            }
+          },
+          {
+            "collection": "wallets",
+            "filter": {
+              "consultantId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              }
+            }
+          }
+        ],
+        "writes": []
+      }
+    },
+    {
+      "name": "malformed-form-id",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "bad-id",
+        "refundReason": "duplicate"
+      },
+      "options": {},
+      "form": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439013"
+        },
+        "userId": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "consultantId": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "totalAmountPayToConsultant": 80,
+        "totalAmountPayToPlateform": 20
+      },
+      "expected": {
+        "error": {
+          "name": "CastError",
+          "message": "Cast to ObjectId failed for value \"bad-id\" (type string) at path \"_id\" for model \"consultantformrequests\""
+        },
+        "reads": [],
+        "writes": []
+      }
+    }
+  ],
+  "validation": [
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "extra": "unknown"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"extra\" is not allowed"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" is required"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": null,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": 123,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": true,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": {},
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": [],
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": " ",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" is required"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": null,
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": 123,
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": true,
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": {},
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": [],
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": " ",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" is required"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": null
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": ""
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": 123
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": true
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": {}
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": []
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": " "
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": null
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": ""
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": 123
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": true
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": {}
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": []
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": " "
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013",
+        "extra": "unknown"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"extra\" is not allowed"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" is required"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": null,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": 123,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": true,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": {},
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": [],
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": " ",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" is required"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": null,
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": 123,
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": true,
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": {},
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": [],
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": " ",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" is required"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": null,
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": 123,
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": true,
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": {},
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": [],
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": " ",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" is required"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": null
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": ""
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": 123
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": true
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": {}
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": []
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "mobile",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": " "
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "extra": "unknown"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"extra\" is not allowed"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" is required"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": null,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": 123,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": true,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": {},
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": [],
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": " ",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" is required"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": null,
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": 123,
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": true,
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": {},
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": [],
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": " ",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" is required"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": null
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": ""
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": 123
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": true
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": {}
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": []
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": " "
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": null
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": ""
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": 123
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": true
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": {}
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": []
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "consultant",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": " "
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013",
+        "extra": "unknown"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"extra\" is not allowed"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" is required"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": null,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": 123,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": true,
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": {},
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": [],
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": " ",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"requestFrom\" must be one of [admin, consultant]"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" is required"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": null,
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": 123,
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": true,
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": {},
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": [],
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"consultantformrequestId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": " ",
+        "refundReason": "duplicate",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" is required"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": null,
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": 123,
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": true,
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": {},
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": [],
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"refundReason\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": " ",
+        "customerSupportId": "507f1f77bcf86cd799439013"
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate"
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" is required"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": null
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": ""
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" is not allowed to be empty"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": 123
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": true
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": {}
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": []
+      },
+      "expected": {
+        "valid": false,
+        "message": "\"customerSupportId\" must be a string"
+      }
+    },
+    {
+      "scope": "admin",
+      "input": {
+        "requestFrom": "admin",
+        "consultantformrequestId": "507f1f77bcf86cd799439013",
+        "refundReason": "duplicate",
+        "customerSupportId": " "
+      },
+      "expected": {
+        "valid": true
+      }
+    }
+  ]
+}

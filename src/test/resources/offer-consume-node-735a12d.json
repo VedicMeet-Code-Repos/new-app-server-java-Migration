@@ -1,0 +1,3692 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "nodeRuntime": "v26.13.1",
+  "mongooseVersion": "8.14.1",
+  "mongooseLockIntegrityMatched": true,
+  "actor": "507f1f77bcf86cd799439011",
+  "rule": "507f1f77bcf86cd799439012",
+  "variant": "507f1f77bcf86cd799439013",
+  "oldVariant": "507f1f77bcf86cd799439014",
+  "evidence": "Actual extracted cached consumeOffer and time-window helpers, source state schemas and pinned Mongoose driver casting/defaults/timestamps. Driver transports use synthetic in-memory operators. Native tests separately replay captured writes against owned MongoDB. No Node bootstrap, datastore, Redis or provider connection.",
+  "sourceHashes": {
+    "rest-apis/modules/offer/services/offer-consume.service.js": "ec4df1d665f60164b5670b96765cad952b9aab7b6cf56beff01c01cac0b82e26",
+    "rest-apis/modules/offer/models/user-offer-state.model.js": "17f24a8d3a68e4a808b049177cd266b10c3a57e63f181e9c78c8c8f66da3515b",
+    "rest-apis/modules/offer/models/user-coupon-state.model.js": "b6ea81ec019b0d82606fb95cd9c6bd4a91d5ea99a99656d482a934d34b106cd5",
+    "rest-apis/modules/offer/utils/offer-time-window.js": "b12be0ee9a9d94d8c5b88b9932bb233ddf3c89584b710f10b057cbdf9b6035ee"
+  },
+  "cases": [
+    {
+      "count": 0,
+      "extended": false,
+      "unlimited": false,
+      "name": "fresh-limited",
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": false
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 0
+            },
+            "trigger.max": {
+              "$gte": 0
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "timesUsed": {
+              "$lt": 3
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOne",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            }
+          },
+          "update": {
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "variantId": {
+                "$oid": "507f1f77bcf86cd799439013"
+              },
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$setOnInsert": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              },
+              "offerRuleId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              },
+              "timesShown": 0,
+              "__v": 0,
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "timesUsed": 0,
+              "lastShownAt": null,
+              "isExhausted": false
+            }
+          },
+          "options": {
+            "upsert": true,
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "timesShown": 0,
+            "__v": 0,
+            "createdAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "timesUsed": 0,
+            "lastShownAt": null,
+            "isExhausted": false,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "isActive": true,
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "timesShown": 0,
+          "__v": 0,
+          "createdAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "timesUsed": 0,
+          "lastShownAt": null,
+          "isExhausted": false,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "isActive": true,
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 0,
+      "extended": false,
+      "unlimited": true,
+      "name": "fresh-unlimited",
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": true
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 0
+            },
+            "trigger.max": {
+              "$gte": 0
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "isExhausted": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOne",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            }
+          },
+          "update": {
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "variantId": {
+                "$oid": "507f1f77bcf86cd799439013"
+              },
+              "isExhausted": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$setOnInsert": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              },
+              "offerRuleId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              },
+              "timesShown": 0,
+              "__v": 0,
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "timesUsed": 0,
+              "lastShownAt": null
+            }
+          },
+          "options": {
+            "upsert": true,
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "timesShown": 0,
+            "__v": 0,
+            "createdAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "timesUsed": 0,
+            "lastShownAt": null,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "isActive": true,
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "timesShown": 0,
+          "__v": 0,
+          "createdAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "timesUsed": 0,
+          "lastShownAt": null,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "isActive": true,
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 0,
+      "extended": false,
+      "unlimited": false,
+      "name": "existing-limited",
+      "existing": true,
+      "used": 2,
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": false
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": false,
+          "timesUsed": 2,
+          "isExhausted": false
+        }
+      ],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 0
+            },
+            "trigger.max": {
+              "$gte": 0
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "timesUsed": {
+              "$lt": 3
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isActive": true,
+            "timesUsed": 2,
+            "isExhausted": false,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 2,
+          "isExhausted": false
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": true,
+          "timesUsed": 2,
+          "isExhausted": false,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 0,
+      "extended": false,
+      "unlimited": false,
+      "name": "switch-limited-exhausted",
+      "existing": true,
+      "oldVariant": true,
+      "used": 7,
+      "exhausted": true,
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": false
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439014"
+          },
+          "isActive": false,
+          "timesUsed": 7,
+          "isExhausted": true
+        }
+      ],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 0
+            },
+            "trigger.max": {
+              "$gte": 0
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "timesUsed": {
+              "$lt": 3
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOne",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            }
+          },
+          "update": {
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "variantId": {
+                "$oid": "507f1f77bcf86cd799439013"
+              },
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$setOnInsert": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              },
+              "offerRuleId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              },
+              "timesShown": 0,
+              "__v": 0,
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "timesUsed": 0,
+              "lastShownAt": null,
+              "isExhausted": false
+            }
+          },
+          "options": {
+            "upsert": true,
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isActive": true,
+            "timesUsed": 7,
+            "isExhausted": true,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 7,
+          "isExhausted": true
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": true,
+          "timesUsed": 7,
+          "isExhausted": true,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 0,
+      "extended": false,
+      "unlimited": true,
+      "name": "switch-unlimited-exhausted",
+      "existing": true,
+      "oldVariant": true,
+      "used": 7,
+      "exhausted": true,
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": true
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439014"
+          },
+          "isActive": false,
+          "timesUsed": 7,
+          "isExhausted": true
+        }
+      ],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 0
+            },
+            "trigger.max": {
+              "$gte": 0
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "isExhausted": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOne",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            }
+          },
+          "update": {
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "variantId": {
+                "$oid": "507f1f77bcf86cd799439013"
+              },
+              "isExhausted": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$setOnInsert": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              },
+              "offerRuleId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              },
+              "timesShown": 0,
+              "__v": 0,
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "timesUsed": 0,
+              "lastShownAt": null
+            }
+          },
+          "options": {
+            "upsert": true,
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isActive": true,
+            "timesUsed": 7,
+            "isExhausted": false,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 7,
+          "isExhausted": false
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": true,
+          "timesUsed": 7,
+          "isExhausted": false,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 0,
+      "extended": false,
+      "unlimited": false,
+      "name": "switch-limited-missing",
+      "existing": true,
+      "oldVariant": true,
+      "missing": true,
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": false
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439014"
+          },
+          "isActive": false
+        }
+      ],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 0
+            },
+            "trigger.max": {
+              "$gte": 0
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "timesUsed": {
+              "$lt": 3
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOne",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            }
+          },
+          "update": {
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "variantId": {
+                "$oid": "507f1f77bcf86cd799439013"
+              },
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$setOnInsert": {
+              "userId": {
+                "$oid": "507f1f77bcf86cd799439011"
+              },
+              "offerRuleId": {
+                "$oid": "507f1f77bcf86cd799439012"
+              },
+              "timesShown": 0,
+              "__v": 0,
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "timesUsed": 0,
+              "lastShownAt": null,
+              "isExhausted": false
+            }
+          },
+          "options": {
+            "upsert": true,
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isActive": true,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": true,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "extended": true,
+      "unlimited": false,
+      "name": "first-recharged",
+      "existing": true,
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": false
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": false,
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      ],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 1
+            },
+            "trigger.max": {
+              "$gte": 1
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "timesUsed": {
+              "$lt": 3
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isActive": true,
+            "timesUsed": 0,
+            "isExhausted": false,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "waitlists",
+          "op": "findOne",
+          "filter": {
+            "user_id": "507f1f77bcf86cd799439011",
+            "status": "completed",
+            "used_for": "private_call",
+            "logs.callStatus": "added_to_wallet"
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isExhausted": true,
+              "isActive": false,
+              "timesUsed": 1,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": false,
+          "timesUsed": 1,
+          "isExhausted": true,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "extended": false,
+      "unlimited": false,
+      "name": "first-unextended",
+      "existing": true,
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": false
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": false,
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      ],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 1
+            },
+            "trigger.max": {
+              "$gte": 1
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "timesUsed": {
+              "$lt": 3
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isActive": true,
+            "timesUsed": 0,
+            "isExhausted": false,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "collection": "waitlists",
+          "op": "findOne",
+          "filter": {
+            "user_id": "507f1f77bcf86cd799439011",
+            "status": "completed",
+            "used_for": "private_call",
+            "logs.callStatus": "added_to_wallet"
+          },
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": true,
+          "timesUsed": 0,
+          "isExhausted": false,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "extended": true,
+      "unlimited": false,
+      "name": "later-recharged",
+      "existing": true,
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": false
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": false,
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      ],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 2
+            },
+            "trigger.max": {
+              "$gte": 2
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "timesUsed": {
+              "$lt": 3
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isActive": true,
+            "timesUsed": 0,
+            "isExhausted": false,
+            "lastUsedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            },
+            "updatedAt": {
+              "$date": "2026-11-18T08:30:00.000Z"
+            }
+          }
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": true,
+        "message": "Offer consumed successfully.",
+        "code": 200,
+        "data": {
+          "offerRuleId": "507f1f77bcf86cd799439012",
+          "timesUsed": 0,
+          "isExhausted": false
+        }
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": true,
+          "timesUsed": 0,
+          "isExhausted": false,
+          "lastUsedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          },
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "count": 0,
+      "extended": false,
+      "unlimited": false,
+      "name": "exhausted-current",
+      "existing": true,
+      "used": 3,
+      "exhausted": true,
+      "when": "2026-11-18T08:30:00.000Z",
+      "rule": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439012"
+        },
+        "isActive": true,
+        "trigger": {
+          "min": 0,
+          "max": 100
+        },
+        "frequency": {
+          "maxUseCount": 3
+        },
+        "timeWindow": {
+          "unlimitedUses": false
+        },
+        "userSegments": [],
+        "targetUsers": []
+      },
+      "initialOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": false,
+          "timesUsed": 3,
+          "isExhausted": true
+        }
+      ],
+      "initialCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": true,
+          "timesUsed": 4,
+          "isExhausted": false
+        }
+      ],
+      "queries": [
+        {
+          "op": "acquireLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "op": "acquireLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "ttl": 10,
+          "synthetic": true
+        },
+        {
+          "collection": "users",
+          "op": "findOne",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "waitlists",
+          "op": "countDocuments",
+          "filter": {
+            "request_form.phoneNumber": "9000000001",
+            "used_for": "private_call",
+            "status": "completed"
+          },
+          "synthetic": true
+        },
+        {
+          "collection": "offer_rules",
+          "op": "findOne",
+          "filter": {
+            "_id": "507f1f77bcf86cd799439012",
+            "isActive": true,
+            "trigger.min": {
+              "$lte": 0
+            },
+            "trigger.max": {
+              "$gte": 0
+            },
+            "$and": [
+              {
+                "$or": [
+                  {
+                    "validity.startAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.startAt": null
+                  },
+                  {
+                    "validity.startAt": {
+                      "$lte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "$or": [
+                  {
+                    "validity.endAt": {
+                      "$exists": false
+                    }
+                  },
+                  {
+                    "validity.endAt": null
+                  },
+                  {
+                    "validity.endAt": {
+                      "$gte": {
+                        "$date": "2026-11-18T08:30:00.000Z"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "synthetic": true
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_coupon_states",
+          "op": "updateMany",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {}
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOneAndUpdate",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isExhausted": false,
+            "timesUsed": {
+              "$lt": 3
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "lastUsedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              },
+              "isActive": true,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          },
+          "options": {
+            "returnDocument": "after",
+            "returnOriginal": false
+          },
+          "returned": null
+        },
+        {
+          "compiled": true,
+          "collection": "user_offer_states",
+          "op": "findOne",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "returned": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439015"
+            },
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            },
+            "isActive": false,
+            "timesUsed": 3,
+            "isExhausted": true
+          }
+        },
+        {
+          "op": "releaseLock",
+          "key": "507f1f77bcf86cd799439011:507f1f77bcf86cd799439012",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        },
+        {
+          "op": "releaseLock",
+          "key": "user:507f1f77bcf86cd799439011",
+          "token": "SYNTHETIC-LOCK",
+          "synthetic": true
+        }
+      ],
+      "expected": {
+        "success": false,
+        "message": "Offer has already been fully consumed.",
+        "code": 410
+      },
+      "finalOffers": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439015"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "offerRuleId": {
+            "$oid": "507f1f77bcf86cd799439012"
+          },
+          "variantId": {
+            "$oid": "507f1f77bcf86cd799439013"
+          },
+          "isActive": false,
+          "timesUsed": 3,
+          "isExhausted": true
+        }
+      ],
+      "finalCoupons": [
+        {
+          "_id": {
+            "$oid": "507f1f77bcf86cd799439016"
+          },
+          "userId": {
+            "$oid": "507f1f77bcf86cd799439011"
+          },
+          "couponId": {
+            "$oid": "507f1f77bcf86cd799439017"
+          },
+          "couponCode": "SYNTHETIC",
+          "isActive": false,
+          "timesUsed": 4,
+          "isExhausted": false,
+          "updatedAt": {
+            "$date": "2026-11-18T08:30:00.000Z"
+          }
+        }
+      ]
+    }
+  ]
+}

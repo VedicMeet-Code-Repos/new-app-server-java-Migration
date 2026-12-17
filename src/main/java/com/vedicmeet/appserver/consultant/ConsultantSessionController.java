@@ -7,6 +7,8 @@ import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import org.bson.Document;
+import org.bson.types.ObjectId;
+import org.springframework.http.ResponseEntity;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -129,7 +131,7 @@ public class ConsultantSessionController {
     public Map<String, Object> history(@CurrentUser AuthPrincipal principal,
                                       @RequestParam(required = false) String type,
                                       @RequestParam(required = false) String consultationType) {
-        return execute("Successfully fetched!", () ->
+        return execute("follow_up".equals(consultationType) ? null : "Successfully fetched!", () ->
                 reads.waitlistHistory(actor(principal), type, consultationType));
     }
 
@@ -192,39 +194,57 @@ public class ConsultantSessionController {
 
     @PostMapping("/accept-query")
     @MigrationWrite
-    public Map<String, Object> acceptQuery(@CurrentUser AuthPrincipal principal,
-                                           @RequestBody(required = false) Map<String, Object> body) {
-        if (!sessionEnabled) return disabled();
+    public ResponseEntity<Map<String, Object>> acceptQuery(@CurrentUser AuthPrincipal principal,
+                                                           @RequestBody(required = false) Map<String, Object> body) {
+        if (!sessionEnabled) return ResponseEntity.ok(disabled());
+        String waitlistId = text(map(body).get("waitlistId"));
+        if (!ObjectId.isValid(waitlistId)) {
+            return ResponseEntity.ok(failure("Valid waitlistId is required"));
+        }
         try {
-            return assignment(assignments.acceptQuery(actor(principal), text(map(body).get("waitlistId"))));
-        } catch (RuntimeException failure) { return failure(message(failure)); }
+            return ResponseEntity.ok(assignment(assignments.acceptQuery(actor(principal), waitlistId)));
+        } catch (RuntimeException failure) {
+            return ResponseEntity.status(500).body(failure(message(failure)));
+        }
     }
 
     @PostMapping("/generate_token_1to1")
     @MigrationWrite
-    public Map<String, Object> token(@CurrentUser AuthPrincipal principal,
-                                     @RequestBody(required = false) Map<String, Object> body) {
-        if (!sessionEnabled) return disabled();
-        return execute("Successfully created!", () -> recordings.token(actor(principal), map(body)));
+    public ResponseEntity<Map<String, Object>> token(@CurrentUser AuthPrincipal principal,
+                                                      @RequestBody(required = false) Map<String, Object> body) {
+        if (!sessionEnabled) return ResponseEntity.ok(disabled());
+        try {
+            ConsultantRecordingService.RouteResult route = recordings.tokenRoute(actor(principal), map(body));
+            return ResponseEntity.status(route.status()).body(route.body());
+        } catch (RuntimeException failure) {
+            return ResponseEntity.status(500).body(failure(message(failure)));
+        }
     }
 
     @PostMapping("/start-recording")
     @MigrationWrite
-    public Map<String, Object> startRecording(@CurrentUser AuthPrincipal principal,
-                                              @RequestBody(required = false) Map<String, Object> body) {
-        if (!sessionEnabled) return disabled();
-        return execute("Recording started successfully", () -> recordings.start(actor(principal), map(body)));
+    public ResponseEntity<Map<String, Object>> startRecording(@CurrentUser AuthPrincipal principal,
+                                                               @RequestBody(required = false) Map<String, Object> body) {
+        if (!sessionEnabled) return ResponseEntity.ok(disabled());
+        try {
+            ConsultantRecordingService.RouteResult route = recordings.startRoute(actor(principal), map(body));
+            return ResponseEntity.status(route.status()).body(route.body());
+        } catch (RuntimeException failure) {
+            return ResponseEntity.status(500).body(failure(message(failure)));
+        }
     }
 
     @PostMapping("/stop-recording")
     @MigrationWrite
-    public Map<String, Object> stopRecording(@CurrentUser AuthPrincipal principal,
-                                             @RequestBody(required = false) Map<String, Object> body) {
-        if (!sessionEnabled) return disabled();
+    public ResponseEntity<Map<String, Object>> stopRecording(@CurrentUser AuthPrincipal principal,
+                                                              @RequestBody(required = false) Map<String, Object> body) {
+        if (!sessionEnabled) return ResponseEntity.ok(disabled());
         try {
-            ConsultantRecordingService.StopResult result = recordings.stop(actor(principal), map(body));
-            return success(result.message(), result.data());
-        } catch (RuntimeException failure) { return failure(message(failure)); }
+            ConsultantRecordingService.RouteResult route = recordings.stopRoute(actor(principal), map(body));
+            return ResponseEntity.status(route.status()).body(route.body());
+        } catch (RuntimeException failure) {
+            return ResponseEntity.status(500).body(failure(message(failure)));
+        }
     }
 
     private Document actor(AuthPrincipal principal) {

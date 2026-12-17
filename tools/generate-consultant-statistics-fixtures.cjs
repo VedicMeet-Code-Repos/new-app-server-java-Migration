@@ -1,0 +1,34 @@
+'use strict';
+// Actual pinned module + synthetic ports only. Never imports the application/config/providers.
+const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');
+const ref='735a12d3fe1001453d4e97cc58448fa77a7cd2f1',repo=process.argv[2]||path.resolve(__dirname,'../../Repos/new-app-server');
+const source=execFileSync('git',['--no-optional-locks','-C',repo,'show',ref+':utils/cron/updateConsultantStats.js'],{encoding:'utf8'});
+class ObjectId{constructor(v){this.hex=(v instanceof ObjectId?v.hex:String(v)).toLowerCase();if(!ObjectId.isValid(this.hex))throw Error('INVALID_SYNTHETIC_OBJECT_ID');}static isValid(v){return v instanceof ObjectId||typeof v==='string'&&/^[0-9a-f]{24}$/i.test(v);}toString(){return this.hex;}toJSON(){return this.hex;}}
+const A='111111111111111111111111',B='222222222222222222222222',C='abcdefabcdefabcdefabcdef';
+function decode(v){if(Array.isArray(v))return v.map(decode);if(v&&typeof v==='object'){if(v.$oid)return new ObjectId(v.$oid);return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,decode(x)]));}return v;}
+function encode(v){if(v instanceof Date)return {$date:v.toISOString()};if(v instanceof ObjectId)return {$oid:v.hex};if(Array.isArray(v))return v.map(encode);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,encode(x)]));return v;}
+const cases=[],add=(name,period='daily',options={})=>cases.push({name,period,now:'2026-11-17T03:00:00.000Z',...options});
+for(const period of ['daily','weekly'])for(const now of ['2026-11-17T03:00:00.000Z','2024-02-28T18:29:59.999Z','2024-02-28T18:30:00.000Z','2024-02-29T18:30:00.000Z','2026-12-31T18:29:59.999Z','2026-12-31T18:30:00.000Z','2026-01-01T00:00:00.000Z','2026-11-22T21:30:00.000Z'])add(period+' boundary '+now,period,{now});
+add('daily populated','daily',{rows:[{consultant_id:A,New_Customer:4,Repeat_Customer:2,Query_Conversion:3},{consultant_id:B,New_Customer:1}]});
+add('daily invalid IDs skipped','daily',{rows:[{consultant_id:null},{consultant_id:'bad-id'},{consultant_id:C.toUpperCase(),New_Customer:2}]});
+add('daily ObjectId row','daily',{rows:[{consultant_id:{$oid:A},New_Customer:2,Repeat_Customer:3,Query_Conversion:1}]});
+add('daily default zeros','daily',{rows:[{consultant_id:A,New_Customer:null,Repeat_Customer:0,Query_Conversion:false}]});
+add('daily duplicate rows stay ordered','daily',{rows:[{consultant_id:A,New_Customer:2},{consultant_id:A,New_Customer:4}]});
+add('weekly waitlist only','weekly',{rows:[{consultant_id:A,loyalCustomerCount:2,totalBusyTimeMinutes:12.345}]});
+add('weekly online only','weekly',{online:[{_id:{$oid:B},WeeklyChatOnline:15.555,WeeklyCallOnline:1.234}]});
+add('weekly merge and insertion order','weekly',{rows:[{consultant_id:A,loyalCustomerCount:2,totalBusyTimeMinutes:5.125},{consultant_id:B,loyalCustomerCount:1,totalBusyTimeMinutes:8}],online:[{_id:{$oid:B},WeeklyChatOnline:6.789,WeeklyCallOnline:7.895},{_id:{$oid:C},WeeklyChatOnline:1},{_id:A,WeeklyCallOnline:2.125}]});
+add('weekly invalid ids','weekly',{rows:[{consultant_id:'bad',loyalCustomerCount:99},{consultant_id:A}],online:[{_id:'bad',WeeklyChatOnline:999},{_id:{$oid:B}}]});
+add('weekly duplicate last row','weekly',{rows:[{consultant_id:A,loyalCustomerCount:1,totalBusyTimeMinutes:3},{consultant_id:A,loyalCustomerCount:2,totalBusyTimeMinutes:7}],online:[{_id:A,WeeklyChatOnline:4},{_id:A,WeeklyCallOnline:9}]});
+for(const value of [null,0,false,'','12.345','bad','0x10','0b11',[],[7],-0.005,-1.005,1.005,1.335,2.675])add('weekly number '+JSON.stringify(value),'weekly',{online:[{_id:A,WeeklyChatOnline:value,WeeklyCallOnline:value}]});
+add('weekly model fallback','weekly',{fallback:true,online:[{_id:A,WeeklyChatOnline:2}]});
+async function observe(test){
+ const events=[],dates=[],now=Date.parse(test.now),offset=19800000;
+ function moment(){let time=now;return {tz(zone){if(zone!=='Asia/Kolkata')throw Error('UNSUPPORTED_SYNTHETIC_ZONE');return this;},subtract(n,unit){if(unit!=='days')throw Error('UNSUPPORTED_SYNTHETIC_UNIT');time-=n*86400000;return this;},startOf(unit){if(unit!=='day')throw Error('UNSUPPORTED_SYNTHETIC_BOUNDARY');time=Math.floor((time+offset)/86400000)*86400000-offset;return this;},toDate(){const date=new Date(time);dates.push(date);return date;}};}
+ const online={aggregate:async pipeline=>{events.push(['aggregate','onlines',encode(pipeline)]);return decode(test.online||[]);}};
+ const models={waitlist:{aggregate:async pipeline=>{events.push(['aggregate','waitlists',encode(pipeline)]);return decode(test.rows||[]);}},consultant:{bulkWrite:async operations=>{events.push(['bulkWrite','consultants',encode(operations)]);return {modifiedCount:2};}},...(test.fallback?{onlines:online}:{online})};
+ const module={exports:{}};vm.runInNewContext(source,{module,require:name=>({'mongoose':{Types:{ObjectId}},'moment-timezone':moment,'../models/index':models}[name]||(()=>{throw Error('UNEXPECTED_REQUIRE '+name)})()),console:{log(){},error(){}}},{timeout:2000});
+ await module.exports[test.period==='daily'?'runDailyConsultantStats':'runWeeklyConsultantStats']();
+ return {...test,start:new Date(Math.min(...dates.map(Number))).toISOString(),end:new Date(Math.max(...dates.map(Number))).toISOString(),events};
+}
+function markers(value,start,end){if(value&&typeof value==='object'&&value.$date)return value.$date===start?'__WINDOW_START__':value.$date===end?'__WINDOW_END__':(()=>{throw Error('UNEXPECTED_DATE')})();if(Array.isArray(value))return value.map(v=>markers(v,start,end));if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,markers(v,start,end)]));return value;}
+(async()=>{const results=[];for(const c of cases)results.push(await observe(c));const daily=results.find(c=>c.period==='daily'),weekly=results.find(c=>c.period==='weekly');const metadata={sourceCommit:ref,sourceFile:'utils/cron/updateConsultantStats.js',sourceSha256:crypto.createHash('sha256').update(source).digest('hex')};const pipelines={...metadata,daily:markers(daily.events[0][2],daily.start,daily.end),weeklyWaitlist:markers(weekly.events[0][2],weekly.start,weekly.end),weeklyOnline:markers(weekly.events[1][2],weekly.start,weekly.end)};fs.writeFileSync(path.resolve(__dirname,'../src/main/resources/consultant-statistics-pipelines-735a12d.json'),JSON.stringify(pipelines,null,2)+'\n');fs.writeFileSync(path.resolve(__dirname,'../src/test/resources/consultant-statistics-node-735a12d.json'),JSON.stringify({...metadata,scope:'Actual pinned statistics functions with synthetic timezone/model/ObjectId ports. Not real Mongo aggregation, Mongoose timestamps, transactions or deployed jobs.',cases:results},null,2)+'\n');console.log('Generated '+results.length+' source cases and three actual-source BSON pipelines');})().catch(error=>{console.error(error);process.exitCode=1;});

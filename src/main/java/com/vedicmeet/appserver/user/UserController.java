@@ -32,7 +32,7 @@ import java.util.Map;
  * see WEEK3_DISCOVERY_SPEC.md.
  */
 @RestController
-@RequestMapping("/v2/user")
+@RequestMapping({"/v2/user", "/v2/v1/user"})
 public class UserController {
 
     private final UserProfileService service;

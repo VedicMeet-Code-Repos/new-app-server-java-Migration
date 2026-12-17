@@ -1,6 +1,8 @@
 package com.vedicmeet.appserver.media;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -18,7 +20,9 @@ import java.io.IOException;
 import java.util.UUID;
 
 /**
- * FAITHFUL port of the Node awsUpload({ file, type }) helper (utils/aws/upload.js L7-46).
+ * Key/PUT and image-semantics port of Node awsUpload({ file, type }).
+ * Size/pixel guards and a default-off execution gate are intentional safety differences.
+ * Support/chat M4A/MP4 conversion uses the configured local FFmpeg executable.
  *
  * The KEY-GENERATION logic is ported exactly and unit-tested: an S3 object key
  * {@code <projectName>/<type>/<uuid><ext>} where {@code <ext>} is Node's path.extname(file.name).
@@ -29,11 +33,16 @@ import java.util.UUID;
 @Service
 public class MediaUploadService {
 
+    private static final Logger log = LoggerFactory.getLogger(MediaUploadService.class);
     private final String accessKey;
     private final String secretKey;
     private final String region;
     private final String bucket;
     private final String projectName;
+    private final boolean enabled;
+    private final long maximumBytes;
+    private final long maximumPixels;
+    private final SupportAudioTranscoder audio;
 
     private volatile S3Client s3;
 
@@ -43,35 +52,85 @@ public class MediaUploadService {
             @Value("${vedicmeet.aws.secret-key:}") String secretKey,
             @Value("${vedicmeet.aws.region:}") String region,
             @Value("${vedicmeet.aws.bucket:}") String bucket,
-            @Value("${vedicmeet.aws.project-name:Vedic_Meet}") String projectName) {
+            @Value("${vedicmeet.aws.project-name:Vedic_Meet}") String projectName,
+            @Value("${vedicmeet.aws.upload-enabled:false}") boolean enabled,
+            @Value("${vedicmeet.aws.max-upload-bytes:10485760}") long maximumBytes,
+            @Value("${vedicmeet.aws.max-image-pixels:40000000}") long maximumPixels,
+            SupportAudioTranscoder audio) {
         this.accessKey = accessKey;
         this.secretKey = secretKey;
         this.region = region;
         this.bucket = bucket;
         this.projectName = projectName;
+        this.enabled = enabled;
+        this.maximumBytes = maximumBytes;
+        this.maximumPixels = maximumPixels;
+        this.audio = audio;
+    }
+
+    public MediaUploadService(String accessKey, String secretKey, String region, String bucket, String projectName,
+                              boolean enabled, long maximumBytes, long maximumPixels) {
+        this(accessKey, secretKey, region, bucket, projectName, enabled, maximumBytes, maximumPixels,
+                new SupportAudioTranscoder(""));
+    }
+
+    /** Compatibility constructor: configuration/key tests cannot accidentally contact AWS. */
+    public MediaUploadService(String accessKey, String secretKey, String region, String bucket, String projectName) {
+        this(accessKey, secretKey, region, bucket, projectName, false, 10485760, 40000000);
     }
 
     /** Test-only/integration constructor: proves the PUT contract without contacting AWS. */
     MediaUploadService(String region, String bucket, String projectName, S3Client s3) {
+        this(region, bucket, projectName, s3, new SupportAudioTranscoder(""));
+    }
+
+    MediaUploadService(String region, String bucket, String projectName, S3Client s3, SupportAudioTranscoder audio) {
         this.accessKey = "";
         this.secretKey = "";
         this.region = region;
         this.bucket = bucket;
         this.projectName = projectName;
         this.s3 = s3;
+        this.enabled = true;
+        this.maximumBytes = 10485760;
+        this.maximumPixels = 40000000;
+        this.audio = audio;
     }
 
     /** Mirrors awsUpload({file, type}) -> stores the object and returns its S3 key. */
     public String upload(MultipartFile file, String type) {
+        if (!enabled) throw new IllegalStateException("Java media upload execution is disabled");
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("Either file or buffer must be provided for upload");
         }
-        String key = buildKey(type, file.getOriginalFilename());
+        String extension = extname(file.getOriginalFilename());
+        String key;
         String contentType = file.getContentType() != null ? file.getContentType() : "application/octet-stream";
         try {
+            if (file.getSize() > maximumBytes) throw new IllegalArgumentException("Media upload byte limit exceeded");
+            byte[] bytes = file.getBytes();
+            if (bytes.length > maximumBytes) throw new IllegalArgumentException("Media upload byte limit exceeded");
+            if ("support/chat".equals(type)
+                    && (".m4a".equalsIgnoreCase(extension) || ".mp4".equalsIgnoreCase(extension))) {
+                try {
+                    bytes = audio.convert(bytes, extension, maximumBytes);
+                    extension = ".mp3";
+                    contentType = "audio/mpeg";
+                } catch (IOException | IllegalStateException conversion) {
+                    if (Thread.currentThread().isInterrupted()) {
+                        throw new IllegalStateException("SUPPORT_AUDIO_TRANSCODE_INTERRUPTED");
+                    }
+                    // FAITHFUL(node-bug): conversion failure still uploads the original file.
+                    log.warn("Support audio conversion failed; uploading original: {}",
+                            conversion.getClass().getSimpleName());
+                }
+            }
+            bytes = LegacyImageProcessor.prepare(bytes, extension, maximumPixels);
+            if (bytes.length > maximumBytes) throw new IllegalArgumentException("Processed media byte limit exceeded");
+            key = projectName + "/" + type + "/" + UUID.randomUUID() + extension;
             s3().putObject(
                     PutObjectRequest.builder().bucket(bucket).key(key).contentType(contentType).build(),
-                    RequestBody.fromBytes(file.getBytes()));
+                    RequestBody.fromBytes(bytes));
         } catch (IOException e) {
             throw new RuntimeException("Upload body is empty or invalid", e);
         }
@@ -80,9 +139,11 @@ public class MediaUploadService {
 
     /** Buffer variant used by invoice/report producers that do not have a MultipartFile. */
     public String upload(byte[] buffer, String type, String extension, String contentType) {
+        if (!enabled) throw new IllegalStateException("Java media upload execution is disabled");
         if (buffer == null || buffer.length == 0) {
             throw new IllegalArgumentException("Either file or buffer must be provided for upload");
         }
+        if (buffer.length > maximumBytes) throw new IllegalArgumentException("Media upload byte limit exceeded");
         String normalizedExtension = extension == null || extension.isBlank() ? ""
                 : (extension.startsWith(".") ? extension : "." + extension);
         String key = projectName + "/" + type + "/" + UUID.randomUUID() + normalizedExtension;
@@ -132,6 +193,9 @@ public class MediaUploadService {
 
     /** Prefer explicit legacy credentials only when both are present; otherwise use IAM role/profile. */
     AwsCredentialsProvider credentialsProvider() {
+        if ((accessKey != null && !accessKey.isBlank()) != (secretKey != null && !secretKey.isBlank())) {
+            throw new IllegalStateException("Both legacy S3 credential fields are required, or leave both empty for the IAM credential chain");
+        }
         if (accessKey != null && !accessKey.isBlank() && secretKey != null && !secretKey.isBlank()) {
             return StaticCredentialsProvider.create(AwsBasicCredentials.create(accessKey, secretKey));
         }

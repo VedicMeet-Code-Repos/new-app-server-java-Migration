@@ -123,6 +123,52 @@ public class PushNotificationService {
         }
     }
 
+    public boolean sendWithTtl(String userType, String token, String title, String body,
+                               Map<String, Object> data, String channel, boolean includeNotification,
+                               int ttlSeconds) {
+        try {
+            if (fcm == null || token == null || token.isBlank()) return false;
+            return fcm.send(userType, buildDirectFcmMessageWithTtl(token, title, body, data,
+                    channel, includeNotification, ttlSeconds));
+        } catch (RuntimeException error) {
+            log.warn("direct FCM call failed userType={}", userType);
+            return false;
+        }
+    }
+
+    public Map<String, Object> buildDirectFcmMessageWithTtl(String token, String title, String body,
+                                                             Map<String, Object> data, String channel,
+                                                             boolean includeNotification, int ttlSeconds) {
+        if (ttlSeconds <= 0) throw new IllegalArgumentException("TTL must be positive");
+        long expiresAt = System.currentTimeMillis() + ttlSeconds * 1000L;
+        Map<String, Object> payload = buildDirectFcmMessage(token, title, body, data, channel,
+                includeNotification, Map.of("ttl", ttlSeconds + "s"));
+        @SuppressWarnings("unchecked")
+        Map<String, Object> message = (Map<String, Object>) payload.get("message");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> apns = (Map<String, Object>) message.get("apns");
+        apns.put("headers", mapOf("apns-priority", "10",
+                "apns-expiration", String.valueOf(expiresAt / 1000)));
+        return payload;
+    }
+
+    /** Incoming rings have a source 45-second delivery lifetime; recovery cannot extend the clock. */
+    public boolean sendCallOpening(String userType,String token,String title,String body,Map<String,Object> data,
+                                   long expiresAt,boolean carrier) {
+        if(fcm==null||token==null||token.isBlank()||expiresAt<=System.currentTimeMillis())return false;
+        try {
+            long remaining=Math.max(1,expiresAt-System.currentTimeMillis());
+            Map<String,Object> payload=buildDirectFcmMessage(token,title,body,data,null,true,
+                    Map.of("ttl",java.math.BigDecimal.valueOf(remaining,3).toPlainString()+"s"));
+            if(!carrier) {
+                @SuppressWarnings("unchecked") Map<String,Object> message=(Map<String,Object>)payload.get("message");
+                @SuppressWarnings("unchecked") Map<String,Object> apns=(Map<String,Object>)message.get("apns");
+                apns.put("headers",Map.of("apns-priority","10","apns-push-type","alert","apns-expiration",String.valueOf(expiresAt/1000)));
+            }
+            return fcm.send(userType,payload);
+        }catch(RuntimeException failure){log.warn("opening FCM failed userType={}",userType);return false;}
+    }
+
     public Map<String, Object> buildDirectFcmMessage(String token, String title, String body,
                                                       Map<String, Object> data, String channel,
                                                       boolean includeNotification,

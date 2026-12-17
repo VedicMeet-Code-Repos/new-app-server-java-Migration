@@ -1,0 +1,1519 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "now": 1800000000000,
+  "scope": "Actual pinned scheduled consultant rejoin with synthetic Mongo/Redis/push/timers. No provider, state persistence or clock execution.",
+  "cases": [
+    {
+      "mode": "chat",
+      "name": "Caller",
+      "image": "https://unit.invalid/profile.png",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "chat",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "chat",
+      "name": "Caller",
+      "image": "",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "chat",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "chat",
+      "name": "",
+      "image": "https://unit.invalid/profile.png",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "chat",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "chat",
+      "name": "",
+      "image": "",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "chat",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "chat",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "audio",
+      "name": "Caller",
+      "image": "https://unit.invalid/profile.png",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "audio",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "audio",
+      "name": "Caller",
+      "image": "",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "audio",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "audio",
+      "name": "",
+      "image": "https://unit.invalid/profile.png",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "audio",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "audio",
+      "name": "",
+      "image": "",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "audio",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "audio",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "video",
+      "name": "Caller",
+      "image": "https://unit.invalid/profile.png",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "video",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "video",
+      "name": "Caller",
+      "image": "",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "Caller is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "Caller",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "video",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "video",
+      "name": "",
+      "image": "https://unit.invalid/profile.png",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://unit.invalid/profile.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "video",
+          "status": "partially_accepted"
+        }
+      }
+    },
+    {
+      "mode": "video",
+      "name": "",
+      "image": "",
+      "expected": {
+        "effects": [
+          {
+            "kind": "pending",
+            "record": {
+              "userId": "U",
+              "consultantId": "C",
+              "userPayload": null,
+              "consultantPayload": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "isAcceptedByUser": true,
+              "isAcceptedByConsultant": false,
+              "isAcceptedByUserForVOIP": false,
+              "isAcceptedByConsultantForVOIP": false
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-1",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "push",
+            "input": {
+              "token": "fake-device-2",
+              "title": "Incoming Call",
+              "body": "User is calling you",
+              "userType": "cons",
+              "data": {
+                "sentAt": 1800000000000,
+                "type": "incoming_call",
+                "callId": "R",
+                "callerName": "User",
+                "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+                "sessionId": "R",
+                "roomId": "THREAD",
+                "callMode": "video",
+                "userId": "PUBLIC-U",
+                "onJoinNavigate": "true"
+              },
+              "ttl": 45
+            }
+          },
+          {
+            "kind": "waitlist",
+            "update": {
+              "$set": {
+                "session_info.sessionMeta.isConsultantCancelled": true
+              },
+              "$push": {
+                "logs": {
+                  "callBy": "system",
+                  "callStatus": "initiated",
+                  "timestamp": 1800000000000
+                }
+              }
+            }
+          },
+          {
+            "kind": "redis",
+            "room": "R",
+            "fields": {
+              "status": "partially_accepted",
+              "firstAcceptedBy": "U",
+              "firstAcceptTime": 1800000000000
+            }
+          },
+          {
+            "kind": "extend",
+            "key": "R:duration",
+            "seconds": 60
+          },
+          {
+            "kind": "timer",
+            "key": "timer:R",
+            "seconds": 60,
+            "payload": {
+              "type": "CALL_MISSED",
+              "args": {
+                "waitlistID": "R",
+                "userId": "U",
+                "consultantId": "C",
+                "callType": "session"
+              }
+            }
+          }
+        ],
+        "result": {
+          "waitlistID": "R",
+          "roomId": "THREAD",
+          "callMode": "video",
+          "status": "partially_accepted"
+        }
+      }
+    }
+  ]
+}

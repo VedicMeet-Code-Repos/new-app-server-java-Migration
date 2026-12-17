@@ -1,0 +1,21 @@
+# systemd unit for the Java migration service on EC2.
+# Install to: /etc/systemd/system/vedicmeet-appserver.service
+# Secrets come from /etc/vedicmeet/appserver.env (chmod 600, NOT in git).
+[Unit]
+Description=VedicMeet new-app-server-java (/v2)
+After=network.target
+
+[Service]
+User=vedicmeet
+Group=vedicmeet
+EnvironmentFile=/etc/vedicmeet/appserver.env
+# app.log is written by logback (see logback-spring.xml step in the runbook); CloudWatch agent tails it.
+ExecStart=/usr/bin/java -jar /opt/vedicmeet/new-app-server-java.jar --spring.profiles.active=prod
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+# graceful shutdown so in-flight requests drain (app already sets a 25s drain)
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

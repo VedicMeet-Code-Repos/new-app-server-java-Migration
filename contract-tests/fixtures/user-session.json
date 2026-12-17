@@ -1,0 +1,80 @@
+[
+  {
+    "name": "user_session_waitlist_status",
+    "nodePath": "/api/user/session/waitlist-status",
+    "javaPath": "/v2/user/session/waitlist-status",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}", "platform-type": "android" },
+    "note": "Read. Controller reads the platform-type header.",
+    "ignore": ["data[].createdAt", "data[].updatedAt", "data[].remainingTime", "data.remainingTime"]
+  },
+  {
+    "name": "user_session_waitlist_history",
+    "nodePath": "/api/user/session/waitlist-history",
+    "javaPath": "/v2/user/session/waitlist-history",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "Read.",
+    "ignore": ["data[].createdAt", "data[].updatedAt"]
+  },
+  {
+    "name": "user_session_request_forms",
+    "nodePath": "/api/user/session/request-forms",
+    "javaPath": "/v2/user/session/request-forms",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "Read.",
+    "ignore": ["data[].createdAt", "data[].updatedAt"]
+  },
+  {
+    "name": "user_session_get_live_events",
+    "nodePath": "/api/user/session/get_live_events",
+    "javaPath": "/v2/user/session/get_live_events",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "Read.",
+    "ignore": ["data[].createdAt", "data[].updatedAt", "data[].startTime", "data[].endTime"]
+  },
+  {
+    "name": "user_session_coupon_status",
+    "nodePath": "/api/user/session/coupon-status",
+    "javaPath": "/v2/user/session/coupon-status",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "body": { "couponCode": "WELCOME50", "consultantId": "${CONSULTANT_ID}", "consultationType": "chat" },
+    "note": "Read despite POST — no @MigrationWrite. Validates a coupon for the user.",
+    "ignore": ["data.expiresAt"]
+  },
+  {
+    "name": "user_session_generate_token_1to1",
+    "nodePath": "/api/user/session/generate_token_1to1",
+    "javaPath": "/v2/user/session/generate_token_1to1",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "body": { "roomId": "${ROOM_ID}" },
+    "note": "No @MigrationWrite. Returns {success:false,message:'LIVEKIT_NOT_CONFIGURED'} when LiveKit creds are absent — a deterministic parity case until LiveKit is wired.",
+    "ignore": ["data.token", "token"]
+  },
+  {
+    "name": "user_session_book",
+    "nodePath": "/api/user/session/book",
+    "javaPath": "/v2/user/session/book",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "body": { "consultantId": "${CONSULTANT_ID}", "consultationType": "chat" },
+    "write": true,
+    "note": "APP-CRITICAL. @MigrationWrite AND gated by CALL_EXECUTION/SOCKET/timer — returns 'Java call execution is disabled' unless all three are on (scheduled session-book bypasses). Books a waitlist entry; RUN_WRITES=1 + TEST canary only.",
+    "ignore": ["data.waitlistId", "data._id", "data.createdAt", "data.remainingTime"]
+  },
+  {
+    "name": "user_session_block_chats_to_consultant",
+    "nodePath": "/api/user/session/block-chats-to-consultant",
+    "javaPath": "/v2/user/session/block-chats-to-consultant",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "body": { "consultantId": "${CONSULTANT_ID}" },
+    "write": true,
+    "note": "@MigrationWrite — blocks the consultant's chats for this user.",
+    "ignore": ["data.updatedAt"]
+  }
+]

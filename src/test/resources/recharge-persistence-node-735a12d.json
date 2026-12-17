@@ -1,0 +1,1266 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "mongooseVersion": "8.9.3",
+  "sourceHashes": {
+    "utils/models/save-initial-payment-model.js": "1f119f4a5ee09bcd06a4c46adf59eb487162a760cdce2cc44710c124657ab660",
+    "utils/models/transaction-model.js": "15534f816b954d1e5f1ed03ba7cd3624123cd9da67dbd671d1336c0b793306b3",
+    "utils/classes/transaction.js": "3e0d5ccb7220fd620ed1787258cc9babe992d3824471858d6e0fd541d79764f3",
+    "rest-apis/modules/transaction.js": "0795b68c83821538a6ccaf6faf94d38a1f6ba0f500dce7b5ab694799458a86d9"
+  },
+  "evidence": "Actual pinned methods/PhonePe handler and cached Mongoose schemas with synthetic models/HTTP only; no constants/bootstrap/datastore/provider imports.",
+  "userId": "000000000000000000000011",
+  "initialId": "000000000000000000000021",
+  "transactionId": "000000000000000000000031",
+  "initialCases": [
+    {
+      "name": "rounded-bonus",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "0",
+        "isFirstRecharge": true
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {
+            "118": 20
+          }
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "138.49",
+        "paidAmount": "118.49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "array-bonus",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "120",
+        "isFirstRecharge": true
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": [
+            {
+              "118": 20
+            }
+          ]
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "140",
+        "paidAmount": "118.49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "not-first",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "120",
+        "isFirstRecharge": false
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {
+            "118": 20
+          }
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "120",
+        "paidAmount": "118.49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "source-string-false-is-truthy",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "120",
+        "isFirstRecharge": "false"
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {
+            "118": 20
+          }
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "140",
+        "paidAmount": "118.49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "decimal-key",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "",
+        "isFirstRecharge": true
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {
+            "118.49": "15"
+          }
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "133.49",
+        "paidAmount": "118.49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "invalid-coins-fall-back",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "invalid",
+        "isFirstRecharge": true
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": []
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "118.49",
+        "paidAmount": "118.49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "exclusive-gst",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "120",
+        "isFirstRecharge": true
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {
+            "118": 20
+          }
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": false
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "140",
+        "paidAmount": "139.82",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 21.33,
+        "rechargeAmount": 118.49,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "exclusive-binary-half",
+      "input": {
+        "paidAmount": "50.25",
+        "coins": "50.25",
+        "isFirstRecharge": false
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {}
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": false
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "50.25",
+        "paidAmount": "59.29",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 9.04,
+        "rechargeAmount": 50.25,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "numeric-zero-gst-defaults",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "118.49",
+        "isFirstRecharge": false
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 0,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {}
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "118.49",
+        "paidAmount": "118.49",
+        "gst": "0",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "string-zero-gst-is-truthy",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "118.49",
+        "isFirstRecharge": false
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": "0",
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {}
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "118.49",
+        "paidAmount": "118.49",
+        "gst": "0",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 0,
+        "rechargeAmount": 118.49,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "missing-commission-keeps-independent-bonus",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "0",
+        "isFirstRecharge": true
+      },
+      "master": {
+        "payment": {
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {
+            "118": 20
+          }
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "138.49",
+        "paidAmount": "118.49",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "zero-commission-keeps-independent-bonus",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "0",
+        "isFirstRecharge": true
+      },
+      "master": {
+        "payment": {
+          "commission": 0,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {
+            "118": 20
+          }
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "138.49",
+        "paidAmount": "118.49",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "string-false-inclusive-is-truthy",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "118.49",
+        "isFirstRecharge": false
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {}
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": "false"
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "118.49",
+        "paidAmount": "118.49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "numeric-zero-inclusive-is-falsy",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "118.49",
+        "isFirstRecharge": false
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {}
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": 0
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "118.49",
+        "paidAmount": "139.82",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 21.33,
+        "rechargeAmount": 118.49,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "numeric-zero-maximum-defaults",
+      "input": {
+        "paidAmount": "118.49",
+        "coins": "118.49",
+        "isFirstRecharge": false
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {}
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true,
+          "maximumPaymentAmount": 0
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "118.49",
+        "paidAmount": "118.49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 18.07,
+        "rechargeAmount": 100.42,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    },
+    {
+      "name": "string-zero-minimum-is-truthy",
+      "input": {
+        "paidAmount": "49",
+        "coins": "49",
+        "isFirstRecharge": false
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18,
+          "SGST": 9,
+          "IGST": 18,
+          "Extra": {}
+        }
+      },
+      "settings": {
+        "data": {
+          "isGstInclusive": true,
+          "minimumPaymentAmount": "0"
+        }
+      },
+      "expected": {
+        "userId": "000000000000000000000011",
+        "coins": "49",
+        "paidAmount": "49",
+        "gst": "18",
+        "sgst": "9",
+        "igst": "18",
+        "finalGst": 7.47,
+        "rechargeAmount": 41.53,
+        "status": true,
+        "couponCode": null,
+        "couponId": null,
+        "_id": "000000000000000000000021",
+        "createdAt": "2026-11-17T12:00:00.000Z",
+        "updatedAt": "2026-11-17T12:00:00.000Z",
+        "__v": 0,
+        "id": "000000000000000000000021"
+      }
+    }
+  ],
+  "initialErrorCases": [
+    {
+      "name": "numeric-zero-minimum-defaults",
+      "input": {
+        "paidAmount": "49",
+        "coins": "49"
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18
+        }
+      },
+      "settings": {
+        "data": {
+          "minimumPaymentAmount": 0
+        }
+      },
+      "error": "Minimum payment amount is 50",
+      "sourceDeletesPreviousSnapshotBeforeValidation": true
+    },
+    {
+      "name": "string-zero-maximum-is-truthy",
+      "input": {
+        "paidAmount": "50",
+        "coins": "50"
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18
+        }
+      },
+      "settings": {
+        "data": {
+          "maximumPaymentAmount": "0"
+        }
+      },
+      "error": "Maximum payment amount is 0",
+      "sourceDeletesPreviousSnapshotBeforeValidation": true
+    },
+    {
+      "name": "just-under-default-minimum",
+      "input": {
+        "paidAmount": "49.99",
+        "coins": "49.99"
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18
+        }
+      },
+      "settings": {
+        "data": {}
+      },
+      "error": "Minimum payment amount is 50",
+      "sourceDeletesPreviousSnapshotBeforeValidation": true
+    },
+    {
+      "name": "just-over-default-maximum",
+      "input": {
+        "paidAmount": "9999.01",
+        "coins": "9999.01"
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18
+        }
+      },
+      "settings": {
+        "data": {}
+      },
+      "error": "Maximum payment amount is 9999",
+      "sourceDeletesPreviousSnapshotBeforeValidation": true
+    },
+    {
+      "name": "just-over-configured-maximum",
+      "input": {
+        "paidAmount": "100.01",
+        "coins": "100.01"
+      },
+      "master": {
+        "payment": {
+          "commission": 30,
+          "GST": 18
+        }
+      },
+      "settings": {
+        "data": {
+          "maximumPaymentAmount": 100
+        }
+      },
+      "error": "Maximum payment amount is 100",
+      "sourceDeletesPreviousSnapshotBeforeValidation": true
+    }
+  ],
+  "transaction": {
+    "input": {
+      "orderInitiateId": "000000000000000000000021",
+      "paidAmount": "118.49",
+      "gst": "18",
+      "sgst": "9",
+      "igst": "18",
+      "currency": "INR",
+      "coins": "138.49",
+      "baseAmount": "100.42",
+      "paymentMethod": "razorpay",
+      "platform": "android",
+      "extraCoins": [
+        {
+          "name": "bonus",
+          "value": "5"
+        }
+      ]
+    },
+    "gateway": {
+      "id": "order_TEST",
+      "amount": 11849,
+      "currency": "INR",
+      "created_at": 1794916800
+    },
+    "expected": {
+      "userId": "000000000000000000000011",
+      "couponCode": null,
+      "orderId": "order_TEST",
+      "coins": 138.49,
+      "extraCoins": [
+        {
+          "name": "bonus",
+          "value": 5,
+          "_id": "6afc4e8b0b27017c7666a080"
+        }
+      ],
+      "paidAmount": 118.49,
+      "baseAmount": 100.42,
+      "currency": "INR",
+      "paymentMethod": "razorpay",
+      "platform": "android",
+      "receipt": "",
+      "orderCreatedDate": "1970-01-21T18:35:16.800Z",
+      "rechargeAmount": 0,
+      "status": "INITIATED",
+      "paymentGateway": null,
+      "metaEventFired": false,
+      "metaEventFiredAt": null,
+      "metaEventRetryCount": 0,
+      "supportStatus": "pending",
+      "failureType": null,
+      "supportRemarks": null,
+      "markedBy": null,
+      "markedAt": null,
+      "eventQueuedFired": false,
+      "adminReadStatus": {
+        "isRead": false,
+        "readAt": null,
+        "readBy": null,
+        "lastViewedBy": null,
+        "lastViewedAt": null
+      },
+      "adminMetadata": {
+        "priority": "medium",
+        "tags": [],
+        "notes": "",
+        "assignedTo": null
+      },
+      "_id": "000000000000000000000031",
+      "createdAt": "2026-11-17T12:00:00.000Z",
+      "updatedAt": "2026-11-17T12:00:00.000Z",
+      "__v": 0
+    },
+    "response": {
+      "paidAmount": "118.49",
+      "baseAmount": "100.42",
+      "currency": "INR",
+      "paymentMethod": "razorpay",
+      "orderId": "order_TEST",
+      "userId": "000000000000000000000011",
+      "orderCreatedDate": 1794916800,
+      "status": "INITIATED",
+      "platform": "android",
+      "coins": "138.49",
+      "extraCoins": [
+        {
+          "name": "bonus",
+          "value": "5"
+        }
+      ]
+    }
+  },
+  "trackingCases": [
+    {
+      "name": "explicit",
+      "input": {
+        "merchantOrderId": "merchant_TEST",
+        "userId": "000000000000000000000011",
+        "amount": "118.49",
+        "coins": "138.49",
+        "orderId": "000000000000000000000031"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [],
+      "posts": [
+        {
+          "url": "https://sidecar.test.invalid/payment/track-phonepe",
+          "payload": {
+            "merchantOrderId": "merchant_TEST",
+            "userId": "000000000000000000000011",
+            "amount": 118.49,
+            "coins": 138.49,
+            "orderId": "000000000000000000000031"
+          },
+          "timeout": 10000
+        }
+      ],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {
+              "orderId": "provider_TEST",
+              "token": "test-only-sdk-token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "lookup",
+      "input": {
+        "merchantOrderId": "merchant_TEST"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [
+        {
+          "orderId": "merchant_TEST"
+        }
+      ],
+      "posts": [
+        {
+          "url": "https://sidecar.test.invalid/payment/track-phonepe",
+          "payload": {
+            "merchantOrderId": "merchant_TEST",
+            "userId": "000000000000000000000011",
+            "amount": 118.49,
+            "coins": 138.49,
+            "orderId": "000000000000000000000031"
+          },
+          "timeout": 10000
+        }
+      ],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {
+              "orderId": "provider_TEST",
+              "token": "test-only-sdk-token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tracking-fails",
+      "input": {
+        "merchantOrderId": "merchant_TEST",
+        "userId": "000000000000000000000011",
+        "amount": "118.49",
+        "coins": "138.49",
+        "orderId": "000000000000000000000031"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [],
+      "posts": [
+        {
+          "url": "https://sidecar.test.invalid/payment/track-phonepe",
+          "payload": {
+            "merchantOrderId": "merchant_TEST",
+            "userId": "000000000000000000000011",
+            "amount": 118.49,
+            "coins": 138.49,
+            "orderId": "000000000000000000000031"
+          },
+          "timeout": 10000
+        }
+      ],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {
+              "orderId": "provider_TEST",
+              "token": "test-only-sdk-token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "lookup-fails",
+      "input": {
+        "merchantOrderId": "merchant_TEST"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [
+        {
+          "orderId": "merchant_TEST"
+        }
+      ],
+      "posts": [],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {
+              "orderId": "provider_TEST",
+              "token": "test-only-sdk-token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "missing-data",
+      "input": {
+        "merchantOrderId": "merchant_TEST",
+        "userId": "000000000000000000000011",
+        "amount": "118.49",
+        "orderId": "000000000000000000000031"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [],
+      "posts": [],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {
+              "orderId": "provider_TEST",
+              "token": "test-only-sdk-token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "no-provider-order",
+      "input": {
+        "merchantOrderId": "merchant_TEST",
+        "userId": "000000000000000000000011",
+        "amount": "118.49",
+        "coins": "138.49",
+        "orderId": "000000000000000000000031"
+      },
+      "result": {
+        "success": true,
+        "data": {}
+      },
+      "queries": [],
+      "posts": [],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {}
+          }
+        }
+      }
+    },
+    {
+      "name": "provider-fails",
+      "input": {
+        "merchantOrderId": "merchant_TEST",
+        "userId": "000000000000000000000011",
+        "amount": "118.49",
+        "coins": "138.49",
+        "orderId": "000000000000000000000031"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [],
+      "posts": [],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 500,
+          "success": false,
+          "message": "synthetic initiation failure",
+          "result": {}
+        }
+      }
+    },
+    {
+      "name": "unicode-number",
+      "input": {
+        "merchantOrderId": "merchant_TEST",
+        "userId": "000000000000000000000011",
+        "amount": " 118.49 ",
+        "coins": "﻿138.49",
+        "orderId": "000000000000000000000031"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [],
+      "posts": [
+        {
+          "url": "https://sidecar.test.invalid/payment/track-phonepe",
+          "payload": {
+            "merchantOrderId": "merchant_TEST",
+            "userId": "000000000000000000000011",
+            "amount": 118.49,
+            "coins": 138.49,
+            "orderId": "000000000000000000000031"
+          },
+          "timeout": 10000
+        }
+      ],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {
+              "orderId": "provider_TEST",
+              "token": "test-only-sdk-token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "array-number",
+      "input": {
+        "merchantOrderId": "merchant_TEST",
+        "userId": "000000000000000000000011",
+        "amount": [
+          118.49,
+          "tail"
+        ],
+        "coins": [
+          "138.49"
+        ],
+        "orderId": "000000000000000000000031"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [],
+      "posts": [
+        {
+          "url": "https://sidecar.test.invalid/payment/track-phonepe",
+          "payload": {
+            "merchantOrderId": "merchant_TEST",
+            "userId": "000000000000000000000011",
+            "amount": 118.49,
+            "coins": 138.49,
+            "orderId": "000000000000000000000031"
+          },
+          "timeout": 10000
+        }
+      ],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {
+              "orderId": "provider_TEST",
+              "token": "test-only-sdk-token"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nul-prefix",
+      "input": {
+        "merchantOrderId": "merchant_TEST",
+        "userId": "000000000000000000000011",
+        "amount": "\u0000 118.49",
+        "coins": "138.49",
+        "orderId": "000000000000000000000031"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "orderId": "provider_TEST",
+          "token": "test-only-sdk-token"
+        }
+      },
+      "queries": [],
+      "posts": [
+        {
+          "url": "https://sidecar.test.invalid/payment/track-phonepe",
+          "payload": {
+            "merchantOrderId": "merchant_TEST",
+            "userId": "000000000000000000000011",
+            "amount": null,
+            "coins": 138.49,
+            "orderId": "000000000000000000000031"
+          },
+          "timeout": 10000
+        }
+      ],
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment initiated successfully",
+          "result": {
+            "success": true,
+            "data": {
+              "orderId": "provider_TEST",
+              "token": "test-only-sdk-token"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

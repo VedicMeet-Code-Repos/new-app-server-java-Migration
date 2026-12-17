@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "evidence": "Actual res.json success statement and detached IIFE opening, with synthetic response writer and a continuation marker replacing the IIFE body. Not the actual lifecycle, Node server or network.",
+  "expressionSha256": "8493a37f68dab114b82cb677ecbc04ab52e4ef14de6243e750c0f50a04612ca9",
+  "cases": [
+    {
+      "fault": "none",
+      "events": [
+        "serialize",
+        "flush",
+        "continuation"
+      ],
+      "continued": true
+    },
+    {
+      "fault": "serialize",
+      "events": [
+        "serialize"
+      ],
+      "continued": false
+    },
+    {
+      "fault": "flush",
+      "events": [
+        "serialize",
+        "flush"
+      ],
+      "continued": false
+    }
+  ]
+}

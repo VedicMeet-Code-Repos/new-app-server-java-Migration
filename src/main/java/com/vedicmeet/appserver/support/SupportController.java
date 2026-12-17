@@ -7,8 +7,10 @@ import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
+import com.vedicmeet.appserver.web.JoiValidation;
 import com.vedicmeet.appserver.migration.MigrationWrite;
 import org.bson.Document;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,10 +38,19 @@ public class SupportController {
     private final AuthUserService authUserService;
     private final CryptoService cryptoService;
 
-    public SupportController(SupportService service, AuthUserService authUserService, CryptoService cryptoService) {
+    /**
+     * Legacy support-refund gate retained at default false. The pinned source path fails
+     * before financial writes; the shared port must not invent a successful refund.
+     * This is separate from the approved scheduled-session cancellation refund.
+     */
+    private final boolean refundExecutionEnabled;
+
+    public SupportController(SupportService service, AuthUserService authUserService, CryptoService cryptoService,
+                            @Value("${vedicmeet.support.refund.execution-enabled:false}") boolean refundExecutionEnabled) {
         this.service = service;
         this.authUserService = authUserService;
         this.cryptoService = cryptoService;
+        this.refundExecutionEnabled = refundExecutionEnabled;
     }
 
     @GetMapping
@@ -123,6 +134,161 @@ public class SupportController {
         } catch (Exception error) {
             return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
         }
+    }
+
+    /**
+     * POST /costomer_query_init — consultQuerysupportChatInit(req.body, 'user', req.files, req.user).
+     * userType is HARDCODED "user" in Node; this is NOT a multer route (no `file`), so req.files is
+     * undefined -> the service's media branch is dead (file=null). req.user is unused by the handler
+     * (userObj=null). Encrypted reqData body, decoded in-controller like /initiate_query.
+     */
+    @PostMapping("/costomer_query_init")
+    @MigrationWrite
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> customerQueryInit(@RequestBody(required = false) Map<String, Object> body) {
+        try {
+            return ApiResponse.ok("Consultant support query sent successfully",
+                    service.consultQuerysupportChatInit(decode(body), "user", null, null));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /** Source-compatible legacy failure path, independently gated and never a new money operation. */
+    @PostMapping("/refund/amount")
+    @MigrationWrite
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ResponseEntity<?> refundAmount(@RequestBody(required = false) Map<String, Object> body,
+            @RequestParam Map<String,String> query) {
+        if (!refundExecutionEnabled) {
+            return ResponseEntity.ok(new ApiResponse<>(false, 503,
+                    "Refund execution disabled pending human review", Collections.emptyMap()));
+        }
+        var failure=LegacySupportRefundValidation.check(body,query,cryptoService);
+        if(failure!=null)return ResponseEntity.status(failure.status()).body(failure.body());
+        try {
+            // Node validates a decrypted/merged copy but invokes its helper with the RAW body.
+            return ResponseEntity.ok(ApiResponse.ok("Refund amount to user fetched successfully",
+                    service.refundAmountToUser(body)));
+        } catch (Exception error) {
+            return ResponseEntity.ok(new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap()));
+        }
+    }
+
+    // ============================================================================================
+    // PROMPT 5 — Cluster B: support reads. authorization middleware -> USER|CONSULTANT.
+    // Services return the inner payload; wrap in the standard envelope here.
+    // ============================================================================================
+
+    /** GET /query -> supportQueryList(req.query, req.user, req.role). query params unused in Node. */
+    @GetMapping("/query")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> query(@CurrentUser AuthPrincipal principal) {
+        try {
+            Document user = authUserService.load(principal);
+            return ApiResponse.ok("Query list fetched successfully",
+                    service.supportQueryList(user, principal.getRole()));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /** GET /support-number -> getSupportNumber(). */
+    @GetMapping("/support-number")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> supportNumber() {
+        try {
+            return ApiResponse.ok("Support number fetched successfully", service.getSupportNumber());
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /** GET /chat -> supportChatList(req.query) [ONE arg -> from=undefined -> DESC sort]. */
+    @GetMapping("/chat")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> chat(@RequestParam(required = false) Map<String, String> query) {
+        JoiValidation.requireString(asObjectMap(query), "customerSupportQueryId");
+        try {
+            return ApiResponse.ok("Chat list fetched successfully", service.supportChatList(asObjectMap(query)));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /**
+     * GET /consultant/read_list -> readMessagesByConsultant(req.query, req.user).
+     * GET-that-writes: the handler updateMany($push readBy) -> gate the WHOLE route with
+     * @MigrationWrite (precedent: consultant_leave_a_message).
+     */
+    @GetMapping("/consultant/read_list")
+    @MigrationWrite
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> consultantReadList(@CurrentUser AuthPrincipal principal,
+                                             @RequestParam(required = false) Map<String, String> query) {
+        JoiValidation.requireString(asObjectMap(query), "consultantId");
+        try {
+            Document user = authUserService.load(principal);
+            return ApiResponse.ok("Consultant support query read list fetched successfully",
+                    service.readMessagesByConsultant(asObjectMap(query), user));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /** GET /costomer_message_count -> userConsultantTodayMessageLeft(req.query) [ONE arg]. */
+    @GetMapping("/costomer_message_count")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> customerMessageCount(@RequestParam(required = false) Map<String, String> query) {
+        JoiValidation.requireString(asObjectMap(query), "consultantId");
+        try {
+            return ApiResponse.ok("User consultant message count fetched successfully",
+                    service.userConsultantTodayMessageLeft(asObjectMap(query)));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /** GET /consultant/support_queries -> getConsultantSupportQueries(req.query). */
+    @GetMapping("/consultant/support_queries")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> consultantSupportQueries(@RequestParam(required = false) Map<String, String> query) {
+        try {
+            return ApiResponse.ok("Consultant support queries fetched successfully",
+                    service.getConsultantSupportQueries(asObjectMap(query)));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /**
+     * GET /costomer_query — DEAD ROUTE. Node calls SupportService.consultantSuportQuery(req.query),
+     * which does not exist -> TypeError -> 500. FAITHFUL(node-bug): reproduce the exact message.
+     */
+    @GetMapping("/costomer_query")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> customerQuery() {
+        return new ApiResponse<>(false, 500,
+                "SupportService.consultantSuportQuery is not a function", Collections.emptyMap());
+    }
+
+    /**
+     * GET /admin_query — DEAD ROUTE. Node calls SupportService.adminqueryList(req.query) (lowercase
+     * `q`; the class method is adminQueryList) -> TypeError -> 500. FAITHFUL(node-bug).
+     */
+    @GetMapping("/admin_query")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> adminQuery() {
+        return new ApiResponse<>(false, 500,
+                "SupportService.adminqueryList is not a function", Collections.emptyMap());
+    }
+
+    private static Map<String, Object> asObjectMap(Map<String, String> query) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        if (query != null) {
+            out.putAll(query);
+        }
+        return out;
     }
 
     private Map<String, Object> decode(Map<String, Object> body) {

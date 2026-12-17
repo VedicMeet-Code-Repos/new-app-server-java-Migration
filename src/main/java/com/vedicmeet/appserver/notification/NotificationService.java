@@ -6,6 +6,15 @@ import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,17 +28,31 @@ import java.util.Map;
  * (utils/classes/notification.js), served by GET /v1/notification and /count
  * (authed: user OR consultant).
  *
- * countUser reproduces a Node quirk: the query's `receiverId` clause uses `user.id`
- * (undefined in Node) which Mongoose strips, so the $or effectively matches all in the
- * date range that the user hasn't read. Preserved intentionally (identical logic).
+ * Node auth returns Mongoose documents, including on AuthCache.hydrate(). The default
+ * virtual user.id exists and the notifications schema casts it back to ObjectId.
+ * Never replace that audience predicate with an empty/broadcast branch.
  */
 @Service
 public class NotificationService {
 
     private final MongoTemplate mongo;
+    private final Clock clock;
+    private final ZoneId zone;
 
     public NotificationService(MongoTemplate mongo) {
+        this(mongo, Clock.systemUTC(), ZoneOffset.UTC);
+    }
+
+    @Autowired
+    public NotificationService(MongoTemplate mongo,
+            @Value("${vedicmeet.node-server-time-zone:UTC}") String timeZone) {
+        this(mongo, Clock.systemUTC(), ZoneId.of(timeZone));
+    }
+
+    NotificationService(MongoTemplate mongo, Clock clock, ZoneId zone) {
         this.mongo = mongo;
+        this.clock = clock;
+        this.zone = zone;
     }
 
     // ---- Prompt C writes (modules/notification.js mark_read + mark_all_read). Diff-pending. ----
@@ -81,10 +104,9 @@ public class NotificationService {
         int skipIndex = (page - 1) * limit;
         ObjectId userId = user.getObjectId("_id");
 
-        Date startDate = user.get("createdAt") instanceof Date
-                ? (Date) user.get("createdAt")
-                : new Date(System.currentTimeMillis() - 24L * 60 * 60 * 1000);
-        Date endDate = new Date(System.currentTimeMillis() + 24L * 60 * 60 * 1000);
+        Date startDate = truthy(user.get("createdAt"))
+                ? actorDate(user.get("createdAt")) : relativeDay(-1);
+        Date endDate = relativeDay(1);
 
         List<Document> pipeline = Arrays.asList(
                 new Document("$match", new Document("createdAt",
@@ -124,17 +146,48 @@ public class NotificationService {
 
     public long countUser(Document user) {
         ObjectId userId = user.getObjectId("_id");
-        Date startDate = user.get("createdAt") instanceof Date ? (Date) user.get("createdAt")
-                : (user.get("created_at") instanceof Date ? (Date) user.get("created_at") : new Date(0));
-        Date endDate = new Date(System.currentTimeMillis() + 24L * 60 * 60 * 1000);
+        Object rawStart = truthy(user.get("createdAt")) ? user.get("createdAt") : user.get("created_at");
+        // Node new Date(undefined) is a Mongoose CastError, not a permission to scan all history.
+        if (rawStart == null && !user.containsKey("created_at")) throw invalidActorDate();
+        Date startDate = actorDate(rawStart);
+        Date endDate = relativeDay(1);
 
-        // Node's receiverId clause is `user.id` (undefined) -> stripped -> {} matches all.
         Document query = new Document("createdAt", new Document("$gte", startDate).append("$lte", endDate))
                 .append("$and", Arrays.asList(
                         new Document("$or", Arrays.asList(
-                                new Document(),                                   // {} (Node's undefined receiverId)
+                                new Document("receiverId", userId),
                                 new Document("adminReceiverId", new Document("$in", Arrays.asList(userId))))),
                         new Document("readByReceiver", new Document("$nin", Arrays.asList(userId)))));
         return mongo.getCollection(Collections.NOTIFICATIONS).countDocuments(query);
+    }
+
+    private Date relativeDay(int days) {
+        // Node setDate(getDate()+/-1) uses calendar days, not 24 hours across DST.
+        return Date.from(clock.instant().atZone(zone).toLocalDateTime().plusDays(days).atZone(zone).toInstant());
+    }
+
+    private Date actorDate(Object value) {
+        if (value == null) return new Date(0); // explicit null -> Node new Date(null)
+        if (value instanceof Date date) return new Date(date.getTime());
+        if (value instanceof Number number) return new Date(number.longValue());
+        if (value instanceof Boolean bool) return new Date(bool ? 1 : 0);
+        if (value instanceof String text) {
+            try { return Date.from(Instant.parse(text)); } catch (RuntimeException ignored) { }
+            try { return Date.from(LocalDate.parse(text).atStartOfDay(ZoneOffset.UTC).toInstant()); }
+            catch (RuntimeException ignored) { }
+            try { return Date.from(LocalDateTime.parse(text).atZone(zone).toInstant()); }
+            catch (RuntimeException ignored) { }
+        }
+        throw invalidActorDate();
+    }
+
+    private IllegalArgumentException invalidActorDate() {
+        return new IllegalArgumentException("Cast to date failed for value \"Invalid Date\" (type Date) at path \"createdAt\" for model \"notifications\"");
+    }
+
+    private boolean truthy(Object value) {
+        if (value == null || Boolean.FALSE.equals(value)) return false;
+        if (value instanceof String text) return !text.isEmpty();
+        return !(value instanceof Number number) || (number.doubleValue() != 0 && !Double.isNaN(number.doubleValue()));
     }
 }

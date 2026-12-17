@@ -1,0 +1,17 @@
+{
+  "source_commit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "source_status": "cached origin/production; no fresh-fetch or deployed-source assertion",
+  "source_file": "utils/middle-wares.js",
+  "source_sha256": "6aa4007512960879ffc1d6ac5b80c4bf0f1b0cb7cfad084c3e0ac8a76ab28900",
+  "execution": "Actual middleware evaluated in Node VM; tokenizer, AuthCache, models and Sentry stubbed; no app bootstrap or external traffic",
+  "canonical_synthetic_account_id": "000000000000000000000001",
+  "observations": [
+    {"method":"userAuthMiddleware","role":"user","claim_id":null,"resolved_id":"000000000000000000000001","next":true,"status":200,"error":null},
+    {"method":"authorization","role":"user","claim_id":null,"resolved_id":"000000000000000000000001","next":true,"status":200,"error":null},
+    {"method":"authorization","role":"user","claim_id":"000000000000000000000002","resolved_id":"000000000000000000000001","next":true,"status":200,"error":null},
+    {"method":"consAuthMiddleware","role":"consultant","claim_id":null,"resolved_id":"000000000000000000000001","next":true,"status":200,"error":null},
+    {"method":"authorization","role":"consultant","claim_id":null,"resolved_id":"000000000000000000000001","next":true,"status":200,"error":null},
+    {"method":"adminAuthMiddleware","role":"admin","claim_id":"000000000000000000000001","resolved_id":"000000000000000000000001","next":true,"status":200,"error":null}
+  ],
+  "not_proved": ["actual Mongo lookup", "cache behavior", "Node JWT verification", "Node full HTTP routing", "native or provider behavior"]
+}

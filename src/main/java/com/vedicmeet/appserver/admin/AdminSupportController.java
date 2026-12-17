@@ -1,6 +1,8 @@
 package com.vedicmeet.appserver.admin;
 
 import com.vedicmeet.appserver.migration.MigrationWrite;
+import com.vedicmeet.appserver.crypto.CryptoService;
+import com.vedicmeet.appserver.support.LegacySupportRefundValidation;
 import com.vedicmeet.appserver.security.AuthPrincipal;
 import com.vedicmeet.appserver.security.AuthUserService;
 import com.vedicmeet.appserver.security.CurrentUser;
@@ -31,9 +33,11 @@ public class AdminSupportController {
 
     private final AdminSupportService service;
     private final AuthUserService users;
+    private final CryptoService crypto;
 
-    public AdminSupportController(AdminSupportService service, AuthUserService users) {
+    public AdminSupportController(AdminSupportService service, AuthUserService users, CryptoService crypto) {
         this.service = service;
+        this.crypto = crypto;
         this.users = users;
     }
 
@@ -110,7 +114,10 @@ public class AdminSupportController {
 
     @PostMapping("/refund/amount")
     @MigrationWrite
-    public ResponseEntity<Map<String, Object>> refund(@RequestBody Map<String, Object> body) {
+    public ResponseEntity<Map<String, Object>> refund(@RequestBody(required = false) Map<String, Object> body,
+            @RequestParam Map<String,String> query) {
+        var failure=LegacySupportRefundValidation.check(body,query,crypto);
+        if(failure!=null)return ResponseEntity.status(failure.status()).body(failure.body());
         return AdminResponses.execute("Support refund amount to user successfully", () -> service.refund(body));
     }
 

@@ -56,7 +56,7 @@ public class ConsultantAuthController {
 
     @PutMapping("/v2/admin/consultant/approve")
     @MigrationWrite
-    @RequireRole(Role.ADMIN)
+    @RequireRole({Role.ADMIN, Role.SUB_ADMIN})
     public ResponseEntity<LegacyAuthResponse> approve(
             @RequestBody AuthRequests.ConsultantApprovalRequest request) {
         try {

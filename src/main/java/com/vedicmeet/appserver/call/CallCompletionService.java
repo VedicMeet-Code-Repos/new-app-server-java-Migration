@@ -2,80 +2,257 @@ package com.vedicmeet.appserver.call;
 
 import org.bson.Document;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Map;
+import java.time.Clock;
+import java.util.Date;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Java implementation of Node {@code CallManager.handleCallTimeout}. The single-winner database
- * transition is delegated to {@link CallCompletionStore#claimAndApply}; retries and simultaneous
+ * transition is delegated to the store's original-snapshot bound claim; retries and simultaneous
  * end events therefore return DUPLICATE without charging twice.
  */
 @Service
 public class CallCompletionService {
 
-    public enum Outcome { COMPLETED, DUPLICATE, REDIS_NOT_ACCEPTED, NOT_FOUND }
+    private static final Logger log = LoggerFactory.getLogger(CallCompletionService.class);
+
+    public enum Outcome { COMPLETED, DUPLICATE, REDIS_NOT_ACCEPTED, NOT_FOUND,
+        NOT_JAVA_OWNED, PARTICIPANT_MISMATCH, PROVIDER_MISMATCH, TIMER_SUPERSEDED, CLOCK_ACTIVE, TERMINAL_RESERVED,
+        REFUND_REVIEW_REQUIRED, ATTEMPT_SUPERSEDED }
 
     public record Result(Outcome outcome, CallCompletionStore.Amounts amounts,
                          double actualUserDeduction) {}
 
     private final CallCompletionStore store;
     private final CallTimeoutSettlementService calculator;
+    private final Clock clock;
 
+    @Autowired
     public CallCompletionService(CallCompletionStore store, CallTimeoutSettlementService calculator) {
+        this(store, calculator, Clock.systemUTC());
+    }
+
+    CallCompletionService(CallCompletionStore store, CallTimeoutSettlementService calculator, Clock clock) {
         this.store = store;
         this.calculator = calculator;
+        this.clock = clock;
     }
 
     public Result complete(String roomId, String userId, String consultantId,
                            String callStatus, String callEndedBy) {
-        Map<String, String> call = store.getCallHash(roomId);
-        if (call == null || !"accepted".equals(call.get("status"))) {
+        return complete(roomId, userId, consultantId, callStatus, callEndedBy, null);
+    }
+
+    /** HTTP/socket guard snapshots are server-resolved, never deserialized caller bodies. */
+    public Result completeFromSnapshot(Document snapshot,String status,String endedBy){
+        if(snapshot==null)return new Result(Outcome.NOT_FOUND,null,0);
+        if(!"java".equals(doc(snapshot.get("session_info")).get("callOwner")))return new Result(Outcome.NOT_JAVA_OWNED,null,0);
+        var original=CallCompletionEvidence.from(snapshot,new Date(clock.millis()));
+        return complete(original.roomId(),original.userId(),original.consultantId(),status,endedBy,null,null,original);
+    }
+
+    /** For authenticated provider handling ONLY. Actor IDs are always resolved from the waitlist. */
+    public Result completeFromExotel(String roomId, CallCompletionStore.ExotelCompletion evidence) {
+        java.util.Objects.requireNonNull(evidence, "Exotel completion evidence is required");
+        return complete(roomId, null, null, "ended", "system", evidence);
+    }
+
+    public Result completeFromTimer(JavaCallTimerService.ClaimedTimer timer) {
+        if(timer==null || timer.type()!=JavaCallTimerService.Type.CALL_TIMEOUT || timer.claimToken()==null) {
+            throw new IllegalArgumentException("Invalid timer settlement evidence");
+        }
+        return complete(timer.roomId(),timer.userId(),timer.consultantId(),"completed","system",null,timer);
+    }
+
+    /** Source scheduled missed/cancel/end: settle the ORIGINAL progress session as consultant.
+     * This deliberately has no Redis read/write or post-commit transport calls: its caller owns
+     * the reservation and transaction, including consultant penalties and required delivery.
+     */
+    @Transactional(transactionManager="mongoTransactionManager",propagation=Propagation.MANDATORY)
+    public Result settleScheduledTerminal(String intentId,MongoCallTerminalStore.Request request,Document waitlist,Date endedAt){
+        if(request==null || waitlist==null || endedAt==null || request.kind()!=CallTerminalPolicy.Kind.MISS && !request.kind().scheduledEnd()
+                || !"session".equals(request.callType()) || request.beforeAcceptOnly()
+                || !MongoCallTerminalStore.intentId(request).equals(intentId)
+                || !"session".equals(waitlist.get("used_for")) || !"progress".equals(waitlist.get("status"))
+                || !request.roomId().equals(storedId(waitlist.get("_id"))) || !request.userId().equals(waitlist.get("user_id"))
+                || !request.consultantId().equals(waitlist.get("consultant_id"))
+                || !"java".equals(doc(waitlist.get("session_info")).get("callOwner"))
+                || !request.attemptId().equals(doc(waitlist.get("session_info")).get("callAttemptId")))
+            throw new IllegalArgumentException("SCHEDULED_TERMINAL_BINDING_INVALID");
+        CallTerminalPolicy.scheduledRefund(waitlist); // validate prepayment evidence, NOT a full-refund instruction
+        Document user=store.findUser(request.userId()),consultant=store.findConsultant(request.consultantId());
+        if(user==null || consultant==null || !request.userId().equals(storedId(user.get("_id")))
+                || !request.consultantId().equals(storedId(consultant.get("_id"))))
+            throw new IllegalStateException("SCHEDULED_TERMINAL_ACTOR_NOT_FOUND");
+        Date started=doc(waitlist.get("timeLap")).getDate("startTime");
+        double duration=started==null?0:Math.max(0,Math.floor((endedAt.getTime()-started.getTime())/1000.0));
+        PreparedSettlement prepared=prepareSettlement(waitlist,consultant,request.consultantId(),duration,request.kind().endedBy(),true);
+        AmountGuard.requireFinite(prepared.amounts());
+        var applied=store.claimTerminalAndApply(request.roomId(),request.userId(),request.consultantId(),prepared.amounts(),
+                waitlist,user,consultant,prepared.policy(),new CallCompletionStore.TerminalCompletion(intentId,request.attemptId(),endedAt,request.kind()));
+        if(applied==null)throw new IllegalStateException("SCHEDULED_TERMINAL_SETTLEMENT_UNPROVEN");
+        return new Result(applied.claimed()?Outcome.COMPLETED:Outcome.DUPLICATE,prepared.amounts(),applied.actualUserDeduction());
+    }
+
+    private Result complete(String roomId, String userId, String consultantId,
+                            String callStatus, String callEndedBy,
+                            CallCompletionStore.ExotelCompletion evidence) {
+        return complete(roomId,userId,consultantId,callStatus,callEndedBy,evidence,null);
+    }
+
+    private Result complete(String roomId,String userId,String consultantId,String callStatus,String callEndedBy,
+            CallCompletionStore.ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer) {
+        return complete(roomId,userId,consultantId,callStatus,callEndedBy,evidence,timer,null);
+    }
+    private Result complete(String roomId,String userId,String consultantId,String callStatus,String callEndedBy,
+            CallCompletionStore.ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer,CallCompletionEvidence original) {
+        CallCompletionEvidence pinned=original;
+        for(int attempt=0;attempt<3;attempt++) {
+            try{return completeAttempt(roomId,userId,consultantId,callStatus,callEndedBy,evidence,timer,pinned);}
+            catch(QuotedConflict conflict){
+                if(attempt==2 || org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive())throw conflict.failure;
+                // Retry outside the store's rolled-back transaction. Never follow a replacement
+                // call/rejoin, and never move the end time forward because a recharge raced us.
+                if(pinned!=null&&(!pinned.id().equals(conflict.quote.id())
+                        ||!java.util.Objects.equals(pinned.startedAt(),conflict.quote.startedAt())
+                        ||!java.util.Objects.equals(pinned.rejoinId(),conflict.quote.rejoinId())))throw conflict.failure;
+                if(pinned==null)pinned=conflict.quote;
+            }
+        }
+        throw new IllegalStateException("CALL_SETTLEMENT_RETRY_EXHAUSTED");
+    }
+    private Result completeAttempt(String roomId,String userId,String consultantId,String callStatus,String callEndedBy,
+            CallCompletionStore.ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer,CallCompletionEvidence original) {
+        boolean forced = evidence != null && evidence.forced();
+        Map<String, String> call;
+        try { call = store.getCallHash(roomId); }
+        catch (RuntimeException unavailable) {
+            if (!forced) throw unavailable;
+            // A positive authenticated carrier duration can recover a lost Redis clock. Mongo's
+            // durable owner + SID remain mandatory and are checked again in the money transaction.
+            log.warn("Exotel settlement: Redis unavailable ({})", unavailable.getClass().getSimpleName());
+            call = Map.of();
+        }
+        if (call == null) call = Map.of();
+        if(!forced && "java".equals(call.get("owner")) && "RESERVED".equals(call.get("terminalState")))
+            return new Result(Outcome.TERMINAL_RESERVED,null,0);
+        if (!forced && !"accepted".equals(call.get("status"))) {
             return new Result(Outcome.REDIS_NOT_ACCEPTED, null, 0);
+        }
+        // A Node-created hash is not permission for Java to move money. During a strangler
+        // rollout the call must retain one owner for its entire lifetime.
+        if ((!forced || !call.isEmpty()) && !"java".equals(call.get("owner"))) {
+            return new Result(Outcome.NOT_JAVA_OWNED, null, 0);
         }
 
         Document waitlist = store.findWaitlist(roomId);
         if (waitlist == null) return new Result(Outcome.NOT_FOUND, null, 0);
-        if (!"progress".equals(waitlist.getString("status"))) {
+        if(timer!=null && (!java.util.Objects.equals(storedId(doc(waitlist.get("session_info")).get("callAttemptId")),timer.attemptId())
+                || !java.util.Objects.equals(storedId(call.get("attemptId")),timer.attemptId()))) {
+            return new Result(Outcome.TIMER_SUPERSEDED,null,0);
+        }
+        Object durableOwner = doc(waitlist.get("session_info")).get("callOwner");
+        if (!"java".equals(durableOwner)) {
+            return new Result(Outcome.NOT_JAVA_OWNED, null, 0);
+        }
+        String storedAttempt=storedId(doc(waitlist.get("session_info")).get("callAttemptId"));
+        if(storedAttempt==null || !forced && !storedAttempt.equals(call.get("attemptId")) || original!=null&&!original.matches(waitlist))
+            return new Result(Outcome.ATTEMPT_SUPERSEDED,null,0);
+        if(!forced && !java.util.Objects.equals(doc(doc(waitlist.get("session_info")).get("scheduledRejoin")).get("id"),call.get("rejoinId")))
+            return new Result(Outcome.ATTEMPT_SUPERSEDED,null,0);
+        if (evidence != null) {
+            Document session = doc(waitlist.get("session_info"));
+            if (!"java".equals(session.get("callOwner"))) {
+                return new Result(Outcome.NOT_JAVA_OWNED, null, 0);
+            }
+            if (!"exotel".equals(session.get("callModeCourier"))
+                    || !evidence.sid().equals(session.get("exotelCallSid"))
+                    || evidence.attemptId() != null && (!evidence.attemptId().equals(session.get("callAttemptId"))
+                    || !evidence.attemptId().equals(session.get("exotelSubmissionAttempt"))
+                    || !matches(evidence.attemptId(), call.get("attemptId")))
+                    || !matches(evidence.sid(), call.get("exotelCallSid"))
+                    || !matches(roomId, call.get("roomId"))) {
+                return new Result(Outcome.PROVIDER_MISMATCH, null, 0);
+            }
+        }
+        if ("completed".equals(waitlist.getString("status"))
+                || !forced && !"progress".equals(waitlist.getString("status"))) {
             return new Result(Outcome.DUPLICATE, null, 0);
         }
 
-        String resolvedUserId = value(userId, call.get("userId"), waitlist.get("user_id"));
-        String resolvedConsultantId = value(consultantId, call.get("consultantId"), waitlist.get("consultant_id"));
+        String resolvedUserId = storedId(waitlist.get("user_id"));
+        String resolvedConsultantId = storedId(waitlist.get("consultant_id"));
+        if (resolvedUserId == null || resolvedConsultantId == null
+                || !matches(resolvedUserId, userId) || !matches(resolvedUserId, call.get("userId"))
+                || !matches(resolvedConsultantId, consultantId)
+                || !matches(resolvedConsultantId, call.get("consultantId"))) {
+            return new Result(Outcome.PARTICIPANT_MISMATCH, null, 0);
+        }
         Document user = store.findUser(resolvedUserId);
         Document consultant = store.findConsultant(resolvedConsultantId);
         if (user == null || consultant == null) return new Result(Outcome.NOT_FOUND, null, 0);
 
-        double durationSeconds = elapsedSeconds(waitlist);
-        CallTimeoutSettlementService.Input input = settlementInput(waitlist, consultant, resolvedConsultantId,
-                durationSeconds);
-        CallTimeoutSettlementService.CallTimeoutSettlement calculated = calculator.compute(input);
-        CallCompletionStore.CompletionPolicy policy = store.evaluateCompletionPolicy(
-                resolvedConsultantId, callEndedBy, waitlist);
-        CallCompletionStore.Amounts amounts = new CallCompletionStore.Amounts(
-                calculated.baseAmount, calculated.platformAmount,
-                policy.blockConsultantPayout() ? 0 : calculated.consultantWallet,
-                calculated.userWallet, calculated.extraDuration, calculated.extraDurationAmount,
-                calculated.typeOfSession, durationSeconds);
+        var quote=CallCompletionEvidence.from(waitlist,original==null?new Date(clock.millis()):original.endedAt());
+        double durationSeconds = forced ? evidence.conversationSeconds() : quote.durationSeconds();
+        PreparedSettlement prepared=prepareSettlement(waitlist,consultant,resolvedConsultantId,durationSeconds,callEndedBy,false);
+        CallCompletionStore.CompletionPolicy policy=prepared.policy();
+        CallCompletionStore.Amounts amounts=prepared.amounts();
+        AmountGuard.requireFinite(amounts);
 
-        CallCompletionStore.ApplyResult applied = store.claimAndApply(roomId, resolvedUserId,
+        CallCompletionStore.ApplyResult applied;
+        try {applied = timer!=null ? store.claimTimerAndApply(roomId,resolvedUserId,resolvedConsultantId,
+                callStatus,callEndedBy,amounts,waitlist,user,consultant,policy,timer) : evidence == null ? store.claimBoundAndApply(roomId, resolvedUserId,
                 resolvedConsultantId, callStatus == null ? "completed" : callStatus,
                 callEndedBy == null ? "unknown" : callEndedBy, amounts, waitlist, user, consultant,
-                policy);
-        if (!applied.claimed()) return new Result(Outcome.DUPLICATE, amounts, 0);
+                policy,quote) : store.claimExotelAndApply(roomId, resolvedUserId, resolvedConsultantId,
+                callStatus, callEndedBy, amounts, waitlist, user, consultant, policy, evidence);
+        } catch(CallCompletionStore.StaleQuote changed) {throw new QuotedConflict(quote,changed);}
+        if(applied==null)throw new IllegalStateException("CALL_COMPLETION_COMMIT_NOT_PROVEN");
+        if (!applied.claimed()) return new Result("REFUND_REVIEW_REQUIRED".equals(applied.rejection())?Outcome.REFUND_REVIEW_REQUIRED
+                :"TERMINAL_RESERVED".equals(applied.rejection())?Outcome.TERMINAL_RESERVED
+                :"CLOCK_ACTIVE".equals(applied.rejection())?Outcome.CLOCK_ACTIVE
+                :timer!=null?Outcome.TIMER_SUPERSEDED:Outcome.DUPLICATE, amounts, 0);
 
-        // The money transaction has committed. Everything below is idempotent/best-effort runtime
-        // cleanup or an outbox write; a notification outage cannot roll back a completed call.
-        store.clearRuntime(roomId, resolvedConsultantId);
-        Document completed = applied.completedWaitlist() == null ? waitlist : applied.completedWaitlist();
-        store.emitLeaveRooms(resolvedUserId, resolvedConsultantId, completed, callEndedBy,
-                policy.showFirstConsultationAgain());
-        store.notifyCallEnded(resolvedUserId, resolvedConsultantId, user, consultant, completed,
-                amounts, applied.actualUserDeduction());
-        store.deleteCallInitiated(roomId, resolvedUserId, resolvedConsultantId);
-        store.enqueuePostCallWork(resolvedUserId, resolvedConsultantId, completed, amounts,
-                applied.actualUserDeduction(), callEndedBy);
-        store.callNextWaitingUser(consultant, roomId, callEndedBy);
+        // Runtime/notification/next-caller delivery was REQUIRED in the same Mongo transaction.
+        // A crash here cannot lose it, and a delayed request never performs room-only cleanup.
         return new Result(Outcome.COMPLETED, amounts, applied.actualUserDeduction());
+    }
+
+    private static final class QuotedConflict extends RuntimeException {
+        private final CallCompletionEvidence quote;
+        private final CallCompletionStore.StaleQuote failure;
+        private QuotedConflict(CallCompletionEvidence quote,CallCompletionStore.StaleQuote failure){
+            super("CALL_SETTLEMENT_QUOTE_RETRY",failure);this.quote=quote;this.failure=failure;
+        }
+    }
+
+    private record PreparedSettlement(CallCompletionStore.Amounts amounts,CallCompletionStore.CompletionPolicy policy){
+        @Override public String toString(){return "PreparedSettlement[redacted]";}
+    }
+    private PreparedSettlement prepareSettlement(Document waitlist,Document consultant,String consultantId,double duration,String endedBy,boolean strict){
+        var input=settlementInput(waitlist,consultant,consultantId,duration);input.callEndedBy=endedBy;
+        if(strict){
+            for(double value:new double[]{input.sessionPrice,input.basePrice,input.platformShare,input.sessionMinutes,input.consultantDefaultPrice,
+                    input.offerPrice,input.offerDuration==null?0:input.offerDuration,input.consultantShareOverride==null?0:input.consultantShareOverride})
+                if(!Double.isFinite(value))throw new IllegalStateException("NONFINITE_CALL_SETTLEMENT");
+        }
+        var calculated=calculator.compute(input);var policy=store.evaluateCompletionPolicy(consultantId,endedBy,waitlist);
+        if(policy==null)throw new IllegalStateException("CALL_COMPLETION_POLICY_MISSING");
+        return new PreparedSettlement(new CallCompletionStore.Amounts(calculated.baseAmount,calculated.platformAmount,
+                policy.blockConsultantPayout()?0:calculated.consultantWallet,calculated.userWallet,calculated.extraDuration,
+                calculated.extraDurationAmount,calculated.typeOfSession,duration),policy);
+    }
+    private static final class AmountGuard {
+        static void requireFinite(CallCompletionStore.Amounts a){
+            for(double value:new double[]{a.baseAmount(),a.platformAmount(),a.consultantAmount(),a.userAmount(),a.extraDuration(),a.extraDurationAmount(),a.callDurationSeconds()})
+                if(!Double.isFinite(value))throw new IllegalStateException("NONFINITE_CALL_SETTLEMENT");
+        }
     }
 
     private CallTimeoutSettlementService.Input settlementInput(Document waitlist, Document consultant,
@@ -92,6 +269,8 @@ public class CallCompletionService {
         in.offerOnConsultant = Boolean.TRUE.equals(waitlist.get("offerOnConsultant"));
         in.platformShare = number(price.get("platformShare"));
         in.isSession = "session".equals(waitlist.getString("used_for"));
+        in.sessionMinutes = number(doc(session.get("sessionMeta")).get("sessionTimeInMinutes"));
+        in.consultantDefaultPrice = number(price.get("default"));
 
         Object variantId = coupon.get("variantId");
         in.hasVariant = variantId != null;
@@ -105,6 +284,15 @@ public class CallCompletionService {
         }
 
         Object couponId = coupon.get("couponId");
+        if (variantId == null && couponId != null && number(coupon.get("discountWindowSeconds")) != 0) {
+            in.hasVariant = true;
+            String pricingType = coupon.getString("pricingType");
+            in.couponType = pricingType != null && !pricingType.isBlank() ? pricingType
+                    : in.couponType != null && !in.couponType.isBlank() ? in.couponType : "PER_MINUTE";
+            in.offerDuration = number(coupon.get("discountWindowSeconds"));
+            in.offerPrice = number(coupon.get("PERCENT".equals(in.couponType)
+                    ? "discountPercent" : "price"));
+        }
         if (couponId != null) {
             Document v2 = store.findV2Coupon(couponId);
             if (v2 != null && "CONSULTANT".equals(v2.getString("type"))
@@ -120,7 +308,7 @@ public class CallCompletionService {
     private double elapsedSeconds(Document waitlist) {
         Document timeLap = doc(waitlist.get("timeLap"));
         java.util.Date start = timeLap.getDate("startTime");
-        return start == null ? 0 : Math.max(0, (System.currentTimeMillis() - start.getTime()) / 1000.0);
+        return start == null ? 0 : Math.max(0, Math.floor((clock.millis() - start.getTime()) / 1000.0));
     }
 
     private Document doc(Object value) {
@@ -133,9 +321,11 @@ public class CallCompletionService {
         catch (NumberFormatException ignored) { return 0; }
     }
 
-    private String value(String preferred, String fallback, Object last) {
-        if (preferred != null && !preferred.isBlank()) return preferred;
-        if (fallback != null && !fallback.isBlank()) return fallback;
-        return last == null ? null : String.valueOf(last);
+    private String storedId(Object value) {
+        return value == null || String.valueOf(value).isBlank() ? null : String.valueOf(value);
+    }
+
+    private boolean matches(String stored, String supplied) {
+        return supplied == null || supplied.isBlank() || stored.equals(supplied);
     }
 }

@@ -1,0 +1,159 @@
+{
+  "OverallFunctionalParity": "NOT_CERTIFIED",
+  "ProductionRelease": "NO_GO",
+  "Scope": "Spec75 owned Windows Mongo-only selected native verification; no production application change",
+  "VerifiedAt": "2026-11-18T09:28:38.0936567+05:30",
+  "NodeReference": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "ReferenceStatus": "CACHED_ORIGIN_PRODUCTION_RECHECKED_NOT_DEPLOYED_SHA",
+  "CapturedSourceFileHashesRechecked": 6,
+  "DefaultSuite": {
+    "Status": "PASSED",
+    "Suites": 449,
+    "Tests": 14482,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "Stale": 0,
+    "StartedAt": "2026-11-18T09:18:14.8957546+05:30"
+  },
+  "DefaultFinishedAt": "2026-11-18T09:23:10+05:30",
+  "DefaultDuration": "4m48s",
+  "Native": {
+    "WrittenBusinessMethods": 363,
+    "CompiledBusinessMethods": 363,
+    "DistinctBusinessMethodsExecuted": 10,
+    "RemainingUnexecutedBusinessMethods": 353,
+    "SuccessfulRunsOfSameTen": 2,
+    "FailuresErrorsSkippedInEachPassedRun": 0,
+    "GuardCases": 20,
+    "GuardsAreNotBusinessMethods": true,
+    "CapturedNodeAggregateExecutedOnSameSyntheticRows": true,
+    "BusinessApplicationPatchedForFixture": false,
+    "RedisEmulatedOrVerified": false,
+    "FullNativeSuitePassed": false,
+    "TransportOrHttpE2EExecuted": false,
+    "Attempts": [
+      {
+        "Status": "FAILED",
+        "FinishedAt": "2026-11-18T03:36:30.6931948+05:30",
+        "Pid": 21196,
+        "Port": 58011,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-mongo-proof-20261118\\native-mongo-2ef3349baa3448cca27a2fb3410da6c8",
+        "Methods": 10
+      },
+      {
+        "Status": "PASSED",
+        "FinishedAt": "2026-11-18T09:18:14.7799074+05:30",
+        "Pid": 36852,
+        "Port": 50378,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-mongo-proof-20261118\\native-mongo-4cdb08e04f8b4af49545f090e70c9778",
+        "Methods": 10
+      },
+      {
+        "Status": "PASSED",
+        "FinishedAt": "2026-11-18T09:16:47.8420708+05:30",
+        "Pid": 43416,
+        "Port": 50314,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-mongo-proof-20261118\\native-mongo-f6b1214fc275404db43bba410caa4e8e",
+        "Methods": 10
+      },
+      {
+        "Status": "FAILED",
+        "FinishedAt": "2026-11-18T09:06:16.0281127+05:30",
+        "Pid": 18896,
+        "Port": 57932,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-mongo-proof-20261118\\native-mongo-ff782384f47048b18f2a7aa06528822b",
+        "Methods": 10
+      }
+    ]
+  },
+  "Package": {
+    "Status": "PASSED",
+    "VerifiedAt": "2026-11-18T09:24:22.6508808+05:30",
+    "Jar": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-mongo-proof-20261118\\new-app-server-java-0.0.1-SNAPSHOT.jar",
+    "Sha256": "249BB533AD8ACEBE2E69E68CCE15A7F255FF2F74CE9AA07FA67156E2C3114850",
+    "Bytes": 96242782,
+    "InputDigest": "2DA77F684A512E8F849F684B5130161D687A82BAFB3ED3B0C5B4CB04E0D42B5B",
+    "ApplicationEntriesCompared": 913,
+    "ApplicationEntriesByteIdenticalToSpec74": true,
+    "RequiredClassesPresent": 5,
+    "TestHelpersOrLocalConfigsPresent": false,
+    "ProviderOrRuntimeStarted": false
+  },
+  "InputVerification": {
+    "Count": 1215,
+    "Digest": "2DA77F684A512E8F849F684B5130161D687A82BAFB3ED3B0C5B4CB04E0D42B5B",
+    "SharedInputsMatchFrozenCandidate": true,
+    "Scope": "src/tools/pom excluding actual application-local.yml and application-prod.yml; documentation audited separately"
+  },
+  "Delivery": {
+    "Status": "DELIVERED_IDENTICALLY",
+    "At": "2026-11-18T09:25:25.5984276+05:30",
+    "Replaced": [
+      "tools/run-consultation-qa.ps1",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java"
+    ],
+    "Added": [
+      "tools/run-owned-mongo-qa.ps1",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstance.java",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstanceTest.java",
+      "OWNED_MONGO_QA.md"
+    ],
+    "Backup": "C:/Users/tiwaris5/vedicmeet-build/delivery-backups/native-mongo-20261118",
+    "ScopedInputCount": 1215,
+    "Digest": "2DA77F684A512E8F849F684B5130161D687A82BAFB3ED3B0C5B4CB04E0D42B5B",
+    "GitChanged": false,
+    "LegacyChanged": false,
+    "ProviderOrSharedDatastoreUsed": false,
+    "ExecutionFlagsOrOwnersChanged": false,
+    "ProductionRelease": "NO_GO"
+  },
+  "Documentation": {
+    "TrackingDocumentsUpdated": 6,
+    "OriginalTrackingDocumentsBackedUp": true,
+    "IndependentReaderScope": "OWNED_MONGO_QA.md comprehension only",
+    "Clarified": [
+      "portable binary required only for live mode",
+      "vendor checksum versus local checksum",
+      "control and receipt under chosen BuildDirectory"
+    ],
+    "FinalReaderResult": "No remaining operator-misleading ambiguity identified; not independent code/security verification"
+  },
+  "Dependency": {
+    "Version": "MongoDB Community 8.0.38 Windows x86_64",
+    "Source": "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.38.zip",
+    "VendorChecksumUrl": "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.38.zip.sha256",
+    "VendorChecksumMatched": true,
+    "ArchiveSha256": "85147AE32F9BB9A2E5A0A3875B0FFCC4423AB7A49BC4F75CB4BBC9811883D3DE",
+    "ExecutableSha256": "33F04B3C295BA02D39683507C39132A27D38D2D19E5D0711971F3CB2569BCA68",
+    "ArchiveDetachedPgpVerified": true,
+    "KeyFingerprint": "4B0752C1BCA238C0B4EE14DC41DE058A4E7DCA05",
+    "KeySource": "https://pgp.mongodb.com/server-8.0.asc",
+    "WindowsAuthenticode": "NotSigned",
+    "GlobalTrustPolicyFirewallPathServiceChanged": false,
+    "ExistingMavenCacheIndependentlyAudited": false
+  },
+  "Safety": {
+    "DockerStarted": false,
+    "SharedOrProductionDatastoreOrProviderUsed": false,
+    "LegacyOrGitChanged": false,
+    "ApplicationSourceOrResourceChanged": false,
+    "FlagsOwnersRoutingOrDeploymentChanged": false,
+    "OwnedProcessesStopped": true,
+    "QaArtifactsDeleted": false
+  },
+  "RemainingGates": [
+    "353 datastore business methods and full Mongo+Redis suite",
+    "full Node/Java HTTP socket and mobile contracts",
+    "TEST providers and external transports",
+    "Linux Atlas HA failover and unknown commit handling",
+    "100-user load and soak",
+    "backup and restore",
+    "global discount writer coordination",
+    "authority privacy financial and human release sign-off"
+  ]
+}

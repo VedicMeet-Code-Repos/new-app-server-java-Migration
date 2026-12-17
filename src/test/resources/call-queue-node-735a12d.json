@@ -1,0 +1,1612 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "cases": [
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": null,
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": "exotel",
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": "livekit",
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": null,
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": "exotel",
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": "livekit",
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": null,
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": "exotel",
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": "livekit",
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": null,
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": "exotel",
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": "livekit",
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": null,
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": "exotel",
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": "livekit",
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": null,
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": "exotel",
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": "livekit",
+      "activeModes": [
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": null,
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": "exotel",
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": "livekit",
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": null,
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": "exotel",
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": "livekit",
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": null,
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": "exotel",
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": "livekit",
+      "activeModes": [
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "chat",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "audio",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": false
+        }
+      },
+      "mode": "video",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "audio",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": null,
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": "exotel",
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": "livekit",
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": null,
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": "exotel",
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": "livekit",
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": null,
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": "exotel",
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": "livekit",
+      "activeModes": [
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": false,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "video"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": null,
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": "exotel",
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": "livekit",
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": null,
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": "exotel",
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": "livekit",
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": null,
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": "exotel",
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": false,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": "livekit",
+      "activeModes": [
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "chat",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "chat"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "audio",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": null,
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": "exotel",
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "audio"
+      }
+    },
+    {
+      "consultant": {
+        "_id": "C",
+        "sessionsStatus": {
+          "isChatLive": true,
+          "isVoiceLive": true,
+          "isVideoLive": true
+        }
+      },
+      "mode": "video",
+      "courier": "livekit",
+      "activeModes": [
+        "chat",
+        "audio",
+        "video",
+        "chat"
+      ],
+      "next": {
+        "callBy": "cons",
+        "userId": "U",
+        "consultantId": "C",
+        "roomId": "R",
+        "callMode": "video"
+      }
+    },
+    {
+      "consultant": null,
+      "mode": "chat",
+      "courier": null,
+      "activeModes": null,
+      "next": null
+    },
+    {
+      "consultant": {},
+      "mode": "chat",
+      "courier": null,
+      "activeModes": null,
+      "next": null
+    }
+  ]
+}

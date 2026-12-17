@@ -8,6 +8,7 @@ import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
 import org.bson.Document;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -27,7 +28,8 @@ import java.util.Map;
  * via {@link MembershipService} before delegating — mirroring the Node middleware chain.
  */
 @RestController
-@RequestMapping("/v2/user")
+// Node dual-mounts the full user module on /user and /v1/user (rest-apis/index.js:19-20).
+@RequestMapping({"/v2/user", "/v2/v1/user"})
 public class UserDiscoveryController {
 
     private final ConsultantDetailsService consultantDetailsService;
@@ -87,16 +89,17 @@ public class UserDiscoveryController {
      */
     @PostMapping("/consultant_list")
     @RequireRole({Role.USER, Role.CONSULTANT})
-    public ApiResponse<?> consultantList(@CurrentUser AuthPrincipal principal,
+    public ResponseEntity<?> consultantList(@CurrentUser AuthPrincipal principal,
                                          @RequestBody Map<String, Object> body) {
         try {
             Map<String, Object> input = decodeReqData(body);
             Document caller = authUserService.load(principal);
             membershipService.applyMembership(caller);
             Map<String, Object> result = consultantListService.consultantList(input, caller);
-            return ApiResponse.ok("Consultant list fetched successfully", result);
+            return ResponseEntity.ok(ApiResponse.ok("Consultant list fetched successfully", result));
         } catch (Exception error) {
-            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+            // Pinned main-user handler uses res.status(500), unlike nested user/cons.
+            return ResponseEntity.status(500).body(new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap()));
         }
     }
 
@@ -106,16 +109,16 @@ public class UserDiscoveryController {
      */
     @PostMapping("/top_consultant_list")
     @RequireRole({Role.USER, Role.CONSULTANT})
-    public ApiResponse<?> topConsultantList(@CurrentUser AuthPrincipal principal,
+    public ResponseEntity<?> topConsultantList(@CurrentUser AuthPrincipal principal,
                                             @RequestBody Map<String, Object> body) {
         try {
             Map<String, Object> input = decodeReqData(body);
             Document caller = authUserService.load(principal);
             membershipService.applyMembership(caller);
             Map<String, Object> result = consultantListService.consultantList(input, caller);
-            return ApiResponse.ok("Top consultant list fetched successfully", result);
+            return ResponseEntity.ok(ApiResponse.ok("Top consultant list fetched successfully", result));
         } catch (Exception error) {
-            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+            return ResponseEntity.status(500).body(new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap()));
         }
     }
 

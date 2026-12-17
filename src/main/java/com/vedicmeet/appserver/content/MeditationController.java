@@ -7,6 +7,7 @@ import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
+import com.vedicmeet.appserver.web.JoiValidation;
 import org.bson.Document;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,7 +38,12 @@ public class MeditationController {
     @PostMapping("/play_stop")
     @MigrationWrite
     public ApiResponse<?> playStop(@CurrentUser AuthPrincipal principal,
-                                   @RequestBody Map<String, Object> body) {
+                                   @RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireString(body, "meditationMediaId");
+        String playType = JoiValidation.requireEnum(body, "playType", "play", "stop");
+        if ("stop".equals(playType)) {
+            JoiValidation.requireNumber(body, "timeDuration");
+        }
         return call("Meditation played successfully", () -> {
             service.playOrStop(actor(principal), text(body, "meditationMediaId"),
                     text(body, "playType"), body.get("timeDuration") instanceof Number n ? n : null);

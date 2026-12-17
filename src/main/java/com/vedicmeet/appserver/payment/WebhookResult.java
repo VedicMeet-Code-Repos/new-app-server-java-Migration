@@ -9,7 +9,7 @@ import java.util.Map;
  */
 public final class WebhookResult {
 
-    public enum Kind { CREDITED, ALREADY_PROCESSED, FAILED }
+    public enum Kind { CREDITED, ALREADY_PROCESSED, FAILED, IGNORED }
 
     private final Kind kind;
     private final String email;
@@ -32,6 +32,8 @@ public final class WebhookResult {
     public static WebhookResult failed() {
         return new WebhookResult(Kind.FAILED, null, null);
     }
+
+    public static WebhookResult ignored() { return new WebhookResult(Kind.IGNORED, null, null); }
 
     public Kind kind() { return kind; }
 

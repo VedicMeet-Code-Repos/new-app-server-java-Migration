@@ -1,0 +1,5366 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "now": "2026-11-12T10:20:30.000Z",
+  "versions": {
+    "moment": "2.30.1",
+    "timezone": "0.6.0",
+    "excel4node": "1.8.2",
+    "mongoose": "8.9.3"
+  },
+  "amounts": [
+    {
+      "value": null,
+      "payment": null,
+      "expected": "0.00"
+    },
+    {
+      "value": null,
+      "payment": {},
+      "expected": "0.00"
+    },
+    {
+      "value": null,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": null,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": null,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": null,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": null,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": null,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": null,
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {},
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": null,
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {},
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": -0.004,
+      "payment": null,
+      "expected": "-0.00"
+    },
+    {
+      "value": -0.004,
+      "payment": {},
+      "expected": "-0.00"
+    },
+    {
+      "value": -0.004,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": -0.004,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": -0.004,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": -0.004,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": -0.004,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": -0.004,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": 0.004,
+      "payment": null,
+      "expected": "0.00"
+    },
+    {
+      "value": 0.004,
+      "payment": {},
+      "expected": "0.00"
+    },
+    {
+      "value": 0.004,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0.004,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0.004,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0.004,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0.004,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0.004,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 0.005,
+      "payment": null,
+      "expected": "0.01"
+    },
+    {
+      "value": 0.005,
+      "payment": {},
+      "expected": "0.01"
+    },
+    {
+      "value": 0.005,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "0.01"
+    },
+    {
+      "value": 0.005,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "0.01"
+    },
+    {
+      "value": 0.005,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "0.01"
+    },
+    {
+      "value": 0.005,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "0.01"
+    },
+    {
+      "value": 0.005,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.01"
+    },
+    {
+      "value": 0.005,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-0.01"
+    },
+    {
+      "value": 1.005,
+      "payment": null,
+      "expected": "0.87"
+    },
+    {
+      "value": 1.005,
+      "payment": {},
+      "expected": "0.87"
+    },
+    {
+      "value": 1.005,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "0.87"
+    },
+    {
+      "value": 1.005,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "1.00"
+    },
+    {
+      "value": 1.005,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "0.87"
+    },
+    {
+      "value": 1.005,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "0.91"
+    },
+    {
+      "value": 1.005,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 1.005,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-0.10"
+    },
+    {
+      "value": 2.675,
+      "payment": null,
+      "expected": "2.34"
+    },
+    {
+      "value": 2.675,
+      "payment": {},
+      "expected": "2.34"
+    },
+    {
+      "value": 2.675,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "2.34"
+    },
+    {
+      "value": 2.675,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "2.67"
+    },
+    {
+      "value": 2.675,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "2.34"
+    },
+    {
+      "value": 2.675,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "2.43"
+    },
+    {
+      "value": 2.675,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 2.675,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-0.28"
+    },
+    {
+      "value": -1.005,
+      "payment": null,
+      "expected": "-0.87"
+    },
+    {
+      "value": -1.005,
+      "payment": {},
+      "expected": "-0.87"
+    },
+    {
+      "value": -1.005,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "-0.87"
+    },
+    {
+      "value": -1.005,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "-1.00"
+    },
+    {
+      "value": -1.005,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "-0.87"
+    },
+    {
+      "value": -1.005,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "-0.91"
+    },
+    {
+      "value": -1.005,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": -1.005,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "0.10"
+    },
+    {
+      "value": 10.015,
+      "payment": null,
+      "expected": "8.79"
+    },
+    {
+      "value": 10.015,
+      "payment": {},
+      "expected": "8.79"
+    },
+    {
+      "value": 10.015,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "8.79"
+    },
+    {
+      "value": 10.015,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "10.02"
+    },
+    {
+      "value": 10.015,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "8.79"
+    },
+    {
+      "value": 10.015,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "9.13"
+    },
+    {
+      "value": 10.015,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": 10.015,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-1.03"
+    },
+    {
+      "value": 99.995,
+      "payment": null,
+      "expected": "87.75"
+    },
+    {
+      "value": 99.995,
+      "payment": {},
+      "expected": "87.75"
+    },
+    {
+      "value": 99.995,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "87.75"
+    },
+    {
+      "value": 99.995,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "100.00"
+    },
+    {
+      "value": 99.995,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "87.75"
+    },
+    {
+      "value": 99.995,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "91.11"
+    },
+    {
+      "value": 99.995,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "-0.00"
+    },
+    {
+      "value": 99.995,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-10.19"
+    },
+    {
+      "value": 100,
+      "payment": null,
+      "expected": "87.75"
+    },
+    {
+      "value": 100,
+      "payment": {},
+      "expected": "87.75"
+    },
+    {
+      "value": 100,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "87.75"
+    },
+    {
+      "value": 100,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "100.00"
+    },
+    {
+      "value": 100,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "87.75"
+    },
+    {
+      "value": 100,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "91.11"
+    },
+    {
+      "value": 100,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 100,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-10.20"
+    },
+    {
+      "value": 800,
+      "payment": null,
+      "expected": "702.00"
+    },
+    {
+      "value": 800,
+      "payment": {},
+      "expected": "702.00"
+    },
+    {
+      "value": 800,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "702.00"
+    },
+    {
+      "value": 800,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "800.00"
+    },
+    {
+      "value": 800,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "702.00"
+    },
+    {
+      "value": 800,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "728.90"
+    },
+    {
+      "value": 800,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 800,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-81.60"
+    },
+    {
+      "value": 1000.005,
+      "payment": null,
+      "expected": "877.50"
+    },
+    {
+      "value": 1000.005,
+      "payment": {},
+      "expected": "877.50"
+    },
+    {
+      "value": 1000.005,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "877.50"
+    },
+    {
+      "value": 1000.005,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "1000.00"
+    },
+    {
+      "value": 1000.005,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "877.50"
+    },
+    {
+      "value": 1000.005,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "911.13"
+    },
+    {
+      "value": 1000.005,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 1000.005,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-102.00"
+    },
+    {
+      "value": 99999.995,
+      "payment": null,
+      "expected": "87749.99"
+    },
+    {
+      "value": 99999.995,
+      "payment": {},
+      "expected": "87749.99"
+    },
+    {
+      "value": 99999.995,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "87749.99"
+    },
+    {
+      "value": 99999.995,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "99999.99"
+    },
+    {
+      "value": 99999.995,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "87749.99"
+    },
+    {
+      "value": 99999.995,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "91112.49"
+    },
+    {
+      "value": 99999.995,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 99999.995,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-10200.00"
+    },
+    {
+      "value": 1000000,
+      "payment": null,
+      "expected": "877500.00"
+    },
+    {
+      "value": 1000000,
+      "payment": {},
+      "expected": "877500.00"
+    },
+    {
+      "value": 1000000,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "877500.00"
+    },
+    {
+      "value": 1000000,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "1000000.00"
+    },
+    {
+      "value": 1000000,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "877500.00"
+    },
+    {
+      "value": 1000000,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "911125.00"
+    },
+    {
+      "value": 1000000,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": 1000000,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-102000.00"
+    },
+    {
+      "value": "100.00",
+      "payment": null,
+      "expected": "87.75"
+    },
+    {
+      "value": "100.00",
+      "payment": {},
+      "expected": "87.75"
+    },
+    {
+      "value": "100.00",
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "87.75"
+    },
+    {
+      "value": "100.00",
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "100.00"
+    },
+    {
+      "value": "100.00",
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "87.75"
+    },
+    {
+      "value": "100.00",
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "91.11"
+    },
+    {
+      "value": "100.00",
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": "100.00",
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-10.20"
+    },
+    {
+      "value": "",
+      "payment": null,
+      "expected": "0.00"
+    },
+    {
+      "value": "",
+      "payment": {},
+      "expected": "0.00"
+    },
+    {
+      "value": "",
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": "",
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": "",
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": "",
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": "",
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": "",
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": true,
+      "payment": null,
+      "expected": "0.87"
+    },
+    {
+      "value": true,
+      "payment": {},
+      "expected": "0.87"
+    },
+    {
+      "value": true,
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "0.87"
+    },
+    {
+      "value": true,
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "1.00"
+    },
+    {
+      "value": true,
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "0.87"
+    },
+    {
+      "value": true,
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "0.92"
+    },
+    {
+      "value": true,
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "0.00"
+    },
+    {
+      "value": true,
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "-0.10"
+    },
+    {
+      "value": "bad",
+      "payment": null,
+      "expected": "NaN"
+    },
+    {
+      "value": "bad",
+      "payment": {},
+      "expected": "NaN"
+    },
+    {
+      "value": "bad",
+      "payment": {
+        "PG": 0,
+        "TDS": 0
+      },
+      "expected": "NaN"
+    },
+    {
+      "value": "bad",
+      "payment": {
+        "PG": "0",
+        "TDS": "0"
+      },
+      "expected": "NaN"
+    },
+    {
+      "value": "bad",
+      "payment": {
+        "PG": 2.5,
+        "TDS": 10
+      },
+      "expected": "NaN"
+    },
+    {
+      "value": "bad",
+      "payment": {
+        "PG": 1.5,
+        "TDS": 7.5
+      },
+      "expected": "NaN"
+    },
+    {
+      "value": "bad",
+      "payment": {
+        "PG": 100,
+        "TDS": 100
+      },
+      "expected": "NaN"
+    },
+    {
+      "value": "bad",
+      "payment": {
+        "PG": -2,
+        "TDS": 110
+      },
+      "expected": "NaN"
+    }
+  ],
+  "periods": [
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "today",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-11T18:30:00.000Z",
+        "endDate": "2026-11-12T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "yesterday",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-10T18:30:00.000Z",
+        "endDate": "2026-11-11T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "week",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-08T18:30:00.000Z",
+        "endDate": "2026-11-15T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "weekly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-08T18:30:00.000Z",
+        "endDate": "2026-11-15T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "currentmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "thismonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "month",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "monthly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "lastmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-09-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "last3months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "last6months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-04-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "lastyear",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-12-31T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "last_year",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-12-31T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": " Last 3 months ",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "jan",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "feb",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-01-31T18:30:00.000Z",
+        "endDate": "2026-02-28T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "mar",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-02-28T18:30:00.000Z",
+        "endDate": "2026-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "apr",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-03-31T18:30:00.000Z",
+        "endDate": "2026-04-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "may",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-04-30T18:30:00.000Z",
+        "endDate": "2026-05-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "jun",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-05-31T18:30:00.000Z",
+        "endDate": "2026-06-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "jul",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-06-30T18:30:00.000Z",
+        "endDate": "2026-07-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "aug",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-08-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "sep",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-08-31T18:30:00.000Z",
+        "endDate": "2026-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "sept",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-08-31T18:30:00.000Z",
+        "endDate": "2026-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "oct",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-09-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "nov",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "dec",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-11-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "unknown",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-11T18:30:00.000Z",
+        "endDate": "2026-11-12T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "custom",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-28T18:30:00.000Z",
+        "endDate": "2024-03-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "today",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "yesterday",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "week",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-28T18:30:00.000Z",
+        "endDate": "2026-01-04T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "weekly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-28T18:30:00.000Z",
+        "endDate": "2026-01-04T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "currentmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "thismonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "month",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "monthly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "lastmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-11-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "last3months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-09-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "last6months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-06-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "lastyear",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-12-31T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "last_year",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-12-31T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": " Last 3 months ",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-09-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "jan",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "feb",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-01-31T18:30:00.000Z",
+        "endDate": "2025-02-28T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "mar",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-02-28T18:30:00.000Z",
+        "endDate": "2025-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "apr",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-03-31T18:30:00.000Z",
+        "endDate": "2025-04-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "may",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-04-30T18:30:00.000Z",
+        "endDate": "2025-05-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "jun",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-05-31T18:30:00.000Z",
+        "endDate": "2025-06-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "jul",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-06-30T18:30:00.000Z",
+        "endDate": "2025-07-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "aug",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-07-31T18:30:00.000Z",
+        "endDate": "2025-08-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "sep",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-08-31T18:30:00.000Z",
+        "endDate": "2025-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "sept",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-08-31T18:30:00.000Z",
+        "endDate": "2025-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "oct",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-09-30T18:30:00.000Z",
+        "endDate": "2025-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "nov",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-10-31T18:30:00.000Z",
+        "endDate": "2025-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "dec",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-11-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "unknown",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-01-01T00:00:00.000Z",
+      "filter": "custom",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-28T18:30:00.000Z",
+        "endDate": "2024-03-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "today",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-29T18:30:00.000Z",
+        "endDate": "2024-03-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "yesterday",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-28T18:30:00.000Z",
+        "endDate": "2024-02-29T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "week",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-25T18:30:00.000Z",
+        "endDate": "2024-03-03T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "weekly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-25T18:30:00.000Z",
+        "endDate": "2024-03-03T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "currentmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-29T18:30:00.000Z",
+        "endDate": "2024-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "thismonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-29T18:30:00.000Z",
+        "endDate": "2024-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "month",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-29T18:30:00.000Z",
+        "endDate": "2024-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "monthly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-29T18:30:00.000Z",
+        "endDate": "2024-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "lastmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-01-31T18:30:00.000Z",
+        "endDate": "2024-02-29T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "last3months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-11-30T18:30:00.000Z",
+        "endDate": "2024-02-29T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "last6months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-08-31T18:30:00.000Z",
+        "endDate": "2024-02-29T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "lastyear",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2022-12-31T18:30:00.000Z",
+        "endDate": "2023-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "last_year",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2022-12-31T18:30:00.000Z",
+        "endDate": "2023-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": " Last 3 months ",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-11-30T18:30:00.000Z",
+        "endDate": "2024-02-29T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "jan",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-12-31T18:30:00.000Z",
+        "endDate": "2024-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "feb",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-01-31T18:30:00.000Z",
+        "endDate": "2024-02-29T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "mar",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-29T18:30:00.000Z",
+        "endDate": "2024-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "apr",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-03-31T18:30:00.000Z",
+        "endDate": "2023-04-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "may",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-04-30T18:30:00.000Z",
+        "endDate": "2023-05-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "jun",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-05-31T18:30:00.000Z",
+        "endDate": "2023-06-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "jul",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-06-30T18:30:00.000Z",
+        "endDate": "2023-07-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "aug",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-07-31T18:30:00.000Z",
+        "endDate": "2023-08-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "sep",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-08-31T18:30:00.000Z",
+        "endDate": "2023-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "sept",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-08-31T18:30:00.000Z",
+        "endDate": "2023-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "oct",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-09-30T18:30:00.000Z",
+        "endDate": "2023-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "nov",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-10-31T18:30:00.000Z",
+        "endDate": "2023-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "dec",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2023-11-30T18:30:00.000Z",
+        "endDate": "2023-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "unknown",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-29T18:30:00.000Z",
+        "endDate": "2024-03-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2024-02-29T23:00:00.000Z",
+      "filter": "custom",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-28T18:30:00.000Z",
+        "endDate": "2024-03-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "today",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-10T18:30:00.000Z",
+        "endDate": "2026-11-11T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "yesterday",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-09T18:30:00.000Z",
+        "endDate": "2026-11-10T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "week",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-08T18:30:00.000Z",
+        "endDate": "2026-11-15T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "weekly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-08T18:30:00.000Z",
+        "endDate": "2026-11-15T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "currentmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "thismonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "month",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "monthly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "lastmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-09-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "last3months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "last6months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-04-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "lastyear",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-12-31T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "last_year",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-12-31T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": " Last 3 months ",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "jan",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "feb",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-01-31T18:30:00.000Z",
+        "endDate": "2026-02-28T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "mar",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-02-28T18:30:00.000Z",
+        "endDate": "2026-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "apr",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-03-31T18:30:00.000Z",
+        "endDate": "2026-04-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "may",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-04-30T18:30:00.000Z",
+        "endDate": "2026-05-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "jun",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-05-31T18:30:00.000Z",
+        "endDate": "2026-06-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "jul",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-06-30T18:30:00.000Z",
+        "endDate": "2026-07-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "aug",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-08-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "sep",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-08-31T18:30:00.000Z",
+        "endDate": "2026-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "sept",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-08-31T18:30:00.000Z",
+        "endDate": "2026-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "oct",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-09-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "nov",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "dec",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-11-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "unknown",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-10T18:30:00.000Z",
+        "endDate": "2026-11-11T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:29:59.999Z",
+      "filter": "custom",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-28T18:30:00.000Z",
+        "endDate": "2024-03-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "today",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-11T18:30:00.000Z",
+        "endDate": "2026-11-12T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "yesterday",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-10T18:30:00.000Z",
+        "endDate": "2026-11-11T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "week",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-08T18:30:00.000Z",
+        "endDate": "2026-11-15T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "weekly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-08T18:30:00.000Z",
+        "endDate": "2026-11-15T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "currentmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "thismonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "month",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "monthly",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "lastmonth",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-09-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "last3months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "last6months",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-04-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "lastyear",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-12-31T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "last_year",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-12-31T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": " Last 3 months ",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "jan",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-12-31T18:30:00.000Z",
+        "endDate": "2026-01-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "feb",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-01-31T18:30:00.000Z",
+        "endDate": "2026-02-28T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "mar",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-02-28T18:30:00.000Z",
+        "endDate": "2026-03-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "apr",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-03-31T18:30:00.000Z",
+        "endDate": "2026-04-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "may",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-04-30T18:30:00.000Z",
+        "endDate": "2026-05-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "jun",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-05-31T18:30:00.000Z",
+        "endDate": "2026-06-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "jul",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-06-30T18:30:00.000Z",
+        "endDate": "2026-07-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "aug",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-07-31T18:30:00.000Z",
+        "endDate": "2026-08-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "sep",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-08-31T18:30:00.000Z",
+        "endDate": "2026-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "sept",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-08-31T18:30:00.000Z",
+        "endDate": "2026-09-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "oct",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-09-30T18:30:00.000Z",
+        "endDate": "2026-10-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "nov",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-10-31T18:30:00.000Z",
+        "endDate": "2026-11-30T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "dec",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2025-11-30T18:30:00.000Z",
+        "endDate": "2025-12-31T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "unknown",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2026-11-11T18:30:00.000Z",
+        "endDate": "2026-11-12T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-11T18:30:00.000Z",
+      "filter": "custom",
+      "from": "2024-02-29",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-28T18:30:00.000Z",
+        "endDate": "2024-03-01T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "custom",
+      "from": "bad",
+      "to": "bad",
+      "expected": {
+        "startDate": "2026-11-11T18:30:00.000Z",
+        "endDate": "2026-11-12T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "custom",
+      "from": "2024-02-30",
+      "to": "2024-03-02",
+      "expected": {
+        "startDate": "2026-11-11T18:30:00.000Z",
+        "endDate": "2026-11-12T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "custom",
+      "from": "2026-12-01",
+      "to": "2026-11-01",
+      "expected": {
+        "startDate": "2026-11-11T18:30:00.000Z",
+        "endDate": "2026-11-12T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "custom",
+      "from": "",
+      "to": "",
+      "expected": {
+        "startDate": "2026-11-11T18:30:00.000Z",
+        "endDate": "2026-11-12T18:30:00.000Z"
+      }
+    },
+    {
+      "now": "2026-11-12T10:20:30.000Z",
+      "filter": "custom",
+      "from": " 2024-02-29 ",
+      "to": "2024-03-01",
+      "expected": {
+        "startDate": "2024-02-28T18:30:00.000Z",
+        "endDate": "2024-03-01T18:30:00.000Z"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "withPeriod": false,
+      "input": {
+        "filter": "lastmonth",
+        "page": "1",
+        "limit": "1000",
+        "search": "ignored"
+      },
+      "rows": [
+        {
+          "_id": "000000000000000000000001",
+          "name": "Synthetic Consultant",
+          "email": "test@example.com",
+          "createdAt": "2024-01-01T00:00:00.000Z",
+          "countryCode": "91",
+          "mobile": "9000000001",
+          "panNumber": "TESTPAN",
+          "accountNumber": "00000123",
+          "bankName": "Test Bank",
+          "ifsc": "TEST0001",
+          "bankHolderName": "Test Holder",
+          "consWallet": {
+            "totalCredits": 1000.005,
+            "totalDebits": 200
+          }
+        }
+      ],
+      "expectedPipeline": [
+        {
+          "$match": {
+            "status": true,
+            "isDeleted": false
+          }
+        },
+        {
+          "$lookup": {
+            "from": "wallet_transactions",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$eq": [
+                      "$$consultantId",
+                      "$consultantId"
+                    ]
+                  },
+                  "userType": "cons",
+                  "isConsTransfer": false
+                }
+              },
+              {
+                "$group": {
+                  "_id": null,
+                  "totalCredits": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$transactionType",
+                            0
+                          ]
+                        },
+                        {
+                          "$toDouble": "$coins"
+                        },
+                        0
+                      ]
+                    }
+                  },
+                  "totalDebits": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$transactionType",
+                            1
+                          ]
+                        },
+                        {
+                          "$toDouble": "$coins"
+                        },
+                        0
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "as": "consWallet"
+          }
+        },
+        {
+          "$lookup": {
+            "from": "banks",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$$consultantId",
+                          "$consultantId"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$documentType",
+                          "PANCARD"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "consPancard"
+          }
+        },
+        {
+          "$lookup": {
+            "from": "banks",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$$consultantId",
+                          "$consultantId"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$documentType",
+                          "BANK"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "consBank"
+          }
+        },
+        {
+          "$unwind": "$consWallet"
+        },
+        {
+          "$unwind": {
+            "path": "$consPancard",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$unwind": {
+            "path": "$consBank",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$addFields": {
+            "name": "$accountName",
+            "email": "$details.email",
+            "mobile": "$details.phone",
+            "countryCode": "$details.phonePrefix",
+            "createdAt": "$created_at"
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "name": 1,
+            "email": 1,
+            "createdAt": 1,
+            "consWallet": 1,
+            "countryCode": 1,
+            "wallet": 1,
+            "mobile": 1,
+            "panNumber": "$consPancard.panNumber",
+            "accountNumber": "$consBank.accountNumber",
+            "bankName": "$consBank.bankName",
+            "ifsc": "$consBank.ifsc",
+            "bankHolderName": "$consBank.bankHolderName"
+          }
+        },
+        {
+          "$sort": {
+            "createdAt": -1
+          }
+        },
+        {
+          "$skip": 0
+        },
+        {
+          "$limit": 1000
+        }
+      ],
+      "workbookBase64": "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"
+    },
+    {
+      "withPeriod": false,
+      "input": {
+        "filter": "lastmonth",
+        "page": "1",
+        "limit": "1000",
+        "search": "ignored"
+      },
+      "rows": [],
+      "expectedPipeline": [
+        {
+          "$match": {
+            "status": true,
+            "isDeleted": false
+          }
+        },
+        {
+          "$lookup": {
+            "from": "wallet_transactions",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$eq": [
+                      "$$consultantId",
+                      "$consultantId"
+                    ]
+                  },
+                  "userType": "cons",
+                  "isConsTransfer": false
+                }
+              },
+              {
+                "$group": {
+                  "_id": null,
+                  "totalCredits": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$transactionType",
+                            0
+                          ]
+                        },
+                        {
+                          "$toDouble": "$coins"
+                        },
+                        0
+                      ]
+                    }
+                  },
+                  "totalDebits": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$transactionType",
+                            1
+                          ]
+                        },
+                        {
+                          "$toDouble": "$coins"
+                        },
+                        0
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "as": "consWallet"
+          }
+        },
+        {
+          "$lookup": {
+            "from": "banks",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$$consultantId",
+                          "$consultantId"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$documentType",
+                          "PANCARD"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "consPancard"
+          }
+        },
+        {
+          "$lookup": {
+            "from": "banks",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$$consultantId",
+                          "$consultantId"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$documentType",
+                          "BANK"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "consBank"
+          }
+        },
+        {
+          "$unwind": "$consWallet"
+        },
+        {
+          "$unwind": {
+            "path": "$consPancard",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$unwind": {
+            "path": "$consBank",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$addFields": {
+            "name": "$accountName",
+            "email": "$details.email",
+            "mobile": "$details.phone",
+            "countryCode": "$details.phonePrefix",
+            "createdAt": "$created_at"
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "name": 1,
+            "email": 1,
+            "createdAt": 1,
+            "consWallet": 1,
+            "countryCode": 1,
+            "wallet": 1,
+            "mobile": 1,
+            "panNumber": "$consPancard.panNumber",
+            "accountNumber": "$consBank.accountNumber",
+            "bankName": "$consBank.bankName",
+            "ifsc": "$consBank.ifsc",
+            "bankHolderName": "$consBank.bankHolderName"
+          }
+        },
+        {
+          "$sort": {
+            "createdAt": -1
+          }
+        },
+        {
+          "$skip": 0
+        },
+        {
+          "$limit": 1000
+        }
+      ],
+      "workbookBase64": "UEsDBAoAAAAIAEVCbF19sYHXMAEAAKEDAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLWTy07DMBBFfyXyFiVuWSCEmnbBYwmVKB8w2JPEql/yTEv79zhJK6GqSCDoynHuzJzjyJktds4WW0xkgq/FtJqIAr0K2vi2Fm+rp/JWFMTgNdjgsRZ7JLGYz1b7iFTkXk+16JjjnZSkOnRAVYjoc9KE5IDzNrUyglpDi/J6MrmRKnhGzyX3M8R89oANbCwX9+P7fnQtIEZrFHDWknmYKB53ORwt+738Qd/W6xOZ8iBSJbRDDXUm0tUpIKfUE17yh0lG468QoWmMQh3UxuWWimJC0NQhsrPVsFYOjB+hS0j8DC5PlTsrP0Jav4ewrg4n/H9+Txiev8MPIclhmV7Og3hvkc5JjMkFyR0k1K+c8g0/L/C14E8ex8umQsIyppwmNmdOnU2XOSXZFx6JcvjF5p9QSwMECgAAAAAARUJsXQAAAAAAAAAAAAAAAAMAAAB4bC9QSwMECgAAAAAARUJsXQAAAAAAAAAAAAAAAA4AAAB4bC93b3Jrc2hlZXRzL1BLAwQKAAAACABFQmxdRWr7+XoCAADDBwAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbI1VW2+bMBT+KxbvK4HcoyRS166XLa2qdtqeHTDBKuYg27n11+/YGFpClPGCfOzv+87VZr4H+a5SxjQR0exxk4Ok64wtvEMwoJFHDiLL1cJLtS5mvq+ilAmqrqBgOZ4kIAXVaMqNrwrJaGyVROaHvd7IF5TnTmEmoi4igsr3bfEtAlFQzdc84/potSoZ2UUFkoRH7BairWC5LmORLENFyFXKC1Wp2RxbioJHEhQk+grjcGLt9Kb+1McCLecxRy8KpYlkycK7DmbPgecv5xb7h7O9+rImKoX9veTxiucM6xp4xDRgDfBujh/jhdfziOSbVP+GFUu0tT8AxFtETVuC3lf72WSdne6+0A1b0SNsrcvydDkvaM7I8a3Amlq/Ggrj4IZlKHAdeoRGmu+QnKObNWgN4tXE4RGlqca9RMIHy01qfp3P13WV551txYska6rYDWR/eaxTE4VHYpbQbaZfYf/AjDbujoxgBJmyXyJ4bqMT9FBWpyQPkBxtFcZUqTlaSQgdIawJ4fAioe8I/ZrQv+xh4AiDTw+XCUNHGHYljBxhVBOCyzmMHWHc1cPEESZdk546wrSrB9PjsnO9zpS62UFnStXuIOxMqRoe9DtTqpYH/+u5X46vHf5bqulyLmFPpJ1fhdfO3PMZqqC42b022/Ze4/wr3N0te3N/Z3Qc4nsbETQRN21E2ETcthH9JuJHGzFoIu7aiGETcd9GjJqIhzZi3EQ8thGTJuJnGzFtIn6dqdhJUVdnICdVfToDOSnr8xnIZ119bHz1JJaTUOBb/ETlhueKZOV7fjV2L7xb40NsV3jby2e3slL84zBpLBzaBEBXhpm5+r+9/AdQSwMECgAAAAAARUJsXQAAAAAAAAAAAAAAAAYAAABfcmVscy9QSwMECgAAAAgARUJsXSb88mrVAAAAuAEAAAsAAABfcmVscy8ucmVsc42QTWoDMQyFr2K0z2iSRSglTjahkF0p6QFUW/PDjC0jO21y+5pCS1NSyFLSe5+etNmdw2zeWfMo0cKyacFwdOLH2Ft4PT4tHsDkQtHTLJEtXDjDbrt54ZlKteRhTNlURswWhlLSI2J2AwfKjSSOddKJBiq11B4TuYl6xlXbrlF/M+CaaQ7egh78EszxkvgetnTd6Hgv7hQ4lhsr/igqmbTnYuE844fo9CYyNRUKeDvL6v4s/9+JgQt5KoROlBdJq1vLWL/6E8eLe67t/KX4DoRXH99+AlBLAwQKAAAACABFQmxdUFA5rAkBAADsAQAADwAAAHhsL3dvcmtib29rLnhtbI2RTW+DMAyG/0qUewlM2jQhoJdqErdJ+7iHYEpEYkdJWMu/X2iLNqmXnhznlR/7tav92Rr2Az5owpoXWc4ZoKJe47HmX59vu1fOQpTYS0MINV8g8H1TnchPHdHErCrbI5KXnUnquXjmLBEx1HyM0ZVCBDWClSEjB5iUgbyVMaX+KILzIPswAkRrxFOevwgrNd4IpVWPQKz00+x2iqyTUXfa6LhcWBvGP0KhYdAKDqRmCxivs3gwiUgYRu3CRksO73hWK0+BhpilKW6oO3NFLori6q+p1tV9aziFv02uqWgq8U+6FG+RobRpw+9yoTmyj/UrXWYNbZ8Ox5kvdXr4ti/4ytmKxdag+QVQSwMECgAAAAAARUJsXQAAAAAAAAAAAAAAAAkAAAB4bC9fcmVscy9QSwMECgAAAAgARUJsXRFnebTVAAAANAIAABoAAAB4bC9fcmVscy93b3JrYm9vay54bWwucmVsc62RTWvDMAxA/4rRfXHSwRijbi9j0Gs/foCwlTg0sY2ltcu/r7vD1kAHO/QkjPB7D7Rcf42DOlHmPgYDTVWDomCj60Nn4LD/eHoFxYLB4RADGZiIYb1abmlAKV/Y94lVYQQ24EXSm9ZsPY3IVUwUyqaNeUQpz9zphPaIHelFXb/ofMuAOVNtnIG8cQtQe8wdiQH2mMntJJc0rgq4rKZE/9HGtu0tvUf7OVKQO3Y9g4O+H/N8EyPTQI+v+Kb+pW9+9eeYj+yJ5FpeRvPokh/BNUbPrr26AFBLAwQKAAAAAABFQmxdAAAAAAAAAAAAAAAACQAAAGRvY1Byb3BzL1BLAwQKAAAACABFQmxdjcbgbzUBAACBAgAAEQAAAGRvY1Byb3BzL2NvcmUueG1spZJda8IwFIb/Ssh9m6YykdJW2IZXkw2mbOwuJKca1nyQZKv++6VVqzJ3NchNOM958p5DyvlOtegbnJdGV5imGUaguRFSbyq8Xi2SGUY+MC1YazRUeA8ez+uS24IbBy/OWHBBgkfRo33BbYW3IdiCEM+3oJhPI6FjsTFOsRCvbkMs459sAyTPsilREJhggZFemNjRiI9KwUel/XLtIBCcQAsKdPCEppSc2QBO+ZsNQ+WCVDLsLdxET8WR3nk5gl3Xpd1kQGN+St6XT6/DqInU/aY44LoUvOAOWDCuXkrujDdNQM9NIzmgtQdXkgui32bLfFjGtTcSxP3+r6bfYHkc+SADgWLU4jDYqfI2eXhcLXCdZ/k0oTSh+SqbFTQemt5R+tFnuXKcper40L+sJ0k95L/+NvUPUEsDBAoAAAAIAEVCbF3hTJI8AAEAAA0CAAAUAAAAeGwvc2hhcmVkU3RyaW5ncy54bWx1kdFKwzAUhl+l5N6liohI21GrwwnWgRteH5uzJdic1ORU3dubuotB113m+/hPTv5k81/bJt/og3GUi8tZKhKkxilDu1xs1ouLW5EEBlLQOsJc7DGIeZGFwEnjeuKYuRZJT+arx+oI4lQKudDM3Z2UodFoIcxchxTN1nkLHI9+J0PnEVTQiGxbeZWmN9KCIRGvMEXGxSagX6pMcpHJgRxoDRbH7DHm2jF8AMbX7bMzFB80lu+GtfLwU9ph8bFdlfUJ0rGDurcf6MfqHuhzaquBl81/VeeDy8VbVTk1GX5yrUI/NXoFe9fziyPWY7X2QAEajp96Wt4hNzRzNDJ+aPEHUEsDBAoAAAAIAEVCbF1N345ewwEAALcDAAANAAAAeGwvc3R5bGVzLnhtbI2TTW/bMAyG/4qge6Mk2IY1sF1sAwz0MgxoB+wqy5IjjJIMiS7i/fpR/sgc5NDlIvIl+YhU6OLp4oC96Zhs8CU/7Pacaa9Ca31X8p+v9cNnzhJK30oIXpd81Ik/VUXCEfTLWWtkTp2eOx+ibIDil8MHqTgjqk8lPyP2JyGSOmsn0y702lPEhOgkkhs7kfqoZZsyyYE47vefhJPWL4STU/8DcTL+HvoHFVwv0TYWLI4Ta8VMXd2RnFUxpGBwR5UiGGOVvm/oUTwKGqkqTPCYmAqDR3qpRaCn+MPeJJBy5KIqVIAQWeyaktf1fvpl2Uun57RvEmwTbRaNdBbGpToLYiZOR6K4BbheeOSzUBU0I+roa3LYYr+OPb29p39oxkx572R3UY6H48dNwXTQvU2ILW3EdtRZqgrQBqkg2u6cTwy9yEFEesCqaK3sgpeQkWvFYhBWaYCXvDe/zA37YpgfXO3wuS057V+efjWpocWcMYsj+x7GOmQCxkEvwtcppeRGQlq1L2A773TO3Mo/YkCtcFr6Wc89bzuc+71vdXP1YdvrWn8tnUA31VeV5XUo+fe8wkA7atYZBwto/S1w5pDz75ur/gJQSwECFAAKAAAACABFQmxdfbGB1zABAAChAwAAEwAAAAAAAAAAAAAAAAAAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAAoAAAAAAEVCbF0AAAAAAAAAAAAAAAADAAAAAAAAAAAAEAAAAGEBAAB4bC9QSwECFAAKAAAAAABFQmxdAAAAAAAAAAAAAAAADgAAAAAAAAAAABAAAACCAQAAeGwvd29ya3NoZWV0cy9QSwECFAAKAAAACABFQmxdRWr7+XoCAADDBwAAGAAAAAAAAAAAAAAAAACuAQAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAhQACgAAAAAARUJsXQAAAAAAAAAAAAAAAAYAAAAAAAAAAAAQAAAAXgQAAF9yZWxzL1BLAQIUAAoAAAAIAEVCbF0m/PJq1QAAALgBAAALAAAAAAAAAAAAAAAAAIIEAABfcmVscy8ucmVsc1BLAQIUAAoAAAAIAEVCbF1QUDmsCQEAAOwBAAAPAAAAAAAAAAAAAAAAAIAFAAB4bC93b3JrYm9vay54bWxQSwECFAAKAAAAAABFQmxdAAAAAAAAAAAAAAAACQAAAAAAAAAAABAAAAC2BgAAeGwvX3JlbHMvUEsBAhQACgAAAAgARUJsXRFnebTVAAAANAIAABoAAAAAAAAAAAAAAAAA3QYAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQACgAAAAAARUJsXQAAAAAAAAAAAAAAAAkAAAAAAAAAAAAQAAAA6gcAAGRvY1Byb3BzL1BLAQIUAAoAAAAIAEVCbF2NxuBvNQEAAIECAAARAAAAAAAAAAAAAAAAABEIAABkb2NQcm9wcy9jb3JlLnhtbFBLAQIUAAoAAAAIAEVCbF3hTJI8AAEAAA0CAAAUAAAAAAAAAAAAAAAAAHUJAAB4bC9zaGFyZWRTdHJpbmdzLnhtbFBLAQIUAAoAAAAIAEVCbF1N345ewwEAALcDAAANAAAAAAAAAAAAAAAAAKcKAAB4bC9zdHlsZXMueG1sUEsFBgAAAAANAA0AEAMAAJUMAAAAAA=="
+    },
+    {
+      "withPeriod": true,
+      "input": {
+        "filter": "lastmonth",
+        "page": "1",
+        "limit": "1000",
+        "search": "ignored"
+      },
+      "rows": [
+        {
+          "_id": "000000000000000000000001",
+          "name": "Synthetic Consultant",
+          "email": "test@example.com",
+          "createdAt": "2024-01-01T00:00:00.000Z",
+          "countryCode": "91",
+          "mobile": "9000000001",
+          "panNumber": "TESTPAN",
+          "accountNumber": "00000123",
+          "bankName": "Test Bank",
+          "ifsc": "TEST0001",
+          "bankHolderName": "Test Holder",
+          "consWallet": {
+            "totalCredits": 1000.005,
+            "totalDebits": 200
+          }
+        }
+      ],
+      "expectedPipeline": [
+        {
+          "$match": {
+            "status": true,
+            "isDeleted": false
+          }
+        },
+        {
+          "$lookup": {
+            "from": "wallet_transactions",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$eq": [
+                      "$$consultantId",
+                      "$consultantId"
+                    ]
+                  },
+                  "userType": "cons",
+                  "isConsTransfer": false,
+                  "createdAt": {
+                    "$gte": "2026-09-30T18:30:00.000Z",
+                    "$lte": "2026-10-31T18:30:00.000Z"
+                  }
+                }
+              },
+              {
+                "$group": {
+                  "_id": null,
+                  "totalCredits": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$transactionType",
+                            0
+                          ]
+                        },
+                        {
+                          "$toDouble": "$coins"
+                        },
+                        0
+                      ]
+                    }
+                  },
+                  "totalDebits": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$transactionType",
+                            1
+                          ]
+                        },
+                        {
+                          "$toDouble": "$coins"
+                        },
+                        0
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "as": "consWallet"
+          }
+        },
+        {
+          "$lookup": {
+            "from": "banks",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$$consultantId",
+                          "$consultantId"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$documentType",
+                          "PANCARD"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "consPancard"
+          }
+        },
+        {
+          "$lookup": {
+            "from": "banks",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$$consultantId",
+                          "$consultantId"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$documentType",
+                          "BANK"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "consBank"
+          }
+        },
+        {
+          "$unwind": "$consWallet"
+        },
+        {
+          "$unwind": {
+            "path": "$consPancard",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$unwind": {
+            "path": "$consBank",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$addFields": {
+            "name": "$accountName",
+            "email": "$details.email",
+            "mobile": "$details.phone",
+            "countryCode": "$details.phonePrefix",
+            "createdAt": "$created_at"
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "name": 1,
+            "email": 1,
+            "createdAt": 1,
+            "consWallet": 1,
+            "countryCode": 1,
+            "wallet": 1,
+            "mobile": 1,
+            "panNumber": "$consPancard.panNumber",
+            "accountNumber": "$consBank.accountNumber",
+            "bankName": "$consBank.bankName",
+            "ifsc": "$consBank.ifsc",
+            "bankHolderName": "$consBank.bankHolderName"
+          }
+        },
+        {
+          "$sort": {
+            "createdAt": -1
+          }
+        },
+        {
+          "$skip": 0
+        },
+        {
+          "$limit": 1000
+        }
+      ],
+      "workbookBase64": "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"
+    },
+    {
+      "withPeriod": true,
+      "input": {
+        "filter": "lastmonth",
+        "page": "1",
+        "limit": "1000",
+        "search": "ignored"
+      },
+      "rows": [],
+      "expectedPipeline": [
+        {
+          "$match": {
+            "status": true,
+            "isDeleted": false
+          }
+        },
+        {
+          "$lookup": {
+            "from": "wallet_transactions",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$eq": [
+                      "$$consultantId",
+                      "$consultantId"
+                    ]
+                  },
+                  "userType": "cons",
+                  "isConsTransfer": false,
+                  "createdAt": {
+                    "$gte": "2026-09-30T18:30:00.000Z",
+                    "$lte": "2026-10-31T18:30:00.000Z"
+                  }
+                }
+              },
+              {
+                "$group": {
+                  "_id": null,
+                  "totalCredits": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$transactionType",
+                            0
+                          ]
+                        },
+                        {
+                          "$toDouble": "$coins"
+                        },
+                        0
+                      ]
+                    }
+                  },
+                  "totalDebits": {
+                    "$sum": {
+                      "$cond": [
+                        {
+                          "$eq": [
+                            "$transactionType",
+                            1
+                          ]
+                        },
+                        {
+                          "$toDouble": "$coins"
+                        },
+                        0
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "as": "consWallet"
+          }
+        },
+        {
+          "$lookup": {
+            "from": "banks",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$$consultantId",
+                          "$consultantId"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$documentType",
+                          "PANCARD"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "consPancard"
+          }
+        },
+        {
+          "$lookup": {
+            "from": "banks",
+            "let": {
+              "consultantId": "$_id"
+            },
+            "pipeline": [
+              {
+                "$match": {
+                  "$expr": {
+                    "$and": [
+                      {
+                        "$eq": [
+                          "$$consultantId",
+                          "$consultantId"
+                        ]
+                      },
+                      {
+                        "$eq": [
+                          "$documentType",
+                          "BANK"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "consBank"
+          }
+        },
+        {
+          "$unwind": "$consWallet"
+        },
+        {
+          "$unwind": {
+            "path": "$consPancard",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$unwind": {
+            "path": "$consBank",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$addFields": {
+            "name": "$accountName",
+            "email": "$details.email",
+            "mobile": "$details.phone",
+            "countryCode": "$details.phonePrefix",
+            "createdAt": "$created_at"
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "name": 1,
+            "email": 1,
+            "createdAt": 1,
+            "consWallet": 1,
+            "countryCode": 1,
+            "wallet": 1,
+            "mobile": 1,
+            "panNumber": "$consPancard.panNumber",
+            "accountNumber": "$consBank.accountNumber",
+            "bankName": "$consBank.bankName",
+            "ifsc": "$consBank.ifsc",
+            "bankHolderName": "$consBank.bankHolderName"
+          }
+        },
+        {
+          "$sort": {
+            "createdAt": -1
+          }
+        },
+        {
+          "$skip": 0
+        },
+        {
+          "$limit": 1000
+        }
+      ],
+      "workbookBase64": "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"
+    }
+  ],
+  "dates": [
+    {
+      "value": null,
+      "expected": null
+    },
+    {
+      "value": "",
+      "expected": null
+    },
+    {
+      "value": "-",
+      "expected": null
+    },
+    {
+      "value": "12/11/2026",
+      "expected": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "value": "11/12/2026",
+      "expected": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "value": "31/12/2026",
+      "expected": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "value": "02/29/2024",
+      "expected": "2024-02-29T00:00:00.000Z"
+    },
+    {
+      "value": "29/02/2024",
+      "expected": "2024-02-29T00:00:00.000Z"
+    },
+    {
+      "value": "2026-11-12",
+      "expected": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "value": "2026-11-12T10:30:00Z",
+      "expected": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "value": "bad",
+      "expected": null
+    },
+    {
+      "value": "31/02/2026",
+      "expected": "2031-02-20T00:00:00.000Z"
+    },
+    {
+      "value": "1/1/26",
+      "expected": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "value": 12345678,
+      "expected": "1970-01-01T03:25:45.678Z"
+    }
+  ],
+  "settlements": [
+    {
+      "wallet": 0,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 0,
+        "monthlyPayoutAmount": 0,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 0
+    },
+    {
+      "wallet": 0,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 0,
+        "monthlyPayoutAmount": 0,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 0
+    },
+    {
+      "wallet": 0,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0.5,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 0,
+        "monthlyPayoutAmount": 0.5,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 0
+    },
+    {
+      "wallet": 0,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0.5,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 0,
+        "monthlyPayoutAmount": 0.5,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 0
+    },
+    {
+      "wallet": 0,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 10,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 0,
+        "monthlyPayoutAmount": 10,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 0
+    },
+    {
+      "wallet": 0,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 10,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 0,
+        "monthlyPayoutAmount": 10,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 0
+    },
+    {
+      "wallet": 0,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": "10.01",
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 0,
+        "monthlyPayoutAmount": 10.01,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 0
+    },
+    {
+      "wallet": 0,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": "10.01",
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 0,
+        "monthlyPayoutAmount": 10.01,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 0
+    },
+    {
+      "wallet": 50,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 50,
+        "monthlyPayoutAmount": 0,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 50
+    },
+    {
+      "wallet": 50,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 50,
+        "monthlyPayoutAmount": 0,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 50
+    },
+    {
+      "wallet": 50,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0.5,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 50,
+        "monthlyPayoutAmount": 0.5,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 50
+    },
+    {
+      "wallet": 50,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0.5,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 50,
+        "monthlyPayoutAmount": 0.5,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 50
+    },
+    {
+      "wallet": 50,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 10,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 50,
+        "monthlyPayoutAmount": 10,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": {
+        "consultantId": "000000000000000000000001",
+        "transactionId": null,
+        "walletDeductReason": "Payout settlement for period 01/11/2026 - 07/11/2026 - transfer wallet amount to bank account number 00000123",
+        "invoiceURI": "",
+        "transactionFor": "payout",
+        "userType": "cons",
+        "coins": 10,
+        "totalAmountPayToPlateform": 0,
+        "planDuration": "",
+        "transactionType": 1,
+        "isConsTransfer": false,
+        "isPayout": true,
+        "payoutDate": {
+          "startDate": null,
+          "endDate": null
+        },
+        "meta": {
+          "payoutMonth": "November 2026",
+          "payoutYear": "2026",
+          "period": "01/11/2026 - 07/11/2026",
+          "transactionId": "TEST-TX",
+          "payoutDate": "12/11/2026"
+        },
+        "createdAt": "2026-11-12T00:00:00.000Z"
+      },
+      "walletAfter": 40
+    },
+    {
+      "wallet": 50,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 10,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 50,
+        "monthlyPayoutAmount": 10,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 50
+    },
+    {
+      "wallet": 50,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": "10.01",
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 50,
+        "monthlyPayoutAmount": 10.01,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": {
+        "consultantId": "000000000000000000000001",
+        "transactionId": null,
+        "walletDeductReason": "Payout settlement for period 01/11/2026 - 07/11/2026 - transfer wallet amount to bank account number 00000123",
+        "invoiceURI": "",
+        "transactionFor": "payout",
+        "userType": "cons",
+        "coins": 10.01,
+        "totalAmountPayToPlateform": 0,
+        "planDuration": "",
+        "transactionType": 1,
+        "isConsTransfer": false,
+        "isPayout": true,
+        "payoutDate": {
+          "startDate": null,
+          "endDate": null
+        },
+        "meta": {
+          "payoutMonth": "November 2026",
+          "payoutYear": "2026",
+          "period": "01/11/2026 - 07/11/2026",
+          "transactionId": "TEST-TX",
+          "payoutDate": "12/11/2026"
+        },
+        "createdAt": "2026-11-12T00:00:00.000Z"
+      },
+      "walletAfter": 39.99
+    },
+    {
+      "wallet": 50,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": "10.01",
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 50,
+        "monthlyPayoutAmount": 10.01,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 50
+    },
+    {
+      "wallet": 100,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100,
+        "monthlyPayoutAmount": 0,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100
+    },
+    {
+      "wallet": 100,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100,
+        "monthlyPayoutAmount": 0,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100
+    },
+    {
+      "wallet": 100,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0.5,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100,
+        "monthlyPayoutAmount": 0.5,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100
+    },
+    {
+      "wallet": 100,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0.5,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100,
+        "monthlyPayoutAmount": 0.5,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100
+    },
+    {
+      "wallet": 100,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 10,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100,
+        "monthlyPayoutAmount": 10,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": {
+        "consultantId": "000000000000000000000001",
+        "transactionId": null,
+        "walletDeductReason": "Payout settlement for period 01/11/2026 - 07/11/2026 - transfer wallet amount to bank account number 00000123",
+        "invoiceURI": "",
+        "transactionFor": "payout",
+        "userType": "cons",
+        "coins": 10,
+        "totalAmountPayToPlateform": 0,
+        "planDuration": "",
+        "transactionType": 1,
+        "isConsTransfer": false,
+        "isPayout": true,
+        "payoutDate": {
+          "startDate": null,
+          "endDate": null
+        },
+        "meta": {
+          "payoutMonth": "November 2026",
+          "payoutYear": "2026",
+          "period": "01/11/2026 - 07/11/2026",
+          "transactionId": "TEST-TX",
+          "payoutDate": "12/11/2026"
+        },
+        "createdAt": "2026-11-12T00:00:00.000Z"
+      },
+      "walletAfter": 90
+    },
+    {
+      "wallet": 100,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 10,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100,
+        "monthlyPayoutAmount": 10,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100
+    },
+    {
+      "wallet": 100,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": "10.01",
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100,
+        "monthlyPayoutAmount": 10.01,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": {
+        "consultantId": "000000000000000000000001",
+        "transactionId": null,
+        "walletDeductReason": "Payout settlement for period 01/11/2026 - 07/11/2026 - transfer wallet amount to bank account number 00000123",
+        "invoiceURI": "",
+        "transactionFor": "payout",
+        "userType": "cons",
+        "coins": 10.01,
+        "totalAmountPayToPlateform": 0,
+        "planDuration": "",
+        "transactionType": 1,
+        "isConsTransfer": false,
+        "isPayout": true,
+        "payoutDate": {
+          "startDate": null,
+          "endDate": null
+        },
+        "meta": {
+          "payoutMonth": "November 2026",
+          "payoutYear": "2026",
+          "period": "01/11/2026 - 07/11/2026",
+          "transactionId": "TEST-TX",
+          "payoutDate": "12/11/2026"
+        },
+        "createdAt": "2026-11-12T00:00:00.000Z"
+      },
+      "walletAfter": 89.99
+    },
+    {
+      "wallet": 100,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": "10.01",
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100,
+        "monthlyPayoutAmount": 10.01,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100
+    },
+    {
+      "wallet": 100.005,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100.005,
+        "monthlyPayoutAmount": 0,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100.005
+    },
+    {
+      "wallet": 100.005,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100.005,
+        "monthlyPayoutAmount": 0,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100.005
+    },
+    {
+      "wallet": 100.005,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0.5,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100.005,
+        "monthlyPayoutAmount": 0.5,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100.005
+    },
+    {
+      "wallet": 100.005,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 0.5,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100.005,
+        "monthlyPayoutAmount": 0.5,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100.005
+    },
+    {
+      "wallet": 100.005,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 10,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100.005,
+        "monthlyPayoutAmount": 10,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": {
+        "consultantId": "000000000000000000000001",
+        "transactionId": null,
+        "walletDeductReason": "Payout settlement for period 01/11/2026 - 07/11/2026 - transfer wallet amount to bank account number 00000123",
+        "invoiceURI": "",
+        "transactionFor": "payout",
+        "userType": "cons",
+        "coins": 10,
+        "totalAmountPayToPlateform": 0,
+        "planDuration": "",
+        "transactionType": 1,
+        "isConsTransfer": false,
+        "isPayout": true,
+        "payoutDate": {
+          "startDate": null,
+          "endDate": null
+        },
+        "meta": {
+          "payoutMonth": "November 2026",
+          "payoutYear": "2026",
+          "period": "01/11/2026 - 07/11/2026",
+          "transactionId": "TEST-TX",
+          "payoutDate": "12/11/2026"
+        },
+        "createdAt": "2026-11-12T00:00:00.000Z"
+      },
+      "walletAfter": 90
+    },
+    {
+      "wallet": 100.005,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": 10,
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100.005,
+        "monthlyPayoutAmount": 10,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100.005
+    },
+    {
+      "wallet": 100.005,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": "10.01",
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "Paid",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100.005,
+        "monthlyPayoutAmount": 10.01,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": {
+        "consultantId": "000000000000000000000001",
+        "transactionId": null,
+        "walletDeductReason": "Payout settlement for period 01/11/2026 - 07/11/2026 - transfer wallet amount to bank account number 00000123",
+        "invoiceURI": "",
+        "transactionFor": "payout",
+        "userType": "cons",
+        "coins": 10.01,
+        "totalAmountPayToPlateform": 0,
+        "planDuration": "",
+        "transactionType": 1,
+        "isConsTransfer": false,
+        "isPayout": true,
+        "payoutDate": {
+          "startDate": null,
+          "endDate": null
+        },
+        "meta": {
+          "payoutMonth": "November 2026",
+          "payoutYear": "2026",
+          "period": "01/11/2026 - 07/11/2026",
+          "transactionId": "TEST-TX",
+          "payoutDate": "12/11/2026"
+        },
+        "createdAt": "2026-11-12T00:00:00.000Z"
+      },
+      "walletAfter": 89.99
+    },
+    {
+      "wallet": 100.005,
+      "row": {
+        "UserId": "000000000000000000000001",
+        "Name": "Test Consultant",
+        "Email": "test@example.com",
+        "DateOfJoining": "01/01/2024",
+        "WithdrawAmount": "10.01",
+        "PAN": "TESTPAN",
+        "PhoneNumber": "91 9000000001",
+        "BankName": "Test Bank",
+        "BankAccountNumber": "00000123",
+        "BankIFSCCode": "TEST0001",
+        "BankHolderName": "Test Holder",
+        "PayoutMonth": "November 2026",
+        "TransactionId": "TEST-TX",
+        "PayoutDate": "12/11/2026",
+        "Status": "-",
+        "01/11/2026 - 07/11/2026": "01/11/2026 - 07/11/2026"
+      },
+      "period": "01/11/2026 - 07/11/2026",
+      "expected": {
+        "message": "Payout settlement completed successfully",
+        "totalProcessed": 1,
+        "totalSettled": 0,
+        "skippedRecords": 0
+      },
+      "payout": {
+        "consultantId": "000000000000000000000001",
+        "name": "Test Consultant",
+        "email": "test@example.com",
+        "phoneNumber": "91 9000000001",
+        "dateOfJoin": "2024-01-01T00:00:00.000Z",
+        "monthOfPayOut": "November 2026",
+        "currentMonthSavingAmount": 100.005,
+        "monthlyPayoutAmount": 10.01,
+        "panNumber": "TESTPAN",
+        "accountName": "Test Holder",
+        "bankName": "Test Bank",
+        "accountNumber": 123,
+        "ifsc": "TEST0001",
+        "payOutDate": "2026-11-12T00:00:00.000Z",
+        "transactionId": "TEST-TX",
+        "settlementPeriod": {
+          "startDate": "2026-11-01T00:00:00.000Z",
+          "endDate": "2026-11-07T00:00:00.000Z"
+        },
+        "status": true
+      },
+      "ledger": null,
+      "walletAfter": 100.005
+    }
+  ]
+}

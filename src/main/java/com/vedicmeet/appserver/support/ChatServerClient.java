@@ -89,7 +89,7 @@ public class ChatServerClient {
 
     /** Node business-logics.js: copy the booking form into a newly-created chat thread. */
     public Map<String, Object> feedFirstMessageForm(Map<String, Object> payload) {
-        return post("/chats/feed-first-message-form", payload);
+        return post("/chats/feed-first-message-form", payload,true);
     }
 
     /** Node call.js handleCallTimeout: generate the post-consultation chat summary. */
@@ -116,6 +116,10 @@ public class ChatServerClient {
 
     @SuppressWarnings("unchecked")
     private Map<String, Object> post(String path, Map<String, Object> payload) {
+        return post(path,payload,false);
+    }
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> post(String path, Map<String, Object> payload,boolean intake) {
         try {
             if (baseUrl.isBlank()) {
                 throw new IllegalStateException("CHAT_SERVER_URL_NOT_CONFIGURED");
@@ -131,13 +135,19 @@ public class ChatServerClient {
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
                 throw new IllegalStateException("CHAT_SERVER_HTTP_" + response.statusCode());
             }
+            if(intake){
+                // Axios fulfills 2xx even for non-object/unparseable bodies, and Node /book
+                // ignores that body. An empty map carries no saved-message acknowledgement.
+                try{Object parsed=mapper.readValue(response.body(),Object.class);return parsed instanceof Map<?,?> map?(Map<String,Object>)map:java.util.Map.of();}
+                catch(com.fasterxml.jackson.core.JsonProcessingException malformed){return java.util.Map.of();}
+            }
             return mapper.readValue(response.body(), Map.class);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             log.warn("chat-server POST {} interrupted", path);
             throw new RuntimeException("CHAT_SERVER_CALL_INTERRUPTED", e);
         } catch (Exception e) {
-            log.warn("chat-server POST {} failed: {}", path, e.getMessage());
+            log.warn("chat-server POST {} failed: {}", path, e.getClass().getSimpleName());
             throw new RuntimeException("CHAT_SERVER_CALL_FAILED", e);
         }
     }

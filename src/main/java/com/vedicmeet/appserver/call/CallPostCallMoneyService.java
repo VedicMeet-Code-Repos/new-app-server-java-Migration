@@ -15,25 +15,22 @@ public class CallPostCallMoneyService {
 
     static final String STEP = "special-session-reward";
     private final MongoTemplate mongo;
+    private final CallPostCallStore store;
 
-    public CallPostCallMoneyService(MongoTemplate mongo) {
+    public CallPostCallMoneyService(MongoTemplate mongo,CallPostCallStore store) {
         this.mongo = mongo;
+        this.store = store;
     }
 
     @Transactional(transactionManager = "mongoTransactionManager")
     public double apply(CallIntegrationOutboxService.ClaimedJob job) {
-        Document claim = mongo.getCollection(Collections.JAVA_INTEGRATION_OUTBOX).find(
-                new Document("_id", job.id()).append("status", "RUNNING")
-                        .append("completedSteps", new Document("$ne", STEP))).first();
-        if (claim == null) return reward(job.payload());
-
-        Document payload = job.payload();
-        double reward = reward(payload);
-        String sessionType = text(payload.get("sessionType"));
-        if (isRewardSession(sessionType)) {
+        var claim=store.claimReward(job);
+        Document payload=claim.payload();double reward=claim.reward();
+        if (claim.apply()) {
             Object userId = id(payload.get("userId"));
-            mongo.getCollection(Collections.USERS).updateOne(new Document("_id", userId),
-                    new Document("$inc", new Document("wallet", reward)));
+            if(mongo.getCollection(Collections.USERS).updateOne(new Document("_id", userId),
+                    new Document("$inc", new Document("wallet", reward))).getMatchedCount()!=1)
+                throw new PostCallEvidence.ReviewRequired("POST_CALL_REWARD_USER_MISSING");
             Date now = new Date();
             mongo.getCollection(Collections.WALLET_TRANSACTIONS).insertOne(
                     new Document("userId", userId).append("userType", "user")
@@ -43,30 +40,14 @@ public class CallPostCallMoneyService {
                                     .append("callDuration", number(payload.get("callDurationSeconds")) / 60.0))
                             .append("createdAt", now).append("updatedAt", now));
         }
-        mongo.getCollection(Collections.JAVA_INTEGRATION_OUTBOX).updateOne(
-                new Document("_id", job.id()).append("status", "RUNNING")
-                        .append("completedSteps", new Document("$ne", STEP)),
-                new Document("$addToSet", new Document("completedSteps", STEP))
-                        .append("$set", new Document("updatedAt", new Date())));
         return reward;
     }
 
     static double reward(Document payload) {
-        String type = text(payload.get("sessionType"));
         double seconds = number(payload.get("callDurationSeconds"));
-        if ("CHAT_AUDIO_LIMITLESS".equals(type)) return 5;
-        if ("5COINSPERMIN_99AUDIOENDLESS".equals(type)) {
-            return "99FORINFINITE".equals(text(payload.get("bookType")))
-                    ? 10 : Math.floor(seconds / 60.0);
-        }
-        if ("NORMAL".equals(type)) return Math.floor(seconds / 60.0);
-        return 0;
-    }
-
-    static boolean isRewardSession(String type) {
-        return "CHAT_AUDIO_LIMITLESS".equals(type)
-                || "5COINSPERMIN_99AUDIOENDLESS".equals(type)
-                || "NORMAL".equals(type);
+        if(!Double.isFinite(seconds)||seconds<0)throw new PostCallEvidence.ReviewRequired("POST_CALL_REWARD_DURATION_INVALID");
+        // Pinned 735a12d atCallEndSendNotificationAndSendCoins ignores bookType/sessionType.
+        return Math.floor(seconds/60.0);
     }
 
     private static Object id(Object value) {

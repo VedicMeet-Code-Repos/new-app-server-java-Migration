@@ -4,6 +4,14 @@ import com.mongodb.client.AggregateIterable;
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
+import com.vedicmeet.appserver.notification.AdminNotificationClient;
+import com.vedicmeet.appserver.notification.NotificationHttpTransport;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.core.type.TypeReference;
+import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.DynamicTest;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 import org.bson.types.ObjectId;
@@ -32,6 +40,55 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class AdminNotificationServiceTest {
+    private final AdminNotificationClient notifications = mock(AdminNotificationClient.class);
+
+    @TestFactory java.util.stream.Stream<DynamicTest> threeActualPinnedAdminMethodsMatchSidecarRequests() throws Exception {
+        ObjectMapper mapper=new ObjectMapper();JsonNode fixture;
+        try(var input=getClass().getResourceAsStream("/notification-node-735a12d.json")) {
+            assertNotNull(input);fixture=mapper.readTree(input);
+        }
+        List<DynamicTest> tests=new ArrayList<>();
+        for(JsonNode c:fixture.path("cases")) {
+            String operation=c.path("operation").asText();
+            if(!List.of("sendNotification","addScheduledNotification","cancelScheduledNotification").contains(operation))continue;
+            tests.add(DynamicTest.dynamicTest(c.path("name").asText(),()->{
+                MongoTemplate mongo=mock(MongoTemplate.class);
+                MongoCollection<Document> stored=collection(mongo,Collections.SCHEDULED_NOTIFICATIONS);
+                NotificationHttpTransport http=mock(NotificationHttpTransport.class);
+                JsonNode expected=c.path("expected");
+                when(http.exchange(org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.anyString(),
+                        org.mockito.ArgumentMatchers.anyMap(),org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.anyString()))
+                        .thenReturn(new NotificationHttpTransport.Response(200,expected.path("result").toString()));
+                var service=new AdminNotificationService(mongo,new AdminMongoSupport(mongo),
+                        new AdminNotificationClient(true,true,"https://notification.test.invalid",http,mapper));
+                Map<String,Object> input=mapper.convertValue(c.path("input"),new TypeReference<>(){});
+                if(expected.has("error")) {
+                    assertEquals(expected.path("error").path("message").asText(),assertThrows(IllegalStateException.class,()->service.send(input)).getMessage());
+                    verify(stored,never()).insertOne(any(Document.class));verifyNoInteractions(http);return;
+                }
+                Map<String,Object> actual=switch(operation) {
+                    case "sendNotification"->service.send(input);
+                    case "addScheduledNotification"->service.schedule(input);
+                    default->service.cancelScheduled(Map.of("notificationId",String.valueOf(input.get("notificationId"))));
+                };
+                assertEquals(expected.path("result"),mapper.valueToTree(actual));
+                JsonNode effect=expected.path("effects").get(operation.equals("sendNotification")?1:0);
+                ObjectNode want=effect.path("body").deepCopy();
+                if(operation.equals("sendNotification")) {
+                    var insert=ArgumentCaptor.forClass(Document.class);verify(stored).insertOne(insert.capture());
+                    want.put("notificationId",insert.getValue().getObjectId("_id").toHexString());
+                    Object title=input.get("title");assertEquals(title==null?null:String.valueOf(title).trim(),insert.getValue().get("title"));
+                    assertEquals(0,insert.getValue().get("__v"));
+                }
+                var body=ArgumentCaptor.forClass(String.class);
+                verify(http).exchange(org.mockito.ArgumentMatchers.eq(effect.path("kind").asText()),
+                        org.mockito.ArgumentMatchers.eq(effect.path("url").asText()),org.mockito.ArgumentMatchers.eq(Map.of()),
+                        org.mockito.ArgumentMatchers.eq("application/json"),body.capture());
+                assertEquals(want,mapper.readTree(body.getValue()));
+            }));
+        }
+        return tests.stream();
+    }
 
     @Test
     @SuppressWarnings("unchecked")
@@ -55,11 +112,13 @@ class AdminNotificationServiceTest {
     }
 
     @Test
-    void sendPersistsScheduledNotificationWhitelistDefaultsAndLeavesTransportNoop() {
+    void sendPersistsTrimmedCampaignButSendsSourceOriginalPayloadAndSavedId() {
         MongoTemplate mongo = mock(MongoTemplate.class);
         MongoCollection<Document> coll = collection(mongo, Collections.SCHEDULED_NOTIFICATIONS);
         ArgumentCaptor<Document> insert = ArgumentCaptor.forClass(Document.class);
 
+        Map<String,Object> response=Map.of("success",true,"result",Map.of("queued",true));
+        when(notifications.instant(any())).thenReturn(response);
         Map<String, Object> out = service(mongo).send(Map.of(
                 "title", "  Hi  ",
                 "message", "  Body  ",
@@ -76,9 +135,13 @@ class AdminNotificationServiceTest {
         assertEquals("scheduled", saved.get("status"));
         assertFalse(saved.containsKey("ignored"));
         assertNotNull(saved.get("createdAt"));
-        assertEquals("noop", out.get("transport"));
-        assertEquals("instant-send", out.get("operation"));
-        assertNotNull(out.get("notificationId"));
+        ArgumentCaptor<Map<String,Object>> request=ArgumentCaptor.forClass(Map.class);
+        verify(notifications).requireReady();
+        verify(notifications).instant(request.capture());
+        assertEquals(Map.of("title","  Hi  ","message","  Body  ","userType","all",
+                "activeUserType","all","notificationType","instant",
+                "notificationId",saved.getObjectId("_id").toHexString()),request.getValue());
+        assertEquals(response,out);
     }
 
     @Test
@@ -183,18 +246,31 @@ class AdminNotificationServiceTest {
     }
 
     @Test
-    void scheduleAndCancelAreTransportNoopsWithoutMongoWrites() {
+    void scheduleAndCancelDelegatePersistenceToSidecarAndPreserveItsResults() {
         MongoTemplate mongo = mock(MongoTemplate.class);
         AdminNotificationService service = service(mongo);
 
-        Map<String, Object> scheduled = service.schedule(Map.of("title", "T", "message", "M", "userType", "user"));
+        Map<String,Object> accepted=Map.of("success",true,"result",Map.of("queued",true));
+        Map<String,Object> rejected=Map.of("success",false,"message","not found");
+        when(notifications.schedule(any())).thenReturn(accepted);
+        when(notifications.cancel(any())).thenReturn(rejected);
+        Map<String, Object> scheduled = service.schedule(Map.of("title", " T ", "message", " M ", "userType", "user"));
         Map<String, Object> cancelled = service.cancelScheduled(Map.of("notificationId", "abc"));
 
-        assertEquals("noop", scheduled.get("transport"));
-        assertEquals("schedule", scheduled.get("operation"));
-        assertEquals("noop", cancelled.get("transport"));
-        assertEquals("scheduled-cancel", cancelled.get("operation"));
+        assertEquals(accepted,scheduled);
+        assertEquals(rejected,cancelled);
+        verify(notifications).schedule(Map.of("title"," T ","message"," M ","userType","user"));
+        verify(notifications).cancel(Map.of("notificationId","abc"));
         verifyNoInteractions(mongo);
+    }
+
+    @Test void disabledTransportPreventsEvenTheLocalInstantCampaignInsert() {
+        MongoTemplate mongo=mock(MongoTemplate.class);
+        org.mockito.Mockito.doThrow(new IllegalStateException("ADMIN_NOTIFICATION_DISABLED")).when(notifications).requireReady();
+        assertEquals("ADMIN_NOTIFICATION_DISABLED",assertThrows(IllegalStateException.class,
+                ()->service(mongo).send(Map.of("userType","all"))).getMessage());
+        verifyNoInteractions(mongo);
+        verify(notifications,never()).instant(any());
     }
 
     @Test
@@ -242,6 +318,6 @@ class AdminNotificationServiceTest {
     }
 
     private AdminNotificationService service(MongoTemplate mongo) {
-        return new AdminNotificationService(mongo, new AdminMongoSupport(mongo));
+        return new AdminNotificationService(mongo, new AdminMongoSupport(mongo), notifications);
     }
 }

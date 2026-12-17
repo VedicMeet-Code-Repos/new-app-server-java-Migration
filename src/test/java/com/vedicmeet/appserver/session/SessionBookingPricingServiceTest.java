@@ -36,8 +36,8 @@ class SessionBookingPricingServiceTest {
 
         assertEquals(8, quote.price());
         assertEquals(40, quote.requiredBalance());
-        assertEquals(720, quote.maximumTimeSeconds());
-        assertEquals("MANUAL_COUPON", quote.couponSnapshot().getString("type"));
+        assertEquals(750, quote.maximumTimeSeconds()); // floor(100 / 8 * 60), not floor(minutes) * 60.
+        assertEquals("PER_MINUTE", quote.couponSnapshot().getString("type"));
     }
 
     @Test

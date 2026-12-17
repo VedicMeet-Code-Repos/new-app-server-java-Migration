@@ -6,6 +6,7 @@ import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +24,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /** Ports the consultant seed/device and availability modules without changing their mobile contract. */
 @Service
@@ -40,10 +42,18 @@ public class ConsultantPreferenceService {
 
     private final MongoTemplate mongo;
     private final CallIntegrationOutboxService outbox;
+    private final ConsultantOnlineTimeService onlineTime;
 
-    public ConsultantPreferenceService(MongoTemplate mongo, CallIntegrationOutboxService outbox) {
+    @Autowired
+    public ConsultantPreferenceService(MongoTemplate mongo, CallIntegrationOutboxService outbox,
+                                       ConsultantOnlineTimeService onlineTime) {
         this.mongo = mongo;
         this.outbox = outbox;
+        this.onlineTime = onlineTime;
+    }
+
+    public ConsultantPreferenceService(MongoTemplate mongo, CallIntegrationOutboxService outbox) {
+        this(mongo, outbox, null);
     }
 
     public Document updateDevice(Document actor, Map<String, Object> input) {
@@ -94,9 +104,13 @@ public class ConsultantPreferenceService {
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
         if (updated == null) throw new IllegalStateException("Consultant not found");
 
+        if (onlineTime != null && LIVE_KEYS.contains(key)) {
+            onlineTime.handleAvailabilityToggle(String.valueOf(actor.get("_id")), key, value,
+                    doc(updated.get("sessionsStatus")));
+        }
         if (LIVE_KEYS.contains(key)) {
             String id = id(actor);
-            outbox.enqueue("CONSULTANT_AVAILABILITY:" + id + ":" + key + ":" + System.currentTimeMillis(),
+            outbox.enqueue("CONSULTANT_AVAILABILITY:" + id + ":" + key + ":" + UUID.randomUUID(),
                     "CONSULTANT_AVAILABILITY_CHANGED",
                     new Document("consultantId", id).append("key", key).append("value", value));
         }

@@ -1,0 +1,68 @@
+{
+  "scope": "spec66 nested consultant availability and online-time transaction consistency",
+  "state": "MERGED_FIVE_TESTED_FILES_DEFAULT_FROZEN_SUITE_PASS_NATIVE_COMPILE_ONLY",
+  "overall_functional_parity": "NOT_CERTIFIED",
+  "source_commit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "source_status": "cached origin/production; no fresh fetch or deployed-SHA assertion",
+  "snapshot": "C:/Users/tiwaris5/vedicmeet-build/snapshots/availability-atomic-20261117-1415",
+  "build_directory": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-availability-atomic-verified-20261117",
+  "default_suite": {
+    "tests": 11874,
+    "suites": 421,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "PASSED_FROZEN_COPY_INCLUDING_RESOURCE_SECRET_SCAN",
+    "finished_at": "2026-11-17T14:45:20+05:30",
+    "duration": "3m50s",
+    "log": "audit-20261112/maven-availability-atomic-complete-20261117.log",
+    "source_inputs_stable": true,
+    "input_files_and_paths": 1153,
+    "manifest_sha256": "06171C11E09DA93F8476C1F61A96D13B30B3455E52B005C79F81F9FCB2C982E8",
+    "scope_limit": "Real local/prod credential resource profiles excluded from copy and Maven packaging; no original environment files or production services used. One initially overfiltered security test was restored unchanged and the full suite rerun."
+  },
+  "native_profile": {
+    "status": "COMPILE_ONLY_EXECUTION_NOT_RUN_USER_CHOSE_DOCKER_STOPPED",
+    "compilation_succeeded": true,
+    "written_test_methods": 340,
+    "business_methods_executed": 0,
+    "new_methods_this_increment": 6,
+    "finished_at": "2026-11-17T14:46:32+05:30",
+    "duration": "23.884s",
+    "log": "audit-20261112/maven-availability-atomic-native-compile-20261117.log",
+    "command_scope": "Maven -o -Pdatastore-it -DskipTests test-compile; no Surefire phase or Docker startup"
+  },
+  "focused_suite": {
+    "tests": 352,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "initial_red": {
+    "tests": 10,
+    "failures": 7,
+    "errors": 0,
+    "skipped": 0
+  },
+  "shared_tree_verified": false,
+  "code_merged": true,
+  "execution_flags_changed": false,
+  "legacy_code_or_git_state_changed": false,
+  "node_vs_java_http_socket_e2e": "NOT_RUN",
+  "provider_delivery": "NOT_RUN",
+  "production_like_load_soak": "NOT_RUN",
+  "report": "audit-20261112/availability-atomicity-20261117.md",
+  "merged_at": "2026-11-17T14:50:32+05:30",
+  "merged_files": 5,
+  "exact_bytes_match_verified_snapshot": true,
+  "unrelated_shared_deltas_preserved": [
+    "src/main/java/com/vedicmeet/appserver/consultant/ConsultantRecordingService.java",
+    "src/main/java/com/vedicmeet/appserver/consultant/ConsultantSessionController.java",
+    "src/main/java/com/vedicmeet/appserver/consultant/ConsultantWalletReadService.java",
+    "src/main/java/com/vedicmeet/appserver/media/LiveKitProvider.java",
+    "src/main/java/com/vedicmeet/appserver/media/LiveKitServerProvider.java",
+    "src/test/java/com/vedicmeet/appserver/consultant/ConsultantRecordingServiceTest.java",
+    "src/test/java/com/vedicmeet/appserver/consultant/ConsultantSessionControllerTest.java",
+    "src/test/java/com/vedicmeet/appserver/consultant/ConsultantWalletReadServiceTest.java"
+  ]
+}

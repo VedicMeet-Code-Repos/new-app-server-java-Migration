@@ -79,18 +79,18 @@ class UserSessionBookingControllerContractTest {
     }
 
     @Test
-    void offlineConsultantPreservesNodeHttp400AndNullData() {
+    void offlineConsultantPreservesNodeHttp200WithBusiness400AndNoData() {
         Fixture f = fixture(true, true, true, true, true, true);
         when(f.bookings.book(any(), any())).thenThrow(
                 new SessionBookingService.ConsultantUnavailableException("Consultant is unavailable"));
 
         ResponseEntity<Map<String, Object>> response = f.controller.book(PRINCIPAL, request("chat"));
 
-        assertEquals(400, response.getStatusCode().value());
+        assertEquals(200, response.getStatusCode().value());
         assertEquals(false, response.getBody().get("success"));
         assertEquals("Consultant is unavailable", response.getBody().get("message"));
-        assertTrue(response.getBody().containsKey("data"));
-        assertNull(response.getBody().get("data"));
+        assertEquals(400,response.getBody().get("code"));assertEquals("Consultant is unavailable",response.getBody().get("error"));
+        assertFalse(response.getBody().containsKey("data"));assertEquals(4,response.getBody().size());
     }
 
     private static Fixture fixture(boolean booking, boolean call, boolean socket, boolean timer,
@@ -101,7 +101,7 @@ class UserSessionBookingControllerContractTest {
         when(bookings.chatServerReady()).thenReturn(chatReady);
         when(users.load(PRINCIPAL)).thenReturn(new Document("_id", new ObjectId()));
         return new Fixture(new UserSessionController(reads, users, bookings,
-                mock(UserSessionCouponService.class), mock(UserFixedSessionBookingService.class),
+                mock(BookingHttpResponseService.class), mock(BookingResponsePublication.class), mock(UserSessionCouponService.class), mock(UserFixedSessionBookingService.class),
                 mock(UserSessionCommandService.class), booking, false, false, call, socket,
                 timer, outbox), users, bookings);
     }

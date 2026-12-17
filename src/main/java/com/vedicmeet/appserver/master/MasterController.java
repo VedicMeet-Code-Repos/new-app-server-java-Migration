@@ -41,4 +41,18 @@ public class MasterController {
             return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
         }
     }
+
+    /**
+     * FAITHFUL(dead-route) port of Node `GET /master/getCategory`. The Node route calls
+     * `MasterService.getCategory(req)`, but utils/classes/master.js defines NO getCategory
+     * member, so the call throws `TypeError: MasterService.getCategory is not a function`
+     * which the route's try/catch turns into the 500-envelope below (HTTP 200) on EVERY
+     * request. Preserved exactly — do not "fix" by implementing a real category lookup.
+     */
+    @GetMapping("/getCategory")
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> getCategory() {
+        return new ApiResponse<>(false, 500,
+                "MasterService.getCategory is not a function", Collections.emptyMap());
+    }
 }

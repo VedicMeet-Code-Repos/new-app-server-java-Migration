@@ -1,0 +1,4105 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "scope": "Actual pinned cancel_call/end_call handlers, fake guard query and all downstream effects. Routing/replies only, no database, clocks, financial settlement or delivery executed.",
+  "cases": [
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [
+          {
+            "kind": "cancel",
+            "input": {
+              "roomId": "R",
+              "userId": "U"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callEndedBy": "cons"
+            }
+          }
+        ],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "cancel_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": []
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "user"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "user",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "rejoin",
+            "input": {
+              "callBy": "system",
+              "userId": "U",
+              "consultantId": "C",
+              "waitlistID": "R",
+              "roomId": "THREAD",
+              "callMode": "chat"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Consultant has cancelled the session"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "rejoin",
+            "input": {
+              "callBy": "system",
+              "userId": "U",
+              "consultantId": "C",
+              "waitlistID": "R",
+              "roomId": "THREAD",
+              "callMode": "chat"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Consultant has cancelled the session"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "status",
+            "args": [
+              "R",
+              "status",
+              "accepted"
+            ]
+          },
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "session",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 60,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 900,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": false,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "settle",
+            "input": {
+              "roomId": "R",
+              "userId": "U",
+              "consultantId": "C",
+              "callStatus": "ended",
+              "callEndedBy": "consultant"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": true,
+            "message": "Call ended"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": false,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": false,
+      "expected": {
+        "effects": [
+          {
+            "kind": "emit",
+            "name": "call_error",
+            "payload": {
+              "waitlistId": "R",
+              "message": "Call cannot be ended!",
+              "error": "Call cannot be ended!"
+            }
+          }
+        ],
+        "replies": [
+          {
+            "success": false,
+            "message": "Call cannot be ended!"
+          }
+        ]
+      }
+    },
+    {
+      "event": "end_call",
+      "role": "consultant",
+      "usedFor": "private_call",
+      "elapsed": 960,
+      "cancelled": true,
+      "exotel": true,
+      "missing": true,
+      "expected": {
+        "effects": [],
+        "replies": [
+          {
+            "success": false,
+            "message": "Waitlist not found"
+          }
+        ]
+      }
+    }
+  ]
+}

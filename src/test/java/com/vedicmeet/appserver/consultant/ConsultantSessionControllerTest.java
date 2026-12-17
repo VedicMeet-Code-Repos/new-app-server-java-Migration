@@ -6,6 +6,7 @@ import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 import java.util.Map;
@@ -57,6 +58,14 @@ class ConsultantSessionControllerTest {
     }
 
     @Test
+    void followUpHistoryHasNoExtraMessageJustLikeNodeEarlyReturn() {
+        when(reads.waitlistHistory(actor, "all", "follow_up")).thenReturn(List.of());
+        Map<String, Object> response = controller(false, false, false).history(principal, "all", "follow_up");
+        assertEquals(true, response.get("success"));
+        assertFalse(response.containsKey("message"));
+    }
+
+    @Test
     void callActionsRequireTheCallExecutionGateEvenWhenSessionGateIsOn() {
         ConsultantSessionController controller = controller(true, false, false);
         Map<String, Object> response = controller.acceptIncoming(principal, Map.of("roomId", "R"));
@@ -80,6 +89,22 @@ class ConsultantSessionControllerTest {
     }
 
     @Test
+    void acceptQueryBusinessFailuresStayHttp200ButUnexpectedErrorsUseHttp500() {
+        ConsultantSessionController controller = controller(true, true, false);
+        ResponseEntity<Map<String, Object>> invalid = controller.acceptQuery(principal, Map.of("waitlistId", "bad"));
+        assertEquals(200, invalid.getStatusCode().value());
+        assertEquals("Valid waitlistId is required", invalid.getBody().get("message"));
+
+        when(assignments.acceptQuery(actor, "507f1f77bcf86cd799439011"))
+                .thenThrow(new IllegalStateException("database unavailable"));
+        ResponseEntity<Map<String, Object>> error = controller.acceptQuery(principal,
+                Map.of("waitlistId", "507f1f77bcf86cd799439011"));
+        assertEquals(500, error.getStatusCode().value());
+        assertEquals(false, error.getBody().get("success"));
+        assertEquals("database unavailable", error.getBody().get("message"));
+    }
+
+    @Test
     void immediateMoneyRefundHasAnAdditionalIndependentGate() {
         ConsultantSessionController controller = controller(true, true, false);
         Map<String, Object> response = controller.immediateRefund(principal, Map.of("waitlistId", "W"));
@@ -89,14 +114,41 @@ class ConsultantSessionControllerTest {
 
     @Test
     void recordingStopPreservesIdempotentMessage() {
-        when(recordings.stop(actor, Map.of("roomName", "room"))).thenReturn(
-                new ConsultantRecordingService.StopResult("No active recording found to stop", null));
+        when(recordings.stopRoute(actor, Map.of("roomName", "room"))).thenReturn(
+                new ConsultantRecordingService.RouteResult(202,
+                        Map.of("success", true, "message", "No active recording found to stop", "data", "node-body")));
         ConsultantSessionController controller = controller(true, true, false);
 
-        Map<String, Object> response = controller.stopRecording(principal, Map.of("roomName", "room"));
+        ResponseEntity<Map<String, Object>> response = controller.stopRecording(principal, Map.of("roomName", "room"));
 
-        assertEquals(true, response.get("success"));
-        assertEquals("No active recording found to stop", response.get("message"));
+        assertEquals(202, response.getStatusCode().value());
+        assertEquals(true, response.getBody().get("success"));
+        assertEquals("No active recording found to stop", response.getBody().get("message"));
+        assertEquals("node-body", response.getBody().get("data"));
+    }
+
+    @Test
+    void recordingStartPreservesNodeValidationStatusAndBody() {
+        when(recordings.startRoute(actor, Map.of())).thenReturn(
+                new ConsultantRecordingService.RouteResult(400,
+                        Map.of("success", false, "message", "roomName required")));
+        ResponseEntity<Map<String, Object>> response = controller(true, true, false)
+                .startRecording(principal, Map.of());
+        assertEquals(400, response.getStatusCode().value());
+        assertEquals(false, response.getBody().get("success"));
+        assertEquals("roomName required", response.getBody().get("message"));
+        verify(recordings).startRoute(actor, Map.of());
+    }
+
+    @Test
+    void recordingFailuresUseHttp500() {
+        when(recordings.tokenRoute(actor, Map.of())).thenReturn(
+                new ConsultantRecordingService.RouteResult(500,
+                        Map.of("success", false, "message", "LiveKit unavailable")));
+        ResponseEntity<Map<String, Object>> response = controller(true, true, false).token(principal, Map.of());
+        assertEquals(500, response.getStatusCode().value());
+        assertEquals(false, response.getBody().get("success"));
+        assertEquals("LiveKit unavailable", response.getBody().get("message"));
     }
 
     private ConsultantSessionController controller(boolean session, boolean call, boolean refund) {

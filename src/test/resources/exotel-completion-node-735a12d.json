@@ -1,0 +1,2887 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "now": 1794477600000,
+  "oracle": "Extracted handleCallTimeout; synthetic reads; stop at computeCallSettlement",
+  "cases": [
+    {
+      "name": "accepted/progress/forced=0/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": 0
+    },
+    {
+      "name": "accepted/progress/forced=0/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": 0
+    },
+    {
+      "name": "accepted/progress/forced=0/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": 0
+    },
+    {
+      "name": "accepted/progress/forced=0/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/progress/forced=0/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61
+    },
+    {
+      "name": "accepted/progress/forced=1/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/progress/forced=1/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/progress/forced=1/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/progress/forced=1/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/progress/forced=1/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/progress/forced=61.25/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/progress/forced=61.25/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/progress/forced=61.25/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/progress/forced=61.25/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/progress/forced=61.25/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/progress/forced=14400/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/progress/forced=14400/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/progress/forced=14400/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/progress/forced=14400/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/progress/forced=14400/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/initiated/forced=0/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/initiated/forced=0/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/initiated/forced=0/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/initiated/forced=0/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/initiated/forced=0/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/initiated/forced=1/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/initiated/forced=1/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/initiated/forced=1/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/initiated/forced=1/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/initiated/forced=1/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/initiated/forced=61.25/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/initiated/forced=61.25/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/initiated/forced=61.25/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/initiated/forced=61.25/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/initiated/forced=61.25/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/initiated/forced=14400/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/initiated/forced=14400/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/initiated/forced=14400/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/initiated/forced=14400/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/initiated/forced=14400/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/missed/forced=0/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missed/forced=0/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missed/forced=0/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missed/forced=0/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missed/forced=0/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missed/forced=1/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/missed/forced=1/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/missed/forced=1/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/missed/forced=1/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/missed/forced=1/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/missed/forced=61.25/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/missed/forced=61.25/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/missed/forced=61.25/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/missed/forced=61.25/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/missed/forced=61.25/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/missed/forced=14400/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/missed/forced=14400/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/missed/forced=14400/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/missed/forced=14400/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/missed/forced=14400/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/canceled/forced=0/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/canceled/forced=0/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/canceled/forced=0/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/canceled/forced=0/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/canceled/forced=0/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/canceled/forced=1/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/canceled/forced=1/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/canceled/forced=1/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/canceled/forced=1/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/canceled/forced=1/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "accepted/canceled/forced=61.25/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/canceled/forced=61.25/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/canceled/forced=61.25/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/canceled/forced=61.25/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/canceled/forced=61.25/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "accepted/canceled/forced=14400/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/canceled/forced=14400/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/canceled/forced=14400/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/canceled/forced=14400/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/canceled/forced=14400/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "accepted/completed/forced=0/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=0/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=0/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=0/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=0/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=1/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=1/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=1/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=1/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=1/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=61.25/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=61.25/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=61.25/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=61.25/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=61.25/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=14400/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=14400/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=14400/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=14400/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/completed/forced=14400/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=0/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=0/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=0/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=0/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=0/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=1/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=1/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=1/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=1/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=1/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=61.25/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=61.25/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=61.25/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=61.25/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=61.25/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=14400/elapsed=null",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=14400/elapsed=-5000",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=14400/elapsed=999",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=14400/elapsed=1001",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "accepted/missing/forced=14400/elapsed=61999",
+      "redisStatus": "accepted",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/progress/forced=0/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/progress/forced=0/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/progress/forced=0/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/progress/forced=0/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/progress/forced=0/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/progress/forced=1/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/progress/forced=1/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/progress/forced=1/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/progress/forced=1/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/progress/forced=1/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/progress/forced=61.25/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/progress/forced=61.25/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/progress/forced=61.25/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/progress/forced=61.25/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/progress/forced=61.25/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/progress/forced=14400/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/progress/forced=14400/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/progress/forced=14400/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/progress/forced=14400/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/progress/forced=14400/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/initiated/forced=0/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/initiated/forced=0/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/initiated/forced=0/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/initiated/forced=0/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/initiated/forced=0/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/initiated/forced=1/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/initiated/forced=1/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/initiated/forced=1/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/initiated/forced=1/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/initiated/forced=1/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/initiated/forced=61.25/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/initiated/forced=61.25/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/initiated/forced=61.25/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/initiated/forced=61.25/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/initiated/forced=61.25/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/initiated/forced=14400/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/initiated/forced=14400/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/initiated/forced=14400/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/initiated/forced=14400/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/initiated/forced=14400/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/missed/forced=0/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missed/forced=0/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missed/forced=0/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missed/forced=0/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missed/forced=0/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missed/forced=1/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/missed/forced=1/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/missed/forced=1/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/missed/forced=1/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/missed/forced=1/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/missed/forced=61.25/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/missed/forced=61.25/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/missed/forced=61.25/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/missed/forced=61.25/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/missed/forced=61.25/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/missed/forced=14400/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/missed/forced=14400/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/missed/forced=14400/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/missed/forced=14400/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/missed/forced=14400/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/canceled/forced=0/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/canceled/forced=0/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/canceled/forced=0/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/canceled/forced=0/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/canceled/forced=0/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/canceled/forced=1/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/canceled/forced=1/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/canceled/forced=1/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/canceled/forced=1/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/canceled/forced=1/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "initiated/canceled/forced=61.25/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/canceled/forced=61.25/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/canceled/forced=61.25/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/canceled/forced=61.25/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/canceled/forced=61.25/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "initiated/canceled/forced=14400/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/canceled/forced=14400/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/canceled/forced=14400/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/canceled/forced=14400/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/canceled/forced=14400/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "initiated/completed/forced=0/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=0/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=0/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=0/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=0/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=1/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=1/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=1/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=1/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=1/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=61.25/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=61.25/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=61.25/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=61.25/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=61.25/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=14400/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=14400/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=14400/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=14400/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/completed/forced=14400/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=0/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=0/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=0/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=0/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=0/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=1/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=1/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=1/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=1/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=1/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=61.25/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=61.25/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=61.25/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=61.25/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=61.25/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=14400/elapsed=null",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=14400/elapsed=-5000",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=14400/elapsed=999",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=14400/elapsed=1001",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "initiated/missing/forced=14400/elapsed=61999",
+      "redisStatus": "initiated",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/progress/forced=0/elapsed=null",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/progress/forced=0/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/progress/forced=0/elapsed=999",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/progress/forced=0/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/progress/forced=0/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/progress/forced=1/elapsed=null",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/progress/forced=1/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/progress/forced=1/elapsed=999",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/progress/forced=1/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/progress/forced=1/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/progress/forced=61.25/elapsed=null",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/progress/forced=61.25/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/progress/forced=61.25/elapsed=999",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/progress/forced=61.25/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/progress/forced=61.25/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/progress/forced=14400/elapsed=null",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/progress/forced=14400/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/progress/forced=14400/elapsed=999",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/progress/forced=14400/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/progress/forced=14400/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "progress",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/initiated/forced=0/elapsed=null",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/initiated/forced=0/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/initiated/forced=0/elapsed=999",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/initiated/forced=0/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/initiated/forced=0/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/initiated/forced=1/elapsed=null",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/initiated/forced=1/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/initiated/forced=1/elapsed=999",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/initiated/forced=1/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/initiated/forced=1/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/initiated/forced=61.25/elapsed=null",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/initiated/forced=61.25/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/initiated/forced=61.25/elapsed=999",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/initiated/forced=61.25/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/initiated/forced=61.25/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/initiated/forced=14400/elapsed=null",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/initiated/forced=14400/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/initiated/forced=14400/elapsed=999",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/initiated/forced=14400/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/initiated/forced=14400/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "initiated",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/missed/forced=0/elapsed=null",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missed/forced=0/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missed/forced=0/elapsed=999",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missed/forced=0/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missed/forced=0/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missed/forced=1/elapsed=null",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/missed/forced=1/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/missed/forced=1/elapsed=999",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/missed/forced=1/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/missed/forced=1/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/missed/forced=61.25/elapsed=null",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/missed/forced=61.25/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/missed/forced=61.25/elapsed=999",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/missed/forced=61.25/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/missed/forced=61.25/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/missed/forced=14400/elapsed=null",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/missed/forced=14400/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/missed/forced=14400/elapsed=999",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/missed/forced=14400/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/missed/forced=14400/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "missed",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/canceled/forced=0/elapsed=null",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/canceled/forced=0/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/canceled/forced=0/elapsed=999",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/canceled/forced=0/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/canceled/forced=0/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/canceled/forced=1/elapsed=null",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/canceled/forced=1/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/canceled/forced=1/elapsed=999",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/canceled/forced=1/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/canceled/forced=1/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": 1
+    },
+    {
+      "name": "missing/canceled/forced=61.25/elapsed=null",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/canceled/forced=61.25/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/canceled/forced=61.25/elapsed=999",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/canceled/forced=61.25/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/canceled/forced=61.25/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": 61.25
+    },
+    {
+      "name": "missing/canceled/forced=14400/elapsed=null",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/canceled/forced=14400/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/canceled/forced=14400/elapsed=999",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/canceled/forced=14400/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/canceled/forced=14400/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "canceled",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": 14400
+    },
+    {
+      "name": "missing/completed/forced=0/elapsed=null",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=0/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=0/elapsed=999",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=0/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=0/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=1/elapsed=null",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=1/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=1/elapsed=999",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=1/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=1/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=61.25/elapsed=null",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=61.25/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=61.25/elapsed=999",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=61.25/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=61.25/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=14400/elapsed=null",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=14400/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=14400/elapsed=999",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=14400/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/completed/forced=14400/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "completed",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=0/elapsed=null",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=0/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=0/elapsed=999",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=0/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=0/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 0,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=1/elapsed=null",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=1/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=1/elapsed=999",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=1/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=1/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 1,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=61.25/elapsed=null",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=61.25/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=61.25/elapsed=999",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=61.25/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=61.25/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 61.25,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=14400/elapsed=null",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": null,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=14400/elapsed=-5000",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": -5000,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=14400/elapsed=999",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 999,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=14400/elapsed=1001",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 1001,
+      "expectedDuration": null
+    },
+    {
+      "name": "missing/missing/forced=14400/elapsed=61999",
+      "redisStatus": "missing",
+      "status": "missing",
+      "forced": 14400,
+      "elapsedMillis": 61999,
+      "expectedDuration": null
+    }
+  ]
+}

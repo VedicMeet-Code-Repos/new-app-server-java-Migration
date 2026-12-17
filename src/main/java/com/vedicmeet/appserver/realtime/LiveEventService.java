@@ -187,12 +187,19 @@ public class LiveEventService {
             callRuntime.releaseConsultantCall(consultantId, waitlistId);
             return false;
         }
+        Document session=progressed.get("session_info") instanceof Document d?d:new Document();
+        String attempt=text(session.get("callAttemptId"));
+        if(!"java".equals(session.get("callOwner")) || attempt==null || attempt.isBlank()) {
+            callRuntime.releaseConsultantCall(consultantId,waitlistId);
+            throw new IllegalStateException("LIVE_EVENT_PROGRESS_OWNER_MISSING");
+        }
         try {
             callRuntime.deleteCallHash(waitlistId);
-            callRuntime.writeCallHash(waitlistId, Map.of(
-                    "userId", userId, "consultantId", consultantId, "status", "accepted",
-                    "callMode", "chat", "usedFor", "live_event", "eventId", eventId,
-                    "lastUpdatedAt", System.currentTimeMillis()), duration + 300);
+            callRuntime.writeCallHash(waitlistId, Map.ofEntries(
+                    Map.entry("owner","java"),Map.entry("attemptId",attempt),
+                    Map.entry("userId", userId),Map.entry("consultantId", consultantId),Map.entry("status", "accepted"),
+                    Map.entry("callMode", "chat"),Map.entry("usedFor", "live_event"),Map.entry("eventId", eventId),
+                    Map.entry("lastUpdatedAt", System.currentTimeMillis())), duration + 300);
             callTimers.scheduleTimeout(waitlistId, userId, consultantId, duration);
             waitlist.put("status", "progress");
             waitlist.put("timeLap", progressed.get("timeLap"));
@@ -200,7 +207,7 @@ public class LiveEventService {
         } catch (RuntimeException failure) {
             try { callRuntime.deleteCallHash(waitlistId); } catch (RuntimeException ignored) { }
             callRuntime.releaseConsultantCall(consultantId, waitlistId);
-            store.revertProgress(waitlistId, "live event runtime failed to arm");
+            store.revertProgress(waitlistId, "live event runtime failed to arm",attempt);
             throw new IllegalStateException("Unable to start live-event session", failure);
         }
     }

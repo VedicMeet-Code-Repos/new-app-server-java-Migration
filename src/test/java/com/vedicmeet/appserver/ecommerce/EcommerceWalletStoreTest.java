@@ -1,0 +1,31 @@
+package com.vedicmeet.appserver.ecommerce;
+import com.mongodb.client.*;
+import com.mongodb.client.model.*;
+import com.mongodb.client.result.UpdateResult;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import org.bson.types.ObjectId;
+import org.junit.jupiter.api.*;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.*;
+import static com.vedicmeet.appserver.ecommerce.CheckoutFixture.*;
+@SuppressWarnings("unchecked")
+class EcommerceWalletStoreTest {
+    MongoTemplate mongo=mock(MongoTemplate.class);MongoCollection<Document> users=mock(MongoCollection.class),orders=mock(MongoCollection.class),ledger=mock(MongoCollection.class),cons=mock(MongoCollection.class),notice=mock(MongoCollection.class);EcommerceCartStore carts=mock(EcommerceCartStore.class);EcommerceCodStore checkout=mock(EcommerceCodStore.class);EcommerceWalletStore store;Map<String,Object> summary;EcommerceCartEngine.Actor actor=new EcommerceCartEngine.Actor(USER,"user");FindIterable<Document> userQuery,consQuery;
+    @BeforeEach void setup(){store=new EcommerceWalletStore(mongo,carts,checkout,new EcommerceOrderModels());when(mongo.getCollection("users")).thenReturn(users);when(mongo.getCollection("consultants")).thenReturn(cons);when(mongo.getCollection("ecommerce_orders")).thenReturn(orders);when(mongo.getCollection("wallet_transactions")).thenReturn(ledger);when(mongo.getCollection(EcommerceWalletStore.NOTICES)).thenReturn(notice);summary=CheckoutFixture.summary();when(carts.execute(eq("checkout-summary"),anyMap(),any(),any())).thenReturn(summary);userQuery=mock(FindIterable.class,RETURNS_SELF);when(users.find(any(Bson.class))).thenReturn(userQuery);when(userQuery.first()).thenReturn(new Document("wallet",1000));when(users.findOneAndUpdate(any(Bson.class),anyList(),any(FindOneAndUpdateOptions.class))).thenReturn(new Document("wallet",882));consQuery=mock(FindIterable.class,RETURNS_SELF);when(cons.find(any(Bson.class))).thenReturn(consQuery);when(consQuery.first()).thenReturn(new Document("wallet",0));when(cons.updateOne(any(Bson.class),any(Bson.class))).thenReturn(UpdateResult.acknowledged(1,1L,null));when(orders.findOneAndUpdate(any(Bson.class),any(Bson.class),any(FindOneAndUpdateOptions.class))).thenReturn(new Document("_id",ORDER));}
+    Map<String,Object> commit(){return store.commit(body(),actor,NOW,number(),ORDER,new ObjectId());}
+    void share(){summary.put("consultantId",new ObjectId());summary.put("consultantShareAmount",12);}
+    @Test void roleAndShippingValidationPrecedeFinancialIO(){assertThrows(EcommerceValues.Rejected.class,()->store.commit(Map.of(),actor,NOW,number(),ORDER,new ObjectId()));assertThrows(EcommerceValues.Rejected.class,()->store.commit(body(),new EcommerceCartEngine.Actor(USER,"consultant"),NOW,number(),ORDER,new ObjectId()));verifyNoInteractions(mongo,carts);}
+    @Test void zeroAndInvalidAmountsCannotDebit(){for(Object amount:List.of(0,-1,0.004,Double.NaN,Double.POSITIVE_INFINITY,"invalid")){summary.put("total",amount);assertThrows(EcommerceValues.Rejected.class,this::commit);}verifyNoInteractions(mongo);assertEquals(12.13,EcommerceWalletPlan.coins(12.125));}
+    @Test void insufficientBalanceAndMissingAccountCannotInsertAnOrder(){when(userQuery.first()).thenReturn(new Document("wallet",10));assertThrows(EcommerceWalletPlan.Insufficient.class,this::commit);when(userQuery.first()).thenReturn(null);assertEquals("USER_NOT_FOUND",assertThrows(EcommerceValues.Rejected.class,this::commit).getMessage());verifyNoInteractions(ledger,orders);verify(users,never()).findOneAndUpdate(any(Bson.class),anyList(),any(FindOneAndUpdateOptions.class));}
+    @Test void ledgerInsertFailurePrecedesOrderAndEscapesForRollback(){doThrow(new IllegalStateException("synthetic")).when(ledger).insertOne(any(Document.class));assertThrows(IllegalStateException.class,this::commit);verifyNoInteractions(orders,notice);verify(carts,never()).execute(eq("clear"),anyMap(),any(),any());}
+    @Test void missingConsultantCannotSilentlyProducePaidButUnsettledOrder(){share();when(consQuery.first()).thenReturn(null);assertEquals("CONSULTANT_WALLET_REVIEW_REQUIRED",assertThrows(EcommerceValues.Rejected.class,this::commit).getMessage());verify(ledger).insertOne(any(Document.class));verifyNoInteractions(notice);verify(carts,never()).execute(eq("clear"),anyMap(),any(),any());}
+    @Test void corruptConsultantWalletCannotReceiveFabricatedCredit(){share();when(consQuery.first()).thenReturn(new Document("wallet","corrupt"));assertThrows(EcommerceValues.Rejected.class,this::commit);verify(cons,never()).updateOne(any(Bson.class),any(Bson.class));}
+    @Test void commissionWalletFailureCannotBeSwallowedLikeSource(){share();when(cons.updateOne(any(Bson.class),any(Bson.class))).thenReturn(UpdateResult.acknowledged(0,0L,null));assertThrows(EcommerceValues.Rejected.class,this::commit);verify(ledger,times(2)).insertOne(any(Document.class));verifyNoInteractions(notice);verify(carts,never()).execute(eq("clear"),anyMap(),any(),any());}
+    @Test void outboxFailureAbortsWholePurchaseAndNeverInvokesAProvider(){share();doThrow(new IllegalStateException("synthetic outbox")).when(notice).insertOne(any(Document.class));assertThrows(IllegalStateException.class,this::commit);verify(carts,never()).execute(eq("clear"),anyMap(),any(),any());verify(mongo,never()).getCollection("notifications");verify(mongo,never()).getCollection("transactions");verify(mongo,never()).getCollection("java_integration_outbox");}
+    @Test void requiredPaymentEventFailureMustPropagateAfterAllOtherWrites(){doThrow(new IllegalStateException("synthetic event")).when(carts).event(any(),argThat(e->"payment_wallet".equals(e.get("eventType"))),any());assertThrows(IllegalStateException.class,this::commit);verify(orders).insertOne(any(Document.class));verify(carts).execute("clear",Map.of(),actor,NOW);}
+    @Test void sourcePositiveFractionalShareCanStayHeldWithoutRoundingIntoMoney(){share();summary.put("consultantShareAmount",0.49);var result=commit();assertEquals(true,result.get("consultantShareHeld"));assertEquals(false,result.get("consultantShareCredited"));verifyNoInteractions(cons,notice);}
+}

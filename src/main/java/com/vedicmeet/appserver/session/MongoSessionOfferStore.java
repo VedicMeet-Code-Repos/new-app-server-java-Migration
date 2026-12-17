@@ -5,10 +5,13 @@ import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
 import com.mongodb.client.model.UpdateOptions;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
+import com.vedicmeet.appserver.offer.OfferTimeWindow;
+import com.vedicmeet.appserver.offer.MongoDiscountWriteFence;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -41,7 +44,8 @@ public class MongoSessionOfferStore implements SessionOfferStore {
                 .sort(new Document("lastUsedAt", -1)).first();
         if (activeState != null) {
             Selection selected = selectionFromState(userId, activeState);
-            if (selected != null && ruleEligible(selected.rule(), user, consultationCount(user))) {
+            if (selected != null && ruleEligible(selected.rule(), user, consultationCount(user))
+                    && usageEligible(selected.rule(), activeState)) {
                 return selected;
             }
         }
@@ -53,6 +57,9 @@ public class MongoSessionOfferStore implements SessionOfferStore {
                 .find(new Document("isActive", true));
         for (Document rule : rules) {
             if (!ruleEligible(rule, user, count)) continue;
+            Document state = mongo.getCollection(Collections.USER_OFFER_STATES)
+                    .find(new Document("userId", userId).append("offerRuleId", rule.get("_id"))).first();
+            if (!usageEligible(rule, state)) continue;
             List<String> needed = strings(rule.get("userSegments"));
             if (!needed.isEmpty()) {
                 if (segments == null) segments = userSegments(user, count);
@@ -72,8 +79,10 @@ public class MongoSessionOfferStore implements SessionOfferStore {
     }
 
     @Override
+    @Transactional(transactionManager="mongoTransactionManager")
     public void consume(Selection selection) {
         if (selection == null) return;
+        MongoDiscountWriteFence.touch(mongo,selection.userId());
         if (selection.kind() == Kind.MANUAL_COUPON) consumeCoupon(selection);
         else consumeSystemOffer(selection);
     }
@@ -132,9 +141,17 @@ public class MongoSessionOfferStore implements SessionOfferStore {
         Date end = validity.getDate("endAt");
         if (start != null && now.before(start)) return false;
         if (end != null && now.after(end)) return false;
+        if (!OfferTimeWindow.isWithin(doc(rule.get("timeWindow")), now)) return false;
         List<?> targetUsers = values(rule.get("targetUsers"));
         return targetUsers.isEmpty() || targetUsers.stream()
                 .anyMatch(value -> text(value).equals(text(user.get("_id"))));
+    }
+
+    private boolean usageEligible(Document rule, Document state) {
+        if (OfferTimeWindow.ignoresUseLimit(rule)) return true;
+        if (state == null) return true;
+        int maxUse = Math.max(1, integer(doc(rule.get("frequency")).get("maxUseCount")));
+        return !Boolean.TRUE.equals(state.get("isExhausted")) && integer(state.get("timesUsed")) < maxUse;
     }
 
     private void consumeCoupon(Selection selection) {
@@ -196,7 +213,8 @@ public class MongoSessionOfferStore implements SessionOfferStore {
         String phone = text(doc(user.get("details")).get("phone"));
         if (phone.isBlank()) return 0;
         return mongo.getCollection(Collections.WAITLISTS).countDocuments(
-                new Document("request_form.phoneNumber", phone).append("status", "completed"));
+                new Document("request_form.phoneNumber", phone).append("used_for", "private_call")
+                        .append("status", "completed"));
     }
 
     private Set<String> userSegments(Document user, long totalConsultations) {

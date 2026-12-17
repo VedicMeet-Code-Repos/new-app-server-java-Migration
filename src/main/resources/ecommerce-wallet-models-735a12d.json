@@ -1,0 +1,122 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "mongoose": "8.9.3",
+  "models": {
+    "wallet": {
+      "collection": "wallet_transactions",
+      "fields": [
+        {
+          "name": "userId",
+          "type": "ObjectId"
+        },
+        {
+          "name": "consultantId",
+          "type": "ObjectId"
+        },
+        {
+          "name": "transactionId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "walletDeductReason",
+          "type": "String"
+        },
+        {
+          "name": "walletAddReason",
+          "type": "String"
+        },
+        {
+          "name": "invoiceURI",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "transactionFor",
+          "type": "String"
+        },
+        {
+          "name": "userType",
+          "type": "String"
+        },
+        {
+          "name": "coins",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "totalAmountPayToPlateform",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "startDate",
+          "type": "Date"
+        },
+        {
+          "name": "endDate",
+          "type": "Date"
+        },
+        {
+          "name": "planDuration",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "planType",
+          "type": "String"
+        },
+        {
+          "name": "discountPercentage",
+          "type": "Number"
+        },
+        {
+          "name": "transactionType",
+          "type": "Number"
+        },
+        {
+          "name": "isConsTransfer",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "isPayout",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "payoutDate.startDate",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "payoutDate.endDate",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "meta",
+          "type": "Mixed",
+          "default": null
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "defaultKind": "AUTO_ID"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "name": "__v",
+          "type": "Number"
+        }
+      ]
+    }
+  }
+}

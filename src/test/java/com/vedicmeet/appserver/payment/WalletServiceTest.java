@@ -36,6 +36,26 @@ class WalletServiceTest {
         assertEquals(1, store.sessionExtends.size(), "user credit extends any ongoing session");
     }
 
+    @Test void creditExtensionUsesPersistedLedgerIdentityAndBaseCoinsNotBonus() {
+        WalletStore store=org.mockito.Mockito.mock(WalletStore.class);
+        org.mockito.Mockito.when(store.findUserWallet("U")).thenReturn(new Document("wallet",100));
+        org.mockito.Mockito.when(store.incrementUserWallet("U",55)).thenReturn(true);
+        new WalletService(store).creditAndDebitOnWallet("user","credit",new Document("userId","U").append("coins",50).append("extraCoins",5));
+        var ledger=org.mockito.ArgumentCaptor.forClass(Document.class);var sequence=org.mockito.Mockito.inOrder(store);
+        sequence.verify(store).insertLedger(ledger.capture());Object id=ledger.getValue().get("_id");assertInstanceOf(org.bson.types.ObjectId.class,id);
+        assertEquals(55.0,ledger.getValue().get("coins"));sequence.verify(store).extendOngoingSessionTime("U",50,id);
+        org.mockito.Mockito.verify(store,org.mockito.Mockito.never()).extendOngoingSessionTime(org.mockito.ArgumentMatchers.any(),org.mockito.ArgumentMatchers.anyDouble());
+    }
+
+    @Test void failedLedgerInsertNeverAuthorizesAnExtension() {
+        WalletStore store=org.mockito.Mockito.mock(WalletStore.class);
+        org.mockito.Mockito.when(store.findUserWallet("U")).thenReturn(new Document("wallet",100));
+        org.mockito.Mockito.when(store.incrementUserWallet("U",50)).thenReturn(true);
+        org.mockito.Mockito.doThrow(new IllegalStateException("test ledger failure")).when(store).insertLedger(org.mockito.ArgumentMatchers.any());
+        assertThrows(IllegalStateException.class,()->new WalletService(store).creditAndDebitOnWallet("user","credit",new Document("userId","U").append("coins",50)));
+        org.mockito.Mockito.verify(store,org.mockito.Mockito.never()).extendOngoingSessionTime(org.mockito.ArgumentMatchers.any(),org.mockito.ArgumentMatchers.anyDouble(),org.mockito.ArgumentMatchers.any());
+    }
+
     @Test
     void userDebit_subtracts_writesDebitLedger_withPlatformCommission() {
         FakeWalletStore store = new FakeWalletStore();

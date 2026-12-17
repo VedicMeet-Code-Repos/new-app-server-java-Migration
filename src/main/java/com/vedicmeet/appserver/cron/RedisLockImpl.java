@@ -19,6 +19,8 @@ public class RedisLockImpl implements RedisLock {
             Long.class);
 
     private final StringRedisTemplate redis;
+    private static final DefaultRedisScript<Long> RENEW = new DefaultRedisScript<>(
+            "if redis.call('get', KEYS[1]) == ARGV[1] and redis.call('pttl', KEYS[1]) > 0 then return redis.call('expire', KEYS[1], ARGV[2]) else return 0 end",Long.class);
 
     public RedisLockImpl(StringRedisTemplate redis) {
         this.redis = redis;
@@ -34,5 +36,11 @@ public class RedisLockImpl implements RedisLock {
     public boolean delIfMatches(String key, String token) {
         Long deleted = redis.execute(RELEASE, Collections.singletonList(key), token);
         return deleted != null && deleted > 0;
+    }
+
+    @Override public boolean renewIfMatches(String key,String token,long ttlSeconds){
+        if(ttlSeconds<=0)return false;
+        Long renewed=redis.execute(RENEW,Collections.singletonList(key),token,Long.toString(ttlSeconds));
+        return Long.valueOf(1).equals(renewed);
     }
 }

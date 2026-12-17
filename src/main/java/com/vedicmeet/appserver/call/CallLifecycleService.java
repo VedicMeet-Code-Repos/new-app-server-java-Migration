@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
  *   4. consultant toggled the mode OFF → 'canceled' ("cancelled - consultant no longer available for this mode"); callToNextUser.
  *   5. user in a call, or consultant already progress/initiated → this waitlist deferred to 'missed'
  *      ("call deferred - <who> is busy").
- *   otherwise → openCall (redis hash + 'initiated' + socket emit + notify — a seam here).
+ *   otherwise -> openCall commits ready private opening work; CALL_OPEN_RECOVERY delivers it.
  *
  * The state machine is wired only when the independent write/socket/call/timer/outbox gates are all
  * enabled. Re-entry for an already active waitlist is a hard no-op so a durable outbox retry cannot
@@ -43,6 +43,11 @@ public class CallLifecycleService {
     }
 
     public InitiateOutcome initiateCall(String userId, String consultantId, String roomId, String callMode) {
+        return initiateCallAs("user", userId, consultantId, roomId, callMode);
+    }
+
+    public InitiateOutcome initiateCallAs(String callBy, String userId, String consultantId, String roomId, String callMode) {
+        store.requireBookingIntake(roomId,userId,consultantId);
         Document user = store.loadUser(userId);
         Document consultant = store.loadConsultant(consultantId);
 
@@ -66,7 +71,7 @@ public class CallLifecycleService {
 
         // (3) minimum balance (private_call only, matching Node)
         if (!store.hasMinimumBalance(user, consultant, callMode, roomId)) {
-            store.cancelWaitlist(roomId, "cancelled due to insufficient balance");
+            store.cancelInsufficientBalanceWaitlist(roomId);
             store.callToNextUser(consultantId, "due to insufficient balance");
             return InitiateOutcome.CANCELED_INSUFFICIENT_BALANCE;
         }
@@ -92,7 +97,7 @@ public class CallLifecycleService {
         }
 
         // passed all gates → open the consultant-scoped call owner
-        store.openCall(roomId, userId, consultantId, callMode);
+        store.openCallAs(callBy, roomId, userId, consultantId, callMode);
         return InitiateOutcome.INITIATED;
     }
 

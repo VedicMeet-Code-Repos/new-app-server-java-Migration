@@ -62,8 +62,17 @@ class UserSessionCommandServiceTest {
 
     @Test
     void emptyQuickQueryIsRejectedBeforeDatabaseAccess() {
-        assertEquals("Query text is required", assertThrows(IllegalArgumentException.class,
+        assertEquals("Query is required", assertThrows(IllegalArgumentException.class,
                 () -> service.createQuickQuery(actor, Map.of("queryText", "  "))).getMessage());
+        verifyNoInteractions(mongo, outbox);
+    }
+
+    @Test
+    void quickQueryMustBeAStringShorterThanSixtyTrimmedCharacters() {
+        assertEquals("Query must be less than 60 characters", assertThrows(IllegalArgumentException.class,
+                () -> service.createQuickQuery(actor, Map.of("queryText", "x".repeat(60)))).getMessage());
+        assertEquals("Query is required", assertThrows(IllegalArgumentException.class,
+                () -> service.createQuickQuery(actor, Map.of("queryText", 123))).getMessage());
         verifyNoInteractions(mongo, outbox);
     }
 
@@ -80,7 +89,7 @@ class UserSessionCommandServiceTest {
         verify(waitlists).find(org.mockito.ArgumentMatchers.<Bson>argThat(filter ->
                 filter instanceof Document d && d.toJson()
                         .contains(actor.getObjectId("_id").toHexString())));
-        verify(liveKit).participantToken(startsWith("room_"), startsWith("user_"), eq(true));
+        verify(liveKit).participantToken(startsWith("room_"), eq(actor.getObjectId("_id").toHexString()), eq(true));
     }
 
     @SuppressWarnings("unchecked")

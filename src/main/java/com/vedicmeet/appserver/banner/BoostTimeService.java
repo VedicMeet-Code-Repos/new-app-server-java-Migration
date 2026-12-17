@@ -28,9 +28,9 @@ public class BoostTimeService {
         this.mongo = mongo;
     }
 
-    /** case "currentTime": local HH:mm:ss (server local timezone, like Node's Date.getHours). */
+    /** case "currentTime": UTC HH:mm:ss (Node production host's timezone). */
     public String currentTime() {
-        Calendar now = Calendar.getInstance();
+        Calendar now = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         return String.format("%02d:%02d:%02d",
                 now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), now.get(Calendar.SECOND));
     }
@@ -43,10 +43,10 @@ public class BoostTimeService {
      * else-branch toggle logic always runs.
      */
     public Document updateTimeDuration(Document consBoostData, String boostType) {
-        // startTime "HH:mm:ss" -> today at that local time
+        // startTime "HH:mm:ss" -> today at that UTC time
         String startTime = consBoostData.getString("startTime");
         String[] parts = startTime.split(":");
-        Calendar startDate = Calendar.getInstance();
+        Calendar startDate = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         startDate.set(Calendar.HOUR_OF_DAY, Integer.parseInt(parts[0]));
         startDate.set(Calendar.MINUTE, Integer.parseInt(parts[1]));
         startDate.set(Calendar.SECOND, Integer.parseInt(parts[2]));

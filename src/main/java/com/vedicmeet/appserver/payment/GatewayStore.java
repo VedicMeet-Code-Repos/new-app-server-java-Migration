@@ -14,6 +14,11 @@ public interface GatewayStore {
     /** {@code TransactionService.confirmPayment({orderId, paymentId})} — idempotent wallet credit. */
     ConfirmResult confirmPayment(String orderId, String paymentId);
 
+    /** In-memory source comparison stores retain the old seam; Mongo overrides with financial proof. */
+    default ConfirmResult confirmPayment(String orderId, String paymentId, String expectedGateway) {
+        return confirmPayment(orderId, paymentId);
+    }
+
     final class ConfirmResult {
         public final boolean success;
         public final String message;

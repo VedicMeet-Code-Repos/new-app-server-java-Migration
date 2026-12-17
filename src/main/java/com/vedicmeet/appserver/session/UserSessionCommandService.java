@@ -3,6 +3,7 @@ package com.vedicmeet.appserver.session;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
 import com.mongodb.client.model.UpdateOptions;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.media.LiveKitProvider;
@@ -10,6 +11,7 @@ import com.vedicmeet.appserver.media.MediaUploadService;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -39,6 +41,12 @@ public class UserSessionCommandService {
     private final CallIntegrationOutboxService outbox;
     private final LiveKitProvider liveKit;
     private final MediaUploadService media;
+    private WaitlistEntryTrackingService waitlistTracking;
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
+    }
 
     public UserSessionCommandService(MongoTemplate mongo, CallIntegrationOutboxService outbox,
                                      LiveKitProvider liveKit, MediaUploadService media) {
@@ -91,19 +99,21 @@ public class UserSessionCommandService {
         if (!"progress".equals(waitlist.getString("status"))) return "successfull_extended";
 
         long seconds = minutes * 60L;
-        Document updated = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                ownedWaitlist(actor, waitlistId).append("status", "progress")
-                        .append("session_info.isSessionExtended", new Document("$ne", true)),
-                new Document("$inc", new Document("requested_time", seconds)
+        Document filter = ownedWaitlist(actor, waitlistId).append("status", "progress")
+                .append("session_info.isSessionExtended", new Document("$ne", true));
+        Document update = new Document("$inc", new Document("requested_time", seconds)
                                 .append("session_info.holdAmount", amountLeft))
                         .append("$set", new Document("session_info.isSessionExtended", true)
                                 .append("updatedAt", new Date()))
                         .append("$push", new Document("logs", new Document("callStatus", "session_extended")
                                 .append("actionBy", "user").append("actionValue", seconds)
                                 .append("wallet", wallet).append("amountLeft", amountLeft)
-                                .append("timestamp", System.currentTimeMillis()))),
+                                .append("timestamp", System.currentTimeMillis())));
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        Document updated = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(filter, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
         if (updated == null) return "recharge_required";
+        if (waitlistTracking != null) waitlistTracking.updated(previous, update);
         outbox.enqueue("CALL_TIMER_EXTEND:" + waitlistId, "CALL_TIMER_EXTEND",
                 new Document("waitlistId", waitlistId).append("additionalSeconds", seconds));
         return "successfull_extended";
@@ -112,9 +122,12 @@ public class UserSessionCommandService {
     @Transactional(transactionManager = "mongoTransactionManager")
     public QuickQueryResult createQuickQuery(Document actor, Map<String, Object> input) {
         Object actorId = requiredActor(actor);
-        String query = text(input == null ? null : input.get("queryText")).trim();
-        if (query.isBlank()) throw new IllegalArgumentException("Query text is required");
-        if (query.length() > 2000) query = query.substring(0, 2000);
+        Object rawQuery = input == null ? null : input.get("queryText");
+        String query = rawQuery instanceof String value ? value.trim() : "";
+        if (query.isBlank()) throw new IllegalArgumentException("Query is required");
+        if (query.length() >= 60) {
+            throw new IllegalArgumentException("Query must be less than 60 characters");
+        }
         String day = LocalDate.now(ZoneOffset.UTC).toString();
         String userId = text(actorId);
 
@@ -153,17 +166,14 @@ public class UserSessionCommandService {
                 .append("createdAt", now).append("updatedAt", now)
                 .append("timeLap", new Document("startTime", now).append("endTime", now));
         mongo.getCollection(Collections.WAITLISTS).insertOne(waitlist);
+        if (waitlistTracking != null) waitlistTracking.saved(waitlist);
         mongo.getCollection(Collections.JAVA_BOOKING_CLAIMS).updateOne(
                 new Document("_id", claimId).append("token", token),
                 new Document("$set", new Document("status", "COMPLETED")
                         .append("resultId", waitlist.get("_id")).append("updatedAt", new Date())));
 
-        String name = text(actor.get("name"));
-        if (name.isBlank()) name = text(doc(actor.get("details")).get("firstName"));
-        if (name.isBlank()) name = "User";
         outbox.enqueue("USER_QUERY_CREATED:" + waitlist.get("_id"), "USER_QUERY_CREATED",
-                new Document("waitlistId", text(waitlist.get("_id"))).append("userId", userId)
-                        .append("userName", name).append("queryText", query));
+                new Document("waitlistId", text(waitlist.get("_id"))));
         return new QuickQueryResult(text(waitlist.get("_id")), day, "pending");
     }
 
@@ -215,9 +225,8 @@ public class UserSessionCommandService {
         }
         String room = text(input == null ? null : input.get("roomName"));
         if (room.isBlank()) room = "room_" + ThreadLocalRandom.current().nextInt(1, 1_000_001);
-        String participant = text(input == null ? null : input.get("participantName"));
-        if (participant.isBlank()) participant = "user_" + System.currentTimeMillis() + "_"
-                + ThreadLocalRandom.current().nextInt(1000);
+        // Node production uses stable account identity; display names are not unique room members.
+        String participant = text(actorId);
         boolean canPublish = input == null || !Boolean.FALSE.equals(input.get("canPublish"));
         return liveKit.participantToken(room, participant, canPublish);
     }

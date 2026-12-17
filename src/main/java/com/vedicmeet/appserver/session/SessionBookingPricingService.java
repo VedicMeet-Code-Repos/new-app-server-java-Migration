@@ -4,6 +4,9 @@ import org.bson.Document;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Locale;
 
 /** Pure price/duration port of business-logics.js calculateSessionPriceAndDuration. */
 @Service
@@ -30,7 +33,7 @@ public class SessionBookingPricingService {
         SessionOfferStore.Selection selection = applyOffer
                 ? offers.select(user, consultant, requestedMode, couponCode) : null;
         if (selection == null) {
-            long maximum = (long) Math.floor(wallet / base) * 60L;
+            long maximum = (long) Math.floor((wallet / base) * 60);
             return new Quote(base, base, false, null, wallet / base < 5,
                     base * 5, maximum, null, null);
         }
@@ -38,21 +41,55 @@ public class SessionBookingPricingService {
         if (selection.kind() == SessionOfferStore.Kind.MANUAL_COUPON) {
             Document coupon = selection.coupon();
             double discount = number(coupon.get("discountPercent"));
-            double price = base * (1 - discount / 100.0);
-            if (price <= 0) throw new IllegalStateException("Coupon produces an invalid consultation price.");
-            long maximum = (long) Math.floor(wallet / price) * 60L;
-            Document snapshot = new Document("code", coupon.get("code"))
-                    .append("discountPercent", discount).append("type", "MANUAL_COUPON")
+            String type = text(coupon.get("pricingType"));
+            if (type.isBlank()) type = "PER_MINUTE";
+            long duration = whole(coupon.get("duration"));
+            double price;
+            double required;
+            double minimumMinutes = 5;
+            long maximum;
+            switch (type) {
+                case "PER_MINUTE" -> {
+                    double discounted = base * (1 - discount / 100.0);
+                    // Node parseFloat(number.toFixed(2)): round the binary double, not its display text.
+                    price = new BigDecimal(discounted).setScale(2, RoundingMode.HALF_UP).doubleValue();
+                    maximum = duration != 0 ? duration : (long) Math.floor((wallet / divisor(price)) * 60);
+                    minimumMinutes = duration != 0 ? duration / 60.0 : 5;
+                    required = price * minimumMinutes;
+                }
+                case "FIXED" -> {
+                    price = coupon.get("fixedPrice") == null ? base : number(coupon.get("fixedPrice"));
+                    maximum = duration != 0 ? duration : 300;
+                    minimumMinutes = maximum / 60.0;
+                    required = price;
+                }
+                case "PERCENT" -> {
+                    price = base * (1 - discount / 100.0);
+                    maximum = duration != 0 ? duration : 300;
+                    minimumMinutes = maximum / 60.0;
+                    required = price * minimumMinutes;
+                }
+                default -> throw new IllegalStateException("Unsupported consultation coupon type");
+            }
+            boolean missing = "FIXED".equals(type) ? wallet < required
+                    : wallet / divisor(price) < minimumMinutes;
+            Document snapshot = new Document("source", "COUPON").append("code", coupon.get("code"))
+                    .append("couponId", coupon.get("_id")).append("type", type).append("pricingType", type)
                     .append("price", price).append("duration", maximum)
-                    .append("couponId", coupon.get("_id"));
-            return new Quote(base, price, true, "PER_MINUTE", wallet / price < 5,
-                    price * 5, maximum, snapshot, selection);
+                    .append("discountWindowSeconds", duration == 0 ? null : duration)
+                    .append("discountPercent", discount).append("basePrice", base)
+                    .append("influencerId", coupon.get("influencerId"))
+                    .append("consultantId", coupon.get("consultantId"))
+                    .append("applicableModes", coupon.getOrDefault("applicableModes", List.of()))
+                    .append("variantMode", null).append("bookMode", normalizeMode(requestedMode))
+                    .append("connectButtonText", coupon.getOrDefault("connectButtonText", ""));
+            return new Quote(base, price, true, type, missing, required, maximum, snapshot, selection);
         }
 
         Document rule = selection.rule();
         Document variant = selection.variant();
         if (!applicable(rule, variant, consultant, requestedMode)) {
-            long maximum = (long) Math.floor(wallet / base) * 60L;
+            long maximum = (long) Math.floor((wallet / base) * 60);
             return new Quote(base, base, false, null, wallet / base < 5,
                     base * 5, maximum, null, null);
         }
@@ -68,7 +105,7 @@ public class SessionBookingPricingService {
             case "PER_MINUTE" -> {
                 double minutes = duration > 0 ? Math.round(duration) / 60.0 : 5;
                 required = price * minutes;
-                missing = price <= 0 || wallet / price < minutes;
+                missing = wallet / divisor(price) < minutes;
             }
             case "FIXED" -> {
                 required = price;
@@ -78,14 +115,18 @@ public class SessionBookingPricingService {
                 double minutes = duration > 0 ? Math.round(duration) / 60.0 : 5;
                 price = base * (1 - configuredPrice / 100.0);
                 required = price * minutes;
-                missing = price <= 0 || wallet / price < minutes;
+                missing = wallet / divisor(price) < minutes;
             }
             default -> throw new IllegalStateException("Unsupported consultation offer type");
         }
-        Document snapshot = new Document("offerId", selection.offerRuleId())
-                .append("variantId", selection.variantId()).append("type", type)
+        Document snapshot = new Document("source", "OFFER").append("offerId", selection.offerRuleId())
+                .append("variantId", selection.variantId()).append("type", type).append("pricingType", type)
                 .append("price", price).append("duration", maximum)
-                .append("discountPercent", "PERCENT".equals(type) ? configuredPrice : 0);
+                .append("discountWindowSeconds", duration == 0 ? null : duration)
+                .append("discountPercent", "PERCENT".equals(type) ? configuredPrice : 0)
+                .append("basePrice", base).append("applicableModes", rule.getOrDefault("applicableModes", List.of()))
+                .append("variantMode", variant.get("mode")).append("bookMode", normalizeMode(requestedMode))
+                .append("connectButtonText", variant.getOrDefault("connectButtonText", ""));
         return new Quote(base, price, true, type, missing, required, maximum,
                 snapshot, selection);
     }
@@ -117,8 +158,10 @@ public class SessionBookingPricingService {
 
     static String normalizeMode(String mode) {
         if ("audio".equalsIgnoreCase(mode) || "call".equalsIgnoreCase(mode)) return "CALL";
-        return "CHAT";
+        return mode == null ? "" : mode.toUpperCase(Locale.ROOT);
     }
+
+    private static double divisor(double price) { return price == 0 ? 1 : price; }
 
     private static List<?> values(Object value) { return value instanceof List<?> list ? list : List.of(); }
     private static List<String> strings(Object value) {

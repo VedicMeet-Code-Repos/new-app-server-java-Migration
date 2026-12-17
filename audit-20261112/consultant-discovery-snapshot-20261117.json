@@ -1,0 +1,57 @@
+{
+  "snapshot": "C:/Users/tiwaris5/vedicmeet-build/snapshots/consultant-discovery-20261117-1247",
+  "files": 1125,
+  "copy_verified_against_source_before_and_after": true,
+  "baseline_manifest_sha256": "ABCAB216445D919C4C9658B6E4C9C0556FB3EA62B86E572128A2D8801A6F81D6",
+  "verified_corrected_manifest_sha256": "0ECC964B5E267035BCE25F2FD2F9E05B3AA4AB42B4549D7E736C769EFE4FB67F",
+  "captured_at": "2026-11-17T12:47:50.5630428+05:30",
+  "excluded": [".env and Git metadata", "application-local.yml", "application-prod.yml"],
+  "scope": "Isolated synthetic QA only; secret-profile packaging and later shared worktree changes are not certified. No production, shared database or provider access.",
+  "baseline_full_suite": {
+    "tests": 11545,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 407,
+    "status": "FAILED_CONFIRMED_CONTRACT_REGRESSIONS",
+    "finished_at": "2026-11-17T12:52:49+05:30",
+    "snapshot_inputs_stable": true
+  },
+  "local_snapshot_fixes": [
+    "ApiResponse.getError omits only unset null error, retains false validation flag",
+    "JoiValidation.requireEnumParam distinguishes absent query from explicit body null",
+    "Four additional regression guards; existing failing expectations retained"
+  ],
+  "shared_source_contract_fixes": "APPLIED_2026-11-17_13:00_IST_AFTER_ACTIVE_BUILDS_REACHED_ZERO",
+  "full_suite_status": "PASSED_ISOLATED_CORRECTED_SNAPSHOT",
+  "corrected_full_suite": {
+    "tests": 11549,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 408,
+    "finished_at": "2026-11-17T12:59:45+05:30",
+    "duration": "4m39s",
+    "snapshot_inputs_stable": 1126,
+    "evidence_log": "audit-20261112/maven-consultant-discovery-snapshot-fixed-20261117.log"
+  },
+  "datastore_suite": {
+    "compiled": true,
+    "status": "FAILED_BEFORE_ALL_NO_VALID_LOCAL_DOCKER",
+    "tests": 1,
+    "errors": 1,
+    "failures": 0,
+    "skipped": 0,
+    "business_methods_executed": 0,
+    "written_methods_unexecuted": 329,
+    "finished_at": "2026-11-17T13:01:37+05:30",
+    "evidence_log": "audit-20261112/maven-consultant-discovery-datastore-20261117.log"
+  },
+  "shared_tree_comparison": {
+    "checked_at": "2026-11-17T13:00:37.2073575+05:30",
+    "full_match": false,
+    "input_files": 1127,
+    "different_or_added": 9,
+    "note": "All files changed by this increment match the tested snapshot. Other writer changed application.yml, LegacyCronScheduler, consultant preference/online-time classes and related tests. Shared tree is not certified by the snapshot result."
+  }
+}

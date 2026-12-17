@@ -95,7 +95,11 @@ public class MongoWalletStore implements WalletStore {
 
     @Override
     public void extendOngoingSessionTime(Object userId, double coins) {
-        sessionExtension.extend(userId, coins);
+        throw new IllegalStateException("RECHARGE_LEDGER_ID_REQUIRED");
+    }
+
+    @Override public void extendOngoingSessionTime(Object userId,double coins,Object ledgerId) {
+        sessionExtension.extend(userId,coins,ledgerId);
     }
 
     @Override

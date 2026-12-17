@@ -3,9 +3,11 @@ package com.vedicmeet.appserver.realtime;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
 import com.mongodb.client.model.UpdateOptions;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,9 +21,15 @@ import java.util.List;
 public class LiveEventStore {
 
     private final MongoTemplate mongo;
+    private WaitlistEntryTrackingService waitlistTracking;
 
     public LiveEventStore(MongoTemplate mongo) {
         this.mongo = mongo;
+    }
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
     }
 
     public List<Document> events() {
@@ -112,30 +120,35 @@ public class LiveEventStore {
 
     public Document insertWaitlist(Document waitlist) {
         mongo.getCollection(Collections.WAITLISTS).insertOne(waitlist);
+        if (waitlistTracking != null) waitlistTracking.saved(waitlist);
         return waitlist;
     }
 
     public Document claimProgress(String waitlistId) {
         Date now = new Date();
-        return mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                new Document("_id", id(waitlistId)).append("used_for", "live_event")
-                        .append("status", "waiting"),
-                new Document("$set", new Document("status", "progress")
+        Document filter = new Document("_id", id(waitlistId)).append("used_for", "live_event")
+                .append("status", "waiting")
+                .append("session_info.callOwner",new Document("$in",java.util.Arrays.asList(null,"java")));
+        Document update = new Document("$set", new Document("status", "progress")
+                        .append("session_info.callOwner","java").append("session_info.callAttemptId",java.util.UUID.randomUUID().toString())
                         .append("timeLap.startTime", now).append("updatedAt", now))
                         .append("$push", new Document("logs", new Document("callStatus", "started")
-                                .append("timestamp", now.getTime()))),
+                                .append("timestamp", now.getTime())));
+        return findOneAndUpdateWaitlist(filter, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
     }
 
     public Document claimNext(String consultantId, String eventId) {
         Date now = new Date();
-        return mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                new Document("consultant_id", consultantId).append("session_info.eventId", eventId)
-                        .append("used_for", "live_event").append("status", "waiting"),
-                new Document("$set", new Document("status", "progress")
+        Document filter = new Document("consultant_id", consultantId).append("session_info.eventId", eventId)
+                .append("used_for", "live_event").append("status", "waiting")
+                .append("session_info.callOwner",new Document("$in",java.util.Arrays.asList(null,"java")));
+        Document update = new Document("$set", new Document("status", "progress")
+                        .append("session_info.callOwner","java").append("session_info.callAttemptId",java.util.UUID.randomUUID().toString())
                         .append("timeLap.startTime", now).append("updatedAt", now))
                         .append("$push", new Document("logs", new Document("callStatus", "started")
-                                .append("timestamp", now.getTime()))),
+                                .append("timestamp", now.getTime())));
+        return findOneAndUpdateWaitlist(filter, update,
                 new FindOneAndUpdateOptions().sort(new Document("priority", -1).append("createdAt", -1))
                         .returnDocument(ReturnDocument.AFTER));
     }
@@ -149,13 +162,18 @@ public class LiveEventStore {
     }
 
     public void revertProgress(String waitlistId, String reason) {
-        mongo.getCollection(Collections.WAITLISTS).updateOne(
-                new Document("_id", id(waitlistId)).append("used_for", "live_event")
-                        .append("status", "progress"),
-                new Document("$set", new Document("status", "waiting")
+        throw new IllegalStateException("LIVE_EVENT_ROLLBACK_REQUIRES_ATTEMPT");
+    }
+
+    public void revertProgress(String waitlistId,String reason,String attemptId) {
+        if(attemptId==null || attemptId.isBlank())throw new IllegalArgumentException("LIVE_EVENT_ROLLBACK_ATTEMPT_MISSING");
+        Document filter = new Document("_id", id(waitlistId)).append("used_for", "live_event")
+                .append("status", "progress").append("session_info.callOwner","java").append("session_info.callAttemptId",attemptId);
+        Document update = new Document("$set", new Document("status", "waiting")
                         .append("updatedAt", new Date()))
                         .append("$push", new Document("logs", new Document("callStatus", reason)
-                                .append("timestamp", System.currentTimeMillis()))));
+                                .append("timestamp", System.currentTimeMillis())));
+        updateWaitlist(filter, update);
     }
 
     /** Exact aggregate response shape used by Node getLiveEventWaitlist. */
@@ -175,6 +193,24 @@ public class LiveEventStore {
     private Document findById(String collection, String raw) {
         if (raw == null || raw.isBlank()) return null;
         return mongo.getCollection(collection).find(new Document("_id", id(raw))).first();
+    }
+
+    private Document findOneAndUpdateWaitlist(Document filter, Document update,
+                                              FindOneAndUpdateOptions options) {
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        Document changed = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(filter, update, options);
+        if (changed != null && waitlistTracking != null) waitlistTracking.updated(previous, update);
+        return changed;
+    }
+
+    private void updateWaitlist(Document filter, Document update) {
+        if (waitlistTracking == null) {
+            mongo.getCollection(Collections.WAITLISTS).updateOne(filter, update);
+            return;
+        }
+        Document previous = waitlistTracking.beforeUpdate(filter);
+        long modified = mongo.getCollection(Collections.WAITLISTS).updateOne(filter, update).getModifiedCount();
+        if (modified > 0) waitlistTracking.updated(previous, update);
     }
 
     private Object id(String value) { return ObjectId.isValid(value) ? new ObjectId(value) : value; }

@@ -1,0 +1,119 @@
+{
+  "overall_functional_parity": "NOT_CERTIFIED",
+  "production_release": "NO_GO",
+  "scope": "Consultant wallet/payout histories, recharge persistence/GST and guarded PhonePe tracking handoff",
+  "source_commit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "reference_status": "CACHED_ORIGIN_PRODUCTION_RECHECKED_NOT_FRESH_FETCH_OR_DEPLOYED_SHA",
+  "source_snapshot": "C:/Users/tiwaris5/vedicmeet-build/snapshots/consultation-history-payment-combined-20261117-1705",
+  "default_suite": {
+    "status": "PASSED_FROZEN_INPUTS_DELIVERED_IDENTICALLY",
+    "tests": 12514,
+    "suites": 438,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "stale_reports": 0,
+    "finished_at": "2026-11-17T23:58:23+05:30",
+    "duration": "4m10s",
+    "test_selector": null,
+    "compilation": "Reused unchanged main and all 450 default-test sources freshly compiled during the preceding focused invocation; not another clean rebuild",
+    "evidence_log": "maven-history-payment-final-default-retry-20261117.log",
+    "focused_tests": 391,
+    "focused_finished_at": "2026-11-17T18:30:51+05:30"
+  },
+  "input_verification": {
+    "files_and_paths": 1183,
+    "sha256": "57355C2A5DBF7BBD6CA07D52268F53AAC68260E4757CFFB517286500BD1CA655",
+    "stable_before_after_full_run": true,
+    "shared_delivered_inputs_match": true,
+    "shared_checked_at": "2026-11-18T00:05:03.8875193+05:30",
+    "scope": "src, tools and pom.xml; actual application-local.yml/application-prod.yml excluded, no root .env or Git state copied"
+  },
+  "native_datastore_tests": {
+    "status": "NOT_EXECUTED_USER_CHOSE_DOCKER_STOPPED",
+    "compilation_succeeded": true,
+    "written_methods": 351,
+    "methods_executed": 0,
+    "finished_compiling_at": "2026-11-17T23:59:56+05:30",
+    "duration": "32.635s",
+    "evidence_log": "maven-history-payment-native-compile-20261117.log",
+    "note": "Compile-only -Pdatastore-it -DskipTests test-compile; no Surefire, container, production/shared datastore or provider substitute"
+  },
+  "package": {
+    "status": "PASSED_AFTER_DEFAULT_TESTS",
+    "finished_at": "2026-11-18T00:02:28+05:30",
+    "duration": "33.725s",
+    "evidence_log": "maven-history-payment-package3-20261117.log",
+    "jar": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-history-payment-red-boundaries-20261117/new-app-server-java-0.0.1-SNAPSHOT.jar",
+    "jar_sha256": "97ADED2174C282B79BBDFF12216EB3B6A73AE00B7262FE741BEEA3EFD61E75ED",
+    "entries": 1235,
+    "packaged_application_yml_matches_tested_source": true,
+    "actual_local_prod_profiles_env_p8_test_classes_or_testcontainers_library_found": false,
+    "required_history_tracking_order_classes_present": true,
+    "note": "Tests explicitly skipped for packaging only after the completed full-default pass; missing packaging artifacts downloaded from public Maven Central with isolated user/global settings; no global settings edited"
+  },
+  "delivery": {
+    "status": "DELIVERED_BYTE_IDENTICAL_AND_WHOLE_INPUT_SET_MATCHED",
+    "delivered_at": "2026-11-18T00:04:57.4451066+05:30",
+    "files": 22,
+    "modified": 10,
+    "added": 12,
+    "changed_paths": [
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java",
+      "src/main/java/com/vedicmeet/appserver/consultant/ConsultantMobileController.java",
+      "src/main/java/com/vedicmeet/appserver/consultant/ConsultantWalletOverviewPlan.java",
+      "src/main/java/com/vedicmeet/appserver/consultant/ConsultantWalletReadService.java",
+      "src/main/java/com/vedicmeet/appserver/consultant/ConsultantHistoryReadPlan.java",
+      "src/main/java/com/vedicmeet/appserver/payment/JdkPaymentHttpTransport.java",
+      "src/main/java/com/vedicmeet/appserver/payment/PaymentGatewayController.java",
+      "src/main/java/com/vedicmeet/appserver/payment/PaymentHttpTransport.java",
+      "src/main/java/com/vedicmeet/appserver/payment/PaymentOrderService.java",
+      "src/main/java/com/vedicmeet/appserver/payment/PhonePePaymentTrackingService.java",
+      "src/test/java/com/vedicmeet/appserver/payment/PaymentOrderServiceTest.java",
+      "src/test/java/com/vedicmeet/appserver/payment/RechargePaymentServiceNodeParityTest.java",
+      "src/test/java/com/vedicmeet/appserver/consultant/ConsultantWalletHistoryHttpTest.java",
+      "src/test/java/com/vedicmeet/appserver/consultant/ConsultantWalletHistoryNodeParityTest.java",
+      "src/test/java/com/vedicmeet/appserver/consultant/ConsultantWalletHistoryRegressionTest.java",
+      "src/test/java/com/vedicmeet/appserver/payment/JdkPaymentHttpTransportTest.java",
+      "src/test/java/com/vedicmeet/appserver/payment/PhonePeRouteTrackingNodeParityTest.java",
+      "src/test/java/com/vedicmeet/appserver/payment/RechargePersistenceNodeBoundaryTest.java",
+      "src/test/resources/consultant-wallet-history-node-735a12d.json",
+      "src/test/resources/recharge-persistence-node-735a12d.json",
+      "tools/generate-consultant-wallet-history-fixtures.cjs",
+      "tools/generate-recharge-persistence-fixtures.cjs"
+    ],
+    "backup": "C:/Users/tiwaris5/vedicmeet-build/delivery-backups/history-payment-20261118-0003",
+    "base_files_and_paths": 1171,
+    "base_sha256": "83C47B51584CB5DD58B6C36D7894008D940640B8F1997EDD82BC5AF5935D5AFA",
+    "unrelated_edits_overwritten": false,
+    "git_state_or_legacy_code_modified": false,
+    "activation_flags_owners_or_routing_modified": false
+  },
+  "earlier_attempts_retained": [
+    {"log":"maven-history-payment-combined-20261117.log","tests":12500,"failures":1,"errors":0,"skipped":0,"note":"Unchanged BookingResponseServletTest publication-entry failure; cause unproven; passed unchanged isolated/focused/final reruns; no deadline/assertion relaxation"},
+    {"log":"maven-history-payment-red-boundaries-20261117.log","tests":16,"failures":5,"errors":2,"skipped":0,"note":"One numeric JSON 0/0.0 comparison defect corrected with exact-decimal canonicalization; other failures were product mismatches"},
+    {"log":"maven-history-payment-red-limits-20261117.log","tests":22,"failures":5,"errors":3,"skipped":0,"note":"Corrected comparison retained all arithmetic/type assertions; confirmed product mismatches before production fix"},
+    {"log":"maven-history-payment-final-default-20261117.log","status":"INTERRUPTED_NO_TERMINAL_RESULT","note":"Known Maven/Surefire PIDs absent; log stopped at first test; source hashes unchanged; never counted as passed"},
+    {"log":"maven-history-payment-package-20261117.log","status":"INVOCATION_FAILED","note":"PowerShell unquoted dotted property split; no application failure"},
+    {"log":"maven-history-payment-package2-20261117.log","status":"OFFLINE_PLUGIN_UNAVAILABLE","note":"No cached JAR packaging plugin; no application failure"}
+  ],
+  "compatibility_exceptions": [
+    "Preserve Java existing validation-before-delete/transaction safety rather than destructive Node invalid-init snapshot deletion",
+    "Normal TLS verification and validated sidecar URL retained instead of Node permissive TLS agent",
+    "JSON numeric 0 and 0.0 compare as exact decimal values, never Strings and never using epsilon or cent-level tolerance"
+  ],
+  "external_verification": {
+    "real_mongo_redis": "NOT_RUN",
+    "full_node_java_http_socket_comparison": "NOT_RUN",
+    "provider_sandbox_delivery": "NOT_RUN",
+    "production_like_100_user_load_soak": "NOT_RUN",
+    "restore_rollback_drill": "NOT_RUN",
+    "financial_owner_review": "NOT_APPROVED"
+  },
+  "remaining_code_or_contract_items": [
+    "LiveKit concrete SDK adapter drops supported request/result file paths; see livekit-egress-adapter-gap-20261117.md",
+    "Coordinated native mobile callback authority and call-family ownership remain unresolved; do not route production calls to Java",
+    "Align Node/Java runtime timezones for payout cutoffs; all implementation-dependent JavaScript freeform Date.parse inputs are not certified"
+  ],
+  "human_report": "history-payment-combined-20261117.md"
+}

@@ -1,8 +1,15 @@
 package com.vedicmeet.appserver.admin;
 
+import com.mongodb.client.model.FindOneAndUpdateOptions;
+import com.mongodb.client.model.ReturnDocument;
+import com.mongodb.client.result.UpdateResult;
 import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
+import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
@@ -18,14 +25,29 @@ import java.util.Map;
 
 @Service
 public class AdminConsultantService {
+    private static final ZoneId KOLKATA = ZoneId.of("Asia/Kolkata");
     private final MongoTemplate mongo;
     private final AdminMongoSupport support;
     private final AppConstants constants;
+    // MONEY KILL-SWITCH: gates the three fund-moving consultant writes (walletDeduction, walletAddition,
+    // refundConsultation) on top of their @MigrationWrite route gate. Default false — must NOT be enabled
+    // without human sign-off (see per-method Javadoc).
+    private final boolean consultantExecutionEnabled;
+    private final AdminConsultantWriteService profileWrites;
 
-    public AdminConsultantService(MongoTemplate mongo, AdminMongoSupport support, AppConstants constants) {
+    @Autowired
+    public AdminConsultantService(MongoTemplate mongo, AdminMongoSupport support, AppConstants constants,
+                                  @Value("${vedicmeet.consultant.execution-enabled:false}") boolean consultantExecutionEnabled,
+                                  AdminConsultantWriteService profileWrites) {
         this.mongo = mongo;
         this.support = support;
         this.constants = constants;
+        this.consultantExecutionEnabled = consultantExecutionEnabled;
+        this.profileWrites = profileWrites;
+    }
+
+    public AdminConsultantService(MongoTemplate mongo, AdminMongoSupport support, AppConstants constants, boolean enabled) {
+        this(mongo, support, constants, enabled, null);
     }
 
     public Object listConsultants(Map<String, Object> body) {
@@ -218,31 +240,503 @@ public class AdminConsultantService {
         return list;
     }
 
-    public Object addConsultant(Map<String, Object> body) { return objectTodo("/add"); }
-    public Object updateConsultant(Map<String, Object> body) { return objectTodo("/update"); }
-    public Object blockUnblock(Map<String, Object> body) { return objectTodo("/block_unblock"); }
-    public Object toggleFakeness(Map<String, Object> body) { return objectTodo("/toggle_fakeness"); }
-    public Object sendWarning(Map<String, Object> body) { return objectTodo("/send_warning"); }
-    public Object uploadForm16(Map<String, Object> body) { return objectTodo("/upload_form16"); }
-    public Object updateForm16(Map<String, Object> body) { return objectTodo("/update_form16"); }
-    public Object blockUnblockForm16(Map<String, Object> body) { return objectTodo("/block_unblock_form16"); }
-    public Object removeFromWaitlist(Map<String, Object> body) { return objectTodo("/remove_from_waitlist"); }
-    public Object walletDeduction(Map<String, Object> body) { return objectTodo("/wallet/deduction"); }
-    public Object walletDetails(String consultantId, Map<String, Object> body) { return objectTodo("/{consultantId}/wallet-details"); }
-    public Object walletAddition(Map<String, Object> body) { return objectTodo("/wallet/addition"); }
-    public Object markGreenTick(Map<String, Object> body) { return objectTodo("/mark_green_tick"); }
-    public Object goLive(Map<String, Object> body) { return objectTodo("/go_live"); }
-    public Object highPriority(Map<String, Object> body) { return objectTodo("/high_priority"); }
-    public Object addShopifyDiscountCoupon(Map<String, Object> body) { return objectTodo("/shopify/discount_coupon/add"); }
-    public Object updateShopifyDiscountCoupon(Map<String, Object> body) { return objectTodo("/shopify/discount_coupon/update"); }
-    public Object deleteShopifyDiscountCoupon(Map<String, Object> body) { return objectTodo("/shopify/discount_coupon/delete"); }
-    public Object updateShopifyDiscountCouponStatus(Map<String, Object> body) { return objectTodo("/shopify/discount_coupon/status"); }
-    public Object logOut(Map<String, String> query) { return objectTodo("/log_out"); }
-    public Object refundConsultation(Map<String, Object> body) { return objectTodo("/refund/consultation"); }
-    public Object createTag(Map<String, Object> body) { return objectTodo("/tags"); }
-    public Object setTags(Map<String, Object> body) { return objectTodo("/set_tags"); }
-    public Object updateTag(Map<String, Object> body) { return objectTodo("/tags/update"); }
-    public Object deleteTag(String tagId) { return objectTodo("/tags/{tagId}"); }
+    public Object addConsultant(Map<String, Object> body) {
+        return addConsultant(body, null);
+    }
+    public Object addConsultant(Map<String, Object> body, MultipartFile profile) {
+        return requiredProfileWrites().create(body, profile);
+    }
+    public Object updateConsultant(Map<String, Object> body) {
+        return updateConsultant(body, null);
+    }
+    public Object updateConsultant(Map<String, Object> body, MultipartFile profile) {
+        return requiredProfileWrites().update(body, profile);
+    }
+    private AdminConsultantWriteService requiredProfileWrites() {
+        if (profileWrites == null) throw new IllegalStateException("Admin consultant profile write service is not configured");
+        return profileWrites;
+    }
+
+    /** consultant.js:1792 blockUnblockCons — toggle status, return the updated consultant. */
+    public Object blockUnblock(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Object match = new Document("_id", support.id(in.get("consultantId")));
+        Document exist = mongo.getCollection(Collections.CONSULTANTS).find((Document) match).first();
+        if (exist == null) throw new IllegalStateException("CONSULTANT_NOT_EXIST");
+        Document updated = mongo.getCollection(Collections.CONSULTANTS).findOneAndUpdate((Document) match,
+                new Document("$set", new Document("status", in.get("status"))),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if (updated != null) withId(updated);
+        return updated;
+    }
+
+    /** consultant.js:1812 fakeRealCons — set isFake; FAITHFUL: returns undefined/void (findOneAndUpdate return is commented out in Node). */
+    public Object toggleFakeness(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document match = new Document("_id", support.id(in.get("consultantId")));
+        Document exist = mongo.getCollection(Collections.CONSULTANTS).find(match).first();
+        if (exist == null) throw new IllegalStateException("CONSULTANT_NOT_EXIST");
+        mongo.getCollection(Collections.CONSULTANTS).updateOne(match, new Document("$set", new Document("isFake", in.get("isFake"))));
+        return null;
+    }
+
+    /** consultant.js:1840 sendWarning — verify consultant exists, then WarningModel.create(input). */
+    public Object sendWarning(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document exist = mongo.getCollection(Collections.CONSULTANTS).find(new Document("_id", support.id(in.get("consultantId")))).first();
+        if (exist == null) throw new IllegalStateException("CONSULTANT_NOT_EXIST");
+        Document doc = new Document(in);
+        mongo.getCollection(Collections.WARNINGS).insertOne(doc);
+        withId(doc);
+        return doc;
+    }
+
+    /**
+     * consultant.js:1863 uploadForm16 — route passes body only (req.files undefined), so after the existence/dup
+     * checks the upload branch is never entered and FILE_REQUIRED is always thrown.
+     * FAITHFUL: Node message typo "COSULTANT_NOT_EXIST".
+     */
+    public Object uploadForm16(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document cons = mongo.getCollection(Collections.CONSULTANTS).find(new Document("_id", support.id(in.get("consultantId")))).first();
+        if (cons == null) throw new IllegalStateException("COSULTANT_NOT_EXIST");
+        Document titleExist = mongo.getCollection(Collections.CONSULTANT_FORMS_16).find(new Document("title", in.get("title"))).first();
+        if (titleExist != null) throw new IllegalStateException("TITLE_EXIST");
+        // FAITHFUL(consultant.js:1876): files?.form16Pdf is undefined on this route -> always FILE_REQUIRED.
+        throw new IllegalStateException("FILE_REQUIRED");
+    }
+
+    /** consultant.js:1892 updateForm16 — req.files undefined so no S3 upload; $set the raw input, return updated. */
+    public Object updateForm16(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Object formId = support.id(in.get("form16Id"));
+        Document exist = mongo.getCollection(Collections.CONSULTANT_FORMS_16).find(new Document("_id", formId)).first();
+        if (exist == null) throw new IllegalStateException("FORM_16_NOT_EXIST");
+        Document dup = mongo.getCollection(Collections.CONSULTANT_FORMS_16).find(
+                new Document("_id", new Document("$nin", List.of(formId))).append("title", in.get("title"))).first();
+        if (dup != null) throw new IllegalStateException("TITLE_EXIST");
+        Document updated = mongo.getCollection(Collections.CONSULTANT_FORMS_16).findOneAndUpdate(
+                new Document("_id", formId), new Document("$set", new Document(in)),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if (updated != null) withId(updated);
+        return updated;
+    }
+
+    /** consultant.js:1926 blockUnblockForm16 — set status; FAITHFUL: returns undefined/void after confirming existence. */
+    public Object blockUnblockForm16(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document updated = mongo.getCollection(Collections.CONSULTANT_FORMS_16).findOneAndUpdate(
+                new Document("_id", support.id(in.get("form16Id"))),
+                new Document("$set", new Document("status", in.get("status"))),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if (updated == null) throw new IllegalStateException("FORM_16_NOT_EXIST");
+        return null;
+    }
+
+    /** FAITHFUL(no-source): ConsultantService.removeWaitlist does not exist in Node — the route would throw a TypeError. */
+    public Object removeFromWaitlist(Map<String, Object> body) {
+        throw new IllegalStateException("ConsultantService.removeWaitlist is not a function");
+    }
+
+    /**
+     * MONEY / HUMAN-REVIEW REQUIRED — consultant.js:2301 consultantAmountDeduction(input).
+     * Deducts coins from a consultant wallet and writes a wallet_transactions debit row (moves money).
+     * DOUBLE-gated: @MigrationWrite on the route + vedicmeet.consultant.execution-enabled (default false).
+     * sendAddWalletNotification is an FCM transport seam. Do NOT enable without human sign-off.
+     */
+    public Object walletDeduction(Map<String, Object> body) {
+        if (!consultantExecutionEnabled) throw new IllegalStateException("Consultant wallet deduction is disabled pending human review");
+        Map<String, Object> in = obj(body);
+        Document cons = mongo.getCollection(Collections.CONSULTANTS).find(new Document("_id", new ObjectId(str(in, "consultantId", null)))).first();
+        if (cons == null) throw new IllegalStateException("CONSULTANT_NOT_FOUND");
+        if (Boolean.FALSE.equals(cons.get("status"))) throw new IllegalStateException("CONSULTANT_IS_BLOCKED");
+        if (jsParseInt(in.get("amount")) > jsParseInt(cons.get("wallet"))) throw new IllegalStateException("insufficient_amount");
+        // FAITHFUL(consultant.js:2322): parseFloat(wallet).toFixed(2) - amount — string minus number coerces to numeric subtraction.
+        double remaining = jsNumber(String.format("%.2f", dbl(cons.get("wallet")))) - dbl(in.get("amount"));
+        mongo.getCollection(Collections.CONSULTANTS).findOneAndUpdate(
+                new Document("_id", support.id(in.get("consultantId"))),
+                new Document("$set", new Document("wallet", remaining)));
+        // SEAM(fcm): transactionService.sendAddWalletNotification(consultantId, amount, 1, 'cons')
+        Document txn = new Document("consultantId", new ObjectId(str(in, "consultantId", null)))
+                .append("walletDeductReason", "coin deducted by admin").append("transactionFor", "wallet_deduct")
+                .append("userType", "cons").append("coins", in.get("amount")).append("transactionType", 1);
+        mongo.getCollection(Collections.WALLET_TRANSACTIONS).insertOne(txn);
+        return true;
+    }
+
+    /**
+     * consultant.js:2956 getConsultantWalletDetails — READ. Builds a single CONSULTANTS aggregation that joins
+     * wallet_transactions and computes earning/credit/debit/payout/charge rollups for the selected date filter.
+     * Charges come from the master document (PG default 2.5, TDS default 10, GST 0).
+     */
+    public Object walletDetails(String consultantId, Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        String filter = str(in, "filter", "today");
+
+        Document master = mongo.getCollection(Collections.MASTERS).find(new Document()).first();
+        Number pgCharge = payment(master, "PG", 2.5);
+        Number tdsCharge = payment(master, "TDS", 10);
+        Number gstCharge = 0;
+
+        Date now = new Date();
+        Date[] range = walletDetailsRange(filter, now);
+        Date startDate = range[0], endDate = range[1];
+        Date weekAgo = new Date(now.getTime() - 7L * 24 * 60 * 60 * 1000);
+
+        List<Document> pipeline = new ArrayList<>();
+        pipeline.add(new Document("$match", new Document("_id", new ObjectId(consultantId))));
+        pipeline.add(new Document("$lookup", new Document("from", Collections.WALLET_TRANSACTIONS)
+                .append("localField", "_id").append("foreignField", "consultantId").append("as", "allTransactions")));
+        pipeline.add(new Document("$addFields", new Document()
+                .append("availableBalance", "$wallet")
+                .append("lifeTimeEarning", walletEarnSum(and(eq("$$txn.transactionType", 0), eq("$$txn.isConsTransfer", false))))
+                .append("weeklyEarning", walletEarnSum(and(eq("$$txn.transactionType", 0), eq("$$txn.isConsTransfer", false), gte("$$txn.createdAt", weekAgo))))
+                .append("filterPeriodEarning", walletEarnSum(periodCredit(startDate, endDate)))
+                .append("totalCredits", walletEarnSum(periodCredit(startDate, endDate)))
+                .append("totalDebits", walletEarnSum(and(eq("$$txn.transactionType", 1), eq("$$txn.isConsTransfer", false),
+                        gte("$$txn.createdAt", startDate), lt("$$txn.createdAt", endDate), eq("$$txn.transactionFor", "payout"))))
+                .append("paymentGatewayCharge", new Document("$multiply", List.of(walletEarnSum(periodCredit(startDate, endDate)), new Document("$divide", List.of(pgCharge, 100)))))
+                .append("tdsCharge", new Document("$multiply", List.of(walletEarnSum(periodCredit(startDate, endDate)), new Document("$divide", List.of(tdsCharge, 100)))))
+                .append("gstCharge", new Document("$multiply", List.of(walletEarnSum(periodCredit(startDate, endDate)), new Document("$divide", List.of(gstCharge, 100)))))
+                .append("payoutAmount", walletEarnSum(and(eq("$$txn.transactionType", 1), eq("$$txn.isConsTransfer", false),
+                        eq("$$txn.transactionFor", "payout"), eq("$$txn.isPayout", true), gte("$$txn.createdAt", startDate), lt("$$txn.createdAt", endDate))))
+                .append("totalPayoutAmount", walletEarnSum(and(eq("$$txn.transactionType", 1), eq("$$txn.isConsTransfer", false),
+                        eq("$$txn.transactionFor", "payout"), eq("$$txn.isPayout", true))))
+                .append("transactions", new Document("$slice", List.of(
+                        new Document("$sortArray", new Document("input", new Document("$filter", new Document("input", "$allTransactions")
+                                .append("as", "txn").append("cond", eq("$$txn.isConsTransfer", false)))).append("sortBy", new Document("createdAt", -1))), 20)))));
+        pipeline.add(new Document("$addFields", new Document()
+                .append("netEarnings", new Document("$subtract", List.of("$totalCredits", "$totalDebits")))
+                .append("availableBalanceForPeriod", new Document("$subtract", List.of("$totalCredits", "$totalDebits")))
+                .append("payableBalance", new Document("$subtract", List.of(
+                        new Document("$subtract", List.of("$totalCredits", "$totalDebits")),
+                        new Document("$add", List.of("$paymentGatewayCharge", "$tdsCharge", "$gstCharge")))))));
+        pipeline.add(new Document("$project", new Document()
+                .append("_id", 1).append("accountName", 1).append("name", 1)
+                .append("email", "$details.email").append("phone", "$details.phone")
+                .append("profileImage", imagePreserve("$profileImage"))
+                .append("status", 1).append("availableBalance", 1).append("availableBalanceForPeriod", 1)
+                .append("lifeTimeEarning", 1).append("weeklyEarning", 1).append("filterPeriodEarning", 1)
+                .append("netEarnings", 1).append("totalCredits", 1).append("totalDebits", 1)
+                .append("payoutAmount", 1).append("totalPayoutAmount", 1)
+                .append("paymentGatewayCharge", 1).append("tdsCharge", 1).append("gstCharge", 1)
+                .append("payableBalance", 1).append("transactions", 1)));
+
+        List<Document> agg = aggregate(Collections.CONSULTANTS, pipeline);
+        Document result = agg.isEmpty() ? null : agg.get(0);
+        if (result != null) {
+            result.put("filter", filter);
+            result.put("dateRange", new Document("start", startDate).append("end", endDate));
+        }
+        return result;
+    }
+
+    /**
+     * MONEY / HUMAN-REVIEW REQUIRED — consultant.js:2338 consultantAmountAddition(input).
+     * Adds coins to a consultant wallet and writes a wallet_transactions credit row (moves money).
+     * DOUBLE-gated: @MigrationWrite on the route + vedicmeet.consultant.execution-enabled (default false).
+     * sendAddWalletNotification is an FCM transport seam. Do NOT enable without human sign-off.
+     */
+    public Object walletAddition(Map<String, Object> body) {
+        if (!consultantExecutionEnabled) throw new IllegalStateException("Consultant wallet addition is disabled pending human review");
+        Map<String, Object> in = obj(body);
+        Document cons = mongo.getCollection(Collections.CONSULTANTS).find(new Document("_id", new ObjectId(str(in, "consultantId", null)))).first();
+        if (cons == null) throw new IllegalStateException("CONSULTANT_NOT_FOUND");
+        if (Boolean.FALSE.equals(cons.get("status"))) throw new IllegalStateException("CONSULTANT_IS_BLOCKED");
+        // FAITHFUL(consultant.js:2349): parseFloat(wallet).toFixed(2) returns a STRING, so `+ parseFloat(amount)`
+        // STRING-CONCATENATES then Number(...) re-parses. e.g. wallet 100 + amount 50 -> "100.00"+50 -> "100.0050" -> 100.005.
+        double remaining = jsNumber(String.format("%.2f", dbl(cons.get("wallet"))) + jsNumberStr(in.get("amount")));
+        mongo.getCollection(Collections.CONSULTANTS).findOneAndUpdate(
+                new Document("_id", support.id(in.get("consultantId"))),
+                new Document("$set", new Document("wallet", remaining)));
+        // SEAM(fcm): transactionService.sendAddWalletNotification(consultantId, amount, 1, 'cons')
+        Document txn = new Document("consultantId", new ObjectId(str(in, "consultantId", null)))
+                .append("walletAddReason", "coin added by admin").append("transactionFor", "wallet_add")
+                .append("userType", "cons").append("coins", in.get("amount")).append("transactionType", 0);
+        mongo.getCollection(Collections.WALLET_TRANSACTIONS).insertOne(txn);
+        return true;
+    }
+
+    /** consultant.js:4664 markGreenTick — FAITHFUL: Node passes a plain object (Mongoose auto-$set); native driver needs explicit $set. */
+    public Object markGreenTick(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document updated = mongo.getCollection(Collections.CONSULTANTS).findOneAndUpdate(
+                new Document("_id", support.id(in.get("consultantId"))),
+                new Document("$set", new Document("greenTick", in.get("status"))),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if (updated == null) throw new IllegalStateException("CONSULTANT_NOT_EXIST");
+        return new Document("greenTick", updated.get("greenTick"));
+    }
+
+    /** consultant.js:4687 goLive — as markGreenTick, field goLive. */
+    public Object goLive(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document updated = mongo.getCollection(Collections.CONSULTANTS).findOneAndUpdate(
+                new Document("_id", support.id(in.get("consultantId"))),
+                new Document("$set", new Document("goLive", in.get("status"))),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if (updated == null) throw new IllegalStateException("CONSULTANT_NOT_EXIST");
+        return new Document("goLive", updated.get("goLive"));
+    }
+
+    /** consultant.js:4704 highPriority — as markGreenTick, field highPriority. */
+    public Object highPriority(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document updated = mongo.getCollection(Collections.CONSULTANTS).findOneAndUpdate(
+                new Document("_id", support.id(in.get("consultantId"))),
+                new Document("$set", new Document("highPriority", in.get("status"))),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if (updated == null) throw new IllegalStateException("CONSULTANT_NOT_EXIST");
+        return new Document("highPriority", updated.get("highPriority"));
+    }
+
+    /** consultant.js:4726 shopifyDiscountCouponAdd — reject duplicate coupon, then create. */
+    public Object addShopifyDiscountCoupon(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document exist = mongo.getCollection(Collections.SHOPIFY_DISCOUNT_COUPONS).find(new Document("coupon", in.get("coupon"))).first();
+        if (exist != null) throw new IllegalStateException("SHOPIFY_COUPON_EXIST");
+        Document doc = new Document(in);
+        mongo.getCollection(Collections.SHOPIFY_DISCOUNT_COUPONS).insertOne(doc);
+        withId(doc);
+        return doc;
+    }
+
+    /**
+     * consultant.js:4747 shopifyDiscountCouponUpdate.
+     * FAITHFUL BUG: Node passes options { $set: true } (not { new: true }), so Mongoose returns the PRE-update
+     * document. We mirror by NOT requesting ReturnDocument.AFTER (default returns the document before update).
+     */
+    public Object updateShopifyDiscountCoupon(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document before = mongo.getCollection(Collections.SHOPIFY_DISCOUNT_COUPONS).findOneAndUpdate(
+                new Document("_id", support.id(in.get("shopifyCouponId"))),
+                new Document("$set", new Document(in)));
+        if (before == null) throw new IllegalStateException("SHOPIFY_DISCOUNT_COUPON_NOT_EXIST");
+        withId(before);
+        return before;
+    }
+
+    /**
+     * consultant.js:4861 shopifyDiscountCouponDelete.
+     * FAITHFUL QUIRK: Node calls findOneAndDelete(input.discountCouponId) passing the raw id value (not a filter object);
+     * existence is already confirmed by _id above, so we delete by { _id } to match the effective behaviour.
+     */
+    public Object deleteShopifyDiscountCoupon(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Object couponId = support.id(in.get("discountCouponId"));
+        Document exist = mongo.getCollection(Collections.SHOPIFY_DISCOUNT_COUPONS).find(new Document("_id", couponId)).first();
+        if (exist == null) throw new IllegalStateException("SHOPIFY_DISCOUNT_COUPON_NOT_EXIST");
+        Document deleted = mongo.getCollection(Collections.SHOPIFY_DISCOUNT_COUPONS).findOneAndDelete(new Document("_id", couponId));
+        if (deleted != null) withId(deleted);
+        return deleted;
+    }
+
+    /** consultant.js:4884 shopifyDiscountCouponStatusUpdate — set status, return updated. */
+    public Object updateShopifyDiscountCouponStatus(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        Document updated = mongo.getCollection(Collections.SHOPIFY_DISCOUNT_COUPONS).findOneAndUpdate(
+                new Document("_id", support.id(in.get("discountCouponId"))),
+                new Document("$set", new Document("status", in.get("status"))),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if (updated == null) throw new IllegalStateException("SHOPIFY_DISCOUNT_COUPON_NOT_EXIST");
+        withId(updated);
+        return updated;
+    }
+
+    /** consultant.js:5140 logOutFromAllDevice — clear device/fcm/voip tokens; FAITHFUL: returns undefined/void. */
+    public Object logOut(Map<String, String> query) {
+        String consultantId = str(query, "consultantId", null);
+        Document updated = mongo.getCollection(Collections.CONSULTANTS).findOneAndUpdate(
+                new Document("_id", support.id(consultantId)),
+                new Document("$set", new Document("deviceToken", List.of()).append("fcmToken", List.of()).append("voipToken", "")));
+        if (updated == null) throw new IllegalStateException("CONSULTANT_NOT_EXIST");
+        return null;
+    }
+
+    /**
+     * MONEY / HUMAN-REVIEW REQUIRED — consultant.js:5161 refundConsultationByAdmin(input).
+     * Refunds a completed session: credits the user wallet, debits the consultant wallet, writes two
+     * wallet_transactions rows, and flags the waitlist refunded (moves money). DOUBLE-gated: @MigrationWrite on the
+     * route + vedicmeet.consultant.execution-enabled (default false). FCM + saveNotification are transport seams.
+     * Do NOT enable without human sign-off.
+     */
+    public Object refundConsultation(Map<String, Object> body) {
+        if (!consultantExecutionEnabled) throw new IllegalStateException("Consultant refund is disabled pending human review");
+        Map<String, Object> in = obj(body);
+        Object waitlistId = in.get("waitlistId");
+        Object consultantId = in.get("consultantId");
+        double userRefundAmount = dbl(in.get("userRefundAmount"));
+        double consultantDeductionAmount = dbl(in.get("consultantDeductionAmount"));
+        Object userMessage = in.get("userMessage");
+        Object consultantMessage = in.get("consultantMessage");
+
+        Document waitlist = mongo.getCollection(Collections.WAITLISTS).find(new Document("_id", new ObjectId(String.valueOf(waitlistId)))).first();
+        if (waitlist == null) throw new IllegalStateException("Waitlist not found");
+        Document onCompletion = waitlist.get("onCompletion", Document.class);
+        if (onCompletion != null && Boolean.TRUE.equals(onCompletion.get("isAmountRefunded"))) throw new IllegalStateException("Amount already refunded");
+        if (!"completed".equals(waitlist.get("status"))) throw new IllegalStateException("Can only refund completed sessions");
+
+        if (userRefundAmount > 0) {
+            mongo.getCollection(Collections.USERS).updateOne(
+                    new Document("_id", new ObjectId(String.valueOf(waitlist.get("user_id")))),
+                    new Document("$inc", new Document("wallet", userRefundAmount)));
+            mongo.getCollection(Collections.WALLET_TRANSACTIONS).insertOne(refundLedger(waitlist,
+                    new Document("userId", new ObjectId(String.valueOf(waitlist.get("user_id")))), "user", userRefundAmount, 0,
+                    "Refund for consultation - " + (jsTruthy(userMessage) ? userMessage : "Admin refund")));
+            // SEAM(fcm): user.device.fcmToken.forEach(token -> sendNotificationAndCons('user', token, userMessage, {...}))
+            // SEAM(notification): saveNotification({ receiverId, message: userMessage, ... })
+        }
+        if (consultantDeductionAmount > 0) {
+            mongo.getCollection(Collections.CONSULTANTS).updateOne(
+                    new Document("_id", new ObjectId(String.valueOf(consultantId))),
+                    new Document("$inc", new Document("wallet", -consultantDeductionAmount)));
+            mongo.getCollection(Collections.WALLET_TRANSACTIONS).insertOne(refundLedger(waitlist,
+                    new Document("consultantId", new ObjectId(String.valueOf(consultantId))), "cons", consultantDeductionAmount, 1,
+                    "Deduction for consultation refund - " + (jsTruthy(consultantMessage) ? consultantMessage : "Admin refund")));
+            // SEAM(fcm): consultant.device.fcmToken.forEach(token -> sendNotificationAndCons('consultant', token, consultantMessage, {...}))
+            // SEAM(notification): saveNotification({ receiverId, message: consultantMessage, ... })
+        }
+
+        Document refundDetail = new Document("refundAmount", userRefundAmount)
+                .append("consultantDeductionAmount", consultantDeductionAmount)
+                .append("refundDate", new Date()).append("refundReason", "Admin refund").append("refundedBy", "admin")
+                .append("userMessage", jsTruthy(userMessage) ? userMessage : "")
+                .append("consultantMessage", jsTruthy(consultantMessage) ? consultantMessage : "");
+        mongo.getCollection(Collections.WAITLISTS).updateOne(
+                new Document("_id", new ObjectId(String.valueOf(waitlistId))),
+                new Document("$set", new Document("onCompletion.isAmountRefunded", true)
+                        .append("onCompletion.refundDetail", refundDetail).append("callStatus", "refunded")));
+
+        return new Document("success", true).append("message", "Consultation refunded successfully")
+                .append("refundDetails", new Document("userRefundAmount", userRefundAmount)
+                        .append("consultantDeductionAmount", consultantDeductionAmount).append("refundDate", new Date()));
+    }
+
+    /**
+     * consultant.js:5351 createTag.
+     * FAITHFUL: description/status/color are hardcoded and request-body values for them are ignored.
+     */
+    public Object createTag(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        String name = str(in, "name", null);
+        String trimmed = name == null ? null : name.trim();
+        Document existing = mongo.getCollection(Collections.CONSULTANT_TAGS).find(new Document("name", trimmed)).first();
+        if (existing != null) throw new IllegalStateException("Tag with this name already exists");
+        Document tag = new Document("name", trimmed).append("description", "").append("status", true).append("color", "#000000");
+        mongo.getCollection(Collections.CONSULTANT_TAGS).insertOne(tag);
+        withId(tag);
+        return tag;
+    }
+
+    /** consultant.js:5457 setConsultantTags — validate tags exist, then overwrite the consultant's tags array. */
+    public Object setTags(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        String consultantId = str(in, "consultantId", null);
+        if (consultantId == null || consultantId.isBlank()) throw new IllegalStateException("Consultant ID is required");
+        ObjectId consObjId = new ObjectId(consultantId);
+        Document consultant = mongo.getCollection(Collections.CONSULTANTS).find(new Document("_id", consObjId)).first();
+        if (consultant == null) throw new IllegalStateException("Consultant not found");
+        List<?> tags = in.get("tags") instanceof List<?> l ? l : List.of();
+        List<ObjectId> tagObjectIds = new ArrayList<>();
+        if (!tags.isEmpty()) {
+            for (Object t : tags) tagObjectIds.add(new ObjectId(String.valueOf(t)));
+            List<Document> existingTags = mongo.getCollection(Collections.CONSULTANT_TAGS)
+                    .find(new Document("_id", new Document("$in", tagObjectIds))).into(new ArrayList<>());
+            if (existingTags.size() != tags.size()) throw new IllegalStateException("One or more tags not found");
+        }
+        UpdateResult ur = mongo.getCollection(Collections.CONSULTANTS).updateOne(
+                new Document("_id", consObjId), new Document("$set", new Document("tags", tagObjectIds)));
+        if (ur.getMatchedCount() == 0) throw new IllegalStateException("Consultant not found for update");
+        return new Document("success", true);
+    }
+
+    /**
+     * consultant.js:5384 updateTag.
+     * FAITHFUL: only `name` is ever written (other body fields ignored); returns a fixed success object, not the updated tag.
+     */
+    public Object updateTag(Map<String, Object> body) {
+        Map<String, Object> in = obj(body);
+        ObjectId tagObjId = new ObjectId(str(in, "tagId", null));
+        Document tag = mongo.getCollection(Collections.CONSULTANT_TAGS).find(new Document("_id", tagObjId)).first();
+        if (tag == null) throw new IllegalStateException("Tag not found");
+        String name = str(in, "name", null);
+        if (name != null && !name.isEmpty() && !name.trim().equals(tag.getString("name"))) {
+            Document dup = mongo.getCollection(Collections.CONSULTANT_TAGS).find(
+                    new Document("name", name.trim()).append("_id", new Document("$ne", tagObjId))).first();
+            if (dup != null) throw new IllegalStateException("Tag with this name already exists");
+        }
+        Document updateData = new Document();
+        if (in.containsKey("name")) updateData.append("name", name == null ? null : name.trim());
+        mongo.getCollection(Collections.CONSULTANT_TAGS).findOneAndUpdate(
+                new Document("_id", tagObjId), new Document("$set", updateData),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        return new Document("success", true).append("message", "Tag updated successfully");
+    }
+
+    /** consultant.js:5428 deleteTag — pull the tag from every consultant, then delete the tag. */
+    public Object deleteTag(String tagId) {
+        ObjectId tagObjId = new ObjectId(tagId);
+        Document tag = mongo.getCollection(Collections.CONSULTANT_TAGS).find(new Document("_id", tagObjId)).first();
+        if (tag == null) throw new IllegalStateException("Tag not found");
+        mongo.getCollection(Collections.CONSULTANTS).updateMany(
+                new Document("tags", tagObjId), new Document("$pull", new Document("tags", tagObjId)));
+        mongo.getCollection(Collections.CONSULTANT_TAGS).deleteOne(new Document("_id", tagObjId));
+        return new Document("success", true);
+    }
+
+    // --- consultant-write helpers (ports of inline Node expressions) ---
+    private Document walletEarnSum(Document cond) {
+        return new Document("$sum", new Document("$map", new Document("input",
+                new Document("$filter", new Document("input", "$allTransactions").append("as", "txn").append("cond", cond)))
+                .append("as", "txn").append("in", new Document("$toDouble", "$$txn.coins"))));
+    }
+    private Document periodCredit(Date startDate, Date endDate) {
+        return and(eq("$$txn.transactionType", 0), eq("$$txn.isConsTransfer", false), gte("$$txn.createdAt", startDate), lt("$$txn.createdAt", endDate));
+    }
+    private Document lt(Object a, Object b) { return new Document("$lt", List.of(a, b)); }
+    private Date[] walletDetailsRange(String filter, Date now) {
+        Calendar c = Calendar.getInstance(); c.setTime(now);
+        int y = c.get(Calendar.YEAR), m = c.get(Calendar.MONTH), d = c.get(Calendar.DAY_OF_MONTH);
+        List<String> months = List.of("jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec");
+        Date start, end;
+        if ("yesterday".equals(filter)) { start = ymd(y, m, d - 1); end = new Date(start.getTime() + 86400000L); }
+        else if ("weekly".equals(filter)) { start = utcMidnight(ymd(y, m, d - 7)); end = utcMidnight(ymd(y, m, d)); }
+        else if (months.contains(filter)) {
+            int targetMonth = months.indexOf(filter);
+            int targetYear = targetMonth > m ? y - 1 : y;
+            start = ymd(targetYear, targetMonth, 1); end = ymd(targetYear, targetMonth + 1, 1);
+        } else { start = ymd(y, m, d); end = new Date(start.getTime() + 86400000L); } // today + default
+        return new Date[]{start, end};
+    }
+    private Date ymd(int y, int m, int d) { Calendar c = Calendar.getInstance(); c.clear(); c.set(y, m, d, 0, 0, 0); return c.getTime(); }
+    private Date utcMidnight(Date local) { Calendar c = Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC")); c.setTime(local); c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0); return c.getTime(); }
+    private Document refundLedger(Document waitlist, Document idField, String userType, double coins, int transactionType, String description) {
+        Document requestForm = waitlist.get("request_form", Document.class);
+        Document sessionInfo = waitlist.get("session_info", Document.class);
+        Document onCompletion = waitlist.get("onCompletion", Document.class);
+        Object callDur = onCompletion == null ? null : onCompletion.get("callDurationInSeconds");
+        Document meta = new Document("sessionId", String.valueOf(waitlist.get("_id")))
+                .append("orderId", waitlist.get("orderId"))
+                .append("name", requestForm == null ? null : requestForm.get("firstName"))
+                .append("mode", sessionInfo == null ? null : sessionInfo.get("mode"))
+                .append("callDuration", callDur == null ? null : dbl(callDur) / 60);
+        return new Document(idField).append("userType", userType).append("transactionFor", "refund")
+                .append("coins", coins).append("transactionType", transactionType).append("isConsTransfer", false)
+                .append("description", description).append("meta", meta);
+    }
+    private boolean jsTruthy(Object v) { return v != null && !"".equals(v) && !Boolean.FALSE.equals(v); }
+    private long jsParseInt(Object v) {
+        if (v == null) return 0;
+        java.util.regex.Matcher mt = java.util.regex.Pattern.compile("^\\s*[+-]?\\d+").matcher(String.valueOf(v));
+        return mt.find() ? Long.parseLong(mt.group().trim()) : 0;
+    }
+    private double jsNumber(String s) { try { return Double.parseDouble(s.trim()); } catch (Exception e) { return Double.NaN; } }
+    private String jsNumberStr(Object v) {
+        java.util.regex.Matcher mt = java.util.regex.Pattern.compile("^\\s*[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?").matcher(String.valueOf(v));
+        double d = mt.find() ? Double.parseDouble(mt.group().trim()) : Double.NaN;
+        if (!Double.isNaN(d) && d == Math.rint(d) && !Double.isInfinite(d)) return String.valueOf((long) d);
+        return String.valueOf(d);
+    }
 
     List<Document> onlineOfflinePipeline(Document params, int skip, int limit, Map<String, Object> in) { return List.of(new Document("$match", params), typeStage(), lookup(Collections.REVIEW_AND_RATINGS, "reviewReplies"), new Document("$addFields", new Document("_idStr", new Document("$toString", "$_id"))), new Document("$lookup", new Document("from", Collections.WAITLISTS).append("localField", "_idStr").append("foreignField", "consultant_id").append("as", "consultations")), projectConsultant(), new Document("$sort", sortMissedDoc(in)), facet("list", "count", skip, limit)); }
     List<Document> deleteListPipeline(Document params, int skip, int limit) { return List.of(new Document("$match", params), new Document("$project", new Document("name",1).append("countryCode",1).append("mobile",1).append("email",1).append("gender",1).append("profileImage", image("$image")).append("createdAt",1).append("status",1).append("isAdminVerify",1).append("skills",1).append("userName",1).append("isDeleted",1).append("referId",1)), facet("list","count",skip,limit)); }
@@ -285,7 +779,6 @@ public class AdminConsultantService {
     private String str(Map<?,?> m,String k,String f){Object v=m==null?null:m.get(k);return v==null?f:String.valueOf(v);}
     private Page page(Map<?,?> m){int p=jsInt(m==null?null:m.get("page"),1),l=jsInt(m==null?null:m.get("limit"),10);return new Page(p,l,(p-1)*l);}
     private int jsInt(Object v,int f){try{return v==null?f:Integer.parseInt(String.valueOf(v));}catch(Exception e){return f;}}
-    private Object objectTodo(String r){return new Document("_todo","PORT consultant.js #"+r);}
     private String requireConsultantId(Map<String,String> q){String id=str(q,"consultantId",null);if(id==null||id.isBlank())throw new IllegalArgumentException("Consultant ID is required");return id;}
     private Document eq(Object a,Object b){return new Document("$eq",List.of(a,b));} private Document gte(Object a,Object b){return new Document("$gte",List.of(a,b));} private Document lte(Object a,Object b){return new Document("$lte",List.of(a,b));} private Document and(Object... p){return new Document("$and",List.of(p));}
     private Document image(String f){return new Document("$cond",List.of(new Document("$eq",List.of(f,"")),"",new Document("$concat",List.of(constants.mediaUrl,f))));}
@@ -310,7 +803,7 @@ public class AdminConsultantService {
     private Document totalChatZero(){return new Document("walletBalance",0).append("totalEarnings",0).append("totalConsultationsChat",0).append("totalConsultationsCall",0).append("totalPaidChats",0).append("totalPaidCalls",0).append("repeatChats",0).append("repeatCalls",0).append("averageChatDuration",0).append("averageCallDuration",0).append("totalRevenueGenerated",0).append("totalAmountRefunded",0);}
     private DateRange queryRange(Map<String,String> q,int days){if(q!=null&&q.get("startDate")!=null&&q.get("endDate")!=null)return new DateRange(parseDate(q.get("startDate")),endOfDay(parseDate(q.get("endDate"))));return new DateRange(daysAgo(days),endOfDay(new Date()));}
     private DateRange dateRange(String filter,Map<String,Object> in){Calendar s=Calendar.getInstance(),e=Calendar.getInstance(); if("yesterday".equals(filter)){s.add(Calendar.DATE,-1);e.add(Calendar.DATE,-1);} else if("weekly".equals(filter)){s.add(Calendar.DATE,-7);} else if("custom".equals(filter)){return new DateRange(parseDate(in.get("startDate")),parseDate(in.get("endDate")));} s.set(Calendar.HOUR_OF_DAY,0);s.set(Calendar.MINUTE,0);s.set(Calendar.SECOND,0);s.set(Calendar.MILLISECOND,0);e.set(Calendar.HOUR_OF_DAY,0);e.set(Calendar.MINUTE,0);e.set(Calendar.SECOND,0);e.set(Calendar.MILLISECOND,0); if("today".equals(filter)||filter==null)e.add(Calendar.DATE,1); return new DateRange(s.getTime(),e.getTime());}
-    private Date parseDate(Object o){try{return Date.from(Instant.parse(String.valueOf(o)));}catch(Exception e){return Date.from(LocalDate.parse(String.valueOf(o)).atStartOfDay(ZoneId.systemDefault()).toInstant());}}
+    private Date parseDate(Object o){try{return Date.from(Instant.parse(String.valueOf(o)));}catch(Exception e){return Date.from(LocalDate.parse(String.valueOf(o)).atStartOfDay(KOLKATA).toInstant());}}
     private Date daysAgo(int d){Calendar c=Calendar.getInstance();c.add(Calendar.DATE,-d);return c.getTime();} private Date endOfDay(Date d){Calendar c=Calendar.getInstance();c.setTime(d);c.set(Calendar.HOUR_OF_DAY,23);c.set(Calendar.MINUTE,59);c.set(Calendar.SECOND,59);c.set(Calendar.MILLISECOND,999);return c.getTime();}
     private List<String> lastDayKeys(){List<String> out=new ArrayList<>();for(int i=0;i<7;i++){Calendar d=Calendar.getInstance();d.add(Calendar.DATE,-i);out.add(String.format("%02d-%02d-%04d",d.get(Calendar.DAY_OF_MONTH),d.get(Calendar.MONTH)+1,d.get(Calendar.YEAR)));}return out;}
     record Page(int page,int limit,int skip){} record DateRange(Date start,Date end){}

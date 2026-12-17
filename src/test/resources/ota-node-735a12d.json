@@ -1,0 +1,2512 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "routerSha256": "c615ad069ab37b554ba4608da62332180b978cb49602f02e35492b5e1d64cc0d",
+  "storageSha256": "2a25ced8dc6ab52e1f9f7ee765246edbfc0ab19ce86b20754b2ee2a76e4a6192",
+  "scope": "Actual pinned Node handlers AND BundleStorage with synthetic FS/cache/runtime; not real Node middleware/S3/network/mobile. Only documented diagnostics/runtime/path/time normalization is allowed.",
+  "cases": [
+    {
+      "name": "android missing",
+      "method": "GET",
+      "url": "/index.android.bundle",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Android bundle not found"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "android binary",
+      "method": "GET",
+      "url": "/index.android.bundle",
+      "files": {
+        "index.android.bundle": "const x = \"✓\";"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/javascript",
+          "Cache-Control": "no-cache"
+        },
+        "body": {
+          "base64": "Y29uc3QgeCA9ICLinJMiOw=="
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Y29uc3QgeCA9ICLinJMiOw=="
+        }
+      }
+    },
+    {
+      "name": "android empty buffer",
+      "method": "GET",
+      "url": "/index.android.bundle",
+      "files": {
+        "index.android.bundle": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/javascript",
+          "Cache-Control": "no-cache"
+        },
+        "body": {
+          "base64": ""
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": ""
+        }
+      }
+    },
+    {
+      "name": "android checksum",
+      "method": "GET",
+      "url": "/checksum/:platform",
+      "params": {
+        "platform": "android"
+      },
+      "files": {
+        "index.android.bundle": "const x = \"✓\";"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "platform": "android",
+          "checksums": {
+            "md5": "f0d2385615a97ae29c129125dcecc69e",
+            "sha256": "cdac7de5431dd548280226c60cc291ad75a3e1e43ef2c4cef7d80623b6b1bb8f"
+          },
+          "fileInfo": {
+            "size": 16,
+            "sizeFormatted": "16 Bytes",
+            "lastModified": "2026-01-02T03:04:05.678Z"
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Y29uc3QgeCA9ICLinJMiOw=="
+        }
+      }
+    },
+    {
+      "name": "android checksum missing",
+      "method": "GET",
+      "url": "/checksum/:platform",
+      "params": {
+        "platform": "android"
+      },
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "android bundle not found"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "android upload missing",
+      "method": "POST",
+      "url": "/upload-android-bundle",
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "No bundle file provided. Use field name \"bundle\"."
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "android upload empty",
+      "method": "POST",
+      "url": "/upload-android-bundle",
+      "upload": "",
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "File is empty"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "android upload",
+      "method": "POST",
+      "url": "/upload-android-bundle",
+      "upload": "bundle-body",
+      "uploadName": "../release.bundle",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Android bundle uploaded successfully",
+          "fileInfo": {
+            "name": "../release.bundle",
+            "size": "11 Bytes",
+            "path": "/synthetic/update-bundles/index.android.bundle"
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "YnVuZGxlLWJvZHk="
+        }
+      }
+    },
+    {
+      "name": "android duplicate bundle fields",
+      "method": "POST",
+      "url": "/upload-android-bundle",
+      "upload": "bundle-body",
+      "duplicateBundle": true,
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error uploading Android bundle",
+          "error": "bundleFile.mv is not a function"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "android save failure",
+      "method": "POST",
+      "url": "/upload-android-bundle",
+      "upload": "bundle-body",
+      "saveFailure": true,
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error saving bundle file",
+          "error": "SYNTHETIC_SAVE_FAILURE"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "ios missing",
+      "method": "GET",
+      "url": "/index.ios.bundle",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "iOS bundle not found"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "ios binary",
+      "method": "GET",
+      "url": "/index.ios.bundle",
+      "files": {
+        "index.ios.bundle": "const x = \"✓\";"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/javascript",
+          "Cache-Control": "no-cache"
+        },
+        "body": {
+          "base64": "Y29uc3QgeCA9ICLinJMiOw=="
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.ios.bundle": {
+          "base64": "Y29uc3QgeCA9ICLinJMiOw=="
+        }
+      }
+    },
+    {
+      "name": "ios empty buffer",
+      "method": "GET",
+      "url": "/index.ios.bundle",
+      "files": {
+        "index.ios.bundle": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/javascript",
+          "Cache-Control": "no-cache"
+        },
+        "body": {
+          "base64": ""
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.ios.bundle": {
+          "base64": ""
+        }
+      }
+    },
+    {
+      "name": "ios checksum",
+      "method": "GET",
+      "url": "/checksum/:platform",
+      "params": {
+        "platform": "ios"
+      },
+      "files": {
+        "index.ios.bundle": "const x = \"✓\";"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "platform": "ios",
+          "checksums": {
+            "md5": "f0d2385615a97ae29c129125dcecc69e",
+            "sha256": "cdac7de5431dd548280226c60cc291ad75a3e1e43ef2c4cef7d80623b6b1bb8f"
+          },
+          "fileInfo": {
+            "size": 16,
+            "sizeFormatted": "16 Bytes",
+            "lastModified": "2026-01-02T03:04:05.678Z"
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.ios.bundle": {
+          "base64": "Y29uc3QgeCA9ICLinJMiOw=="
+        }
+      }
+    },
+    {
+      "name": "ios checksum missing",
+      "method": "GET",
+      "url": "/checksum/:platform",
+      "params": {
+        "platform": "ios"
+      },
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "ios bundle not found"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "ios upload missing",
+      "method": "POST",
+      "url": "/upload-ios-bundle",
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "No bundle file provided. Use field name \"bundle\"."
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "ios upload empty",
+      "method": "POST",
+      "url": "/upload-ios-bundle",
+      "upload": "",
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "File is empty"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "ios upload",
+      "method": "POST",
+      "url": "/upload-ios-bundle",
+      "upload": "bundle-body",
+      "uploadName": "../release.bundle",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "iOS bundle uploaded successfully",
+          "fileInfo": {
+            "name": "../release.bundle",
+            "size": "11 Bytes",
+            "path": "/synthetic/update-bundles/index.ios.bundle"
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.ios.bundle": {
+          "base64": "YnVuZGxlLWJvZHk="
+        }
+      }
+    },
+    {
+      "name": "ios duplicate bundle fields",
+      "method": "POST",
+      "url": "/upload-ios-bundle",
+      "upload": "bundle-body",
+      "duplicateBundle": true,
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error uploading iOS bundle",
+          "error": "bundleFile.mv is not a function"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "ios save failure",
+      "method": "POST",
+      "url": "/upload-ios-bundle",
+      "upload": "bundle-body",
+      "saveFailure": true,
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error saving bundle file",
+          "error": "SYNTHETIC_SAVE_FAILURE"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "bad checksum ANDROID",
+      "method": "GET",
+      "url": "/checksum/:platform",
+      "params": {
+        "platform": "ANDROID"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Invalid platform. Use \"android\" or \"ios\"."
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "bad checksum windows",
+      "method": "GET",
+      "url": "/checksum/:platform",
+      "params": {
+        "platform": "windows"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Invalid platform. Use \"android\" or \"ios\"."
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "bad checksum ../android",
+      "method": "GET",
+      "url": "/checksum/:platform",
+      "params": {
+        "platform": "../android"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Invalid platform. Use \"android\" or \"ios\"."
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "bad checksum ",
+      "method": "GET",
+      "url": "/checksum/:platform",
+      "params": {
+        "platform": ""
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Invalid platform. Use \"android\" or \"ios\"."
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "manifest missing",
+      "method": "GET",
+      "url": "/manifest.json",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Manifest file not found. Please upload bundles first."
+        }
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ]
+      ],
+      "filesAfter": {}
+    },
+    {
+      "name": "manifest empty",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": ""
+      },
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Manifest file not found. Please upload bundles first."
+        }
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": {
+          "raw": ""
+        }
+      }
+    },
+    {
+      "name": "manifest root {\"version\":\"2\",\"androidBundleUrl\":\"old-a\",\"iosBundleUrl\":\"old-i\"}",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": "{\"version\":\"2\",\"androidBundleUrl\":\"old-a\",\"iosBundleUrl\":\"old-i\"}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "version": "2",
+          "androidBundleUrl": "old-a",
+          "iosBundleUrl": "old-i"
+        }
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ],
+        [
+          "set",
+          "app:manifest:all",
+          3600
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": {
+          "version": "2",
+          "androidBundleUrl": "old-a",
+          "iosBundleUrl": "old-i"
+        }
+      }
+    },
+    {
+      "name": "manifest root null",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": "null"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": null
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ],
+        [
+          "set",
+          "app:manifest:all",
+          3600
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": null
+      }
+    },
+    {
+      "name": "manifest root false",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": "false"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": false
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ],
+        [
+          "set",
+          "app:manifest:all",
+          3600
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": false
+      }
+    },
+    {
+      "name": "manifest root 0",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": "0"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": 0
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ],
+        [
+          "set",
+          "app:manifest:all",
+          3600
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": 0
+      }
+    },
+    {
+      "name": "manifest root \"hello\"",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": "\"hello\""
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": "hello"
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ],
+        [
+          "set",
+          "app:manifest:all",
+          3600
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": "hello"
+      }
+    },
+    {
+      "name": "manifest root []",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": "[]"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {}
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ],
+        [
+          "set",
+          "app:manifest:all",
+          3600
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": []
+      }
+    },
+    {
+      "name": "manifest root [1,2]",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": "[1,2]"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "0": 1,
+          "1": 2
+        }
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ],
+        [
+          "set",
+          "app:manifest:all",
+          3600
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "manifest corrupt",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": "{broken"
+      },
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error reading manifest file",
+          "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        }
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": {
+          "raw": "{broken"
+        }
+      }
+    },
+    {
+      "name": "manifest cached",
+      "method": "GET",
+      "url": "/manifest.json",
+      "cache": {
+        "app:manifest:android": {
+          "version": "cached"
+        }
+      },
+      "query": {
+        "platform": "android"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "version": "cached"
+        }
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:android"
+        ]
+      ],
+      "filesAfter": {}
+    },
+    {
+      "name": "manifest CDN",
+      "method": "GET",
+      "url": "/manifest.json",
+      "cdn": "https://cdn.test///",
+      "files": {
+        "manifest.json": "{\"version\":\"2\"}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "version": "2",
+          "androidBundleUrl": "https://cdn.test///index.android.bundle",
+          "iosBundleUrl": "https://cdn.test///index.ios.bundle"
+        }
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ],
+        [
+          "set",
+          "app:manifest:all",
+          3600
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": {
+          "version": "2"
+        }
+      }
+    },
+    {
+      "name": "manifest local directory error",
+      "method": "GET",
+      "url": "/manifest.json",
+      "files": {
+        "manifest.json": {
+          "directory": true
+        }
+      },
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error reading manifest file",
+          "error": "SYNTHETIC_READ_FAILURE"
+        }
+      },
+      "events": [
+        [
+          "get",
+          "app:manifest:all"
+        ]
+      ],
+      "filesAfter": {}
+    },
+    {
+      "name": "status empty",
+      "method": "GET",
+      "url": "/status",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "data": {
+            "server": {
+              "baseUrl": "https://ota.test",
+              "environment": "qa",
+              "nodeVersion": "fixture-node",
+              "platform": "fixture-platform",
+              "arch": "fixture-arch"
+            },
+            "manifest": {
+              "exists": false,
+              "data": null
+            },
+            "bundles": {
+              "android": {
+                "exists": false,
+                "size": 0,
+                "sizeFormatted": "0 Bytes",
+                "lastModified": null,
+                "url": "https://ota.test/api/updates/index.android.bundle"
+              },
+              "ios": {
+                "exists": false,
+                "size": 0,
+                "sizeFormatted": "0 Bytes",
+                "lastModified": null,
+                "url": "https://ota.test/api/updates/index.ios.bundle"
+              }
+            },
+            "directories": {
+              "bundlesDir": "/synthetic/update-bundles",
+              "manifestFile": "/synthetic/update-bundles/manifest.json"
+            },
+            "endpoints": {
+              "manifest": "https://ota.test/api/updates/manifest.json",
+              "androidBundle": "https://ota.test/api/updates/index.android.bundle",
+              "iosBundle": "https://ota.test/api/updates/index.ios.bundle",
+              "status": "https://ota.test/api/updates/status"
+            }
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "status populated",
+      "method": "GET",
+      "url": "/status",
+      "files": {
+        "manifest.json": "{\"version\":\"2\"}",
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "data": {
+            "server": {
+              "baseUrl": "https://ota.test",
+              "environment": "qa",
+              "nodeVersion": "fixture-node",
+              "platform": "fixture-platform",
+              "arch": "fixture-arch"
+            },
+            "manifest": {
+              "exists": true,
+              "data": {
+                "version": "2"
+              }
+            },
+            "bundles": {
+              "android": {
+                "exists": true,
+                "size": 4,
+                "sizeFormatted": "4 Bytes",
+                "lastModified": "2026-01-02T03:04:05.678Z",
+                "url": "https://ota.test/api/updates/index.android.bundle"
+              },
+              "ios": {
+                "exists": false,
+                "size": 0,
+                "sizeFormatted": "0 Bytes",
+                "lastModified": null,
+                "url": "https://ota.test/api/updates/index.ios.bundle"
+              }
+            },
+            "directories": {
+              "bundlesDir": "/synthetic/update-bundles",
+              "manifestFile": "/synthetic/update-bundles/manifest.json"
+            },
+            "endpoints": {
+              "manifest": "https://ota.test/api/updates/manifest.json",
+              "androidBundle": "https://ota.test/api/updates/index.android.bundle",
+              "iosBundle": "https://ota.test/api/updates/index.ios.bundle",
+              "status": "https://ota.test/api/updates/status"
+            }
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "manifest.json": {
+          "version": "2"
+        },
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        }
+      }
+    },
+    {
+      "name": "status corrupt",
+      "method": "GET",
+      "url": "/status",
+      "files": {
+        "manifest.json": "{broken"
+      },
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error getting update status",
+          "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "manifest.json": {
+          "raw": "{broken"
+        }
+      }
+    },
+    {
+      "name": "health",
+      "method": "GET",
+      "url": "/health",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "status": "healthy",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "server": {
+            "environment": "qa",
+            "nodeVersion": "fixture-node",
+            "uptime": 1.25
+          },
+          "bundles": {
+            "android": false,
+            "ios": false,
+            "manifest": false
+          },
+          "directories": {
+            "bundlesDir": true,
+            "writable": true
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme manifest missing",
+      "method": "GET",
+      "url": "/theme/manifest.json",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Theme manifest not found"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme manifest root {\"version\":\"2\",\"themeUrl\":\"old\"}",
+      "method": "GET",
+      "url": "/theme/manifest.json",
+      "files": {
+        "themes/manifest.json": "{\"version\":\"2\",\"themeUrl\":\"old\"}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "version": "2",
+          "themeUrl": "https://ota.test/api/updates/theme/theme.json"
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": {
+          "version": "2",
+          "themeUrl": "old"
+        }
+      }
+    },
+    {
+      "name": "theme manifest root null",
+      "method": "GET",
+      "url": "/theme/manifest.json",
+      "files": {
+        "themes/manifest.json": "null"
+      },
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error reading theme manifest",
+          "error": "Cannot set properties of null (setting 'themeUrl')"
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": null
+      }
+    },
+    {
+      "name": "theme manifest root false",
+      "method": "GET",
+      "url": "/theme/manifest.json",
+      "files": {
+        "themes/manifest.json": "false"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": false
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": false
+      }
+    },
+    {
+      "name": "theme manifest root 3",
+      "method": "GET",
+      "url": "/theme/manifest.json",
+      "files": {
+        "themes/manifest.json": "3"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": 3
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": 3
+      }
+    },
+    {
+      "name": "theme manifest root \"hello\"",
+      "method": "GET",
+      "url": "/theme/manifest.json",
+      "files": {
+        "themes/manifest.json": "\"hello\""
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": "hello"
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": "hello"
+      }
+    },
+    {
+      "name": "theme manifest root []",
+      "method": "GET",
+      "url": "/theme/manifest.json",
+      "files": {
+        "themes/manifest.json": "[]"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": []
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": []
+      }
+    },
+    {
+      "name": "theme manifest root [1]",
+      "method": "GET",
+      "url": "/theme/manifest.json",
+      "files": {
+        "themes/manifest.json": "[1]"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": [
+          1
+        ]
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "theme config missing",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Theme configuration not found"
+        }
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ]
+      ],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme config {\"colors\":{\"primary\":\"red\"}}",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "files": {
+        "themes/theme.json": "{\"colors\":{\"primary\":\"red\"}}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "colors": {
+            "primary": "red"
+          }
+        }
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ],
+        [
+          "set",
+          "theme:config:latest",
+          21600
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": {
+          "colors": {
+            "primary": "red"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme config null",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "files": {
+        "themes/theme.json": "null"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": null
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ],
+        [
+          "set",
+          "theme:config:latest",
+          21600
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": null
+      }
+    },
+    {
+      "name": "theme config false",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "files": {
+        "themes/theme.json": "false"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": false
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ],
+        [
+          "set",
+          "theme:config:latest",
+          21600
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": false
+      }
+    },
+    {
+      "name": "theme config 0",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "files": {
+        "themes/theme.json": "0"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": 0
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ],
+        [
+          "set",
+          "theme:config:latest",
+          21600
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": 0
+      }
+    },
+    {
+      "name": "theme config []",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "files": {
+        "themes/theme.json": "[]"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": []
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ],
+        [
+          "set",
+          "theme:config:latest",
+          21600
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": []
+      }
+    },
+    {
+      "name": "theme config [1]",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "files": {
+        "themes/theme.json": "[1]"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": [
+          1
+        ]
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ],
+        [
+          "set",
+          "theme:config:latest",
+          21600
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "theme config \"hello\"",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "files": {
+        "themes/theme.json": "\"hello\""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "hello"
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ],
+        [
+          "set",
+          "theme:config:latest",
+          21600
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": "hello"
+      }
+    },
+    {
+      "name": "theme cache",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "cache": {
+        "theme:config:v2": {
+          "cached": true
+        }
+      },
+      "query": {
+        "version": "v2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "cached": true
+        }
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:v2"
+        ]
+      ],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme config corrupt",
+      "method": "GET",
+      "url": "/theme/theme.json",
+      "files": {
+        "themes/theme.json": "{"
+      },
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error reading theme configuration",
+          "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        }
+      },
+      "events": [
+        [
+          "get",
+          "theme:config:latest"
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": {
+          "raw": "{"
+        }
+      }
+    },
+    {
+      "name": "theme status absent",
+      "method": "GET",
+      "url": "/theme/status",
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "manifest": {
+            "exists": false,
+            "data": null
+          },
+          "themeConfig": {
+            "exists": false,
+            "hasData": false
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme status null",
+      "method": "GET",
+      "url": "/theme/status",
+      "files": {
+        "themes/manifest.json": "{\"version\":\"2\"}",
+        "themes/theme.json": "null"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "manifest": {
+            "exists": true,
+            "data": {
+              "version": "2"
+            }
+          },
+          "themeConfig": {
+            "exists": true,
+            "hasData": false
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": {
+          "version": "2"
+        },
+        "themes/theme.json": null
+      }
+    },
+    {
+      "name": "theme status false",
+      "method": "GET",
+      "url": "/theme/status",
+      "files": {
+        "themes/manifest.json": "{\"version\":\"2\"}",
+        "themes/theme.json": "false"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "manifest": {
+            "exists": true,
+            "data": {
+              "version": "2"
+            }
+          },
+          "themeConfig": {
+            "exists": true,
+            "hasData": false
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": {
+          "version": "2"
+        },
+        "themes/theme.json": false
+      }
+    },
+    {
+      "name": "theme status 0",
+      "method": "GET",
+      "url": "/theme/status",
+      "files": {
+        "themes/manifest.json": "{\"version\":\"2\"}",
+        "themes/theme.json": "0"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "manifest": {
+            "exists": true,
+            "data": {
+              "version": "2"
+            }
+          },
+          "themeConfig": {
+            "exists": true,
+            "hasData": false
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": {
+          "version": "2"
+        },
+        "themes/theme.json": 0
+      }
+    },
+    {
+      "name": "theme status {}",
+      "method": "GET",
+      "url": "/theme/status",
+      "files": {
+        "themes/manifest.json": "{\"version\":\"2\"}",
+        "themes/theme.json": "{}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "manifest": {
+            "exists": true,
+            "data": {
+              "version": "2"
+            }
+          },
+          "themeConfig": {
+            "exists": true,
+            "hasData": true
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": {
+          "version": "2"
+        },
+        "themes/theme.json": {}
+      }
+    },
+    {
+      "name": "theme status []",
+      "method": "GET",
+      "url": "/theme/status",
+      "files": {
+        "themes/manifest.json": "{\"version\":\"2\"}",
+        "themes/theme.json": "[]"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "manifest": {
+            "exists": true,
+            "data": {
+              "version": "2"
+            }
+          },
+          "themeConfig": {
+            "exists": true,
+            "hasData": true
+          }
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "themes/manifest.json": {
+          "version": "2"
+        },
+        "themes/theme.json": []
+      }
+    },
+    {
+      "name": "generate version undefined",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {},
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Version is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        }
+      }
+    },
+    {
+      "name": "generate version null",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": null
+      },
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Version is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        }
+      }
+    },
+    {
+      "name": "generate version false",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": false
+      },
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Version is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        }
+      }
+    },
+    {
+      "name": "generate version 0",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": 0
+      },
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Version is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        }
+      }
+    },
+    {
+      "name": "generate version \"\"",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": ""
+      },
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Version is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        }
+      }
+    },
+    {
+      "name": "generate version {}",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": {}
+      },
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Manifest generated successfully",
+          "manifest": {
+            "version": {},
+            "minVersionSupported": "1.0.0",
+            "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+            "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Production bundle for VedicMeet User App",
+            "checksum": "841a2d689ad86bd1611447453c22c6fc",
+            "buildInfo": {
+              "nodeVersion": "fixture-node",
+              "platform": "fixture-platform",
+              "arch": "fixture-arch",
+              "environment": "qa"
+            }
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "app:manifest:*"
+        ]
+      ],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        },
+        "manifest.json": {
+          "version": {},
+          "minVersionSupported": "1.0.0",
+          "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+          "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Production bundle for VedicMeet User App",
+          "checksum": "841a2d689ad86bd1611447453c22c6fc",
+          "buildInfo": {
+            "nodeVersion": "fixture-node",
+            "platform": "fixture-platform",
+            "arch": "fixture-arch",
+            "environment": "qa"
+          }
+        }
+      }
+    },
+    {
+      "name": "generate version []",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": []
+      },
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Manifest generated successfully",
+          "manifest": {
+            "version": [],
+            "minVersionSupported": "1.0.0",
+            "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+            "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Production bundle for VedicMeet User App",
+            "checksum": "841a2d689ad86bd1611447453c22c6fc",
+            "buildInfo": {
+              "nodeVersion": "fixture-node",
+              "platform": "fixture-platform",
+              "arch": "fixture-arch",
+              "environment": "qa"
+            }
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "app:manifest:*"
+        ]
+      ],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        },
+        "manifest.json": {
+          "version": [],
+          "minVersionSupported": "1.0.0",
+          "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+          "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Production bundle for VedicMeet User App",
+          "checksum": "841a2d689ad86bd1611447453c22c6fc",
+          "buildInfo": {
+            "nodeVersion": "fixture-node",
+            "platform": "fixture-platform",
+            "arch": "fixture-arch",
+            "environment": "qa"
+          }
+        }
+      }
+    },
+    {
+      "name": "generate version 1",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": 1
+      },
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Manifest generated successfully",
+          "manifest": {
+            "version": 1,
+            "minVersionSupported": "1.0.0",
+            "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+            "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Production bundle for VedicMeet User App",
+            "checksum": "841a2d689ad86bd1611447453c22c6fc",
+            "buildInfo": {
+              "nodeVersion": "fixture-node",
+              "platform": "fixture-platform",
+              "arch": "fixture-arch",
+              "environment": "qa"
+            }
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "app:manifest:*"
+        ]
+      ],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        },
+        "manifest.json": {
+          "version": 1,
+          "minVersionSupported": "1.0.0",
+          "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+          "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Production bundle for VedicMeet User App",
+          "checksum": "841a2d689ad86bd1611447453c22c6fc",
+          "buildInfo": {
+            "nodeVersion": "fixture-node",
+            "platform": "fixture-platform",
+            "arch": "fixture-arch",
+            "environment": "qa"
+          }
+        }
+      }
+    },
+    {
+      "name": "generate version \"2\"",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": "2"
+      },
+      "files": {
+        "index.android.bundle": "body"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Manifest generated successfully",
+          "manifest": {
+            "version": "2",
+            "minVersionSupported": "1.0.0",
+            "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+            "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Production bundle for VedicMeet User App",
+            "checksum": "841a2d689ad86bd1611447453c22c6fc",
+            "buildInfo": {
+              "nodeVersion": "fixture-node",
+              "platform": "fixture-platform",
+              "arch": "fixture-arch",
+              "environment": "qa"
+            }
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "app:manifest:*"
+        ]
+      ],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": "Ym9keQ=="
+        },
+        "manifest.json": {
+          "version": "2",
+          "minVersionSupported": "1.0.0",
+          "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+          "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Production bundle for VedicMeet User App",
+          "checksum": "841a2d689ad86bd1611447453c22c6fc",
+          "buildInfo": {
+            "nodeVersion": "fixture-node",
+            "platform": "fixture-platform",
+            "arch": "fixture-arch",
+            "environment": "qa"
+          }
+        }
+      }
+    },
+    {
+      "name": "generate without android",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "body": {
+        "version": "2",
+        "description": "",
+        "minVersionSupported": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Manifest generated successfully",
+          "manifest": {
+            "version": "2",
+            "minVersionSupported": "1.0.0",
+            "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+            "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Production bundle for VedicMeet User App",
+            "checksum": null,
+            "buildInfo": {
+              "nodeVersion": "fixture-node",
+              "platform": "fixture-platform",
+              "arch": "fixture-arch",
+              "environment": "qa"
+            }
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "app:manifest:*"
+        ]
+      ],
+      "filesAfter": {
+        "manifest.json": {
+          "version": "2",
+          "minVersionSupported": "1.0.0",
+          "androidBundleUrl": "https://ota.test/api/updates/index.android.bundle",
+          "iosBundleUrl": "https://ota.test/api/updates/index.ios.bundle",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Production bundle for VedicMeet User App",
+          "checksum": null,
+          "buildInfo": {
+            "nodeVersion": "fixture-node",
+            "platform": "fixture-platform",
+            "arch": "fixture-arch",
+            "environment": "qa"
+          }
+        }
+      }
+    },
+    {
+      "name": "generate CDN",
+      "method": "POST",
+      "url": "/generate-manifest",
+      "cdn": "https://cdn.test/",
+      "body": {
+        "version": "2",
+        "description": "release",
+        "minVersionSupported": "1.5"
+      },
+      "files": {
+        "index.android.bundle": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Manifest generated successfully",
+          "manifest": {
+            "version": "2",
+            "minVersionSupported": "1.5",
+            "androidBundleUrl": "https://cdn.test/index.android.bundle",
+            "iosBundleUrl": "https://cdn.test/index.ios.bundle",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "release",
+            "checksum": "d41d8cd98f00b204e9800998ecf8427e",
+            "buildInfo": {
+              "nodeVersion": "fixture-node",
+              "platform": "fixture-platform",
+              "arch": "fixture-arch",
+              "environment": "qa"
+            }
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "app:manifest:*"
+        ]
+      ],
+      "filesAfter": {
+        "index.android.bundle": {
+          "base64": ""
+        },
+        "manifest.json": {
+          "version": "2",
+          "minVersionSupported": "1.5",
+          "androidBundleUrl": "https://cdn.test/index.android.bundle",
+          "iosBundleUrl": "https://cdn.test/index.ios.bundle",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "release",
+          "checksum": "d41d8cd98f00b204e9800998ecf8427e",
+          "buildInfo": {
+            "nodeVersion": "fixture-node",
+            "platform": "fixture-platform",
+            "arch": "fixture-arch",
+            "environment": "qa"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme upload config undefined",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "version": "2"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Theme configuration is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme upload config null",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": null,
+        "version": "2"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Theme configuration is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme upload config false",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": false,
+        "version": "2"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Theme configuration is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme upload config 0",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": 0,
+        "version": "2"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Theme configuration is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme upload config \"\"",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": "",
+        "version": "2"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Theme configuration is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme upload config {}",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": {},
+        "version": "2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Theme configuration uploaded successfully",
+          "manifest": {
+            "version": "2",
+            "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Theme configuration",
+            "minVersionSupported": "1.0.0"
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "theme:config:*"
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": {},
+        "themes/manifest.json": {
+          "version": "2",
+          "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Theme configuration",
+          "minVersionSupported": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "theme upload config []",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": [],
+        "version": "2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Theme configuration uploaded successfully",
+          "manifest": {
+            "version": "2",
+            "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Theme configuration",
+            "minVersionSupported": "1.0.0"
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "theme:config:*"
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": [],
+        "themes/manifest.json": {
+          "version": "2",
+          "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Theme configuration",
+          "minVersionSupported": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "theme upload config 1",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": 1,
+        "version": "2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Theme configuration uploaded successfully",
+          "manifest": {
+            "version": "2",
+            "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Theme configuration",
+            "minVersionSupported": "1.0.0"
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "theme:config:*"
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": 1,
+        "themes/manifest.json": {
+          "version": "2",
+          "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Theme configuration",
+          "minVersionSupported": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "theme upload config \"theme\"",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": "theme",
+        "version": "2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Theme configuration uploaded successfully",
+          "manifest": {
+            "version": "2",
+            "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Theme configuration",
+            "minVersionSupported": "1.0.0"
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "theme:config:*"
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": "theme",
+        "themes/manifest.json": {
+          "version": "2",
+          "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Theme configuration",
+          "minVersionSupported": "1.0.0"
+        }
+      }
+    },
+    {
+      "name": "theme upload version missing",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": {}
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Version is required"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    },
+    {
+      "name": "theme upload minimum",
+      "method": "POST",
+      "url": "/theme/upload",
+      "body": {
+        "themeConfig": {
+          "minVersionSupported": "2"
+        },
+        "version": "3",
+        "description": "Brand"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "success": true,
+          "message": "Theme configuration uploaded successfully",
+          "manifest": {
+            "version": "3",
+            "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+            "timestamp": "2026-01-02T03:04:05.678Z",
+            "description": "Brand",
+            "minVersionSupported": "2"
+          }
+        }
+      },
+      "events": [
+        [
+          "invalidate",
+          "theme:config:*"
+        ]
+      ],
+      "filesAfter": {
+        "themes/theme.json": {
+          "minVersionSupported": "2"
+        },
+        "themes/manifest.json": {
+          "version": "3",
+          "themeUrl": "https://ota.test/api/updates/theme/theme.json",
+          "timestamp": "2026-01-02T03:04:05.678Z",
+          "description": "Brand",
+          "minVersionSupported": "2"
+        }
+      }
+    },
+    {
+      "name": "clear directory error",
+      "method": "DELETE",
+      "url": "/clear",
+      "files": {
+        "index.android.bundle": "body",
+        "manifest.json": "{}"
+      },
+      "response": {
+        "status": 500,
+        "headers": {},
+        "body": {
+          "success": false,
+          "message": "Error clearing bundles",
+          "error": "SYNTHETIC_DIRECTORY"
+        }
+      },
+      "events": [],
+      "filesAfter": {}
+    }
+  ],
+  "formatting": [
+    {
+      "bytes": 0,
+      "text": "0 Bytes"
+    },
+    {
+      "bytes": 1,
+      "text": "1 Bytes"
+    },
+    {
+      "bytes": 1023,
+      "text": "1023 Bytes"
+    },
+    {
+      "bytes": 1024,
+      "text": "1 KB"
+    },
+    {
+      "bytes": 1025,
+      "text": "1 KB"
+    },
+    {
+      "bytes": 1048575,
+      "text": "1024 KB"
+    },
+    {
+      "bytes": 1048576,
+      "text": "1 MB"
+    },
+    {
+      "bytes": 52428800,
+      "text": "50 MB"
+    }
+  ]
+}

@@ -14,7 +14,8 @@ import com.vedicmeet.appserver.call.CallAcceptService;
 import com.vedicmeet.appserver.call.CallCancelService;
 import com.vedicmeet.appserver.call.CallCompletionService;
 import com.vedicmeet.appserver.call.CallExtendService;
-import com.vedicmeet.appserver.call.CallLifecycleService;
+import com.vedicmeet.appserver.call.ScheduledSessionRejoinService;
+import com.vedicmeet.appserver.call.CallTerminalEntryService;
 
 /**
  * Read-side implementation used by the Java /app Socket.IO namespace.
@@ -33,12 +34,14 @@ public class MongoRedisCallSocketBackend implements CallSocketBackend {
     private final CallCancelService cancel;
     private final CallCompletionService completion;
     private final CallExtendService extend;
-    private final CallLifecycleService lifecycle;
+    private final ScheduledSessionRejoinService rejoins;
+    private final CallTerminalEntryService terminals;
 
     public MongoRedisCallSocketBackend(MongoTemplate mongo, StringRedisTemplate redis,
                                        SocketEventPublisher events, CallAcceptService accept,
                                        CallCancelService cancel, CallCompletionService completion,
-                                       CallExtendService extend, CallLifecycleService lifecycle) {
+                                       CallExtendService extend, ScheduledSessionRejoinService rejoins,
+                                       CallTerminalEntryService terminals) {
         this.mongo = mongo;
         this.redis = redis;
         this.events = events;
@@ -46,7 +49,8 @@ public class MongoRedisCallSocketBackend implements CallSocketBackend {
         this.cancel = cancel;
         this.completion = completion;
         this.extend = extend;
-        this.lifecycle = lifecycle;
+        this.rejoins = rejoins;
+        this.terminals = terminals;
     }
 
     @Override public void acceptCall(String roomId, String userId, String consultantId, String type) {
@@ -55,19 +59,14 @@ public class MongoRedisCallSocketBackend implements CallSocketBackend {
     @Override public void cancelCall(String roomId, String userId, String consultantId) {
         cancel.cancelCall(roomId, userId, consultantId);
     }
-    @Override public void hsetStatus(String roomId, String status) {
-        redis.opsForHash().put(roomId, "status", status);
+    @Override public Object finishScheduledSession(Document waitlist, String authenticatedConsultant, boolean cancelOrigin) {
+        return terminals.endScheduled(waitlist, authenticatedConsultant, cancelOrigin);
     }
-    @Override public Object handleCallTimeout(String roomId, String userId, String consultantId,
-                                               String callStatus, String callEndedBy) {
-        return completion.complete(roomId, userId, consultantId, callStatus, callEndedBy);
+    @Override public Object handleCallTimeout(Document waitlist,String callStatus,String callEndedBy) {
+        return completion.completeFromSnapshot(waitlist,callStatus,callEndedBy);
     }
-    @Override public void initiateSessionCallToConsultant(Document waitlist) {
-        Document session = waitlist == null ? null : waitlist.get("session_info", Document.class);
-        Document meta = session == null ? null : session.get("sessionMeta", Document.class);
-        String mode = meta == null || meta.getString("mode") == null ? "chat" : meta.getString("mode");
-        lifecycle.initiateCall(String.valueOf(waitlist.get("user_id")),
-                String.valueOf(waitlist.get("consultant_id")), String.valueOf(waitlist.get("_id")), mode);
+    @Override public void initiateSessionCallToConsultant(Document waitlist,String authenticatedConsultant) {
+        rejoins.initiate(waitlist,authenticatedConsultant);
     }
     @Override public boolean extendCallDuration(String roomId, long additionalSeconds) {
         return extend.extendCall(roomId, additionalSeconds);
@@ -104,7 +103,8 @@ public class MongoRedisCallSocketBackend implements CallSocketBackend {
 
     @Override
     public void deleteCallData(String roomId) {
-        redis.delete(roomId);
+        // A status read is not authority to delete a possibly newer hash. Durable bound
+        // completion/terminal consumers own cleanup; the public read result is unchanged.
     }
 
     @Override

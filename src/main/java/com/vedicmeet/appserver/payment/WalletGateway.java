@@ -32,6 +32,15 @@ public interface WalletGateway {
     /** Atomically marks only an INITIATED transaction FAILED; false means another path won. */
     boolean atomicFailInitiated(Object transactionId, String paymentId);
 
+    /** Financial compare-and-set; stores that do not implement it must fail closed. */
+    default Document atomicCompleteVerified(PaymentConfirmationSnapshot authority, String paymentId) {
+        throw new UnsupportedOperationException("Verified webhook claim is unavailable");
+    }
+
+    default boolean atomicFailVerified(PaymentConfirmationSnapshot authority, String paymentId) {
+        throw new UnsupportedOperationException("Verified webhook failure claim is unavailable");
+    }
+
     /** userModel.findOne({_id}). */
     Document findUser(Object userId);
 
@@ -43,4 +52,13 @@ public interface WalletGateway {
 
     /** walletTransactionModel.create(payload) — the ledger row (transactionType 0 = credit). */
     void insertWalletLedger(Document payloadForWallet);
+
+    default void stageRechargeExtension(Object userId,double coins,Object ledgerId) {
+        throw new UnsupportedOperationException("Ledger-bound recharge extension is required");
+    }
+
+    /** Required durable non-financial effects in the SAME winning wallet transaction. */
+    default void stagePaymentReceipt(Document payment,Document user,Map<String,Object> entity,Object ledgerId){
+        throw new UnsupportedOperationException("Ledger-bound payment receipt is required");
+    }
 }

@@ -1,0 +1,1904 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "mongoose": "8.9.3",
+  "now": "2026-11-13T12:00:00.000Z",
+  "sourceSha256": "2fd7be417a870de083aa3790a6cb8524ad1a071c3bf3dc64132da213e36b56bc",
+  "scope": "Pinned methods, actual pinned schema and disconnected Mongoose casting/hydration. Fake persistence and HTTP. No running Node, Mongo or provider test.",
+  "cases": [
+    {
+      "name": "countUser-createdAt-cold",
+      "operation": "countUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "createdAt": {
+          "$date": "2026-10-01T09:12:30.000Z"
+        },
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "count",
+            "query": {
+              "$and": [
+                {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "readByReceiver": {
+                    "$nin": [
+                      {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "createdAt": {
+                "$gte": {
+                  "$date": "2026-10-01T09:12:30.000Z"
+                },
+                "$lte": {
+                  "$date": "2026-11-14T12:00:00.000Z"
+                }
+              }
+            }
+          }
+        ],
+        "result": 3
+      }
+    },
+    {
+      "name": "listUser-createdAt-cold",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "createdAt": {
+          "$date": "2026-10-01T09:12:30.000Z"
+        },
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-10-01T09:12:30.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-11-14T12:00:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    },
+    {
+      "name": "markRead-createdAt-cold",
+      "operation": "markRead",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "createdAt": {
+          "$date": "2026-10-01T09:12:30.000Z"
+        },
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "findOne",
+            "query": {
+              "_id": {
+                "$oid": "607f1f77bcf86cd799439012"
+              }
+            }
+          },
+          {
+            "kind": "updateOne",
+            "query": {
+              "_id": {
+                "$oid": "607f1f77bcf86cd799439012"
+              }
+            },
+            "update": {
+              "$push": {
+                "readByReceiver": {
+                  "$oid": "507f1f77bcf86cd799439011"
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "_id": {
+            "$oid": "607f1f77bcf86cd799439012"
+          },
+          "readByReceiver": []
+        }
+      }
+    },
+    {
+      "name": "markAllAsRead-createdAt-cold",
+      "operation": "markAllAsRead",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "createdAt": {
+          "$date": "2026-10-01T09:12:30.000Z"
+        },
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "updateMany",
+            "query": {
+              "$or": [
+                {
+                  "receiverId": {
+                    "$oid": "507f1f77bcf86cd799439011"
+                  }
+                },
+                {
+                  "adminReceiverId": {
+                    "$in": [
+                      {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "readByReceiver": {
+                "$nin": [
+                  {
+                    "$oid": "507f1f77bcf86cd799439011"
+                  }
+                ]
+              }
+            },
+            "update": {
+              "$addToSet": {
+                "readByReceiver": {
+                  "$oid": "507f1f77bcf86cd799439011"
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "acknowledged": true,
+          "matchedCount": 2,
+          "modifiedCount": 2
+        }
+      }
+    },
+    {
+      "name": "countUser-createdAt-cached",
+      "operation": "countUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "createdAt": "2026-10-01T09:12:30.000Z",
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "count",
+            "query": {
+              "$and": [
+                {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "readByReceiver": {
+                    "$nin": [
+                      {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "createdAt": {
+                "$gte": {
+                  "$date": "2026-10-01T09:12:30.000Z"
+                },
+                "$lte": {
+                  "$date": "2026-11-14T12:00:00.000Z"
+                }
+              }
+            }
+          }
+        ],
+        "result": 3
+      }
+    },
+    {
+      "name": "listUser-createdAt-cached",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "createdAt": "2026-10-01T09:12:30.000Z",
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-10-01T09:12:30.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-11-14T12:00:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    },
+    {
+      "name": "markRead-createdAt-cached",
+      "operation": "markRead",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "createdAt": "2026-10-01T09:12:30.000Z",
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "findOne",
+            "query": {
+              "_id": {
+                "$oid": "607f1f77bcf86cd799439012"
+              }
+            }
+          },
+          {
+            "kind": "updateOne",
+            "query": {
+              "_id": {
+                "$oid": "607f1f77bcf86cd799439012"
+              }
+            },
+            "update": {
+              "$push": {
+                "readByReceiver": {
+                  "$oid": "507f1f77bcf86cd799439011"
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "_id": {
+            "$oid": "607f1f77bcf86cd799439012"
+          },
+          "readByReceiver": []
+        }
+      }
+    },
+    {
+      "name": "markAllAsRead-createdAt-cached",
+      "operation": "markAllAsRead",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "createdAt": "2026-10-01T09:12:30.000Z",
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "updateMany",
+            "query": {
+              "$or": [
+                {
+                  "receiverId": {
+                    "$oid": "507f1f77bcf86cd799439011"
+                  }
+                },
+                {
+                  "adminReceiverId": {
+                    "$in": [
+                      {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "readByReceiver": {
+                "$nin": [
+                  {
+                    "$oid": "507f1f77bcf86cd799439011"
+                  }
+                ]
+              }
+            },
+            "update": {
+              "$addToSet": {
+                "readByReceiver": {
+                  "$oid": "507f1f77bcf86cd799439011"
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "acknowledged": true,
+          "matchedCount": 2,
+          "modifiedCount": 2
+        }
+      }
+    },
+    {
+      "name": "countUser-created_at-cold",
+      "operation": "countUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "created_at": {
+          "$date": "2026-10-01T09:12:30.000Z"
+        },
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "count",
+            "query": {
+              "$and": [
+                {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "readByReceiver": {
+                    "$nin": [
+                      {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "createdAt": {
+                "$gte": {
+                  "$date": "2026-10-01T09:12:30.000Z"
+                },
+                "$lte": {
+                  "$date": "2026-11-14T12:00:00.000Z"
+                }
+              }
+            }
+          }
+        ],
+        "result": 3
+      }
+    },
+    {
+      "name": "listUser-created_at-cold",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "created_at": {
+          "$date": "2026-10-01T09:12:30.000Z"
+        },
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-11-12T12:00:00.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-11-14T12:00:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    },
+    {
+      "name": "markRead-created_at-cold",
+      "operation": "markRead",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "created_at": {
+          "$date": "2026-10-01T09:12:30.000Z"
+        },
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "findOne",
+            "query": {
+              "_id": {
+                "$oid": "607f1f77bcf86cd799439012"
+              }
+            }
+          },
+          {
+            "kind": "updateOne",
+            "query": {
+              "_id": {
+                "$oid": "607f1f77bcf86cd799439012"
+              }
+            },
+            "update": {
+              "$push": {
+                "readByReceiver": {
+                  "$oid": "507f1f77bcf86cd799439011"
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "_id": {
+            "$oid": "607f1f77bcf86cd799439012"
+          },
+          "readByReceiver": []
+        }
+      }
+    },
+    {
+      "name": "markAllAsRead-created_at-cold",
+      "operation": "markAllAsRead",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "created_at": {
+          "$date": "2026-10-01T09:12:30.000Z"
+        },
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "updateMany",
+            "query": {
+              "$or": [
+                {
+                  "receiverId": {
+                    "$oid": "507f1f77bcf86cd799439011"
+                  }
+                },
+                {
+                  "adminReceiverId": {
+                    "$in": [
+                      {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "readByReceiver": {
+                "$nin": [
+                  {
+                    "$oid": "507f1f77bcf86cd799439011"
+                  }
+                ]
+              }
+            },
+            "update": {
+              "$addToSet": {
+                "readByReceiver": {
+                  "$oid": "507f1f77bcf86cd799439011"
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "acknowledged": true,
+          "matchedCount": 2,
+          "modifiedCount": 2
+        }
+      }
+    },
+    {
+      "name": "countUser-created_at-cached",
+      "operation": "countUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "created_at": "2026-10-01T09:12:30.000Z",
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "count",
+            "query": {
+              "$and": [
+                {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "readByReceiver": {
+                    "$nin": [
+                      {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "createdAt": {
+                "$gte": {
+                  "$date": "2026-10-01T09:12:30.000Z"
+                },
+                "$lte": {
+                  "$date": "2026-11-14T12:00:00.000Z"
+                }
+              }
+            }
+          }
+        ],
+        "result": 3
+      }
+    },
+    {
+      "name": "listUser-created_at-cached",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "created_at": "2026-10-01T09:12:30.000Z",
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-11-12T12:00:00.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-11-14T12:00:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    },
+    {
+      "name": "markRead-created_at-cached",
+      "operation": "markRead",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "created_at": "2026-10-01T09:12:30.000Z",
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "findOne",
+            "query": {
+              "_id": {
+                "$oid": "607f1f77bcf86cd799439012"
+              }
+            }
+          },
+          {
+            "kind": "updateOne",
+            "query": {
+              "_id": {
+                "$oid": "607f1f77bcf86cd799439012"
+              }
+            },
+            "update": {
+              "$push": {
+                "readByReceiver": {
+                  "$oid": "507f1f77bcf86cd799439011"
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "_id": {
+            "$oid": "607f1f77bcf86cd799439012"
+          },
+          "readByReceiver": []
+        }
+      }
+    },
+    {
+      "name": "markAllAsRead-created_at-cached",
+      "operation": "markAllAsRead",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        },
+        "created_at": "2026-10-01T09:12:30.000Z",
+        "status": true,
+        "isDeleted": false
+      },
+      "virtualId": "507f1f77bcf86cd799439011",
+      "input": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "updateMany",
+            "query": {
+              "$or": [
+                {
+                  "receiverId": {
+                    "$oid": "507f1f77bcf86cd799439011"
+                  }
+                },
+                {
+                  "adminReceiverId": {
+                    "$in": [
+                      {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "readByReceiver": {
+                "$nin": [
+                  {
+                    "$oid": "507f1f77bcf86cd799439011"
+                  }
+                ]
+              }
+            },
+            "update": {
+              "$addToSet": {
+                "readByReceiver": {
+                  "$oid": "507f1f77bcf86cd799439011"
+                }
+              }
+            }
+          }
+        ],
+        "result": {
+          "acknowledged": true,
+          "matchedCount": 2,
+          "modifiedCount": 2
+        }
+      }
+    },
+    {
+      "name": "countUser-missing-date",
+      "operation": "countUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        }
+      },
+      "expected": {
+        "effects": [],
+        "error": {
+          "name": "CastError",
+          "path": "createdAt",
+          "message": "Cast to date failed for value \"Invalid Date\" (type Date) at path \"createdAt\" for model \"notifications\""
+        }
+      }
+    },
+    {
+      "name": "listUser-missing-date",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        }
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-11-12T12:00:00.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-11-14T12:00:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    },
+    {
+      "name": "sendNotification",
+      "operation": "sendNotification",
+      "input": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "userType": "all",
+        "activeUserType": "active",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "insert",
+            "payload": {
+              "title": "  News  ",
+              "message": "  Body  ",
+              "userType": "all",
+              "activeUserType": "active",
+              "notificationType": "instant"
+            }
+          },
+          {
+            "kind": "POST",
+            "url": "https://notification.test.invalid/notification/instant-send",
+            "body": {
+              "notificationId": {
+                "$oid": "607f1f77bcf86cd799439012"
+              },
+              "title": "  News  ",
+              "message": "  Body  ",
+              "userType": "all",
+              "activeUserType": "active",
+              "notificationType": "instant"
+            }
+          }
+        ],
+        "result": {
+          "success": true,
+          "result": {
+            "queued": true
+          }
+        }
+      }
+    },
+    {
+      "name": "addScheduledNotification",
+      "operation": "addScheduledNotification",
+      "input": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "userType": "all",
+        "activeUserType": "active",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "POST",
+            "url": "https://notification.test.invalid/notification/schedule",
+            "body": {
+              "title": "  News  ",
+              "message": "  Body  ",
+              "scheduledAt": "2026-11-14T09:00:00Z",
+              "activeUserType": "active",
+              "userType": "all"
+            }
+          }
+        ],
+        "result": {
+          "success": true,
+          "result": {
+            "queued": true
+          }
+        }
+      }
+    },
+    {
+      "name": "cancelScheduledNotification",
+      "operation": "cancelScheduledNotification",
+      "input": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "userType": "all",
+        "activeUserType": "active",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "DELETE",
+            "url": "https://notification.test.invalid/notification/scheduled/cancel",
+            "body": {
+              "notificationId": "607f1f77bcf86cd799439012"
+            }
+          }
+        ],
+        "result": {
+          "success": false,
+          "message": "not found"
+        }
+      }
+    },
+    {
+      "name": "sendNotification-raw-model-21",
+      "operation": "sendNotification",
+      "input": {
+        "message": "Body"
+      },
+      "expected": {
+        "effects": [],
+        "error": {
+          "name": "ValidationError",
+          "path": null,
+          "message": "shedulednotifications validation failed: userType: Path `userType` is required."
+        }
+      }
+    },
+    {
+      "name": "sendNotification-raw-model-22",
+      "operation": "sendNotification",
+      "input": {
+        "userType": "bad"
+      },
+      "expected": {
+        "effects": [],
+        "error": {
+          "name": "ValidationError",
+          "path": null,
+          "message": "shedulednotifications validation failed: userType: `bad` is not a valid enum value for path `userType`."
+        }
+      }
+    },
+    {
+      "name": "sendNotification-raw-model-23",
+      "operation": "sendNotification",
+      "input": {
+        "userType": "all",
+        "activeUserType": "bad"
+      },
+      "expected": {
+        "effects": [],
+        "error": {
+          "name": "ValidationError",
+          "path": null,
+          "message": "shedulednotifications validation failed: activeUserType: `bad` is not a valid enum value for path `activeUserType`."
+        }
+      }
+    },
+    {
+      "name": "sendNotification-raw-model-24",
+      "operation": "sendNotification",
+      "input": {
+        "userType": "all",
+        "notificationType": "bad"
+      },
+      "expected": {
+        "effects": [],
+        "error": {
+          "name": "ValidationError",
+          "path": null,
+          "message": "shedulednotifications validation failed: notificationType: `bad` is not a valid enum value for path `notificationType`."
+        }
+      }
+    },
+    {
+      "name": "sendNotification-raw-model-25",
+      "operation": "sendNotification",
+      "input": {
+        "userType": "all",
+        "title": null,
+        "message": null
+      },
+      "expected": {
+        "effects": [
+          {
+            "kind": "insert",
+            "payload": {
+              "title": null,
+              "message": null,
+              "userType": "all",
+              "activeUserType": "all",
+              "notificationType": "instant"
+            }
+          },
+          {
+            "kind": "POST",
+            "url": "https://notification.test.invalid/notification/instant-send",
+            "body": {
+              "notificationId": {
+                "$oid": "607f1f77bcf86cd799439012"
+              },
+              "title": null,
+              "message": null,
+              "userType": "all",
+              "activeUserType": "all",
+              "notificationType": "instant"
+            }
+          }
+        ],
+        "result": {
+          "success": true,
+          "result": {
+            "queued": true
+          }
+        }
+      }
+    },
+    {
+      "name": "listUser-calendar-day-2026-03-07T07:30:00Z",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        }
+      },
+      "now": "2026-03-07T07:30:00Z",
+      "timeZone": "America/New_York",
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-03-06T07:30:00.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-03-08T07:30:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    },
+    {
+      "name": "listUser-calendar-day-2026-03-09T06:30:00Z",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        }
+      },
+      "now": "2026-03-09T06:30:00Z",
+      "timeZone": "America/New_York",
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-03-08T07:30:00.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-03-10T06:30:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    },
+    {
+      "name": "listUser-calendar-day-2026-10-31T05:30:00Z",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        }
+      },
+      "now": "2026-10-31T05:30:00Z",
+      "timeZone": "America/New_York",
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-10-30T05:30:00.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-11-01T05:30:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    },
+    {
+      "name": "listUser-calendar-day-2026-11-02T06:30:00Z",
+      "operation": "listUser",
+      "actor": {
+        "_id": {
+          "$oid": "507f1f77bcf86cd799439011"
+        }
+      },
+      "now": "2026-11-02T06:30:00Z",
+      "timeZone": "America/New_York",
+      "expected": {
+        "effects": [
+          {
+            "kind": "list",
+            "pipeline": [
+              {
+                "$match": {
+                  "createdAt": {
+                    "$gte": {
+                      "$date": "2026-11-01T05:30:00.000Z"
+                    },
+                    "$lte": {
+                      "$date": "2026-11-03T06:30:00.000Z"
+                    }
+                  }
+                }
+              },
+              {
+                "$match": {
+                  "$or": [
+                    {
+                      "receiverId": {
+                        "$oid": "507f1f77bcf86cd799439011"
+                      }
+                    },
+                    {
+                      "adminReceiverId": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "$addFields": {
+                  "isRead": {
+                    "$cond": {
+                      "if": {
+                        "$in": [
+                          {
+                            "$oid": "507f1f77bcf86cd799439011"
+                          },
+                          "$readByReceiver"
+                        ]
+                      },
+                      "then": true,
+                      "else": false
+                    }
+                  }
+                }
+              },
+              {
+                "$project": {
+                  "title": 1,
+                  "message": 1,
+                  "createdAt": 1,
+                  "isRead": 1,
+                  "data": 1
+                }
+              },
+              {
+                "$facet": {
+                  "list": [
+                    {
+                      "$sort": {
+                        "createdAt": -1
+                      }
+                    },
+                    {
+                      "$skip": 0
+                    },
+                    {
+                      "$limit": 10
+                    }
+                  ],
+                  "count": [
+                    {
+                      "$count": "total"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "result": {
+          "list": [],
+          "total": 3
+        }
+      }
+    }
+  ]
+}

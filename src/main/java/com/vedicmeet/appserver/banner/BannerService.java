@@ -3,6 +3,7 @@ package com.vedicmeet.appserver.banner;
 import com.vedicmeet.appserver.cache.CacheService;
 import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
+import com.vedicmeet.appserver.discovery.ConsultantListService;
 import com.vedicmeet.appserver.pricing.OfferService;
 import org.bson.Document;
 import org.bson.types.ObjectId;
@@ -18,40 +19,45 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Faithful port of Node BannerService.home -> _fetchBannerHome (utils/classes/banner.js).
+ * Port of Node BannerService.home -> _fetchBannerHome (utils/classes/banner.js, prod 735a12d).
  *
- * IMPORTANT — this endpoint is NOT a pure read:
- *   - the consultant branch WRITES boost state (consultant_boosts) via updateOne /
- *     BoostTimeService.updateTimeDuration;
- *   - the user branch computes per-consultant PRICING via OfferService.
- * Both behaviours are reproduced exactly. Because of the write + pricing, the contract
- * harness must verify BOTH the response AND the boost write (see BANNER_PHASE2_SPEC.md)
- * before this is enabled on /v2.
+ *   - The consultant branch WRITES boost state (consultant_boosts) via updateOne /
+ *     BoostTimeService.updateTimeDuration. BannerController only lets it run with writes on.
+ *   - The user branch only reads. Its consultant strip comes from the same consultantList
+ *     Node calls (page 1, limit 5), then Node's per-card touch-ups: discountPrice from the
+ *     offer engine, S3 profile image, name = accountName || name, live flags as booleans.
  *
- * Big static aggregations are the exact Mongo JSON from Node, parsed via Document.parse
- * with placeholders substituted (__MEDIA_URL__, __MATCH_LANGUAGES__, __USER_OID__ using
- * MongoDB extended-JSON {"$oid":...}). Dynamic reads/writes are built programmatically.
+ * Static aggregations are the exact Mongo JSON from Node, parsed via Document.parse with
+ * placeholders substituted (__MEDIA_URL__, __USER_OID__ using MongoDB extended-JSON
+ * {"$oid":...}). Dynamic reads/writes are built programmatically.
  */
 @Service
 public class BannerService {
 
     private static final long BANNER_LIST_TTL = 60 * 60; // 1h
+    /** Node hardcodes this bucket for Home consultant images (banner.js, not MEDIA_URL). */
+    static final String PROFILE_IMAGE_BASE = "https://vedic-meet-bucket.s3.ap-south-1.amazonaws.com/";
 
     private final MongoTemplate mongo;
     private final CacheService cache;
     private final AppConstants constants;
     private final BoostTimeService boostTimeService;
+    private final BannerMetricsService metricsService;
     private final OfferService offerService;
+    private final ConsultantListService consultantListService;
     private final int bannerCount;
 
     public BannerService(MongoTemplate mongo, CacheService cache, AppConstants constants,
-                         BoostTimeService boostTimeService, OfferService offerService,
+                         BoostTimeService boostTimeService, BannerMetricsService metricsService,
+                         OfferService offerService, ConsultantListService consultantListService,
                          @Value("${BANNER_COUNT:5}") int bannerCount) {
         this.mongo = mongo;
         this.cache = cache;
         this.constants = constants;
         this.boostTimeService = boostTimeService;
+        this.metricsService = metricsService;
         this.offerService = offerService;
+        this.consultantListService = consultantListService;
         this.bannerCount = bannerCount;
     }
 
@@ -125,6 +131,9 @@ public class BannerService {
                             .append("lastPriceChangeDate", 1).append("isChatLive", 1)
                             .append("isCallLive", 1).append("isVideoLive", 1)).first();
 
+            Map<String, Object> metrics = metricsService.loadConsultantBannerMetrics(consIdStr, consId);
+            returnObject.put("bannerData", metricsService.buildConsultantBannerData(metrics));
+
             returnObject.put("activeFixedSessions", activeFixedSessions);
             returnObject.put("list", list);
             returnObject.put("noticeCount", noticeCount);
@@ -141,54 +150,72 @@ public class BannerService {
             ObjectId userId = user.getObjectId("_id");
             String userOid = userId.toHexString();
 
-            List<Object> problems = (List<Object>) user.get("problems");
-            if (problems != null) {
-                java.util.Set<String> problemHex = new java.util.HashSet<>();
-                for (Object p : problems) problemHex.add(new ObjectId(p.toString()).toHexString());
-                List<Document> filtered = new ArrayList<>();
-                for (Document item : list) {
-                    Object cat = item.get("categoryId");
-                    if (cat instanceof Document c && c.get("_id") != null
-                            && problemHex.contains(c.get("_id").toString())) {
-                        filtered.add(item);
+            Document userMasterSettings = mongo.getCollection(Collections.SEED_MASTERS)
+                    .find(new Document("for", "userMasterSettings"))
+                    .projection(new Document("data", 1).append("_id", 0)).first();
+            Document settingsData = userMasterSettings != null && userMasterSettings.get("data") instanceof Document
+                    ? (Document) userMasterSettings.get("data") : null;
+            Object dynamicBannerList = settingsData == null ? null : settingsData.get("bannerList");
+            // Node: `?.introVideoUrl || null` and `?.videoReviews || null`
+            Object introVideoUrl = settingsData == null || !truthy(settingsData.get("introVideoUrl"))
+                    ? null : settingsData.get("introVideoUrl");
+            Object videoReviewsFromMaster = settingsData == null || !truthy(settingsData.get("videoReviews"))
+                    ? null : settingsData.get("videoReviews");
+
+            if (dynamicBannerList instanceof List && !((List<?>) dynamicBannerList).isEmpty()) {
+                list = (List<Document>) dynamicBannerList;
+            } else {
+                List<Object> problems = (List<Object>) user.get("problems");
+                if (problems != null) {
+                    java.util.Set<String> problemHex = new java.util.HashSet<>();
+                    for (Object p : problems) problemHex.add(new ObjectId(p.toString()).toHexString());
+                    List<Document> filtered = new ArrayList<>();
+                    for (Document item : list) {
+                        Object cat = item.get("categoryId");
+                        if (cat instanceof Document c && c.get("_id") != null
+                                && problemHex.contains(c.get("_id").toString())) {
+                            filtered.add(item);
+                        }
                     }
+                    java.util.Collections.shuffle(filtered); // Node shuffleArray (non-deterministic)
+                    list = filtered.subList(0, Math.min(bannerCount, filtered.size()));
                 }
-                java.util.Collections.shuffle(filtered);
-                list = filtered.subList(0, Math.min(bannerCount, filtered.size()));
             }
 
             Document masterData = mongo.getCollection(Collections.MASTERS).find(new Document())
                     .projection(new Document("_id", 0).append("masterCoupon", 1)).first();
 
-            List<Document> populatConsultant = mongo.getCollection(Collections.CONSULTANTS)
-                    .aggregate(parsePipeline(NODE_POPULAR_CONSULTANT))
-                    .into(new ArrayList<>());
-
-            List<Document> community = mongo.getCollection(Collections.COMMUNITIES)
-                    .aggregate(parsePipeline(COMMUNITY_HOME)).into(new ArrayList<>());
+            // Node: UserService.consultantList({...input, page: 1, limit: 5, language}, 'user', user)
+            Map<String, Object> listInput = new LinkedHashMap<>();
+            listInput.put("userType", userType);
+            listInput.put("language", language);
+            listInput.put("page", 1);
+            listInput.put("limit", 5);
+            Object listed = consultantListService.consultantList(listInput, user).get("list");
+            List<Document> populatConsultant = listed instanceof List ? (List<Document>) listed : new ArrayList<>();
 
             List<Document> explore = mongo.getCollection(Collections.EXPLORES)
-                    .aggregate(parsePipeline(NODE_EXPLORE_HOME.replace("__USER_OID__", userOid)))
+                    .aggregate(parsePipeline(EXPLORE_ONE.replace("__USER_OID__", userOid)))
                     .into(new ArrayList<>());
 
             List<Document> promocodeList = mongo.getCollection(Collections.COUPONS)
                     .aggregate(parsePipeline(PROMOCODE)).into(new ArrayList<>());
 
-            List<Document> feedbackList = mongo.getCollection(Collections.FEEDBACKS)
+            List<Document> textFeedbackList = mongo.getCollection(Collections.FEEDBACKS)
                     .aggregate(parsePipeline(TEXT_FEEDBACK)).into(new ArrayList<>());
-            long totalCompleteOrder = mongo.getCollection(Collections.CONSULTANT_FORM_REQUESTS)
-                    .countDocuments(new Document("isConsultantCompleted", "complete"));
 
             Map<String, Object> newUserInPlatform = new LinkedHashMap<>();
             newUserInPlatform.put("isNew", false);
-            Document device = (Document) user.get("device");
-            List<Object> uuids = device == null ? null : (List<Object>) device.get("uuid");
-            if (uuids != null && !uuids.isEmpty()) {
-                Object lastToken = uuids.get(uuids.size() - 1);
+            Object device = user.get("device");
+            Object uuid = device instanceof Document ? ((Document) device).get("uuid") : null;
+            // Node: if (user?.device?.uuid) — an empty uuid list still counts, and then the last token is undefined.
+            if (truthy(uuid)) {
+                Object lastToken = lastDeviceToken(uuid);
                 Document existing = mongo.getCollection(Collections.WAITLISTS)
                         .find(new Document("deviceUsedToken", lastToken).append("status", "complete")).first();
                 if (existing == null) {
-                    Document masterCoupon = masterData == null ? null : (Document) masterData.get("masterCoupon");
+                    Document masterCoupon = masterData != null && masterData.get("masterCoupon") instanceof Document
+                            ? (Document) masterData.get("masterCoupon") : null;
                     newUserInPlatform.put("isNew", true);
                     newUserInPlatform.put("couponCode", masterCoupon != null && masterCoupon.get("couponCode") != null
                             ? masterCoupon.get("couponCode") : "");
@@ -197,18 +224,23 @@ public class BannerService {
                 }
             }
 
-            // per-consultant offer discount (PRICING)
+            // per-consultant offer discount (PRICING) + the fields the Home card reads
             for (Document element : populatConsultant) {
-                Number price = element.get("price", Number.class);
-                Map<String, Object> offerResponse = offerService.getConsOfferDiscountForUser(
-                        userId, element.getObjectId("_id"), price);
-                Boolean ok = (Boolean) offerResponse.get("status");
-                element.put("discountPrice", Boolean.TRUE.equals(ok) ? offerResponse.get("discountPrice") : price);
+                Object basePrice = basePrice(element.get("price"));
+                Map<String, Object> offerResponse;
+                try {
+                    offerResponse = offerService.getConsOfferDiscountForUser(
+                            userId, objectId(element.get("_id")), number(basePrice));
+                } catch (RuntimeException offerError) {
+                    // Node's getConsOfferDiscountForUser swallows its errors; the card keeps its base price.
+                    offerResponse = null;
+                }
+                decoratePopularConsultant(element, basePrice, offerResponse);
             }
 
             Map<String, Object> userMembership = new LinkedHashMap<>();
             userMembership.put("isMembership", false);
-            if (Boolean.TRUE.equals(user.getBoolean("isMembership", false))) {
+            if (truthy(user.get("isMembership"))) {
                 userMembership.put("isMembership", true);
                 userMembership.put("planType", user.get("planType"));
                 userMembership.put("discountPercentage", user.get("discountPercentage"));
@@ -217,17 +249,17 @@ public class BannerService {
 
             returnObject.put("list", list);
             returnObject.put("populatConsultant", populatConsultant);
-            returnObject.put("community", community);
+            returnObject.put("community", new ArrayList<>());
             returnObject.put("explore", explore != null ? explore : new ArrayList<>());
             returnObject.put("promocode", promocodeList);
-            returnObject.put("feedbackList", feedbackList);
-            returnObject.put("totalCompleteOrder", totalCompleteOrder);
+            returnObject.put("feedbackList", videoReviewsFromMaster);
+            returnObject.put("textFeedbackList", textFeedbackList);
+            returnObject.put("totalCompleteOrder", 0);
+            if (introVideoUrl != null) {
+                returnObject.put("introVideoUrl", introVideoUrl);
+            }
             returnObject.put("userMembership", userMembership);
             returnObject.put("newUserInPlatform", newUserInPlatform);
-
-            mongo.getCollection(Collections.CONSULTANT_FORM_REQUESTS).updateMany(
-                    new Document("userId", userId).append("isConsultantCompleted", "progress"),
-                    new Document("$set", new Document("isConsultantCompleted", "cancel")));
         }
 
         return returnObject;
@@ -236,7 +268,9 @@ public class BannerService {
     // ---- helpers ----
 
     private List<Document> loadBannerList(Document params) {
-        // banner.find(params).populate({categoryId: {_id,title,status}}).sort({_id:-1})
+        // banner.find(params).populate({categoryId: {_id,title,status}}).sort({_id:-1}), as Node serializes
+        // it: Mongoose toJSON with virtuals, so banners carry bannerImage + id and the populated category
+        // carries categoryImage + id. Node and Java share the Redis key this result is cached under.
         List<Document> pipeline = Arrays.asList(
                 new Document("$match", params),
                 new Document("$sort", new Document("_id", -1)),
@@ -246,8 +280,17 @@ public class BannerService {
                         new Document("$gt", Arrays.asList(new Document("$size", "$_cat"), 0)),
                         new Document("$let", new Document("vars", new Document("c",
                                 new Document("$arrayElemAt", Arrays.asList("$_cat", 0))))
-                                .append("in", new Document("_id", "$$c._id").append("title", "$$c.title").append("status", "$$c.status"))),
-                        null)))),
+                                .append("in", new Document("_id", "$$c._id").append("title", "$$c.title")
+                                        .append("status", "$$c.status")
+                                        // image is not selected, so the categoryImage virtual is ""
+                                        .append("categoryImage", "")
+                                        .append("id", new Document("$toString", "$$c._id")))),
+                        null)))
+                        .append("bannerImage", new Document("$cond", Arrays.asList(
+                                new Document("$eq", Arrays.asList(new Document("$ifNull", Arrays.asList("$image", "")), "")),
+                                "",
+                                new Document("$concat", Arrays.asList(constants.mediaUrl, "$image")))))
+                        .append("id", new Document("$toString", "$_id"))),
                 new Document("$project", new Document("_cat", 0)));
         return mongo.getCollection(Collections.BANNERS).aggregate(pipeline).into(new ArrayList<>());
     }
@@ -261,35 +304,90 @@ public class BannerService {
         return utc.getTime();
     }
 
-    /** Reproduces Node's matchLanguages array from the request language. */
-    private String buildMatchLanguagesJson(String languageInput) {
-        String language = (languageInput == null || languageInput.isEmpty()) ? "en" : languageInput;
-        String lower = language.toLowerCase();
-        List<String> m = new ArrayList<>();
-        m.add(lower);
-        switch (lower) {
-            case "en": case "english": addAll(m, "english", "en", "English"); break;
-            case "hi": case "hindi": addAll(m, "hindi", "hi", "Hindi"); break;
-            case "kn": case "kannada": addAll(m, "kannada", "kn", "Kannada"); break;
-            case "te": case "telugu": addAll(m, "telugu", "te", "Telugu"); break;
-            case "ta": case "tamil": addAll(m, "tamil", "ta", "Tamil"); break;
-            default: break;
-        }
-        String capitalized = language.substring(0, 1).toUpperCase() + language.substring(1).toLowerCase();
-        if (!m.contains(capitalized)) m.add(capitalized);
-        if (!m.contains(language.toLowerCase())) m.add(language.toLowerCase());
-        if (!m.contains(language.toUpperCase())) m.add(language.toUpperCase());
-
-        StringBuilder sb = new StringBuilder("[");
-        for (int i = 0; i < m.size(); i++) {
-            if (i > 0) sb.append(",");
-            sb.append("\"").append(m.get(i).replace("\"", "\\\"")).append("\"");
-        }
-        return sb.append("]").toString();
+    /**
+     * Node banner.js 921-948 for one Home card: discountPrice (offer price, else base price),
+     * profileImage with the S3 base, name = accountName || name || '', and the live flags as
+     * booleans from sessionsStatus. The Home card also reads sessionsStatus itself, which
+     * consultantList already returns.
+     */
+    static void decoratePopularConsultant(Document element, Object basePrice, Map<String, Object> offerResponse) {
+        boolean discounted = offerResponse != null && truthy(offerResponse.get("status"));
+        element.put("discountPrice", jsNumber(discounted ? offerResponse.get("discountPrice") : basePrice));
+        Object rawImage = element.get("profileImage");
+        String image = rawImage instanceof String ? (String) rawImage : "";
+        element.put("profileImage", image.isEmpty() ? ""
+                : image.startsWith("http") ? image : PROFILE_IMAGE_BASE + image);
+        Object accountName = element.get("accountName");
+        Object name = element.get("name");
+        element.put("name", truthy(accountName) ? accountName : truthy(name) ? name : "");
+        Document sessions = element.get("sessionsStatus") instanceof Document
+                ? (Document) element.get("sessionsStatus") : null;
+        element.put("isChatLive", sessions != null && truthy(sessions.get("isChatLive")));
+        element.put("isCallLive", sessions != null && truthy(sessions.get("isVoiceLive")));
     }
 
-    private void addAll(List<String> m, String... vals) {
-        for (String v : vals) m.add(v);
+    /** Node: typeof price === 'object' ? (price.default ?? 0) : (price ?? 0). */
+    static Object basePrice(Object price) {
+        if (price instanceof Map) {
+            Object value = ((Map<?, ?>) price).get("default");
+            return value == null ? Integer.valueOf(0) : value;
+        }
+        if (price instanceof List) return Integer.valueOf(0);
+        return price == null ? Integer.valueOf(0) : price;
+    }
+
+    /** JS-style numeric coercion for the offer engine; null when the value is not a number. */
+    static Number number(Object value) {
+        if (value instanceof Number) return (Number) value;
+        if (value instanceof String) {
+            try {
+                return Double.valueOf(((String) value).trim());
+            } catch (NumberFormatException ignored) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    /** A whole double prints as 10.0 in Java but 10 in Node; keep the JSON the app sees the same. */
+    static Object jsNumber(Object value) {
+        if (value instanceof Double || value instanceof Float) {
+            double d = ((Number) value).doubleValue();
+            if (!Double.isInfinite(d) && !Double.isNaN(d) && d == Math.rint(d) && Math.abs(d) < 9.007199254740992E15) {
+                return (long) d;
+            }
+        }
+        return value;
+    }
+
+    /** JavaScript truthiness for values read from Mongo documents. */
+    static boolean truthy(Object value) {
+        if (value == null) return false;
+        if (value instanceof Boolean) return (Boolean) value;
+        if (value instanceof Number) {
+            double d = ((Number) value).doubleValue();
+            return d != 0 && !Double.isNaN(d);
+        }
+        if (value instanceof String) return !((String) value).isEmpty();
+        return true;
+    }
+
+    /** Node: user.device.uuid[uuid.length - 1]; an empty list gives no token (undefined in Node). */
+    static Object lastDeviceToken(Object uuid) {
+        if (uuid instanceof List) {
+            List<?> tokens = (List<?>) uuid;
+            return tokens.isEmpty() ? null : tokens.get(tokens.size() - 1);
+        }
+        if (uuid instanceof String && !((String) uuid).isEmpty()) {
+            String text = (String) uuid;
+            return text.substring(text.length() - 1);
+        }
+        return null;
+    }
+
+    private static ObjectId objectId(Object value) {
+        if (value instanceof ObjectId) return (ObjectId) value;
+        return value instanceof String && ObjectId.isValid((String) value) ? new ObjectId((String) value) : null;
     }
 
     private List<Document> parsePipeline(String json) {
@@ -298,68 +396,6 @@ public class BannerService {
     }
 
     // ===== static aggregation pipelines (verbatim Mongo JSON from Node) =====
-
-    private static final String POPULAR_CONSULTANT = """
-        [
-          { "$match": { "status": true, "isDeleted": false, "isAdminVerify": true } },
-          { "$lookup": { "from": "waitlists", "let": { "consultantId": { "$toString": "$_id" } },
-            "pipeline": [
-              { "$match": { "$expr": { "$eq": ["$consultant_id", "$$consultantId"] }, "status": "progress" } },
-              { "$limit": 1 }, { "$project": { "_id": 1 } }
-            ], "as": "_activeSessions" } },
-          { "$addFields": {
-            "sortPriority": { "$cond": { "if": { "$or": [
-                { "$eq": ["$sessionsStatus.isChatLive", true] },
-                { "$eq": ["$sessionsStatus.isVoiceLive", true] } ] },
-              "then": { "$cond": { "if": { "$gt": [ { "$size": "$_activeSessions" }, 0 ] }, "then": 1, "else": 0 } },
-              "else": 2 } },
-            "currentSession": { "$size": "$_activeSessions" },
-            "languagePriority": { "$cond": { "if": { "$cond": {
-                "if": { "$isArray": "$language" },
-                "then": { "$gt": [ { "$size": { "$setIntersection": ["$language", __MATCH_LANGUAGES__] } }, 0 ] },
-                "else": { "$in": ["$language", __MATCH_LANGUAGES__] } } },
-              "then": 0, "else": 1 } },
-            "sortRanking": { "$ifNull": ["$Ranking", 999999] },
-            "tag": "$details.tag"
-          } },
-          { "$sort": { "sortPriority": 1, "languagePriority": 1, "sortRanking": 1 } },
-          { "$limit": 5 },
-          { "$lookup": { "from": "review_and_ratings", "let": { "consultantId": "$_id" },
-            "pipeline": [
-              { "$match": { "$expr": { "$eq": ["$$consultantId", "$consultantId"] } } },
-              { "$group": { "_id": null, "average": { "$avg": "$rating" } } },
-              { "$project": { "_id": 0, "average": { "$round": ["$average", 1] } } }
-            ], "as": "consRating" } },
-          { "$lookup": { "from": "coupons", "let": { "consultantId": "$_id" },
-            "pipeline": [
-              { "$match": { "$expr": { "$and": [
-                { "$in": ["$$consultantId", "$consultantId"] },
-                { "$eq": ["$status", true] },
-                { "$eq": ["$couponType", "OFFERS"] } ] } } },
-              { "$project": { "userType": 1, "couponDiscount": 1 } }
-            ], "as": "offers" } },
-          { "$project": {
-            "name": { "$cond": [ { "$eq": ["$accountName", ""] }, "$name", "$accountName" ] },
-            "email": "$details.email",
-            "price": "$price.default",
-            "profileImage": { "$cond": [ { "$eq": ["$profileImage", ""] }, "",
-              { "$cond": [ { "$regexMatch": { "input": "$profileImage", "regex": "^https?://" } },
-                "$profileImage",
-                { "$concat": ["https://vedic-meet-bucket.s3.ap-south-1.amazonaws.com/", "$profileImage"] } ] } ] },
-            "createdAt": 1,
-            "isChatLive": "$sessionsStatus.isChatLive",
-            "isCallLive": "$sessionsStatus.isVoiceLive",
-            "score": 1,
-            "boostOnProfile": "$boostSessionsStatus.isChatLive",
-            "rating": { "$cond": { "if": { "$eq": [ { "$size": "$consRating" }, 0 ] }, "then": 0,
-              "else": { "$avg": "$consRating.average" } } },
-            "offer": { "$cond": { "if": { "$gt": [ { "$size": "$offers" }, 0 ] },
-              "then": { "$map": { "input": "$offers", "as": "offer",
-                "in": { "userType": "$$offer.userType", "couponDiscount": "$$offer.couponDiscount" } } },
-              "else": null } }
-          } }
-        ]
-        """;
 
     private static final String EXPLORE_ONE = """
 [
@@ -490,95 +526,6 @@ public class BannerService {
           { "$unwind": "$userDetails" },
           { "$sort": { "createdAt": -1 } },
           { "$limit": 6 }
-        ]
-        """;
-
-    private static final String COMMUNITY_HOME = """
-        [
-          { "$match": { "status": true, "isDeleted": false, "isAdminVerify": true } },
-          { "$project": {
-            "title": 1,
-            "communityImage": { "$cond": [
-              { "$eq": ["$image", ""] }, "",
-              { "$concat": ["__MEDIA_URL__", "$image"] }
-            ] },
-            "createdAt": 1
-          } },
-          { "$sort": { "_id": -1 } }
-        ]
-        """;
-
-    private static final String NODE_EXPLORE_HOME = """
-        [
-          { "$match": {
-            "status": true,
-            "notIntrest": { "$nin": [ { "$oid": "__USER_OID__" } ] },
-            "notRecommed": { "$nin": [ { "$oid": "__USER_OID__" } ] },
-            "media.url": { "$ne": null },
-            "$expr": { "$eq": [
-              { "$size": { "$ifNull": ["$report", []] } }, 0
-            ] }
-          } },
-          { "$addFields": {
-            "isLiked": { "$in": [ { "$oid": "__USER_OID__" }, "$likes.userId" ] },
-            "isBookmark": { "$in": [ { "$oid": "__USER_OID__" }, "$bookmark" ] },
-            "media.url": { "$concat": ["__MEDIA_URL__", "$media.url"] }
-          } },
-          { "$project": {
-            "title": 1, "hastag": 1, "description": 1, "media": 1,
-            "createdAt": 1, "isLiked": 1, "isBookmark": 1,
-            "videoThumbnail": { "$cond": [
-              { "$eq": ["$videoThumbnail", ""] }, "",
-              { "$concat": ["__MEDIA_URL__", "$videoThumbnail"] }
-            ] }
-          } },
-          { "$sort": { "_id": -1 } },
-          { "$limit": 5 }
-        ]
-        """;
-
-    private static final String NODE_POPULAR_CONSULTANT = """
-        [
-          { "$match": { "status": true, "isDeleted": false, "isAdminVerify": true } },
-          { "$lookup": { "from": "review_and_ratings", "let": { "consultantId": "$_id" },
-            "pipeline": [
-              { "$match": { "$expr": { "$eq": ["$$consultantId", "$consultantId"] } } },
-              { "$group": { "_id": null, "average": { "$avg": "$rating" } } },
-              { "$project": { "_id": 0, "average": { "$round": ["$average", 1] } } }
-            ], "as": "consRating" } },
-          { "$lookup": { "from": "coupons", "let": { "consultantId": "$_id" },
-            "pipeline": [
-              { "$match": { "$expr": { "$and": [
-                { "$in": ["$$consultantId", "$consultantId"] },
-                { "$eq": ["$status", true] },
-                { "$eq": ["$couponType", "OFFERS"] }
-              ] } } },
-              { "$project": { "userType": 1, "couponDiscount": 1 } }
-            ], "as": "offers" } },
-          { "$project": {
-            "name": { "$cond": [ { "$eq": ["$accountName", ""] }, "$name", "$accountName" ] },
-            "email": "$details.email",
-            "price": "$price.default",
-            "profileImage": { "$cond": [ { "$eq": ["$profileImage", ""] }, "",
-              { "$cond": [ { "$regexMatch": { "input": "$profileImage", "regex": "^https?://" } },
-                "$profileImage", { "$concat": ["__MEDIA_URL__", "$profileImage"] } ] } ] },
-            "createdAt": 1,
-            "isChatLive": "$sessionsStatus.isChatLive",
-            "isCallLive": "$sessionsStatus.isVoiceLive",
-            "isVideoLive": "$sessionsStatus.isVideoLive",
-            "isOnline": "$isOnline",
-            "score": 1,
-            "boostOnProfile": "$boostSessionsStatus.isChatLive",
-            "rating": { "$cond": { "if": { "$eq": [ { "$size": "$consRating" }, 0 ] },
-              "then": 0, "else": { "$avg": "$consRating.average" } } },
-            "offer": { "$cond": { "if": { "$gt": [ { "$size": "$offers" }, 0 ] },
-              "then": { "$map": { "input": "$offers", "as": "offer",
-                "in": { "userType": "$$offer.userType", "couponDiscount": "$$offer.couponDiscount" } } },
-              "else": null } }
-          } },
-          { "$sort": { "isChatLive": -1, "isCallLive": -1, "isVideoLive": -1,
-            "boostOnProfile": -1, "rating": -1 } },
-          { "$limit": 5 }
         ]
         """;
 }

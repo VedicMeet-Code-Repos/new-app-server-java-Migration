@@ -6,6 +6,7 @@ import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.notification.PushNotificationService;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
@@ -22,11 +23,17 @@ public class AdminFlagService {
     private final MongoTemplate mongo;
     private final AdminMongoSupport support;
     private final PushNotificationService push;
+    private WaitlistEntryTrackingService waitlistTracking;
 
     public AdminFlagService(MongoTemplate mongo, AdminMongoSupport support, PushNotificationService push) {
         this.mongo = mongo;
         this.support = support;
         this.push = push;
+    }
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
     }
 
     public Map<String, Object> list(Map<String, String> query) {
@@ -115,13 +122,16 @@ public class AdminFlagService {
                     new Document("_id", strictObjectId(waitlist.get("consultant_id"))),
                     new Document("$inc", new Document("wallet", -number(consultantAmount))));
             sendAddWalletNotification(waitlist.get("consultant_id"), consultantAmount, 0, "cons");
-            mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                    new Document("_id", strictObjectId(waitlistId)),
-                    new Document("$set", new Document("onCompletion.isAmountRefunded", true)
+            Document waitlistFilter = new Document("_id", strictObjectId(waitlistId));
+            Document waitlistUpdate = new Document("$set", new Document("onCompletion.isAmountRefunded", true)
                             .append("onCompletion.consultantAmount", 0))
                             .append("$push", new Document("logs", new Document("callStatus", "refunded")
-                                    .append("amount", consultantAmount).append("timestamp", System.currentTimeMillis()))),
+                                    .append("amount", consultantAmount).append("timestamp", System.currentTimeMillis())));
+            Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(waitlistFilter);
+            Document changed = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
+                    waitlistFilter, waitlistUpdate,
                     new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+            if (changed != null && waitlistTracking != null) waitlistTracking.updated(previous, waitlistUpdate);
         }
         return "Successfully updated flag status!";
     }

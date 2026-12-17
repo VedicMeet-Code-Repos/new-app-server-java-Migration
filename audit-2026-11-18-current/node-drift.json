@@ -1,0 +1,6943 @@
+{
+ "GET /ip-address": {
+  "status": "SAME",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /get-users": {
+  "status": "SAME",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /health": {
+  "status": "SAME",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/meta/purchase-event": {
+  "status": "SAME",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /send-test-notification": {
+  "status": "CHANGED",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /consultant-accepting-query": {
+  "status": "SAME",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /send-chat-notification": {
+  "status": "CHANGED",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /send-chat-notification-reply": {
+  "status": "CHANGED",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /consultant-replied-query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /remove-chat-group": {
+  "status": "CHANGED",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /send-notification-test": {
+  "status": "CHANGED",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "POST /listening-for-silent-notification": {
+  "status": "CHANGED",
+  "file": "rest-apis\\index.js",
+  "route_delta": [
+   2,
+   2
+  ],
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "cancelOfferFromWaitlist",
+    "CHANGED",
+    [
+     5,
+     28
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "consultantCancelledCall",
+    "CHANGED",
+    [
+     3,
+     0
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "cancelCall",
+    "CHANGED",
+    [
+     18,
+     4
+    ]
+   ]
+  ]
+ },
+ "GET /clear-redis-unused-keys": {
+  "status": "SAME",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /consultant-availability-status-reset": {
+  "status": "NEW",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /check-all-payments": {
+  "status": "NEW",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /get-call-detail": {
+  "status": "NEW",
+  "file": "rest-apis\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /waitlist/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\waitlist.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /waitlist/consultant-list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\waitlist.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantWaitlist",
+    "CHANGED",
+    [
+     19,
+     1
+    ]
+   ]
+  ]
+ },
+ "GET /waitlist/user-list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\waitlist.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /auth/create-consultant": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /auth/check-consultation-status-with-this-device": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /auth/send-otp": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": [
+   0,
+   1
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\auths.js",
+    "sendOTP",
+    "CHANGED",
+    [
+     2,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /auth/resend_otp": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /auth/cons/verify-otp": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\auths.js",
+    "verifyOTP",
+    "CHANGED",
+    [
+     0,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /auth/user/verify-otp": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\auths.js",
+    "verifyOTP",
+    "CHANGED",
+    [
+     0,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /auth/user/register": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /auth/verify": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /auth/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /auth/login": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\auths.js",
+    "verifyOTP",
+    "CHANGED",
+    [
+     0,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /auth/social-login": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /auth/delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /auth/log_out": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /auth/version": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\auths.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /cons/availability/sessions-status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\availability.js",
+  "route_delta": [
+   22,
+   1
+  ],
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "cancelOfferFromWaitlist",
+    "CHANGED",
+    [
+     5,
+     28
+    ]
+   ],
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "getActiveOffer",
+    "CHANGED",
+    [
+     75,
+     16
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "calculateSessionPriceAndDuration",
+    "CHANGED",
+    [
+     13,
+     128
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "consultantCancelledCall",
+    "CHANGED",
+    [
+     3,
+     0
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "cancelCall",
+    "CHANGED",
+    [
+     18,
+     4
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "initiateCall",
+    "CHANGED",
+    [
+     100,
+     82
+    ]
+   ],
+   [
+    "utils\\classes\\consultant-online-time.js",
+    "handleAvailabilityToggle",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\consultant-online-time.js",
+    "reconcileAvailability",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ],
+   [
+    "utils\\common-functions.js",
+    "throwError",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "GET /cons/availability/online-time": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\consultant\\availability.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /cons/availability/boost-status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\availability.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /cons/availability/time-slots": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\availability.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /cons/seed/device": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\seed.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /cons/seed/home-screen": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\seed.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /cons/seed/get-seed-data": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\seed.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /cons/session/init": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": [
+   47,
+   1
+  ],
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "getActiveOffer",
+    "CHANGED",
+    [
+     75,
+     16
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "calculateSessionPriceAndDuration",
+    "CHANGED",
+    [
+     13,
+     128
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "initiateCall",
+    "CHANGED",
+    [
+     100,
+     82
+    ]
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantWaitlist",
+    "CHANGED",
+    [
+     19,
+     1
+    ]
+   ],
+   [
+    "utils\\common-functions.js",
+    "throwError",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /cons/session/call_status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "cancelOfferFromWaitlist",
+    "CHANGED",
+    [
+     5,
+     28
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "consultantCancelledCall",
+    "CHANGED",
+    [
+     3,
+     0
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "acceptCall",
+    "CHANGED",
+    [
+     18,
+     26
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "cancelCall",
+    "CHANGED",
+    [
+     18,
+     4
+    ]
+   ],
+   [
+    "utils\\functions\\session-accessibilities.js",
+    "resolveSessionAccessibilities",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /cons/session/create_live_event": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/session/get_live_event": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/session/close_live_event": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/session/accept_incoming_session_request": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\call.js",
+    "acceptCall",
+    "CHANGED",
+    [
+     18,
+     26
+    ]
+   ],
+   [
+    "utils\\functions\\session-accessibilities.js",
+    "resolveSessionAccessibilities",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /cons/session/accept-fixed-session-request": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /cons/session/waitlist_history": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": [
+   116,
+   5
+  ],
+  "funcs": []
+ },
+ "GET /cons/session/active_waitlist": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": [
+   10,
+   0
+  ],
+  "funcs": []
+ },
+ "POST /cons/session/block_waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/session/refund_waitlist_request": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/session/refund_waitlist_immediate": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "POST /cons/session/call_user_now": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/session/generate_and_share_ecommerce_coupon": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/session/notify_user_to_connect": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "getActiveOffer",
+    "CHANGED",
+    [
+     75,
+     16
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "calculateSessionPriceAndDuration",
+    "CHANGED",
+    [
+     13,
+     128
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "initiateCall",
+    "CHANGED",
+    [
+     100,
+     82
+    ]
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ],
+   [
+    "utils\\common-functions.js",
+    "throwError",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /cons/session/take_offline_session": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "getActiveOffer",
+    "CHANGED",
+    [
+     75,
+     16
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "calculateSessionPriceAndDuration",
+    "CHANGED",
+    [
+     13,
+     128
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "initiateCall",
+    "CHANGED",
+    [
+     100,
+     82
+    ]
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ],
+   [
+    "utils\\common-functions.js",
+    "throwError",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /cons/session/accept-query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": [
+   18,
+   0
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ],
+   [
+    "utils\\queues\\query-distribution-queue.js",
+    "cancelQueryDistribution",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\queues\\query-distribution-queue.js",
+    "getDailyQueryProps",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /cons/session/generate_token_1to1": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": [
+   3,
+   3
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\livekit.js",
+    "generateToken",
+    "CHANGED",
+    [
+     6,
+     5
+    ]
+   ]
+  ]
+ },
+ "POST /cons/session/start-recording": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": [
+   44,
+   10
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\livekit.js",
+    "listActiveRecordings",
+    "CHANGED",
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    "utils\\classes\\livekit.js",
+    "startRecording",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /cons/session/stop-recording": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\session.js",
+  "route_delta": [
+   14,
+   3
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\livekit.js",
+    "listActiveRecordings",
+    "CHANGED",
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    "utils\\classes\\livekit.js",
+    "stopRecording",
+    "CHANGED",
+    [
+     13,
+     1
+    ]
+   ]
+  ]
+ },
+ "GET /cons/feedback/all": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\feedback.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/feedback/submit-flag": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\feedback.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/feedback/submit-reply": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\feedback.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /cons/support/consultant_leave_a_message": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /cons/support/consultant_quick_notes": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /cons/support/consultant_quick_notes": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /cons/support/consultant_quick_notes/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /cons/support/consultant_quick_notes/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /cons/analytics/performance-report": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /cons/analytics/coupon-offer": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/cons/explore/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /v1/cons/explore/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PATCH /v1/cons/explore/status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /v1/cons/explore/delete/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/cons/signUp": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /v1/cons/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /v1/cons/website_top_consultant_list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "consultantList",
+    "CHANGED",
+    [
+     201,
+     106
+    ]
+   ]
+  ]
+ },
+ "PUT /v1/cons/education": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /v1/cons/check_mobile_email": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/notice_board": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/notice_board/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/toggle": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/warning_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/warning_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/cons/warning_acknowledge": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/pan_bank_details": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "documentStatusLabel",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "enrichBankPayload",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "enrichPanPayload",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "getBankEditState",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "getPanEditState",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "sanitizeBank",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "sanitizePan",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "serializeRequest",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\consultant-service.js",
+    "getBankAndPanDetails",
+    "CHANGED",
+    [
+     64,
+     0
+    ]
+   ]
+  ]
+ },
+ "POST /v1/cons/request": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "getBankEditState",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "getPanEditState",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "sanitizeBank",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\bank-edit-access.js",
+    "sanitizePan",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\consultant-service.js",
+    "addRequest",
+    "CHANGED",
+    [
+     93,
+     28
+    ]
+   ]
+  ]
+ },
+ "GET /v1/cons/bank_request_history": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/pan_request_history": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/price_request_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/cons/event_add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /v1/cons/event_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/complete_event": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/cons/set_availability": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/cons/set_availability_status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/availability": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/wallet": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\consultant-service.js",
+    "wallet",
+    "CHANGED",
+    [
+     19,
+     22
+    ]
+   ]
+  ]
+ },
+ "GET /v1/cons/payout-history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/wallet-history": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\consultant-service.js",
+    "walletHistory",
+    "CHANGED",
+    [
+     22,
+     16
+    ]
+   ]
+  ]
+ },
+ "GET /v1/cons/boost": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/form16": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/broadcast_admin_message": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/review": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/review/average": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/cons/review/reply": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/cons/flag_pin": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/flag_count": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/pay_slip": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/cons/consultationIntekeForm": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/check_consultant_fixed_session": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/consultant/waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/kundali-id-from-request-form": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/user/waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/order/history": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": [
+   1,
+   1
+  ],
+  "funcs": []
+ },
+ "GET /v1/cons/order/follow_ups": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/order/messsage_history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/order/live/history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/ranking_user_review_number": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/ranking": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PATCH /v1/cons/active/offer/{}": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /v1/cons/offers/history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/cons/dashboard/performance/first": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/cons/dashboard/performance/second": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/dashboard/other/performance": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/availability/dashboard": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/dashboard/performance/tag": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/cons/verify/wallet/balance": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\consultant\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /website/website_consultant_list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\website\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "consultantList",
+    "CHANGED",
+    [
+     201,
+     106
+    ]
+   ]
+  ]
+ },
+ "PUT /user/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /user/top_consultant_list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "consultantList",
+    "CHANGED",
+    [
+     201,
+     106
+    ]
+   ]
+  ]
+ },
+ "POST /user/consultant_list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "consultantList",
+    "CHANGED",
+    [
+     201,
+     106
+    ]
+   ]
+  ]
+ },
+ "GET /user/consultant_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /user/live_like": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/follow": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/guide_me": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/strings_per_service": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/available_balance": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/membership": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/coupon": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/applied_coupon": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/upload_media": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/add-review": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "addReviewAndRating",
+    "CHANGED",
+    [
+     7,
+     1
+    ]
+   ]
+  ]
+ },
+ "POST /user/review": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "ratingAndReviewList",
+    "CHANGED",
+    [
+     4,
+     2
+    ]
+   ]
+  ]
+ },
+ "PUT /user/save_amount_membership": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/save/community/message": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/checkNumber": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/community_member": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/decline_call": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/send-user-notification": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /user/seed/device": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\seed.js",
+  "route_delta": [
+   6,
+   2
+  ],
+  "funcs": []
+ },
+ "GET /user/seed/messages": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\seed.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/seed/get-seed-data": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\seed.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/wallet/create-order": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\wallet.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\payment-service-client.js",
+    "createOrder",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\razorpay.js",
+    "createOrder",
+    "CHANGED",
+    [
+     12,
+     5
+    ]
+   ]
+  ]
+ },
+ "POST /user/wallet/test-verify-payment": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\wallet.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/wallet/playstore-review-added": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\wallet.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/wallet/pending-purchase": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\wallet.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/cons/get-list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/cons/get-single": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\waitlist.js",
+    "_emptyConsultantStatusResponse",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "_normalizeConsultantId",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantStatus",
+    "CHANGED",
+    [
+     5,
+     76
+    ]
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantStatusBatch",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "GET /user/cons/available-coupon": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": [
+   4,
+   21
+  ],
+  "funcs": []
+ },
+ "PUT /user/cons/relation-action": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/cons/feedback": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/cons/popular": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantWaitlist",
+    "CHANGED",
+    [
+     19,
+     1
+    ]
+   ]
+  ]
+ },
+ "POST /user/cons/consultant_list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "consultantList",
+    "CHANGED",
+    [
+     201,
+     106
+    ]
+   ]
+  ]
+ },
+ "GET /user/cons/consultant_leave_a_message": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/session/coupon-status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   20,
+   2
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\coupon-v2.service.js",
+    "validateCouponForConsultation",
+    "CHANGED",
+    [
+     37,
+     13
+    ]
+   ],
+   [
+    "utils\\classes\\coupon-v2.service.js",
+    "validateCouponForRecharge",
+    "CHANGED",
+    [
+     37,
+     4
+    ]
+   ]
+  ]
+ },
+ "GET /user/session/request-forms": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/session/waitlist-count": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/session/book": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   153,
+   82
+  ],
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "getActiveOffer",
+    "CHANGED",
+    [
+     75,
+     16
+    ]
+   ],
+   [
+    "rest-apis\\modules\\offer\\services\\user-segment.service.js",
+    "getUserSegments",
+    "CHANGED",
+    [
+     24,
+     43
+    ]
+   ],
+   [
+    "rest-apis\\modules\\offer\\utils\\offer-time-window.js",
+    "isWithinDailyTimeWindow",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "calculateSessionPriceAndDuration",
+    "CHANGED",
+    [
+     13,
+     128
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "callMissedCallingNextConsultant",
+    "CHANGED",
+    [
+     6,
+     2
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "initiateCall",
+    "CHANGED",
+    [
+     100,
+     82
+    ]
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ],
+   [
+    "utils\\classes\\pricing.service.js",
+    "calculateSessionPriceAndDuration",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantWaitlist",
+    "CHANGED",
+    [
+     19,
+     1
+    ]
+   ],
+   [
+    "utils\\common-functions.js",
+    "throwError",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /user/session/book-fixed-session": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/session/waitlist-status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   65,
+   44
+  ],
+  "funcs": []
+ },
+ "GET /user/session/consultant-follow-up-messages": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   1,
+   1
+  ],
+  "funcs": []
+ },
+ "GET /user/session/waitlist-history": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   10,
+   0
+  ],
+  "funcs": []
+ },
+ "GET /user/session/get_live_events": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/session/block-chats-to-consultant": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/session/recharge-status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/session/call_status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "cancelOfferFromWaitlist",
+    "CHANGED",
+    [
+     5,
+     28
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "consultantCancelledCall",
+    "CHANGED",
+    [
+     3,
+     0
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "acceptCall",
+    "CHANGED",
+    [
+     18,
+     26
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "cancelCall",
+    "CHANGED",
+    [
+     18,
+     4
+    ]
+   ],
+   [
+    "utils\\functions\\session-accessibilities.js",
+    "resolveSessionAccessibilities",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /user/session/upload-playstore-screenshot": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /user/session/get-progress-call": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/session/create-query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   7,
+   53
+  ],
+  "funcs": [
+   [
+    "utils\\queues\\query-distribution-queue.js",
+    "startQueryDistribution",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "GET /user/session/today-quick-query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   5,
+   2
+  ],
+  "funcs": []
+ },
+ "POST /user/session/accept_incoming_session_request": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\call.js",
+    "acceptCall",
+    "CHANGED",
+    [
+     18,
+     26
+    ]
+   ],
+   [
+    "utils\\functions\\session-accessibilities.js",
+    "resolveSessionAccessibilities",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /user/session/generate_token_1to1": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   3,
+   4
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\livekit.js",
+    "generateToken",
+    "CHANGED",
+    [
+     6,
+     5
+    ]
+   ]
+  ]
+ },
+ "PUT /user/user/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\user.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /user/new_community/horoscope_personal": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/new_community/get-list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /user/new_community/request": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /user/new_community/add_member_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /user/new_community/accept": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /user/new_community/get-all-requests": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /user/test/update-wallet": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\test.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /user/test/update-subscription": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\test.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/user/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /v1/user/top_consultant_list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "consultantList",
+    "CHANGED",
+    [
+     201,
+     106
+    ]
+   ]
+  ]
+ },
+ "POST /v1/user/consultant_list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "consultantList",
+    "CHANGED",
+    [
+     201,
+     106
+    ]
+   ]
+  ]
+ },
+ "GET /v1/user/consultant_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/user/live_like": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/follow": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/guide_me": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/strings_per_service": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/available_balance": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/membership": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/coupon": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/applied_coupon": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/upload_media": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/add-review": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "addReviewAndRating",
+    "CHANGED",
+    [
+     7,
+     1
+    ]
+   ]
+  ]
+ },
+ "POST /v1/user/review": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "ratingAndReviewList",
+    "CHANGED",
+    [
+     4,
+     2
+    ]
+   ]
+  ]
+ },
+ "PUT /v1/user/save_amount_membership": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/save/community/message": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/checkNumber": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/community_member": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/decline_call": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/send-user-notification": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\index.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/user/seed/device": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\seed.js",
+  "route_delta": [
+   6,
+   2
+  ],
+  "funcs": []
+ },
+ "GET /v1/user/seed/messages": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\seed.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/seed/get-seed-data": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\seed.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/wallet/create-order": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\wallet.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\payment-service-client.js",
+    "createOrder",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\razorpay.js",
+    "createOrder",
+    "CHANGED",
+    [
+     12,
+     5
+    ]
+   ]
+  ]
+ },
+ "POST /v1/user/wallet/test-verify-payment": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\wallet.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/wallet/playstore-review-added": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\wallet.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/wallet/pending-purchase": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\wallet.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/cons/get-list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/cons/get-single": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\waitlist.js",
+    "_emptyConsultantStatusResponse",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "_normalizeConsultantId",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantStatus",
+    "CHANGED",
+    [
+     5,
+     76
+    ]
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantStatusBatch",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "GET /v1/user/cons/available-coupon": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": [
+   4,
+   21
+  ],
+  "funcs": []
+ },
+ "PUT /v1/user/cons/relation-action": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/cons/feedback": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/cons/popular": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantWaitlist",
+    "CHANGED",
+    [
+     19,
+     1
+    ]
+   ]
+  ]
+ },
+ "POST /v1/user/cons/consultant_list": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\user.js",
+    "consultantList",
+    "CHANGED",
+    [
+     201,
+     106
+    ]
+   ]
+  ]
+ },
+ "GET /v1/user/cons/consultant_leave_a_message": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/session/coupon-status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   20,
+   2
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\coupon-v2.service.js",
+    "validateCouponForConsultation",
+    "CHANGED",
+    [
+     37,
+     13
+    ]
+   ],
+   [
+    "utils\\classes\\coupon-v2.service.js",
+    "validateCouponForRecharge",
+    "CHANGED",
+    [
+     37,
+     4
+    ]
+   ]
+  ]
+ },
+ "GET /v1/user/session/request-forms": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/session/waitlist-count": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/session/book": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   153,
+   82
+  ],
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "getActiveOffer",
+    "CHANGED",
+    [
+     75,
+     16
+    ]
+   ],
+   [
+    "rest-apis\\modules\\offer\\services\\user-segment.service.js",
+    "getUserSegments",
+    "CHANGED",
+    [
+     24,
+     43
+    ]
+   ],
+   [
+    "rest-apis\\modules\\offer\\utils\\offer-time-window.js",
+    "isWithinDailyTimeWindow",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "calculateSessionPriceAndDuration",
+    "CHANGED",
+    [
+     13,
+     128
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "callMissedCallingNextConsultant",
+    "CHANGED",
+    [
+     6,
+     2
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "initiateCall",
+    "CHANGED",
+    [
+     100,
+     82
+    ]
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ],
+   [
+    "utils\\classes\\pricing.service.js",
+    "calculateSessionPriceAndDuration",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\waitlist.js",
+    "getConsultantWaitlist",
+    "CHANGED",
+    [
+     19,
+     1
+    ]
+   ],
+   [
+    "utils\\common-functions.js",
+    "throwError",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /v1/user/session/book-fixed-session": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/session/waitlist-status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   65,
+   44
+  ],
+  "funcs": []
+ },
+ "GET /v1/user/session/consultant-follow-up-messages": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   1,
+   1
+  ],
+  "funcs": []
+ },
+ "GET /v1/user/session/waitlist-history": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   10,
+   0
+  ],
+  "funcs": []
+ },
+ "GET /v1/user/session/get_live_events": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/session/block-chats-to-consultant": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/session/recharge-status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/session/call_status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "cancelOfferFromWaitlist",
+    "CHANGED",
+    [
+     5,
+     28
+    ]
+   ],
+   [
+    "utils\\classes\\business-logics.js",
+    "consultantCancelledCall",
+    "CHANGED",
+    [
+     3,
+     0
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "acceptCall",
+    "CHANGED",
+    [
+     18,
+     26
+    ]
+   ],
+   [
+    "utils\\classes\\call.js",
+    "cancelCall",
+    "CHANGED",
+    [
+     18,
+     4
+    ]
+   ],
+   [
+    "utils\\functions\\session-accessibilities.js",
+    "resolveSessionAccessibilities",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /v1/user/session/upload-playstore-screenshot": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /v1/user/session/get-progress-call": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/session/create-query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   7,
+   53
+  ],
+  "funcs": [
+   [
+    "utils\\queues\\query-distribution-queue.js",
+    "startQueryDistribution",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "GET /v1/user/session/today-quick-query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   5,
+   2
+  ],
+  "funcs": []
+ },
+ "POST /v1/user/session/accept_incoming_session_request": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\call.js",
+    "acceptCall",
+    "CHANGED",
+    [
+     18,
+     26
+    ]
+   ],
+   [
+    "utils\\functions\\session-accessibilities.js",
+    "resolveSessionAccessibilities",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /v1/user/session/generate_token_1to1": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\session.js",
+  "route_delta": [
+   3,
+   4
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\livekit.js",
+    "generateToken",
+    "CHANGED",
+    [
+     6,
+     5
+    ]
+   ]
+  ]
+ },
+ "PUT /v1/user/user/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\user\\user.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /v1/user/new_community/horoscope_personal": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/new_community/get-list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/user/new_community/request": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/user/new_community/add_member_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/user/new_community/accept": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/user/new_community/get-all-requests": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\new-community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/user/test/update-wallet": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\test.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/user/test/update-subscription": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\user\\test.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/list_marketing": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/list/waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/user/cancel-waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/list/failed": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/list/missed": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/list/completed": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/download/completed": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/download/missed": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/download/failed": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/download/waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/list/progress": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/list/booked-waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/delete/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/user/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/user/update_wallet": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/download": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/deletedDownload": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/log_out": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/remedy": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/remedy/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/numerical-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/transactions": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\transaction.js",
+    "getUserTransactionHistory",
+    "CHANGED",
+    [
+     9,
+     2
+    ]
+   ]
+  ]
+ },
+ "GET /admin/user/counts": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user/counts-debug": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/mark-all-as-unread": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/mark-as-read": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/user/mark-all-as-read": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/master": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/master/add_edit": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/master/add_vimshotri": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/master/clear": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/master/getCategory": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/cons": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\cons.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/online_offline": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/delete/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/consultant/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/consultant/approve": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/numerical-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/toggle_fakeness": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/download": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/send_warning": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/upload_form16": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/consultant/update_form16": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/consultant/block_unblock_form16": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/form16": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/order_history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/consultant/remove_from_waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/wallet/deduction": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/wallet": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\consultant.js",
+    "getConsultantsWithWallet",
+    "CHANGED",
+    [
+     6,
+     0
+    ]
+   ],
+   [
+    "utils\\functions\\utc-date-helper.js",
+    "getWalletDateRangeExclusiveIst",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /admin/consultant/{}/wallet-details": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\consultant.js",
+    "getConsultantWalletDetails",
+    "CHANGED",
+    [
+     13,
+     7
+    ]
+   ],
+   [
+    "utils\\functions\\utc-date-helper.js",
+    "getWalletDateRangeExclusiveIst",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /admin/consultant/wallet/addition": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/avg/rating": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/avg/talk/time": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/chat/total": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/availibility/rate": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/loyal/customer": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/new/customer/conversion": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/customer/satisfaction": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/new/user/serve/properly": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/new/customer/rating": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/customer/retention": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/new/user/conversion": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/user/retention": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/mark_green_tick": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/go_live": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/high_priority": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/shopify/discount_coupon/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/shopify/discount_coupon/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/shopify/discount_coupon": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/consultant/shopify/discount_coupon/delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/shopify/discount_coupon/status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/shopify/order/commission": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/shopify/order": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/log_out": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/refund/consultation": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant/transactions": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\transaction.js",
+    "getConsultantTransactionHistory",
+    "CHANGED",
+    [
+     2,
+     1
+    ]
+   ]
+  ]
+ },
+ "GET /admin/consultant/tags": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/consultant/tags": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/set_tags": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/consultant/tags/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/consultant/tags/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/waitlist": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\waitlist.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/waitlist/end-waitlist": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\waitlist.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "rest-apis\\modules\\offer\\services\\offer-consume.service.js",
+    "finalizeSessionDiscount",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\call.js",
+    "handleCallTimeout",
+    "CHANGED",
+    [
+     60,
+     47
+    ]
+   ],
+   [
+    "utils\\classes\\consultant-online-time.js",
+    "trackBusy",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "POST /admin/system/coupon/create": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\system.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/system/coupon/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\system.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/system/notification": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\system.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /admin/system/availability": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\system.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/system/master/get": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\system.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/system/master/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\system.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/flag": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\flag.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/flag/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\flag.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/flag/refund_request": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\flag.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/flag/get-flags": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\flag.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/auth/login": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/auth/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/auth/sign_up": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/auth/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/auth/status_update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/auth/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/auth/change_password": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/auth/forgot_password": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/auth/reset_password": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\auth.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/dashboard/details": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\dashboard.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\dashboard.js",
+    "getDetails",
+    "CHANGED",
+    [
+     2,
+     1
+    ]
+   ]
+  ]
+ },
+ "GET /admin/dashboard/graph": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/dashboard/free_trail": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/dashboard/quick-stats": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/dashboard/last-10-days-data": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/dashboard/date-wise-data-percentage-user-management": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/dashboard/user-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/dashboard/revenue-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/revenue-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/user-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/consultant-performance": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/realtime-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/service-distribution": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/user-growth-trends": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/consultant-earnings": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/session-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/enhanced-dashboard/support-analytics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\enhanced-dashboard.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notifications-messages": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notifications-messages/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/notifications-messages": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/notifications-messages/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/notifications-messages/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/notifications-messages/bulk": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notifications-messages/stats/overview": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/notifications-messages/reset-usage": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notifications-messages/categories": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notifications-messages/languages": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notifications-messages/target-audiences": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/notifications-messages/{}/test": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/notifications-messages/import": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notifications-messages/export": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notification": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/notification/send": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/notification/delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notification/admin-notification": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notification/read-notification": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notification/count": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/notification/scheduled": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/notification/schedule": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/notification/scheduled/cancel": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/meditation/category_add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/meditation/category_update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/meditation/category_block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/meditation/category_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/meditation/category_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/meditation/media_add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/meditation/media_update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/meditation/media_block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/meditation/media_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/meditation/media_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/meditation/user_meditation_history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/meditation/meditation_insights": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/music/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/music/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/music/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/music/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/music/add_media": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/music/edit_media": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/music/details_media": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/music/media_block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/music/media_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/explore": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/explore/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ],
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "POST /admin/explore/add/Consultant_detail": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/explore/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/explore/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/explore/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/explore/likes_comments": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/explore/update_visiblity": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/explore/insights": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/explore/user_insights": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/explore/user_activity_log": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/explore/publish_scheduled": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/ecommerce/list": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/category": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/ecommerce/category": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/product": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/ecommerce/product": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/banner": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/ecommerce/banner": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/offer": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/ecommerce/offer": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/coupon": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/ecommerce/coupon": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/review": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/ecommerce/review": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/ecommerce/status": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/shiprocket/create": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/shiprocket/assign-awb": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/shiprocket/pickup": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/shiprocket/sync": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/ecommerce/order/cancel": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/ecommerce/{}/{}": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\admin\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/banner/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\banner.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/banner/edit": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\banner.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/banner/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\banner.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/banner/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\banner.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/category": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\category.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/category/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\category.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/category/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\category.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/category/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\category.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/category/add_media": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\category.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/category/update_media": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\category.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/category/media_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\category.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/growth/category_add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/growth/category_update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/growth/category_block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/growth/category_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/growth/category_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/growth/media_add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/growth/media_update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/growth/media_block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/growth/media_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/growth/media_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/gallery": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\gallery.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/gallery/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\gallery.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/gallery/approve": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\gallery.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/gallery/delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\gallery.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/gallery/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\gallery.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/cms": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\cms.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/cms/add_update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\cms.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/cms/add_content": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\cms.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/cms/edit_content": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\cms.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/cms/list_content": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\cms.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/cms/block_delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\cms.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/vastu": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/vastu/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/vastu/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/vastu/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/vastu/zone": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/vastu/zone/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/support": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/support/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/support/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/support/query": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/support/support-insights": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/support/update-is-admin-reply": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/support/chat_send": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ],
+   [
+    "utils\\classes\\support.js",
+    "supportChat",
+    "CHANGED",
+    [
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "GET /admin/support/chat": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/support/query_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PATCH /admin/support/query_status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/support/refund/amount": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/support/delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/support/initiate_query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\support.js",
+    "customerAdminQueryInitiate",
+    "CHANGED",
+    [
+     2,
+     2
+    ]
+   ]
+  ]
+ },
+ "GET /admin/support/get_chat_history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/gift": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\gift.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/gift/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\gift.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /admin/gift/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\gift.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/gift/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\gift.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/community": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/community/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\community.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/community/member/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/community/member/chat/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PATCH /admin/community/change/user/status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\community.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/refer": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\refer.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/refer/approve": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\refer.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/request": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\request.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/request/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\request.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/request/accept_reject": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\request.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\request-service.js",
+    "acceptAndReject",
+    "CHANGED",
+    [
+     6,
+     0
+    ]
+   ]
+  ]
+ },
+ "POST /admin/request/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\request.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/request/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\request.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/request/get-by-consultant-id/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\request.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/discount": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/discount/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "POST /admin/discount/add_master_coupon": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/discount/update": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "PUT /admin/discount/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/discount/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/discount/offers": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/discount/offers/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/discount/offers/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/discount/offers/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/event": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\event.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/event/send_message": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\event.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/feedback": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\feedback.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/feedback/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\feedback.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/concern": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\concern-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/concern/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\concern-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/concern/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\concern-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/concern/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\concern-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/concern/remedy/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\concern-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/concern/remedy/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\concern-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/concern/remedy/block_unblock": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\concern-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/concern/remedy": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\concern-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/transaction": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/transaction/payout/upload/file": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\transaction.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/transaction/payout/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/transaction/recharge-history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/transaction/spending-history": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/transaction/recharge-history/export": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/transaction/spending-history/export": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/transaction/update-support-status/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/commonmessage/add-commonmessage": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\commonmessage.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/commonmessage/get-commonmessage": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\commonmessage.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/payout/export": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\payout.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/payout/export-with-period": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\payout.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\payout-service.js",
+    "calculateDateRange",
+    "CHANGED",
+    [
+     7,
+     4
+    ]
+   ]
+  ]
+ },
+ "POST /admin/payout/upload-with-settlement": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\payout.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /admin/payout": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\payout.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/payout/specific-month": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\payout.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user-insights/insights": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user-insights.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user-insights/insights/summary": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user-insights.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/user-insights/users/one-consultation": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\user-insights.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant-insights/insights": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant-insights.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/consultant-insights/insights/summary": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\consultant-insights.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/zodiac-message/create": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/zodiac-message/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/zodiac-message/get": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/zodiac-message/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/zodiac-message/delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/zodiac-message/bulk-update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/zodiac-message/personalized": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/zodiac-message/user-personalized": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/zodiac-message/seed": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/zodiac-message/stats": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\zodiac-message.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/count-tracking/dashboard": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/count-tracking/unread-counts": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/count-tracking/track-support/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/count-tracking/entries/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/count-tracking/mark-read": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/count-tracking/track-entry": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/count-tracking/entry/{}/status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/count-tracking/entry/{}/priority": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/count-tracking/entry/{}/assign": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/count-tracking/entry/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/count-tracking/entry/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/count-tracking/stats/overview": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\count-tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/analytics/logs": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/analytics/summary": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/analytics/logs/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/analytics/unique-devices": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/analytics/unique-users": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/analytics/device/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/analytics/user/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/analytics/export": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/v1/influencers": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/influencers": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/influencers/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/v1/influencers/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /admin/v1/influencers/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/influencers/{}/metrics": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/influencers/{}/ledger": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/influencers/{}/settlements": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/influencers/{}/settlement-preview": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/v1/influencers/{}/settle": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\influencers.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/v1/coupons-v2": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\coupons-v2.js",
+  "route_delta": [
+   47,
+   20
+  ],
+  "funcs": []
+ },
+ "GET /admin/v1/coupons-v2": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\coupons-v2.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/coupons-v2/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\coupons-v2.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /admin/v1/coupons-v2/{}": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\coupons-v2.js",
+  "route_delta": [
+   6,
+   1
+  ],
+  "funcs": []
+ },
+ "DELETE /admin/v1/coupons-v2/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\coupons-v2.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /admin/v1/coupons-v2/validate": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\admin\\coupons-v2.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\coupon-v2.service.js",
+    "validateCouponForConsultation",
+    "CHANGED",
+    [
+     37,
+     13
+    ]
+   ],
+   [
+    "utils\\classes\\coupon-v2.service.js",
+    "validateCouponForRecharge",
+    "CHANGED",
+    [
+     37,
+     4
+    ]
+   ]
+  ]
+ },
+ "GET /admin/v1/session/{}/breakdown": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\session-breakdown.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/session/analytics/coupon-offer": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\session-breakdown.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /admin/v1/session/analytics/consultant-coupon": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\admin\\session-breakdown.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /webhook/razorpay/confirm": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\webhook.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /webhook/shiprocket": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\webhook.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /master": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /master/add_edit": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /master/add_vimshotri": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /master/clear": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /master/getCategory": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\master.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/banner": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\banner.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\banner.js",
+    "_fetchBannerHome",
+    "CHANGED",
+    [
+     23,
+     249
+    ]
+   ]
+  ]
+ },
+ "GET /v1/cms/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\cms.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/explore": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\explore.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\explore.js",
+    "listExplore",
+    "CHANGED",
+    [
+     6,
+     1
+    ]
+   ]
+  ]
+ },
+ "PUT /v1/explore/action": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\explore.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\explore.js",
+    "action",
+    "CHANGED",
+    [
+     23,
+     0
+    ]
+   ]
+  ]
+ },
+ "GET /v1/explore/comments": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/explore/bookmark_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/explore/counts": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\explore.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/ecommerce/storefront": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/ecommerce/product/{}": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/coupon/validate": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/ecommerce/cart": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/cart/add": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/cart/update": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/cart/remove": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/ecommerce/orders": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/ecommerce/orders/{}": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/orders": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/payment/wallet": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/payment/initiate": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/payment/confirm": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/payment/fail": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/ecommerce/track": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\ecommerce.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/feedback/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\feedback.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\feedback-service.js",
+    "addFeedback",
+    "CHANGED",
+    [
+     2,
+     2
+    ]
+   ]
+  ]
+ },
+ "GET /v1/gallery": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\gallery.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/gallery/add": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\gallery.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /v1/growth/category": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/growth/media": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/growth/video_play": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/growth/check": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\growth-training.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/horoscope": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\horoscope.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/horoscope/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\horoscope.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/intake": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\intake.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/intake/add_update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\intake.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/kundali": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\kundali.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/kundali/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\kundali.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/kundali/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\kundali.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/kundali/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\kundali.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/kundali/match_making_add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\kundali.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/kundali/match_making": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\kundali.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/kundali/yogas": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\kundali.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/meditation": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/meditation/play_stop": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/meditation/dashboard": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\meditation.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/membership-discount": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/membership-discount/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\membership-discount.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/music": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/music/media": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/music/fav_add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/music/fav_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/music/recent_add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/music/mood_set": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/music/mood_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\music.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/notification": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/notification/count": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/notification/mark_read": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/notification/mark_all_read": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\notification.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/support/initiate_query": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/query": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/support-number": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/bot/categories": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/bot/subcategories": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/bot/queries": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/bot/recent-consultations": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/bot/recent-payments": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/catalog": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/support/queries/{}/check": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/support/bot/raise-ticket": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/support/chat_send": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": [
+   1,
+   1
+  ],
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ],
+   [
+    "utils\\classes\\support.js",
+    "supportChat",
+    "CHANGED",
+    [
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "GET /v1/support/chat": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/costomer_query": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/support/costomer_query_init": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ],
+   [
+    "utils\\classes\\support.js",
+    "consultQuerysupportChatInit",
+    "CHANGED",
+    [
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "GET /v1/support/consultant/read_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/costomer_message_count": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/consultant/support_queries": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/support/refund/amount": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/admin_query": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/support/i18n": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\support.js",
+  "route_delta": [
+   40,
+   3
+  ],
+  "funcs": []
+ },
+ "POST /v1/task/add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/task/update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/task/details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/task/check_uncheck": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /v1/task/delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/task/list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/task/cons_add": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/task/cons_update": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /v1/task/cons_delete": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/task/cons_details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/task/cons_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/task/add_order_task_remedy": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\aws\\upload.js",
+    "awsUpload",
+    "CHANGED",
+    [
+     14,
+     3
+    ]
+   ]
+  ]
+ },
+ "GET /v1/task/order_task_remedy": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/task/area_of_concern": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\task-remedy.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/vastu-compass": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/vastu-compass/report": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "PUT /v1/vastu-compass/bookmark": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/vastu-compass/report_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\vastu-compass.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/payment/active-gateways": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/payment/init": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\transaction.js",
+    "orderInitiate",
+    "CHANGED",
+    [
+     9,
+     2
+    ]
+   ]
+  ]
+ },
+ "POST /v1/payment/create": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\functions\\payment-helper.js",
+    "createOrder",
+    "CHANGED",
+    [
+     13,
+     6
+    ]
+   ]
+  ]
+ },
+ "POST /v1/payment/confirm": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/payment/via_wallet": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\transaction.js",
+    "paymentFromWallet",
+    "CHANGED",
+    [
+     4,
+     0
+    ]
+   ]
+  ]
+ },
+ "POST /v1/payment/membership_purchase": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/payment/transaction_list": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/payment/confirm/webhook": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": [
+   1,
+   0
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\transaction.js",
+    "confirmPaymentWithWebhook",
+    "CHANGED",
+    [
+     0,
+     5
+    ]
+   ]
+  ]
+ },
+ "POST /v1/payment/phonepe-initiate": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\phonepay.js",
+    "createPhonePaymentOrder",
+    "CHANGED",
+    [
+     26,
+     56
+    ]
+   ],
+   [
+    "utils\\classes\\razorpay.js",
+    "phonePeInitiatePayment",
+    "CHANGED",
+    [
+     0,
+     1
+    ]
+   ]
+  ]
+ },
+ "POST /v1/payment/phonepe-callback": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": [
+   1,
+   0
+  ],
+  "funcs": []
+ },
+ "POST /v1/payment/paytm-initiate": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/payment/Guide_purchase": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\transaction.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /payment/internal/check-phonepe-status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\payment-internal.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\payment-service-client.js",
+    "getStatus",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\phonepay.js",
+    "checkStatusPhonePaymentOrder",
+    "CHANGED",
+    [
+     13,
+     23
+    ]
+   ]
+  ]
+ },
+ "POST /payment/internal/check-paytm-status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\payment-internal.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /payment/internal/confirm-payment": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\payment-internal.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /api/wallet/check-phonepe-status": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\payment-internal.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\payment-service-client.js",
+    "getStatus",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\classes\\phonepay.js",
+    "checkStatusPhonePaymentOrder",
+    "CHANGED",
+    [
+     13,
+     23
+    ]
+   ]
+  ]
+ },
+ "POST /api/wallet/check-paytm-status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\payment-internal.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /api/wallet/confirm-payment": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\payment-internal.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/crypto/encrypt": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\crypto.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/crypto/decrypt": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\crypto.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/category": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\category.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/manifest.json": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /updates/generate-manifest": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /updates/upload-android-bundle": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /updates/upload-ios-bundle": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/index.android.bundle": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/index.ios.bundle": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "DELETE /updates/clear": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/checksum/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/health": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/theme/manifest.json": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/theme/theme.json": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /updates/theme/upload": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /updates/theme/status": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\app-updates.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /analytics/log-event": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /analytics/log-registration": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /analytics/log-login": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /analytics/summary": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /analytics/log-events-batch": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\analytics.js",
+  "route_delta": [
+   19,
+   0
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\openai-ads-conversions.js",
+    "sendAnalyticsEvents",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "POST /analytics/heartbeat": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\analytics.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /track/install": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /track/install-urls": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /track/install-visit": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /track/referrer": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /track/status/{}": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\tracking.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/offers/eligible": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/offers/consume": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/offers/shown": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/offers/remove": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/offers/v2/validate-coupon": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/offers/v2/apply-coupon": {
+  "status": "NEW",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "POST /v1/offers/active": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/offers/analytics/coupon-offer": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/offers/consultant/coupons": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/offers/analytics/consultant-coupon": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\offer\\routes\\offer.routes.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /v1/migrations/shift-consultant-details": {
+  "status": "SAME",
+  "file": "rest-apis\\modules\\migrations.js",
+  "route_delta": null,
+  "funcs": []
+ },
+ "GET /notification-open-routes/send-test-notification": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\notification-open-routes.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /notification-open-routes/consultant-accepting-query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\notification-open-routes.js",
+  "route_delta": [
+   18,
+   0
+  ],
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ],
+   [
+    "utils\\queues\\query-distribution-queue.js",
+    "cancelQueryDistribution",
+    "NEW",
+    null
+   ],
+   [
+    "utils\\queues\\query-distribution-queue.js",
+    "getDailyQueryProps",
+    "NEW",
+    null
+   ]
+  ]
+ },
+ "GET /notification-open-routes/send-chat-notification": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\notification-open-routes.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /notification-open-routes/send-chat-notification-reply": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\notification-open-routes.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /notification-open-routes/consultant-replied-query": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\notification-open-routes.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "GET /notification-open-routes/remove-chat-group": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\notification-open-routes.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ },
+ "POST /notification-open-routes/consultation-follow-up-message": {
+  "status": "CHANGED",
+  "file": "rest-apis\\modules\\notification-open-routes.js",
+  "route_delta": null,
+  "funcs": [
+   [
+    "utils\\classes\\notification.js",
+    "send",
+    "CHANGED",
+    [
+     52,
+     13
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,463 @@
+{
+  "OverallFunctionalParity": "NOT_CERTIFIED",
+  "ProductionRelease": "NO_GO",
+  "FrozenInputs": {
+    "PostTestIdentical": true,
+    "Delta": [
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstance.java",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstanceTest.java",
+      "tools/run-consultation-qa.ps1",
+      "tools/run-owned-mongo-qa.ps1"
+    ],
+    "Digest": "0721C842892FBABB23B5DEB6346181ADE1C5BCB8236D7887CDE7EC70EC8E2A1D",
+    "Count": 1221
+  },
+  "NodeSource": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "UserAppSource": "a70b65fdb6ed8dd92293e4b95bc3da6326443c9b",
+  "FreshFetchOrDeployedShaClaim": false,
+  "Native": {
+    "HundredClaimOperationsAreNotHundredUserLoad": true,
+    "DistinctMethodsExecuted": 135,
+    "FullHttpSocketMobileE2e": false,
+    "Attempts": [
+      {
+        "Status": "PASSED",
+        "FinishedAt": "2026-11-18T17:32:01.5958774+05:30",
+        "DeclaredSelectionCount": 43,
+        "NoPassingCoverageClaim": false,
+        "Pid": 37016,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-booking-entry-proof-20261118\\native-mongo-2d972ba6ff58425480bf1b8f63be25cc",
+        "Port": 60925
+      },
+      {
+        "Status": "PASSED",
+        "FinishedAt": "2026-11-18T18:10:48.8543215+05:30",
+        "DeclaredSelectionCount": 135,
+        "NoPassingCoverageClaim": false,
+        "Pid": 46828,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-booking-entry-proof-20261118\\native-mongo-32500267e8054f44867b9c583b487e21",
+        "Port": 58213
+      },
+      {
+        "Status": "FAILED",
+        "FinishedAt": "2026-11-18T17:49:19.8885974+05:30",
+        "DeclaredSelectionCount": 135,
+        "NoPassingCoverageClaim": true,
+        "Pid": 30088,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-booking-entry-proof-20261118\\native-mongo-5ee0dca63e7d4a3caf7500142c3b412d",
+        "Port": 57337
+      },
+      {
+        "Status": "PASSED",
+        "FinishedAt": "2026-11-18T17:59:00.7024409+05:30",
+        "DeclaredSelectionCount": 43,
+        "NoPassingCoverageClaim": false,
+        "Pid": 32796,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-booking-entry-proof-20261118\\native-mongo-7149f1e2c8fd444a8f9a91eda499a77c",
+        "Port": 50164
+      },
+      {
+        "Status": "FAILED",
+        "FinishedAt": "2026-11-18T17:27:16.6094188+05:30",
+        "DeclaredSelectionCount": 135,
+        "NoPassingCoverageClaim": true,
+        "Pid": 23908,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-booking-entry-proof-20261118\\native-mongo-b4796009ba314c40a50156119c34b512",
+        "Port": 62769
+      },
+      {
+        "Status": "PASSED",
+        "FinishedAt": "2026-11-18T18:05:26.1409494+05:30",
+        "DeclaredSelectionCount": 135,
+        "NoPassingCoverageClaim": false,
+        "Pid": 33592,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-booking-entry-proof-20261118\\native-mongo-c814e66b06914e6c85560276c4a24a1b",
+        "Port": 61316
+      },
+      {
+        "Status": "PASSED",
+        "FinishedAt": "2026-11-18T17:27:00.3253352+05:30",
+        "DeclaredSelectionCount": 43,
+        "NoPassingCoverageClaim": false,
+        "Pid": 36844,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-booking-entry-proof-20261118\\native-mongo-d7e5df0f2fa84e2fa8d4a46ce33eb440",
+        "Port": 57965
+      },
+      {
+        "Status": "PASSED",
+        "FinishedAt": "2026-11-18T17:37:28.673126+05:30",
+        "DeclaredSelectionCount": 135,
+        "NoPassingCoverageClaim": false,
+        "Pid": 41868,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-booking-entry-proof-20261118\\native-mongo-e6e286c0e837424486ce87ae9372c11d",
+        "Port": 61258
+      }
+    ],
+    "PreviouslyExecuted": 92,
+    "GuardsSeparate": 22,
+    "RedisOrProvidersExecuted": false,
+    "Unexecuted": 256,
+    "Reports": [
+      {
+        "Label": "new",
+        "Tests": 43,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/native-booking-entry-new-r3.xml",
+        "Seconds": 126.187
+      },
+      {
+        "Label": "all-1",
+        "Tests": 135,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/native-booking-entry-all-1-r3.xml",
+        "Seconds": 326.949
+      },
+      {
+        "Label": "all-2",
+        "Tests": 135,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/native-booking-entry-all-2-r3.xml",
+        "Seconds": 279.236
+      },
+      {
+        "Label": "guards",
+        "Tests": 22,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/native-booking-entry-guards-r3.xml",
+        "Seconds": 1.637
+      }
+    ],
+    "WrittenBusinessMethods": 391,
+    "NewDistinct": 43
+  },
+  "FullDefault": {
+    "Suites": 451,
+    "Tests": 14510,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "Stale": 0,
+    "StartedAt": "2026-11-18T18:11:21.0682562+05:30",
+    "FinishedAt": "2026-11-18T18:16:00.7099524+05:30"
+  },
+  "Package": {
+    "Status": "PASSED",
+    "Jar": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/new-app-server-java-0.0.1-SNAPSHOT.jar",
+    "Sha256": "9587C990070B1A24EFD3FCFD5CECAF400188CB5AE0260651FDCFA44DCB887D00",
+    "ApplicationEntries": 914,
+    "Unchanged": 914,
+    "Changed": [],
+    "Added": [],
+    "Removed": [],
+    "Reference": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-consultation-proof-20261118/new-app-server-java-0.0.1-SNAPSHOT.jar",
+    "TestHelpersAndActualLocalProdYamlAbsent": true
+  },
+  "RuntimeBehaviorChanged": false,
+  "DockerStarted": false,
+  "SharedServiceUsed": false,
+  "LegacyOrGitChanged": false,
+  "AssertionReview": {
+    "FinalRound": "r3",
+    "ApplicationChangedToPass": false,
+    "ActualLoopbackMvcAndMongoWireCases": 2,
+    "RealJwtOrProviderOrRedisProof": false,
+    "StrengthenedValidatorCases": 5,
+    "NewWireCases": 2,
+    "OriginalRound": "R1 passed43; combined135 launch failed before tests because of batch command length",
+    "NoNewApplicationDefectClaim": true,
+    "LegacyAssertionsRemoved": false
+  },
+  "LongCommandLauncher": {
+    "SameExactFilterRetained": true,
+    "CustomMavenJvmCliConfigRejectedForReview": true,
+    "Probe": {
+      "ObservedAt": "2026-11-18T17:26:57.0413265+05:30",
+      "SyntheticArgumentCharacters": 8557,
+      "BatchExit": 1,
+      "BatchRejectedTooLong": true,
+      "DirectJavaExit": 0,
+      "SameVendorMaven": true,
+      "OnlyVersionCommandUsed": true,
+      "SourceOrServiceChanged": false
+    },
+    "OrdinaryPathUnchanged": true,
+    "InitialCombinedAttemptNotBusinessCoverage": true
+  },
+  "RetainedFixtureError": {
+    "Failures": 0,
+    "NotCountedAsPass": true,
+    "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/native-booking-entry-all-2-r2-failed.xml",
+    "HostTiming": {
+      "ObservedAt": "2026-11-18T17:53:09.2304471+05:30",
+      "NativeRound": "r2",
+      "ErrorMethod": "bookingCommitPartlyAcceptedQueueDoesNotStartASecondCall",
+      "FailurePhase": "BeforeEach newDatabase createCollection; method body not reached",
+      "FailedCaseElapsedSeconds": 299.5,
+      "FullRun": {
+        "Failures": 0,
+        "Skipped": 0,
+        "Errors": 1,
+        "Tests": 135
+      },
+      "PowerEvents": [
+        {
+          "TimeCreated": "2026-11-18T17:48:14.2967541+05:30",
+          "Id": 1,
+          "Provider": "Microsoft-Windows-Power-Troubleshooter",
+          "Data": {
+            "SleepDuration": "18153",
+            "TargetState": "5",
+            "EffectiveState": "5",
+            "WakeDuration": "1408",
+            "SleepTime": "2026-11-18T12:12:58.3267003Z",
+            "WakeTime": "2026-11-18T12:18:11.1121182Z"
+          }
+        },
+        {
+          "TimeCreated": "2026-11-18T17:48:11.3421093+05:30",
+          "Id": 507,
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Data": {
+            "Reason": "25"
+          }
+        },
+        {
+          "TimeCreated": "2026-11-18T17:48:11.1030923+05:30",
+          "Id": 506,
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Data": {
+            "Reason": "20"
+          }
+        },
+        {
+          "TimeCreated": "2026-11-18T17:43:27.1684623+05:30",
+          "Id": 107,
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Data": {
+            "EffectiveState": "5",
+            "TargetState": "5"
+          }
+        },
+        {
+          "TimeCreated": "2026-11-18T17:43:12.9988698+05:30",
+          "Id": 42,
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Data": {
+            "EffectiveState": "5",
+            "TargetState": "5",
+            "Reason": "4"
+          }
+        }
+      ],
+      "OwnedMongoSlowOperations": [],
+      "Interpretation": "Host sleep/wake overlaps the fixture timeout; strong environment correlation, not proof of an application defect",
+      "NoTimeoutOrAssertionsWeakened": true,
+      "NoPowerPolicyChanged": true
+    },
+    "Tests": 135,
+    "Round": "r2",
+    "Phase": "BeforeEach collection creation; business method not reached",
+    "DriverTimeoutAndAssertionsUnchanged": true,
+    "Errors": 1
+  },
+  "TemporaryQaIdleRequests": [
+    {
+      "Status": "PASSED",
+      "Mode": "focused",
+      "Round": "r3",
+      "StartedAt": "2026-11-18T17:55:26.5555718+05:30",
+      "FinishedAt": "2026-11-18T18:10:54.2001127+05:30",
+      "Pid": 46380,
+      "AcRequired": true,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "DisplayOrAwayModeRequested": false,
+      "PowerPlanEdited": false,
+      "MaximumMinutes": 35,
+      "ProductionServiceTouched": false
+    },
+    {
+      "Status": "PASSED",
+      "Mode": "full",
+      "Round": "r3",
+      "StartedAt": "2026-11-18T18:11:13.7109007+05:30",
+      "FinishedAt": "2026-11-18T18:16:30.0334888+05:30",
+      "Pid": 46648,
+      "AcRequired": true,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "DisplayOrAwayModeRequested": false,
+      "PowerPlanEdited": false,
+      "MaximumMinutes": 35,
+      "ProductionServiceTouched": false
+    }
+  ],
+  "FinancialOwnershipTransferred": false,
+  "ProductionActivated": false,
+  "HumanReleaseSignoff": false,
+  "Remaining": [
+    "256 unexecuted native business methods",
+    "Real Redis clocks/workers",
+    "Full Node/Java HTTP/socket/mobile contracts",
+    "Actual TEST providers",
+    "Authority/privacy/financial and admin/mixed Node ownership review",
+    "Shared namespace/index/counter preflight",
+    "Atlas HA/unknown commits",
+    "100-user load/soak",
+    "Backup restore",
+    "Canary/cutover and human release sign-off"
+  ],
+  "PreparedAt": "2026-11-18T18:17:09.7058732+05:30",
+  "Delivery": {
+    "Status": "DELIVERED_TESTED_INCREMENT_NOT_RELEASE",
+    "DeliveredAt": "2026-11-18T18:18:06.3264623+05:30",
+    "Paths": [
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java",
+        "Sha256": "5625DB6F6CCEC49DFFD80DE0FEA70E2C2691A19F6F5F34DD9E854D552B18907B"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstance.java",
+        "Sha256": "B089ED89746224716D5CABC41FA31020F31A4067C1A25A4D7A37E8104A3A1FD3"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstanceTest.java",
+        "Sha256": "C0A99E0EF6E5C24F67AFB49B13CC02745DD0230BF268AA19BF805B2C738796F0"
+      },
+      {
+        "Path": "tools/run-owned-mongo-qa.ps1",
+        "Sha256": "0B9738C4C3B874DE9B2E8C48C829CD9B36362F2E751659079CE8E0A33DD27F81"
+      },
+      {
+        "Path": "tools/run-consultation-qa.ps1",
+        "Sha256": "F23AB515AEBCE31B3B275CEC981419EE596D4402129874C59FA2B7D3BC97AC58"
+      },
+      {
+        "Path": "OWNED_MONGO_QA.md",
+        "Sha256": "A6AA31625C1BB9DF3E5A3583B727CA05EFFFF5E6579EEAD998402AF89A9F3F43"
+      }
+    ],
+    "BackupFolder": "C:/Users/tiwaris5/vedicmeet-build/delivery-backups/native-booking-entry-20261118-f58efe3539",
+    "BackupFiles": [
+      {
+        "Path": "AUDIT_REPORT.md",
+        "Sha256": "538987E0DBC4269A9ED22453A5317F6F18F597AA09875F110611DFA569A52E5A"
+      },
+      {
+        "Path": "MIGRATION_SPEC.md",
+        "Sha256": "B17148E27DB550B77734F8A2FB3BEC2D357CD792C2C70DC0E158BB6274B244BF"
+      },
+      {
+        "Path": "MIGRATION_STATUS.md",
+        "Sha256": "EDEEFC062AE5737953C6BED27E36C9C3CBBF4C98F663BDF8825BF3C5079BD2FD"
+      },
+      {
+        "Path": "OWNED_MONGO_QA.md",
+        "Sha256": "5BCB1A6EACC2B4B0BCDCDF121B9F1AF8923E77CD5225EC02B7567721C6142AAE"
+      },
+      {
+        "Path": "OWNERSHIP_AND_FLAGS.md",
+        "Sha256": "D86CEFB285E8B826A7AC36DC6DA9F28AF8FCC62AA65C8F10CCB3DEC4C4C049FB"
+      },
+      {
+        "Path": "PARITY_SIGNOFF.md",
+        "Sha256": "C156EFC2C35AA0778E0D86CE6A060D55C509C2BBAF8F18920895B221999E58D8"
+      },
+      {
+        "Path": "REMAINING.md",
+        "Sha256": "11FB7A9F8A9415937F8AD8A301DDAB2CEF7865831E710CF4908717496F5BB085"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java",
+        "Sha256": "43964EBA7CD42F7B4E6C871E28A31DC0EB4EE23FDB3F236CAFEA07DFDC0B9342"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstance.java",
+        "Sha256": "BE7A6FDAA3AD9B557BD7BAE4D047421D0E7793B19EB232674F8B75A3B96F58DD"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstanceTest.java",
+        "Sha256": "074C0886F4259BA89AD5ED2D56B9DCD53CA9BB5ABF135081F72A4A856F74EB41"
+      },
+      {
+        "Path": "tools/run-consultation-qa.ps1",
+        "Sha256": "97F4E920FF5D4AFCB11B2BEDE0FD9ACFDC369D5AF5C827B9685D3CCC37595F56"
+      },
+      {
+        "Path": "tools/run-owned-mongo-qa.ps1",
+        "Sha256": "8A09B773993D298063F41A81C85D9C6997D45C33397C8AE7A0AB29171331357C"
+      }
+    ],
+    "AllBackupHashesMatched": true,
+    "WholeScopedManifestIdentical": true,
+    "InputCount": 1221,
+    "Digest": "0721C842892FBABB23B5DEB6346181ADE1C5BCB8236D7887CDE7EC70EC8E2A1D",
+    "TrackingDocumentsStillToUpdate": false,
+    "NoProductionActivation": true,
+    "TrackingDocumentsUpdated": true,
+    "TrackingDocumentHashes": [
+      {
+        "Path": "MIGRATION_SPEC.md",
+        "Sha256": "397D138360ABCAC46A985F4A7D3096635DE15672EA9324B922A92DF007AD7286"
+      },
+      {
+        "Path": "AUDIT_REPORT.md",
+        "Sha256": "9C0788080A2FEE3EF54D2213C5B85E222737A3D7DE165DD0DF408519E6142ED4"
+      },
+      {
+        "Path": "MIGRATION_STATUS.md",
+        "Sha256": "6EA58D255E4DE2228E846732FF5B7157504599A883C799129203952D5C5C2891"
+      },
+      {
+        "Path": "PARITY_SIGNOFF.md",
+        "Sha256": "A7B71D0E77F1889E6A78C1D3E2BE4252DBF0D4688BF36CC7FA8E371F3A551546"
+      },
+      {
+        "Path": "OWNERSHIP_AND_FLAGS.md",
+        "Sha256": "C3105ABFB8B659B6AA853DA38D3AA47064B733AEDEB014900EA40FF3F98DCF9E"
+      },
+      {
+        "Path": "REMAINING.md",
+        "Sha256": "F553141EEE2C40EE337E97915CC8914C0AE6FA4CEA2300491C46D10676DB6F1C"
+      }
+    ],
+    "FinalSharedManifestIdentical": true,
+    "FinalVerifiedAt": "2026-11-18T18:21:18.4610124+05:30"
+  },
+  "DocumentationReader": {
+    "Scope": "DRAFT_COMPREHENSION_ONLY_NOT_IMPLEMENTATION_OR_RELEASE_SIGNOFF",
+    "ScopeAndCountAndNoGoUnderstood": true,
+    "AmbiguitiesAddressed": [
+      "Method-level coverage inventory and count units",
+      "Exact mocked versus unexecuted dependency scope",
+      "Concrete expected claim/lease/state assertions",
+      "Baseline artifact identity and compared archive scope",
+      "Actual terminal receipts and backup/hash evidence"
+    ],
+    "FinalNumbersFromTerminalMachineReceipts": true
+  },
+  "Detail": {
+    "Path": "audit-20261112/native-booking-entry-parity-20261118.md",
+    "Sha256": "BBC1FF28AC7989643B937D5597AB497E314CF77F1245460EAA85AF912306C825"
+  },
+  "FinalizedAt": "2026-11-18T18:21:18.4682992+05:30"
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "wallet_create_order",
+    "nodePath": "/api/v1/user/wallet/create-order",
+    "javaPath": "/v2/v1/user/wallet/create-order",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}", "Content-Type": "application/json" },
+    "body": { "amount": 50 },
+    "note": "createOrder (Node modules/user/wallet.js L10). Builds a Razorpay order for req.body.amount (x100 paise, currency default INR, receipt=userId) and returns {success:true, message:'Order created successfully', data:order}; catch -> HTTP 500 {success:false, message:'Error creating order', error}. DOUBLE-GATED: @MigrationWrite (MIGRATION_WRITES_ENABLED) AND vedicmeet.wallet.execution-enabled (WALLET_EXECUTION_ENABLED, default false) — both must be true and a TEST Razorpay key present, else Java returns the kill-switch 500 and no diff is possible. MONEY: do not enable to pass a test.",
+    "ignore": ["data.id", "data.created_at", "data.offer_id", "data.notes", "data.entity"]
+  },
+  {
+    "name": "wallet_playstore_review_added",
+    "nodePath": "/api/v1/user/wallet/playstore-review-added",
+    "javaPath": "/v2/v1/user/wallet/playstore-review-added",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}", "platform-type": "android" },
+    "note": "playstoreReviewAdded (Node modules/user/wallet.js L76). Android-only (platform-type header) one-time 5-minute (300s) grant on the caller's single ongoing consultation. FAITHFUL quirks preserved: non-android -> {success:false,'This feature is only available for Android users!'}; >=1 'completed' waitlist -> {success:false,'You have already taken a single consultation!'}; the ongoing lookup AND the update both carry logs.callStatus $ne 'playstore_review_added' (single-apply guard), requested_time is set to READ+300 (Node read-then-$set, not $inc), log timestamp is Date.now() (number, not ISODate). Success body is deterministic {success:true, message:'verified successfully', data:null}. DOUBLE-GATED @MigrationWrite + vedicmeet.wallet.execution-enabled (default false). WRITE CHECK: when an ongoing session exists, re-read the waitlist and assert requested_time increased by 300 and exactly one playstore_review_added log was appended; a second call must NOT add a second log (still returns success).",
+    "ignore": []
+  }
+]

@@ -1,0 +1,2348 @@
+[
+  {
+    "Method": "scheduledBookingOutboxFailureRollsBackWalletLedgerSlotAndWaitlist",
+    "Line": 146,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "settlementCommitsWalletLedgerAndOutboxOnceDespiteDuplicateRequest",
+    "Line": 169,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedLedgerWriteRollsBackCompletionAndBothWallets",
+    "Line": 190,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "carrierCompletionRecoversMissedCallWithoutRedisAndCommitsRecordingWalletLedgerAndOutboxOnce",
+    "Line": 213,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "staleProviderSidOrOwnerCannotWinTheDatabaseClaimEvenIfPreReadWasValid",
+    "Line": 243,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedProviderLedgerWriteRollsBackRecordingAndSynthesizedClockAlongWithMoney",
+    "Line": 266,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "oneHundredOpenClaimsHaveOneWinnerAndCannotResurrectCompletedOrStealNodeOwner",
+    "Line": 296,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "simultaneousParticipantAcceptsHaveExactlyOneFirstAndOneSecondClaim",
+    "Line": 322,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "outsiderAndNodeOwnedCallsCannotBeAccepted",
+    "Line": 350,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "parallelDirectCallReservationsCommitOneAttemptForTheSameUser",
+    "Line": 364,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "concurrentStoreCouponIssuanceUsesDistinctUniqueCodes",
+    "Line": 385,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedAdminBoostWriteRollsBackAccountWalletReferralAndFence",
+    "Line": 406,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "adminProfileCreateCommitsAccountWalletAndBoostWithLegacyTypes",
+    "Line": 427,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "adminProfileUpdatePreservesFundsAndUneditedNestedFieldsAndRejectsDuplicates",
+    "Line": 444,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "payoutReplayCommitsExactlyOneLedgerAndOneBalanceChange",
+    "Line": 464,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "payoutLedgerValidationFailureRollsBackWalletClaimPayoutAndTrack",
+    "Line": 475,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "payoutSnapshotCanBecomePaidWithoutCreatingAnotherPayoutRecord",
+    "Line": 488,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "concurrentPayoutImportsCannotBothDebitTheSamePeriod",
+    "Line": 499,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "exotelReservationAndSidBindingPersistOnceWithoutProviderNetwork",
+    "Line": 516,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedExotelReservationInsertRollsBackTheWaitlistClaim",
+    "Line": 529,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "exotelCallbackReceiptIsDurableDeduplicatedAndCannotAttachToAnotherSid",
+    "Line": 541,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "exotelRejectionOutboxFailureRollsBackCancellationAndSubmissionOutcome",
+    "Line": 554,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "redisClockRejectsLateArmAndStopAndDoesNotDoubleApplySameExtensionRevision",
+    "Line": 567,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "acceptanceReturnsAtomicEvidenceAndOldRollbackCannotUndoNewAttempt",
+    "Line": 581,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "acceptanceOutboxInsertionFailureRollsBackProgressAndItsStartCheckpoint",
+    "Line": 595,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "acceptanceCommitsExactlyOneOriginalStartAndRecoveryJob",
+    "Line": 611,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "completionCleanupRetiresOnlyItsOriginalAttemptEvenAfterHashDeletion",
+    "Line": 629,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "scheduledTerminalFinalizationAndHashDeletionCannotBeUndoneByAcceptanceRepair",
+    "Line": 644,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "alreadyMissingRuntimeStillRecordsRetirementBeforeSuccessfulCleanup",
+    "Line": 659,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "wrongCompletionProofCannotDeleteOrRetireAReplacementAttempt",
+    "Line": 671,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "cleanupAndPausedAcceptanceRepairSerializeWithoutResurrectingTheClosedHash",
+    "Line": 682,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "expiredTimerWithOldWorkerTokenCannotDebitWallet",
+    "Line": 698,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "timerExecutionWriteRollsBackTogetherWithMoneyWhenLedgerFails",
+    "Line": 714,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "staleAcknowledgementCannotCompleteRescheduledTimerOrClearItsRedisClock",
+    "Line": 732,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "terminalIntentAndRequiredProcessingJobArePersistedTogether",
+    "Line": 749,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedRequiredIntentOutboxInsertRollsBackTheIntent",
+    "Line": 759,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "duplicateScheduledUserCancellationRefundsOneTimeWithBsonObjectIdLedger",
+    "Line": 770,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "duplicateConsultantCancellationFlagsExactlyOnce",
+    "Line": 791,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "runtimeCancellationFacadeAndCoordinatorCommitOneScheduledRefundAcrossRetries",
+    "Line": 804,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "realMissedTimerWorkerReachesTheAtomicTerminalAndCannotFlagTwice",
+    "Line": 822,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedPendingRecordInsertRollsBackItsWaitlistWriteFence",
+    "Line": 843,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "carrierCannotIgnoreOrReverseAnAlreadyCommittedScheduledCancellationRefund",
+    "Line": 858,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "staleCarrierSnapshotCannotCrossARefundCommittedAfterItsPreRead",
+    "Line": 884,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "sameAttemptCarrierHealingWithZeroPriorRefundRetainsAValidSettlementPath",
+    "Line": 905,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "refundLedgerFailureRollsBackStateIntentAndWalletWhileKeepingDurableRetryWork",
+    "Line": 930,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "requiredTerminalDeliveryInsertFailureRollsBackRefundAndStatus",
+    "Line": 948,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "acceptedCallCannotBeReservedAsMissedAndTerminalReservationBlocksAcceptAndRollback",
+    "Line": 965,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "terminalReplayCannotUndoCarrierHealingOrClearReplacementLease",
+    "Line": 982,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "realScheduledRejoinReplaysExtendOnceAndWatchdogRepairsAcceptanceWithoutResettingStart",
+    "Line": 1025,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "requiredRejoinOutboxFailureRollsBackFlagPendingRecordAndTimerReservations",
+    "Line": 1047,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "scheduledConsultantEndEntrySettlesOnceKeepsStartAndDoesNotApplyAMissedPenalty",
+    "Line": 1059,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "scheduledConsultantCancelAndEndSerializeAgainstEachOtherWithoutChangingTheBillingStart",
+    "Line": 1084,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "requiredScheduledEndDeliveryFailureRollsBackStatusWalletsAndBothLedgers",
+    "Line": 1096,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "scheduledMissSettlesPrepaidSessionOnceAndOnlyFlagsAfterDurableContinuationStage",
+    "Line": 1110,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "scheduledLedgerFailureRollsBackWalletsProgressBusyTimeAndFixedSessionStatus",
+    "Line": 1140,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "requiredScheduledRuntimeOutboxFailureRollsBackTheWholeFinancialSettlement",
+    "Line": 1153,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "deferredPenaltyNotificationFailureKeepsFinancialReceiptButRollsBackPenaltyAndUnblock",
+    "Line": 1165,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consultantTerminalClosesAvailabilityInsightsAndNotificationHistoryOnceInTheSameTransaction",
+    "Line": 1181,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "requiredNotificationFailureRollsBackFlagHistoryAndAvailabilityClosure",
+    "Line": 1204,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "staleDeliveryLeaseCannotUnblockRetryAfterAnotherWorkerClaimsIt",
+    "Line": 1220,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "missedReservationAndTwoPartyAcceptanceCannotBothWinTheirRedisTransition",
+    "Line": 1235,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "activeRingClockPreventsPrematureMissedReservationWithoutBlockingValidAcceptance",
+    "Line": 1253,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "settledSessionHashDeleteRequiresSameCommittedAttemptAndIsReplaySafe",
+    "Line": 1271,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "requiredOrdinaryCompletionDeliveryFailureRollsBackBothWalletsAndReceipt",
+    "Line": 1315,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ordinaryCompletionOriginalSnapshotCannotClaimAReplacementAttempt",
+    "Line": 1324,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "delayedCompletionRuntimeCleanupCannotDeleteAnotherAttemptOrItsLease",
+    "Line": 1331,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "completedBusyAccountingIsExactlyOnceInsideItsReceiptTransaction",
+    "Line": 1350,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedBusyDailyWriteRollsBackHistoryAndMarkerButNeverTouchesCommittedMoney",
+    "Line": 1359,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "notificationCountIsScopedAndCachedIsoDatesDoNotWidenTheAudience",
+    "Line": 1376,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "notificationMarkReadKeepsPreImageAndRepeatedPushRatherThanChangingNodeContract",
+    "Line": 1392,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "legacySupportRefundNeverMutatesRealWalletLedgerFormOrEmbeddedBalance",
+    "Line": 1404,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "postCallRewardMarkerWalletAndLedgerCommitTogetherExactlyOnce",
+    "Line": 1432,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedPostCallRewardLedgerRollsBackOnlyRewardMoneyAndItsClaim",
+    "Line": 1436,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "stalePostCallWorkerCannotUseANewerRunningLeaseToCreditCoins",
+    "Line": 1442,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "simultaneousPostCallRewardExecutionCannotDoubleCredit",
+    "Line": 1445,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "postCallNoticeKeepsOneObjectIdHistoryRowAndSupportsExistingInboxMarkRead",
+    "Line": 1452,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "openingPreparationCommitsOneOriginalReceiptAndHeldWorkButDoesNotRing",
+    "Line": 1465,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedHeldOpeningInsertRollsBackParentAttemptAndBothPartyFences",
+    "Line": 1479,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "concurrentOpeningPreparationsSerializeBothSharedUserAndSharedConsultant",
+    "Line": 1490,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "openingAdmissionPinsOneOriginalTimestampAcrossWorkerReplay",
+    "Line": 1513,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedAdmissionCheckpointWriteRollsBackParentAdmissionProof",
+    "Line": 1530,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "staleOpeningWorkerCannotPinADifferentAdmissionTime",
+    "Line": 1539,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "retiredOpeningCannotBeRecreatedAfterCompletionCleanup",
+    "Line": 1546,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "unknownSameRoomLeaseOrForeignHashCannotBeAdoptedByOpening",
+    "Line": 1555,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "expiredOrFutureAdmissionCannotResetTheRuntimeLifetime",
+    "Line": 1567,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "concurrentAdmissionWritersCannotCommitTwoOriginalTimes",
+    "Line": 1575,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "openingPendingCreationAndCheckpointRollbackTogether",
+    "Line": 1589,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "openingClockParentTimerAndPrivateCheckpointRollbackTogether",
+    "Line": 1599,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "openingClockReplayAndRedisKeyRepairNeverExtendOriginalDeadline",
+    "Line": 1611,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "openingPendingTtlLossDoesNotCreateANewPendingIdentityOrTimestamp",
+    "Line": 1633,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "openingPredecessorCleanupRequiresExactRetiredMissedAttemptAndCannotDeleteNewHash",
+    "Line": 1641,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "joinJobEnqueueFailureRollsBackParentFence",
+    "Line": 1655,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "acceptanceChildAndEnqueuedCheckpointRollbackTogether",
+    "Line": 1664,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "staleAckClaimIsReclaimedAfterThirtySecondsButCannotCheckpointTheNewWorker",
+    "Line": 1678,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "verifiedPaymentAndOrdinaryConfirmationShareOneRealMongoClaimUnderRetries",
+    "Line": 1707,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "verifiedPaymentLedgerFailureRollsBackStatusAndWalletInRealMongo",
+    "Line": 1738,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "verifiedPaymentRewardFailureRollsBackLedgerStatusAndWalletInRealMongo",
+    "Line": 1749,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "verifiedPaymentRejectsFinancialChangeAfterStatusProbeInRealMongo",
+    "Line": 1759,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "verifiedMobileFacadePersistsAnalyticsFlagAndSingleLedgerInRealMongo",
+    "Line": 1769,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "providerUnderpaymentThroughMobileFacadeLeavesRealMongoUntouched",
+    "Line": 1786,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "verifiedWebhookUsesRealMongoTransactionAndDuplicateIsWalletNoOp",
+    "Line": 1799,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "webhookLedgerFailureRollsBackStatusAndWalletButKeepsAuditInRealMongo",
+    "Line": 1810,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "webhookCannotAuthorizeAnActualMongoRowChangedDuringProviderIo",
+    "Line": 1820,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "paytmNativeMobileCallbackAndReconciliationShareOneCredit",
+    "Line": 1878,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "paytmNativeRejectsFailedWrongOrderAmountCurrencyAndMerchantProof",
+    "Line": 1893,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "paytmNativeChangedFinancialRowDuringLookupCannotBeCredited",
+    "Line": 1911,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "nativePaymentAdmissionRejectsPayerGatewayAndUnsafeIndexesBeforeProviderIo",
+    "Line": 1924,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "razorpayNativeMobileAndWebhookRaceCommitExactlyOneWalletCredit",
+    "Line": 1945,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "razorpayNativeLateEventsCannotDowngradeCompletionOrReopenFailure",
+    "Line": 1963,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "botTicketDuplicateAdmissionsHaveOneRealMongoWinnerAndCounter",
+    "Line": 2006,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "botTicketTerminalOldTicketAllowsNewClaimWithoutDeletingHistory",
+    "Line": 2027,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "botTicketInsertFailureRollsBackClaimAndDisplayCounter",
+    "Line": 2036,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "callBotOptionsDoNotLeakAnotherAccountsSessionThroughModeOr",
+    "Line": 2045,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeReceiptFailureRollsBackWalletLedgerAndDurationWithoutRedisMutation",
+    "Line": 2062,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeCommitsBaseDurationOnceAndBonusOnlyToWalletThenSynchronizesAbsoluteClock",
+    "Line": 2072,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeRedisSuccessBeforeCheckpointReplaysWithoutAddingTime",
+    "Line": 2087,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeNaturalKeyExpiryRecoversOnlyOriginalDeadlineNotAnotherDuration",
+    "Line": 2096,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeCannotRestoreRetiredOrTerminalAttempt",
+    "Line": 2103,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "acceptedScheduledRejoinCanExtendButChangedRejoinCannotReusePlan",
+    "Line": 2110,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "missingRuntimeCannotBeMistakenForACompletedRecharge",
+    "Line": 2119,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeCannotShortenAnUnknownNewerClockOrRepairPersistentKey",
+    "Line": 2126,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "newerRechargeSequenceWinsAndDelayedOlderPlanCannotAddOrShortenTime",
+    "Line": 2133,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "concurrentCreditsAccumulateWithRealTransactionConflictsAndNoLostDuration",
+    "Line": 2143,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "disabledRechargeFeatureCannotCommitJavaCallCreditWithoutExtension",
+    "Line": 2156,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "pendingRechargeInvalidatesAnActualOldTimeoutLeaseBeforeAnyRedisRead",
+    "Line": 2160,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "webhookProducerStagesSameRechargeInItsFinancialTransaction",
+    "Line": 2169,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "staleSettlementQuoteCannotCompleteAfterRechargeAndDoesNotLoseMoney",
+    "Line": 2176,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "clockPlanAlreadyExpiredCannotResurrectAClock",
+    "Line": 2186,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "receiptStagingFailureRollsBackCapturedStatusWalletLedgerAndRechargeWork",
+    "Line": 2215,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "capturedDuplicateStagesOnlyOneReceiptAndRequiresNoCounterBeforeCredit",
+    "Line": 2221,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "receiptCounterAndFinalPayloadRollbackTogetherWithoutUndoingCommittedPayment",
+    "Line": 2226,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "twoChannelsReuseOneDurableReceiptNumber",
+    "Line": 2233,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "concurrentReceiptsHaveDifferentCounterNumbersWithRealMongoConflicts",
+    "Line": 2237,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "changedRecipientAfterNumberAllocationCannotEnterSending",
+    "Line": 2245,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "staleReceiptLeaseCannotDispatchAfterAnotherWorkerReclaimsIt",
+    "Line": 2250,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "revokedCounterCannotDispatchAlreadyNumberedReceipt",
+    "Line": 2255,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "accidentalCounterResetCannotReuseAJavaIssuedInvoiceNumber",
+    "Line": 2260,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "reassignedNumberReservationCannotDispatchAnotherReceiptsInvoice",
+    "Line": 2268,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "abandonedSendingIsReviewNotRunnableAndDoesNotRecreditMoney",
+    "Line": 2273,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "transportFailureReviewsOnlyThatChannelWithRealSendingState",
+    "Line": 2278,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "sendingReservationRollsBackFinancialVersionFencesWhenReceiptWriteFails",
+    "Line": 2283,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlyOneParallelPollConsumesTheSameSelectedRetry",
+    "Line": 2299,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "pendingReconciliationBatchUsesRealSourceFilterOldestSortAndFiftyLimit",
+    "Line": 2304,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "failedPollCannotDowngradeCompletedOrChangedMoney",
+    "Line": 2310,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "anOlderFailureCannotOverrideANewerPollAndFailedOrderNeverReopens",
+    "Line": 2315,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "metaClaimRequiresUnchangedCompletedFinancialAuthorityAndWinsOnce",
+    "Line": 2319,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "retryClaimParticipatesInAnOuterMongoRollback",
+    "Line": 2324,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "actualRedisRenewalChecksTokenAndCannotExtendSuccessor",
+    "Line": 2332,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "actualRedisMissingAndPersistentKeysCannotBecomeRenewedLeases",
+    "Line": 2338,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "actualRedisLeaseLosesAdmissionAfterReplacementWithoutDeletingIt",
+    "Line": 2343,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "actualRedisExpiredLeaseCannotBeRecreatedByOldSweep",
+    "Line": 2349,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bankHistoryQueriesOnlyOwnedRequestTypesWithRealSortAndCount",
+    "Line": 2356,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "panHistoryIncludesPanEditButCannotReadBankOrOtherConsultant",
+    "Line": 2361,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "followUpFacetJoinsOwnedPartyCardsAndWaitlistWithoutFinancialOrStateChanges",
+    "Line": 2365,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "followUpSearchByConsultantNameRemainsInsideTheAuthenticatedUser",
+    "Line": 2370,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consultantFollowUpSearchUsesUserPhoneAndDoesNotDuplicateCount",
+    "Line": 2374,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "missingPopulatedReferencesRemainNullAndFallbacksAreReadOnly",
+    "Line": 2378,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "newHistoryHttpFlowUsesRealMongoAndPreservesAllThreeReadEnvelopes",
+    "Line": 2385,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardRepairsOnlyPersistedAvailabilityAndDoesNotDoubleCount",
+    "Line": 2398,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardCloseFlushesEachIstDayOnlyOnce",
+    "Line": 2402,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardDailyFailureRollsBackOpenRowsAndAccountFence",
+    "Line": 2406,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardCloseFailureRollsBackAlreadyFlushedDailyMinutes",
+    "Line": 2410,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardMalformedBusyProjectionRollsBackEarlierRepair",
+    "Line": 2414,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardRejectsBlockedDeletedAndUnapprovedCurrentActors",
+    "Line": 2418,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardConcurrentSameActorRepairsCannotCreateDuplicateOpenRows",
+    "Line": 2421,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardActorProjectionCannotReadAnotherConsultantsProgress",
+    "Line": 2425,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "onlineDashboardHttpUsesRealTransactionalTrackingStore",
+    "Line": 2428,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceGuestAndCurrentAudienceUseActualMongoPredicates",
+    "Line": 2435,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceDetailRejectsTargetedProductBeforeReadingReviews",
+    "Line": 2436,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceDetailReviewSummaryCountsOnlyRecentFifty",
+    "Line": 2437,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCategoryPopulationDoesNotRequireAnActiveCategory",
+    "Line": 2438,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceBannersUseNullableInclusiveBounds",
+    "Line": 2439,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceReadPricingUsesPlatformAndPriorityButNeverCreatesMoneyOrCartWork",
+    "Line": 2440,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceActualMongoProjectionsRemoveUnknownBackofficeFields",
+    "Line": 2441,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCartRealMongoAddUpdateRemoveJourneyHasOneOwnerAndThreeEvents",
+    "Line": 2446,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCartEventFailureRollsBackCreationItemAndAccountFence",
+    "Line": 2449,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCartBlockedCurrentAccountCannotCreateAnything",
+    "Line": 2452,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCartAnotherActorsItemCannotBeUpdatedAndFailedLookupRollsBackCreation",
+    "Line": 2455,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCouponUsageRefreshCountsIdOrCodeOnceAndExcludesOnlyCancelled",
+    "Line": 2458,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceSavedInvalidCouponClearsPersistedStateButEchoesOldCodeOnce",
+    "Line": 2461,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceConsultationAggregationUsesRealMixedIdentitiesAndDurationPrecedence",
+    "Line": 2464,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceConcurrentAddsSerializeCreationAndDoNotLoseAnyCommittedQuantity",
+    "Line": 2467,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceRejectedQuoteRollsUsageRefreshBackInsteadOfLeavingPartialWrites",
+    "Line": 2470,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodOrderClearAndEventCommitTogetherWithoutWalletStockOrShippingEffects",
+    "Line": 2478,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodRequiredEventFailureRollsOrderCartAndActorWritesBack",
+    "Line": 2481,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodOrderInsertFailureRestoresConsumedCouponAndOriginalCart",
+    "Line": 2484,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodTwoConsumersCannotExceedOneRemainingCouponUse",
+    "Line": 2487,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodSameCartConcurrentCheckoutProducesOneOrderAndOneEmptyCartRejection",
+    "Line": 2490,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodSameMillisecondOrderNumberCollisionUsesRealUniqueIndexAndRetry",
+    "Line": 2493,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodMissingOrderNumberIndexFailsBeforeCartOrAccountMutation",
+    "Line": 2496,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodConsultantShareIsHeldButPendingPaymentNeverCreditsOrNotifies",
+    "Line": 2499,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodHttpRunsActualTransactionalStoreUnderSyntheticVerifiedPrincipal",
+    "Line": 2502,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCodPostInsertCountFailureRollsNewOrderAndConsumedCouponBack",
+    "Line": 2505,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletRealOrderDebitLedgerAndCartCommitAsOneJourney",
+    "Line": 2513,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletInsufficientBalanceKeepsAllFinancialRowsUntouched",
+    "Line": 2516,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletRequiredEventFailureRestoresDebitLedgerOrderAndCart",
+    "Line": 2519,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletConsultantCreditAndDurableNoticeShareThePurchaseTransaction",
+    "Line": 2522,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletOutboxFailureRollsBothBalancesAndLedgersBack",
+    "Line": 2525,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletConcurrentSameCartCanDebitOnlyOnce",
+    "Line": 2528,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletLedgerValidationFailureCannotLeaveAnUnrecordedDebit",
+    "Line": 2531,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletNativeMongoPipelineSupportsLegacyNumericStringBalance",
+    "Line": 2534,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletUsesActualMongoRoundingRatherThanJavaPreReadSubtraction",
+    "Line": 2537,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceWalletCouponCapacityRaceCannotDebitTheLosingCustomer",
+    "Line": 2540,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCouponNoticeLeaseTakeoverRejectsStaleCheckpointWithoutFinancialEffects",
+    "Line": 2543,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlinePhonePeJourneyLinksOneOrderWithoutUserWalletDebit",
+    "Line": 2550,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineRazorpayBoundCallbackAndDuplicateReturnExactlySameOrder",
+    "Line": 2553,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineCouponReserveFinalizeAndPaidConsultantLedgerAreAtomic",
+    "Line": 2556,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineOrderEventFailureRollsAllOrderEffectsBackButKeepsPaidProof",
+    "Line": 2559,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlinePendingCreationDuplicateUsesSingleExternalDispatch",
+    "Line": 2562,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineConcurrentConfirmationCreatesOnlyOneOrderReceiptAndCouponUse",
+    "Line": 2565,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineCancelAndConfirmRaceCannotDowngradeCreatedOrderOrDoubleRelease",
+    "Line": 2568,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineUnknownCreateIsDurableWithoutBlindRetry",
+    "Line": 2571,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineCartChangedAfterPaymentPersistsTerminalReviewWithoutCreatingAnOrder",
+    "Line": 2574,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineLatePaidFailedIntentRemainsFailedAndEntersReview",
+    "Line": 2577,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineCreationAttachmentFailureRetainsObservedProviderId",
+    "Line": 2580,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineSameMillisecondNewCheckoutAfterCancellationSafelyAdvancesMerchantId",
+    "Line": 2583,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineUnrepresentableMinorAmountAbortsBeforeProviderAndIntentWrite",
+    "Line": 2586,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlinePrepareReplacesItsOwnExpiredClaimAndCouponReservationAtomically",
+    "Line": 2589,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceOnlineCorruptForeignExpiryRecordDoesNotBlockAnOwnedCheckout",
+    "Line": 2594,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceHistoryCreditsExactlyOnceAcrossRepeatedReads",
+    "Line": 2607,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceHistoryReversalAndRepeatDoNotDoubleDebit",
+    "Line": 2610,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceHistoryConcurrentReadersProduceOneCreditAndNotice",
+    "Line": 2613,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceHistoryRequiredNoticeFailureRollsBackEveryFinancialEffect",
+    "Line": 2616,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceHistoryAmbiguousLegacyCreditIsReviewNotAnotherCredit",
+    "Line": 2619,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceHistorySourceReversalMayTakeConsultantWalletBelowZero",
+    "Line": 2622,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceHistoryRecreditCannotReviveAnOldNotification",
+    "Line": 2625,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceHistoryForeignOrderCannotBeSettled",
+    "Line": 2628,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationCommitsOneRefundAndOneHistoryEntryOnRepeatedRequest",
+    "Line": 2635,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationConcurrentAdminsCannotCreditTwice",
+    "Line": 2638,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationRefundLedgerFailureRollsBackNativeWalletOrderAndHistory",
+    "Line": 2641,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationMissingDebitCannotCreateMoney",
+    "Line": 2644,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationRefundSupportsDeletedBlockedCustomerWithoutImpersonatingLogin",
+    "Line": 2645,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationUsesNativeMongoRoundingOnLegacyStringWallet",
+    "Line": 2646,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationRecountsCouponOnlyAfterNativeCancellation",
+    "Line": 2647,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationLateRefundFailureAlsoRollsBackCouponRecount",
+    "Line": 2650,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationUnknownRemoteOutcomeRecoversByReadWithoutAnotherPost",
+    "Line": 2653,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceCancellationStolenRecoveryLeaseCannotFinalizeFunds",
+    "Line": 2656,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminCatalogCreateUpdateSoftDeleteUseNativeBsonAndSourceDefaults",
+    "Line": 2666,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminUniqueSlugFailureRollsBackTheNativeAuthorityFence",
+    "Line": 2669,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminBlockedNativeAdminCannotWriteWithStaleHttpIdentity",
+    "Line": 2672,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminCouponEditPreservesNativeUsageAndReservationCounters",
+    "Line": 2675,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminSourceCouponCreateEnumFailureCannotLeaveARecordOrAdminFence",
+    "Line": 2678,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminOrderListCreditsOnceWithoutImpersonatingTheCustomer",
+    "Line": 2681,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminOrderListRequiredNoticeFailureRollsBackFinancialChanges",
+    "Line": 2684,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminTrackingUsesRealGroupingButReturnsTheWholeMatchingGroupHistory",
+    "Line": 2687,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminFailedWriteAfterSyntheticUploadCreatesAReviewNotADelete",
+    "Line": 2690,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminGenericDeleteCannotCancelAnOrderOrMoveAnyWallet",
+    "Line": 2693,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminCouponEditCannotOverwriteAConcurrentReservationIncrement",
+    "Line": 2696,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminOrderListRetainsNativeVersionAcrossCreditReverseAndRecredit",
+    "Line": 2699,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceEventInsertUsesNativeBsonAndSourceMinimizedDefaults",
+    "Line": 2707,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceEventGuestCannotForgeIdentityOrStoreNestedCredentialMetadata",
+    "Line": 2710,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceEventSeparateRequestsRemainSeparateAndIdentityIsBson",
+    "Line": 2713,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceEventIndexActivationNeverCreatesMissingIndexes",
+    "Line": 2716,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentFourOperationsPersistBsonHistoryAndCompletedCommands",
+    "Line": 2723,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentKeyedRetryCannotRepeatHistoryOrExternalMutation",
+    "Line": 2726,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentApprovedAtomicModeCancelsRefundsAndReceiptsInOneTransaction",
+    "Line": 2729,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentFailedRefundLedgerRollsBackOrderWalletAndCompletion",
+    "Line": 2732,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentExplicitLegacyModePreservesSourceSyncNoRefund",
+    "Line": 2735,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentAndCancellationSerializeOnTheOrderAcrossDifferentAdmins",
+    "Line": 2738,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentConcurrentAdmissionsHaveOneActivePointerAndCommand",
+    "Line": 2742,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentLostNativeLeaseCannotDispatchOrComplete",
+    "Line": 2745,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentUnknownPostIsRecoveredByReadWithoutRepeatingMutation",
+    "Line": 2748,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentNativeShareCreditAndKeyedRetryAreAtomic",
+    "Line": 2751,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceShipmentCancellationReversesShareAndRefundsOnceWithPreSaveLabel",
+    "Line": 2754,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "ecommerceAdminCancellationAlsoPersistsRealMongooseChildTimestamps",
+    "Line": 2757,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeDurableDuplicateReceiptHasOneNativeIdentity",
+    "Line": 2770,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeCompletesHistoryAndReceiptInOneNativeTransaction",
+    "Line": 2771,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeCancellationRefundAndLedgerAreAtomicAndNotRepeated",
+    "Line": 2772,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeFailedRefundLedgerRollsBackWalletOrderReceiptAndHistory",
+    "Line": 2773,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeLostLeaseCannotWriteOrReleaseOrder",
+    "Line": 2774,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeCanFinishMatchingPendingAdminCancellationWithoutForgingAnAdmin",
+    "Line": 2775,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeConflictingIdsCannotClaimOrWriteNativeOrder",
+    "Line": 2776,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeResolvesAdvancedUnknownCreateWithoutRepeatingAProviderPost",
+    "Line": 2777,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeNativeConcurrentReservationsHaveExactlyOneOrderOwner",
+    "Line": 2778,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeRetirementPreservesAuditAndReleasesOnlyUndispatchedPointer",
+    "Line": 2779,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "shippingNoticeDuplicateHttpClaimCannotBypassTheNativeRecoveryDeadline",
+    "Line": 2780,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitBothLeaseWritesPrecedeNativeWaitlistAndJobs",
+    "Line": 2787,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitExpiryAtExactDeadlineRejectsBeforeNativeInsertion",
+    "Line": 2788,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitOldOwnerCannotWriteAfterBothClaimsAreReclaimed",
+    "Line": 2789,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitConcurrentDuplicateTransactionsCannotInsertTwoWaitlists",
+    "Line": 2790,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitDifferentUsersShareOneConsultantQueueFence",
+    "Line": 2791,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitPartlyAcceptedUserCannotBookAgain",
+    "Line": 2792,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitPartlyAcceptedQueueDoesNotStartASecondCall",
+    "Line": 2793,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitWalletChangeDuringChatCannotPersistStaleDuration",
+    "Line": 2794,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitNewConsultantRateCannotSilentlyReplaceQuotedPrice",
+    "Line": 2795,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitScheduledLedgerFailureRollsBackWalletSlotAndWaitlist",
+    "Line": 2796,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitLaterOutboxFailureAlsoRollsBackEarlierJobAndBothClaimFences",
+    "Line": 2797,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingCommitRepeatedCompletedRequestFindsExistingWaitlistNotAnotherDebitOrThread",
+    "Line": 2798,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "bookingIntakeIsPresentAfterCommitWithoutAnInlineAppend",
+    "Line": 2809,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingIntakeInsertionFailureRollsBackScheduledDebitSlotLedgerAndWaitlist",
+    "Line": 2810,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingIntakeNativeAckIsDurableAndRetryDoesNotAppendAgain",
+    "Line": 2811,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingIntakeNativeUnknownDispatchDoesNotReplayRemoteAppend",
+    "Line": 2812,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingIntakeNativeLeaseReplacementCannotBeAcknowledgedByOldSender",
+    "Line": 2813,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingIntakeNativeConcurrentConsumersCannotAuthorizeTwoPosts",
+    "Line": 2814,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingIntakeNativePauseKeepsOriginalAttemptBudgetAndClaimFence",
+    "Line": 2815,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderPendingCannotCommitAnOpeningOrMutateItsWaitlist",
+    "Line": 2819,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderReturnedFalseBodyCanOpenWithoutClaimingFormDelivery",
+    "Line": 2820,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderUnknownTransportCannotOpenOrRepost",
+    "Line": 2821,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderOpeningFailureRollsBackReceiptFenceAndParentClaim",
+    "Line": 2822,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderMissingFormCannotBeBypassedByOriginalCallJob",
+    "Line": 2823,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderExactPriorAckRemainsCompatible",
+    "Line": 2824,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderAdmissionRepeatsProofBeforeRuntimeCanBegin",
+    "Line": 2825,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderExactlyExpiredPendingWorkIsReviewNotAHiddenInfiniteWait",
+    "Line": 2826,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "intakeOrderLostAllOutboxJobsStillFailsClosedAgainstDurableOrigin",
+    "Line": 2828,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "scheduledModeOpensThroughNativeAdmissionWithoutChangingStoredMediaOrWallet",
+    "Line": 2831,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "exotelStoredChatOpensNativeProviderReservationOnceWithoutCallingProvider",
+    "Line": 2844,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "modeMutationBeforeNativeAdmissionCannotCommitAnyOpeningCheckpoint",
+    "Line": 2853,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "modeMutationAfterNativeAdmissionCannotCreatePendingOrClock",
+    "Line": 2860,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "exotelOpeningOutboxFailureRollsBackModeBoundParentAndPartyFences",
+    "Line": 2867,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "oldPreparationPolicyCannotBeNativeAdmissionAuthority",
+    "Line": 2875,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingHttpResponseNativeCompletionUsesOnlyOriginalFormAndDoesNotBookAgain",
+    "Line": 2891,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingHttpResponseNativeFalseBodyCanReleaseHttpWhileFormSaveRemainsReview",
+    "Line": 2898,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingHttpResponseNativeFailureRetainsExactlyOneScheduledDebitSlotAndLedger",
+    "Line": 2903,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeTargetedIntakeClaimCannotConsumeAnOlderUnrelatedJob",
+    "Line": 2909,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeForegroundIntakeClaimsHaveOneWinnerAcrossTwoThreads",
+    "Line": 2914,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeFormReviewCheckpointCannotOverwriteANewerClaim",
+    "Line": 2918,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeBookingHttpResponseCannotBypassMissingOriginAuthority",
+    "Line": 2922,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeBookingResponseCannotRunNetworkInsideAMongoTransaction",
+    "Line": 2926,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeUnknownDispatchCannotBeReclaimedByForegroundAfterProcessRestart",
+    "Line": 2930,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeRejectedHttpReturnCheckpointDoesNotTurnIntoMutableInMemoryProof",
+    "Line": 2936,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingCommitNativePublicationOriginAndHeldCallAreInTheOriginalTransaction",
+    "Line": 2945,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeResponsePublicationCommitsReceiptAndCallTogetherAndReplaysWithoutNewTimestamp",
+    "Line": 2949,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "failedNativeResponseOriginWriteRollsBackIntakeFenceAndKeepsCallHeld",
+    "Line": 2953,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "failedNativeHeldToPendingWriteCannotLeaveAPublishedOrigin",
+    "Line": 2957,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeBackgroundClaimCannotPickTheInitialHeldCall",
+    "Line": 2961,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeForcedRunnableBookingJobCannotBypassUnpublishedAuthority",
+    "Line": 2962,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeConcurrentPublicationsKeepOneOriginalReceipt",
+    "Line": 2966,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeQueuedScheduledBookingHasNoInitialCallToPublish",
+    "Line": 2970,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeLostIntakeProofAfterTicketDoesNotAuthorizePublication",
+    "Line": 2971,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "nativeControllerAndConfiguredWriterPublishOnlyAfterTheResponseIsWritten",
+    "Line": 2972,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingWireNativeClientFinishesBeforeRealMongoPublicationCommits",
+    "Line": 2978,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "bookingWireNativePublicationFailureKeepsSentBodyAndRollsBackAuthority",
+    "Line": 2981,
+    "Selected": true,
+    "NewlySelected": true
+  },
+  {
+    "Method": "discoveryNativeCallAvailabilityPrecedesModeRankAndBusyIsProgressOnly",
+    "Line": 3086,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discoveryNativeChatRankingUsesChatWeeklyTimeBeforeLanguageAndProblems",
+    "Line": 3101,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discoveryNativeReviewsAreApprovedAndPageScopedWithDecimalExtras",
+    "Line": 3109,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discoveryNativeOnlineFilterAndPagePrefixMatchPinnedPipeline",
+    "Line": 3121,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discoveryNativeInvalidPaginationIsNotSilentlyReplacedWithDefaults",
+    "Line": 3128,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "statisticsNativeDailyUsesSecondThirdCallsAndConversionCallDate",
+    "Line": 3145,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "statisticsNativeWeeklyPreservesLoyalThresholdBusyUnitsAndOnlineOrWindow",
+    "Line": 3158,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "statisticsNativeBulkFailureRollsBackResetAndPeriodFence",
+    "Line": 3172,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "statisticsNativeOldPeriodCannotEraseTheNewerPublishedValues",
+    "Line": 3182,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "statisticsNativeSamePeriodRepeatRecomputesWithoutDoublingCounters",
+    "Line": 3189,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "availabilityLateOutboxFailureRollsBackStatusTrackingAndCounters",
+    "Line": 3198,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "availabilityTrackingInsertFailureRollsBackStatusInsteadOfReportingPartialSuccess",
+    "Line": 3207,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "availabilityRealOutboxInsertRejectionRollsBackPreviouslyWrittenOnlineRows",
+    "Line": 3218,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "availabilityReconciliationCannotUseStaleTrueSnapshotToReopenOfflineRecords",
+    "Line": 3227,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "availabilitySameStateRetriesKeepOneOpenModeAndOneDailyCount",
+    "Line": 3236,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "availabilityToggleAndDashboardShareOneConsultantWriteFence",
+    "Line": 3249,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "mobileWalletNativeKeepsPrecisionAndNullRankWithoutWritingMoney",
+    "Line": 3294,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "mobileWalletNativeRankingUsesTheSourceActiveConsultantLookup",
+    "Line": 3306,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "mobileWalletNativeTodayStartsAtTheExactIstMidnightBoundary",
+    "Line": 3314,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "mobileWalletNativeMalformedStoredCoinsFailInsteadOfBecomingZero",
+    "Line": 3322,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "mobileWalletHistoryNativeKeepsStrictBucketsAndOnlySourceFilteredRows",
+    "Line": 3335,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "mobileWalletHistoryNativeKeepsStringZeroRatesAndIstDayBoundaries",
+    "Line": 3353,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "mobilePayoutHistoryNativeUsesRuntimeZoneAndPreservesOriginalDocument",
+    "Line": 3364,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "mobilePayoutHistoryNativeKeepsFalsyFallbackAndWithinDayOrdering",
+    "Line": 3374,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeInitialNativeKeepsSchemaTypesAndExactBinaryGstRounding",
+    "Line": 3385,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeInitialNativeEncryptionFailureRollsBackReplacementSnapshot",
+    "Line": 3402,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "rechargeCreateNativeStoresNumericBsonButEncryptsOriginalProjection",
+    "Line": 3416,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "liveKitRecordingPersistsSourceMetadataAndPercentEncodingWithoutWalletOrCallStateChanges",
+    "Line": 3447,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "liveKitAlreadyCompletedStopRetainsUrlAndRepeatedStopDoesNotDuplicateRecordingMetadata",
+    "Line": 3483,
+    "Selected": false,
+    "NewlySelected": false
+  },
+  {
+    "Method": "offerFacetSeparatesStringFailureIdsPrivatePhoneCountsAndLatestDeviceCounts",
+    "Line": 3506,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "offerSegmentsReadRealTopupAndStringFailureRowsWithoutMutatingWalletOrWaitlists",
+    "Line": 3528,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "eligibleOfferMongoJoinsUseFailureSegmentAndActualSourceDailyWindowParsing",
+    "Line": 3543,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "activeManualCouponNativeAggregationIncludesFixedPricingModesAndDefaults",
+    "Line": 3564,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "activeSystemNativeAggregationReturnsAllActiveRuleVariantsNotOnlyStateVariant",
+    "Line": 3618,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountRemovalNativeCancelsSelectedOfferAndAllCouponsWithoutChangingUsage",
+    "Line": 3650,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountRemovalNativeSecondWriteFailureRollsBackFirstCollection",
+    "Line": 3669,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "waitlistCancellationNativePreservesEarlierOfferAndCouponUsage",
+    "Line": 3680,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "scheduledCancellationNativeConcurrentClaimsCanIssueOnlyOneRefund",
+    "Line": 3694,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "scheduledCancellationNativeOutboxFailureRollsBackWalletLedgerAndStatus",
+    "Line": 3708,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeFreshLimitedMatchesPinnedNode",
+    "Line": 3732,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeFreshUnlimitedMatchesPinnedNode",
+    "Line": 3733,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeExistingLimitedMatchesPinnedNode",
+    "Line": 3734,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeLimitedVariantChangePreservesExhaustion",
+    "Line": 3735,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeUnlimitedVariantChangeClearsOnlyExhaustion",
+    "Line": 3736,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeMissingFieldsKeepStorageAndResponseDefaultsDistinct",
+    "Line": 3737,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeFirstRechargeExhaustsStorageWithoutRewritingResponse",
+    "Line": 3738,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeOtherUsersRechargeMarkerCannotExhaustActor",
+    "Line": 3739,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeRechargeRuleDoesNotRunAfterTwoConsultations",
+    "Line": 3740,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "consumeNativeExhaustedCurrentVariantRetainsSource410",
+    "Line": 3741,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountConsumeActivationFailureRollsBackPreviousCoupon",
+    "Line": 3794,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountManualActivationFailureRollsBackPreviousOffer",
+    "Line": 3804,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountRechargeExhaustionFailureRollsBackActivationAndDeactivation",
+    "Line": 3814,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountConcurrentConsumeAndManualApplyCannotLeaveTwoActiveFamilies",
+    "Line": 3827,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountFenceDoesNotSerializeUnrelatedActors",
+    "Line": 3870,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountFenceCanonicalActorRepresentationsShareOneVersionDocument",
+    "Line": 3879,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountFenceMalformedCounterFailsClosedWithoutChangingLegacyState",
+    "Line": 3886,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountFenceVersionRollsBackWithTheBusinessWrite",
+    "Line": 3896,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountRechargeCancellationAndSettlementUseTheSameActorFence",
+    "Line": 3901,
+    "Selected": true,
+    "NewlySelected": false
+  },
+  {
+    "Method": "discountImpressionUnusedConsumeAndStaleCleanupUseTheSameFence",
+    "Line": 3929,
+    "Selected": true,
+    "NewlySelected": false
+  }
+]

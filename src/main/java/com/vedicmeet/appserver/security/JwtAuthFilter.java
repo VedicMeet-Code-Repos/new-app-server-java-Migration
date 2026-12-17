@@ -17,7 +17,8 @@ import java.util.Map;
 import java.util.List;
 
 /**
- * Token extraction mirrors the Node middle-wares.js exactly:
+ * The first pass decodes optional tokens for public handlers. RoleInterceptor reapplies
+ * the mounted Node middleware's header policy once Spring has selected a handler:
  *   - userAuthMiddleware  : reads header 'vm-user-auth'
  *   - consAuthMiddleware  : reads 'authorization' else 'vm-user-auth' (raw token)
  *   - authorization       : reads 'authorization' else 'vm-user-auth', then
@@ -50,7 +51,14 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
-        String token = extractToken(request);
+        authenticate(request, extractToken(request));
+        filterChain.doFilter(request, response);
+    }
+
+    void authenticate(HttpServletRequest request, String token) {
+        request.removeAttribute(PRINCIPAL_ATTR);
+        request.removeAttribute(AUTH_ERROR_ATTR);
+        SecurityContextHolder.clearContext();
         if (token == null || token.isEmpty()) {
             request.setAttribute(AUTH_ERROR_ATTR, "missing");
         } else {
@@ -68,7 +76,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 request.setAttribute(AUTH_ERROR_ATTR, "invalid");
             }
         }
-        filterChain.doFilter(request, response);
     }
 
     private String extractToken(HttpServletRequest request) {
@@ -76,8 +83,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String vmUser = request.getHeader("vm-user-auth");
         String raw = (auth != null && !auth.isEmpty()) ? auth : vmUser;
         if (raw == null) return null;
-        String[] parts = raw.split(" ");
-        return parts.length > 1 ? parts[1] : parts[0];
+        String[] parts = raw.split(" ", -1);
+        return parts.length > 1 && !parts[1].isEmpty() ? parts[1] : parts[0];
     }
 
     /** Helper for endpoint guards to write the Node-style 200 {success:false}. */

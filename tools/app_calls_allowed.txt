@@ -1,0 +1,31 @@
+# app_calls_allowed.txt
+# App calls (found by tools/app_calls_gap.py in the user & consultant app repos) that
+# are NOT a Java gap: they are intentionally not served by the Java /v2 surface, so the
+# gate must not flag them as missing. Any OTHER app call that has no Java equivalent and
+# is not listed here makes app_calls_gap.py exit non-zero.
+#
+# Format: METHOD /path  # reason   (one entry per line). The /path must be EXACTLY what
+# app_calls_gap.py prints under "MISSING": NO /v2 prefix, query string stripped, path
+# params shown as {}. Full-line '#' comments and blank lines are ignored; an inline
+# '# reason' after the path is ignored by the gate (documentation for humans).
+#
+# NOTE: the app already hardcodes the Java prefix for POST /v2/auth/send-otp, so the gate
+# resolves it as PRESENT in Java (method,path match) and it is deliberately NOT listed here.
+
+# --- legacy client paths: the app still calls /v1/*, but Node only exposes the /auth/* form ---
+PUT /v1/log_out     # legacy client call (user SettingScreenApi.js, API_URL/fetch); Node serves /auth/log_out only, not ported to Java
+DELETE /v1/delete   # legacy client call (user SettingScreenApi.js, API_URL/fetch); Node serves /auth/delete only, not ported to Java
+
+# --- test / debug only: dev-only endpoints, never a production app data path ---
+POST /user/wallet/test-verify-payment  # test-only (user utils/controller/test.js); dev wallet verify, stays on Node
+PUT /user/test/update-subscription     # test-only (user utils/controller/test.js); dev subscription seed, stays on Node
+PUT /user/test/update-wallet           # test-only (user utils/controller/test.js); dev wallet seed, stays on Node
+
+# --- dead call: no reachable Node handler (cons app home.js), invoked by nothing live ---
+GET /cons/sessions/call_status  # dead call (cons utils/controller/home.js); no Node handler, intentionally not ported
+
+# --- other-server calls: routed off the app-server; target server unconfirmed ---
+GET /v1/user/bonus_consultancy    # server unconfirmed: BASE_URL (user config/index.js); no Node app-server route
+GET /v1/user/savemessage/list     # server unconfirmed: BASE_URL (user .../customerSupportAPI.js); no Node app-server route
+PUT /v1/user/update_poll_message  # server unconfirmed: BASE_URL (user .../smallComponent.js:1106); no Node app-server route
+PUT /v1/user/streakupdate         # server unconfirmed: API_URL base (user DetailScreenApi.js) but no Node route exists; not ported

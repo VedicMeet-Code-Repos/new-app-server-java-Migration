@@ -10,13 +10,15 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
 
 /**
  * Idempotency contract for {@link PaymentWebhookService}, mirrored 1:1 from the Node Jest suite
  * tests-integration/payment/payment-webhook.test.js. Runs against an in-memory {@link FakeWalletGateway}
  * so the money logic is verified deterministically without a Mongo (there is no embedded Mongo here).
  *
- * This is the human-review gate for Prompt D: the service is shadow-only and unwired; these tests
+ * This is a local regression check, not human sign-off: execution remains disabled; these tests
  * pin the exact credit-once / duplicate-no-op / audit-always / failed / unknown behaviour a reviewer
  * must sign off before it can go live.
  */
@@ -28,6 +30,9 @@ class PaymentWebhookServiceTest {
         entity.put("order_id", orderId);
         entity.put("status", status);
         entity.put("method", "upi");
+        entity.put("captured", "captured".equals(status));
+        entity.put("amount", 10000);
+        entity.put("currency", "INR");
         Map<String, Object> payment = new LinkedHashMap<>();
         payment.put("entity", entity);
         Map<String, Object> payload = new LinkedHashMap<>();
@@ -44,7 +49,7 @@ class PaymentWebhookServiceTest {
         ObjectId userId = new ObjectId();
         gw.seedUser(userId, 0, "buyer@test.local", "Haryana");
         gw.seedTransaction("order_W1", userId, 100, 100);
-        PaymentWebhookService service = new PaymentWebhookService(gw);
+        PaymentWebhookService service = service(gw);
 
         WebhookResult res = service.confirmPaymentWithWebhook(webhookBody("order_W1", "pay_W1", "captured"));
 
@@ -65,7 +70,7 @@ class PaymentWebhookServiceTest {
         ObjectId userId = new ObjectId();
         gw.seedUser(userId, 0, "buyer@test.local", "Haryana");
         gw.seedTransaction("order_W2", userId, 100, 100);
-        PaymentWebhookService service = new PaymentWebhookService(gw);
+        PaymentWebhookService service = service(gw);
 
         service.confirmPaymentWithWebhook(webhookBody("order_W2", "pay_W2", "captured"));
         WebhookResult res2 = service.confirmPaymentWithWebhook(webhookBody("order_W2", "pay_W2", "captured"));
@@ -83,7 +88,7 @@ class PaymentWebhookServiceTest {
         ObjectId userId = new ObjectId();
         gw.seedUser(userId, 0, "buyer@test.local", "Haryana");
         gw.seedTransaction("order_W4", userId, 100, 100);
-        PaymentWebhookService service = new PaymentWebhookService(gw);
+        PaymentWebhookService service = service(gw);
 
         WebhookResult res = service.confirmPaymentWithWebhook(webhookBody("order_W4", "pay_W4", "failed"));
 
@@ -101,10 +106,10 @@ class PaymentWebhookServiceTest {
         gw.seedUser(userId, 100, "buyer@test.local", "Haryana");
         gw.seedTransaction("order_LATE", userId, 100, 100);
         gw.txByOrder("order_LATE").put("status", "COMPLETED");
-        PaymentWebhookService service = new PaymentWebhookService(gw);
+        PaymentWebhookService service = service(gw);
 
         WebhookResult result = service.confirmPaymentWithWebhook(
-                webhookBody("order_LATE", "pay_late_failure", "failed"));
+                webhookBody("order_LATE", "pay_latefailure", "failed"));
 
         assertEquals(WebhookResult.Kind.ALREADY_PROCESSED, result.kind());
         assertEquals("COMPLETED", gw.txByOrder("order_LATE").getString("status"));
@@ -114,7 +119,7 @@ class PaymentWebhookServiceTest {
     @Test
     void unknownOrder_throws_noWalletMutation_butAuditWritten() {
         FakeWalletGateway gw = new FakeWalletGateway();
-        PaymentWebhookService service = new PaymentWebhookService(gw);
+        PaymentWebhookService service = service(gw);
 
         RuntimeException ex = assertThrows(RuntimeException.class,
                 () -> service.confirmPaymentWithWebhook(webhookBody("order_UNKNOWN", "pay_X", "captured")));
@@ -130,7 +135,7 @@ class PaymentWebhookServiceTest {
         gw.seedUser(userId, 100, "buyer@test.local", "Haryana");
         gw.seedTransaction("order_W5", userId, 100, 100);
         gw.txByOrder("order_W5").put("status", "COMPLETED"); // already processed earlier
-        PaymentWebhookService service = new PaymentWebhookService(gw);
+        PaymentWebhookService service = service(gw);
 
         WebhookResult res = service.confirmPaymentWithWebhook(webhookBody("order_W5", "pay_W5", "captured"));
 
@@ -142,6 +147,17 @@ class PaymentWebhookServiceTest {
 
     // ---- in-memory gateway ----
 
+    private static PaymentWebhookService service(FakeWalletGateway gateway) {
+        InternalPaymentOrderReader reader = mock(InternalPaymentOrderReader.class);
+        when(reader.unique(anyString())).thenAnswer(call -> gateway.findTransactionByOrderId(call.getArgument(0)));
+        RazorpayPaymentStatusClient api = mock(RazorpayPaymentStatusClient.class);
+        when(api.statusDetails(anyString())).thenAnswer(call -> new ProviderPaymentStatus(true,
+                PaymentReconciliationService.ReconStatus.SUCCESS, Map.of("id", call.getArgument(0),
+                "order_id", gateway.txById.values().iterator().next().get("orderId"), "status", "captured", "captured", true,
+                "currency", "INR", "amount", 10000, "amount_refunded", 0)));
+        return new PaymentWebhookService(gateway, reader, new PaymentProviderVerifier(null, null, api));
+    }
+
     static class FakeWalletGateway implements WalletGateway {
         final Map<Object, Document> txById = new LinkedHashMap<>();
         final Map<String, Object> orderToId = new LinkedHashMap<>();
@@ -149,6 +165,8 @@ class PaymentWebhookServiceTest {
         final Map<Object, Double> wallets = new LinkedHashMap<>();
         final List<Document> ledgers = new CopyOnWriteArrayList<>();
         final List<Map<String, Object>> audits = new CopyOnWriteArrayList<>();
+        final List<Object> extensionLedgers = new CopyOnWriteArrayList<>();
+        final List<Object> receiptLedgers = new CopyOnWriteArrayList<>();
 
         void seedUser(Object userId, double wallet, String email, String state) {
             Document details = new Document("email", email).append("state", state)
@@ -161,7 +179,8 @@ class PaymentWebhookServiceTest {
         void seedTransaction(String orderId, Object userId, double coins, double paidAmount) {
             ObjectId id = new ObjectId();
             Document tx = new Document("_id", id).append("orderId", orderId).append("userId", userId)
-                    .append("coins", coins).append("paidAmount", paidAmount).append("status", "INITIATED");
+                    .append("coins", coins).append("paidAmount", paidAmount).append("status", "INITIATED")
+                    .append("paymentMethod", "razorpay").append("currency", "INR");
             txById.put(id, tx);
             orderToId.put(orderId, id);
         }
@@ -192,6 +211,18 @@ class PaymentWebhookServiceTest {
             return true;
         }
 
+        @Override public Document atomicCompleteVerified(PaymentConfirmationSnapshot authority, String paymentId) {
+            Document tx = txByOrder(authority.orderId());
+            if (!authority.matches(tx)) return null;
+            Document result = atomicCompleteInitiated(tx.get("_id"), paymentId);
+            if (result != null) { result.put("metaEventFired", false); result.put("updatedAt", new java.util.Date()); }
+            return result;
+        }
+        @Override public boolean atomicFailVerified(PaymentConfirmationSnapshot authority, String paymentId) {
+            Document tx = txByOrder(authority.orderId());
+            return authority.matches(tx) && atomicFailInitiated(tx.get("_id"), paymentId);
+        }
+
         @Override public Document findUser(Object userId) { return users.get(userId); }
 
         @Override public double creditUserWallet(Object userId, double coins) {
@@ -201,5 +232,13 @@ class PaymentWebhookServiceTest {
         }
 
         @Override public void insertWalletLedger(Document payloadForWallet) { ledgers.add(payloadForWallet); }
+        @Override public void stageRechargeExtension(Object userId,double coins,Object ledgerId) {
+            assertTrue(ledgers.stream().anyMatch(row->ledgerId.equals(row.get("_id"))));
+            extensionLedgers.add(ledgerId);
+        }
+        @Override public void stagePaymentReceipt(Document payment,Document user,Map<String,Object> entity,Object ledgerId){
+            assertTrue(ledgers.stream().anyMatch(row->ledgerId.equals(row.get("_id"))&&payment.get("_id").equals(row.get("transactionId"))));
+            receiptLedgers.add(ledgerId);
+        }
     }
 }

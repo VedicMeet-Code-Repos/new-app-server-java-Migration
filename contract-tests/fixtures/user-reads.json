@@ -1,0 +1,79 @@
+[
+  {
+    "name": "user_guide_me",
+    "nodePath": "/api/user/guide_me",
+    "javaPath": "/v2/user/guide_me",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "mainQuestion/subQuestions are Math.random-selected in Node; diff must ignore them.",
+    "ignore": ["result.mainQuestion", "result.subQuestions"]
+  },
+  {
+    "name": "user_guide_me_alias_v1",
+    "nodePath": "/api/v1/user/guide_me",
+    "javaPath": "/v2/v1/user/guide_me",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": ["result.mainQuestion", "result.subQuestions"]
+  },
+  {
+    "name": "user_strings_per_service_guide_me",
+    "nodePath": "/api/user/strings_per_service?service=guide_me",
+    "javaPath": "/v2/user/strings_per_service?service=guide_me",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "service=guide_me returns the same random question set; ignore the random fields.",
+    "ignore": ["result.mainQuestion", "result.subQuestions"]
+  },
+  {
+    "name": "user_strings_per_service_quick_query",
+    "nodePath": "/api/user/strings_per_service?service=quick_query",
+    "javaPath": "/v2/user/strings_per_service?service=quick_query",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "service=quick_query returns the deterministic seed payload _seedData.data.quick_query.",
+    "ignore": []
+  },
+  {
+    "name": "user_membership",
+    "nodePath": "/api/user/membership",
+    "javaPath": "/v2/user/membership",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "remainigDays is derived from today's UTC midnight; stable within a same-day run.",
+    "ignore": []
+  },
+  {
+    "name": "user_membership_vastu",
+    "nodePath": "/api/user/membership?checkFor=vastu",
+    "javaPath": "/v2/user/membership?checkFor=vastu",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": []
+  },
+  {
+    "name": "user_membership_meditation",
+    "nodePath": "/api/user/membership?checkFor=meditation",
+    "javaPath": "/v2/user/membership?checkFor=meditation",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": []
+  },
+  {
+    "name": "user_coupon",
+    "nodePath": "/api/user/coupon?couponType=COUPON",
+    "javaPath": "/v2/user/coupon?couponType=COUPON",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "couponListSchema requires couponType in [COUPON, PROMOCODE, OFFERS].",
+    "ignore": []
+  },
+  {
+    "name": "user_coupon_alias_v1",
+    "nodePath": "/api/v1/user/coupon?couponType=OFFERS",
+    "javaPath": "/v2/v1/user/coupon?couponType=OFFERS",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": []
+  }
+]

@@ -32,6 +32,10 @@ public class TimerWriteService {
         return true;
     }
 
+    public boolean registerTimerFenced(String key,long seconds,long revision) {return clock.setPendingFenced(key,seconds,revision);}
+    public boolean stopTimerFenced(String key,long revision) {return clock.deleteFenced(key,revision);}
+    public long extendTimerFenced(String key,long seconds,long revision) {return clock.extendFenced(key,seconds,revision);}
+
     /** Extend an ACTIVE timer by additionalSeconds. No-op (false) if the timer already expired. */
     public boolean extendTimer(String key, long additionalSeconds) {
         long ttl = clock.getTtl(key);

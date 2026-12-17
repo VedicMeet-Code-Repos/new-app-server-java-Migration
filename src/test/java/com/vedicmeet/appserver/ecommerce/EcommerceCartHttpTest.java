@@ -1,0 +1,30 @@
+package com.vedicmeet.appserver.ecommerce;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.vedicmeet.appserver.migration.MigrationWriteInterceptor;
+import com.vedicmeet.appserver.security.*;
+import org.bson.Document;
+import org.bson.types.ObjectId;
+import org.junit.jupiter.api.*;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import java.util.*;
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+class EcommerceCartHttpTest {
+    static final String BASE="/v2/v1/ecommerce";EcommerceCartService service=mock(EcommerceCartService.class);AuthUserService users=mock(AuthUserService.class);TokenRevocationService revoked=mock(TokenRevocationService.class);ObjectId actor=new ObjectId();AuthPrincipal principal=new AuthPrincipal(Map.of("role","user"));
+    @BeforeEach void setup(){when(users.loadForHttp(any())).thenReturn(new Document("_id",actor));when(service.execute(anyString(),anyMap(),any())).thenReturn(Map.of("total",118));}
+    MockMvc http(boolean writes){return MockMvcBuilders.standaloneSetup(new EcommerceCartController(service,users,revoked)).setCustomArgumentResolvers(new CurrentUserArgumentResolver()).addInterceptors(new RoleInterceptor(users),new MigrationWriteInterceptor(writes,new ObjectMapper())).build();}
+    @Test void allFiveRoutesAreWriteGatedIncludingGetAndQuote()throws Exception{var app=http(false);app.perform(get(BASE+"/cart")).andExpect(status().isOk()).andExpect(header().string("X-VedicMeet-Migration-Write","disabled"));for(String path:List.of("/cart/add","/cart/update","/cart/remove","/coupon/validate"))app.perform(post(BASE+path).contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isOk()).andExpect(header().string("X-VedicMeet-Migration-Write","disabled"));verifyNoInteractions(service,users);}
+    @Test void guestAndInvalidTokenCannotSelectBodyOwner()throws Exception{var app=http(true);for(String path:List.of("/cart/add","/cart/update","/cart/remove"))app.perform(post(BASE+path).requestAttr(JwtAuthFilter.AUTH_ERROR_ATTR,"expired").contentType(MediaType.APPLICATION_JSON).content("{\"userId\":\""+actor+"\"}")).andExpect(status().isOk()).andExpect(jsonPath("$.code").value(400)).andExpect(jsonPath("$.message").value("USER_NOT_FOUND"));app.perform(get(BASE+"/cart").param("userId",actor.toHexString())).andExpect(jsonPath("$.success").value(false));verifyNoInteractions(service);}
+    @Test void verifiedOwnerOverridesBodyAndPreservesAddBodyPlatform()throws Exception{http(true).perform(post(BASE+"/cart/add").requestAttr(JwtAuthFilter.PRINCIPAL_ATTR,principal).header("platform","ios").contentType(MediaType.APPLICATION_JSON).content("{\"userId\":\"other\",\"productId\":\"test\",\"platform\":\"android\"}")).andExpect(status().isOk()).andExpect(jsonPath("$.message").value("Added to cart"));verify(service).execute("add",Map.of("productId","test","platform","android"),new EcommerceCartEngine.Actor(actor,"user"));}
+    @Test void consultantIdentityIsNotMistakenForAUserAccount()throws Exception{var cons=new AuthPrincipal(Map.of("role","consultant"));http(true).perform(get(BASE+"/cart").requestAttr(JwtAuthFilter.PRINCIPAL_ATTR,cons).header("app-os","ios")).andExpect(status().isOk()).andExpect(jsonPath("$.success").value(true));verify(service).execute("summary",Map.of("platform","ios"),new EcommerceCartEngine.Actor(actor,"consultant"));}
+    @Test void quoteIsOptionalAuthButNeverBodyImpersonation()throws Exception{http(true).perform(post(BASE+"/coupon/validate").param("platform","android").header("platform","ios").contentType(MediaType.APPLICATION_JSON).content("{\"code\":\"SAVE\",\"userId\":\"other\",\"platform\":\"ios\"}")).andExpect(status().isOk()).andExpect(jsonPath("$.message").value("Coupon applied successfully"));verify(service).execute(eq("quote"),eq(Map.of("code","SAVE","platform","android")),isNull());}
+    @Test void revokedUnsupportedAndMissingAccountsCannotAccessCart()throws Exception{var app=http(true);when(revoked.isRevoked(principal)).thenReturn(true);app.perform(get(BASE+"/cart").requestAttr(JwtAuthFilter.PRINCIPAL_ATTR,principal)).andExpect(jsonPath("$.message").value("USER_NOT_FOUND"));app.perform(get(BASE+"/cart").requestAttr(JwtAuthFilter.PRINCIPAL_ATTR,new AuthPrincipal(Map.of("role","admin")))).andExpect(jsonPath("$.message").value("USER_NOT_FOUND"));when(revoked.isRevoked(principal)).thenReturn(false);when(users.loadForHttp(any())).thenReturn(null);app.perform(get(BASE+"/cart").requestAttr(JwtAuthFilter.PRINCIPAL_ATTR,principal)).andExpect(jsonPath("$.message").value("USER_NOT_FOUND"));verifyNoInteractions(service);}
+    @Test void friendlyCouponFailurePreservesSoftErrorContract()throws Exception{when(service.execute(any(),anyMap(),any())).thenThrow(new EcommerceValues.Rejected("COUPON_LIMIT_EXCEEDED"));http(true).perform(post(BASE+"/coupon/validate").contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isOk()).andExpect(content().json("{\"code\":400,\"success\":false,\"message\":\"This coupon has reached its usage limit.\",\"result\":{}}",true));}
+    @Test void unexpectedDatabaseErrorsNeverLeakDriverDetails()throws Exception{when(service.execute(any(),anyMap(),any())).thenThrow(new IllegalStateException("private database internals"));http(true).perform(get(BASE+"/cart").requestAttr(JwtAuthFilter.PRINCIPAL_ATTR,principal)).andExpect(status().isOk()).andExpect(jsonPath("$.message").value("Unable to process e-commerce request"));}
+    @Test void sourceUpdateAndRemoveMessagesAreRetained()throws Exception{var app=http(true);for(String op:List.of("update","remove"))app.perform(post(BASE+"/cart/"+op).requestAttr(JwtAuthFilter.PRINCIPAL_ATTR,principal).contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isOk()).andExpect(jsonPath("$.message").value(op.equals("update")?"Cart updated":"Removed from cart"));}
+}

@@ -2,6 +2,7 @@ package com.vedicmeet.appserver.call;
 
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.notification.PushNotificationService;
 import com.vedicmeet.appserver.realtime.SocketEventPublisher;
@@ -15,6 +16,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Propagation;
 
 import java.util.Date;
 import java.util.ArrayList;
@@ -37,6 +39,12 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
     private final SocketEventPublisher events;
     private final PushNotificationService push;
     private final CallContinuationService continuation;
+    private WaitlistEntryTrackingService waitlistTracking;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
+    }
 
     public MongoRedisCallCompletionStore(MongoTemplate mongo, StringRedisTemplate redis,
                                          JavaCallTimerService timers, SocketEventPublisher events,
@@ -67,67 +75,10 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
     @Override
     public CompletionPolicy evaluateCompletionPolicy(String consultantId, String callEndedBy,
                                                        Document waitlist) {
-        Document coupon = doc(waitlist.get("coupon"));
-        if (!"first_purchase".equals(coupon.getString("type"))) {
-            return new CompletionPolicy(false, false, null);
-        }
-        try {
-            boolean blockPayout = shouldBlockConsultantPayout(consultantId);
-            String replacementToken = null;
-            boolean showAgain = false;
-            if ("user".equals(callEndedBy)) {
-                Document settings = mongo.getCollection(Collections.SEED_MASTERS)
-                        .find(new Document("for", "userMasterSettings")).first();
-                boolean replayEnabled = Boolean.TRUE.equals(doc(settings == null ? null : settings.get("data"))
-                        .get("isFirstConsultantionAvailableOnUser1stCallCut"));
-                String token = string(waitlist.get("deviceUsedToken"));
-                if (replayEnabled && !token.isBlank()) {
-                    replacementToken = token + "_previous_taken";
-                    Document prior = mongo.getCollection(Collections.WAITLISTS)
-                            .find(new Document("deviceUsedToken", replacementToken)
-                                    .append("status", "completed")).first();
-                    showAgain = prior == null;
-                    if (!showAgain) replacementToken = null;
-                }
-            }
-            return new CompletionPolicy(blockPayout, showAgain, replacementToken);
-        } catch (RuntimeException error) {
-            // Node's conversion helper fails open. Completion must not fail because an optional
-            // policy lookup was temporarily unavailable.
-            log.warn("first-purchase completion policy lookup failed consultantId={}", consultantId);
-            return new CompletionPolicy(false, false, null);
-        }
-    }
-
-    private boolean shouldBlockConsultantPayout(String consultantId) {
-        Document settings = mongo.getCollection(Collections.SEED_MASTERS)
-                .find(new Document("for", "consultantMasterSettings")).first();
-        if (!Boolean.TRUE.equals(doc(settings == null ? null : settings.get("data"))
-                .get("isConsultantClientAlreadyConvertedActive"))) return false;
-
-        Date since = new Date(System.currentTimeMillis() - 24L * 60 * 60 * 1000);
-        List<Document> lastTwo = mongo.getCollection(Collections.WAITLISTS)
-                .find(new Document("consultant_id", consultantId).append("status", "completed")
-                        .append("createdAt", new Document("$gte", since))
-                        .append("coupon.type", "first_purchase"))
-                .sort(new Document("timeLap.endTime", -1).append("updatedAt", -1))
-                .limit(2).into(new ArrayList<>());
-        if (lastTwo.size() < 2) return false;
-
-        int converted = 0;
-        for (Document previous : lastTwo) {
-            String previousUser = string(previous.get("user_id"));
-            Date completedAt = doc(previous.get("timeLap")).getDate("endTime");
-            if (completedAt == null) completedAt = previous.getDate("updatedAt");
-            if (!ObjectId.isValid(previousUser) || completedAt == null) continue;
-            Document paid = mongo.getCollection(Collections.TRANSACTIONS)
-                    .find(new Document("userId", new ObjectId(previousUser))
-                            .append("status", new Document("$in", List.of("COMPLETED", "paid")))
-                            .append("createdAt", new Document("$gte", completedAt)))
-                    .projection(new Document("_id", 1)).first();
-            if (paid != null) converted++;
-        }
-        return converted == 0;
+        // Both conditional blocks are COMMENTED OUT in production 735a12d call.js
+        // handleCallTimeout (conversion payout withholding and device-token replay).
+        // Do not activate historical KT behavior while porting the current executable code.
+        return new CompletionPolicy(false,false,null);
     }
 
     @Override
@@ -136,7 +87,112 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
                                      String callStatus, String callEndedBy, Amounts amounts,
                                      Document waitlist, Document user, Document consultant,
                                      CompletionPolicy policy) {
-        Date endedAt = new Date();
+        return applyClaim(roomId, userId, consultantId, callStatus, callEndedBy, amounts,
+                waitlist, user, consultant, policy, null,null,null,CallCompletionEvidence.from(waitlist,new Date()));
+    }
+
+    @Override @Transactional(transactionManager="mongoTransactionManager")
+    public ApplyResult claimBoundAndApply(String room,String userId,String consultantId,String status,String endedBy,Amounts amounts,
+            Document row,Document user,Document consultant,CompletionPolicy policy,CallCompletionEvidence proof){
+        if(proof==null || !proof.matches(row) || !room.equals(proof.roomId()) || !userId.equals(proof.userId()) || !consultantId.equals(proof.consultantId()))
+            throw new IllegalArgumentException("COMPLETION_QUOTE_BINDING_MISMATCH");
+        return applyClaim(room,userId,consultantId,status,endedBy,amounts,row,user,consultant,policy,null,null,null,proof);
+    }
+
+    @Override
+    @Transactional(transactionManager = "mongoTransactionManager")
+    public ApplyResult claimExotelAndApply(String roomId, String userId, String consultantId,
+                                           String callStatus, String callEndedBy, Amounts amounts,
+                                           Document waitlist, Document user, Document consultant,
+                                           CompletionPolicy policy, ExotelCompletion evidence) {
+        java.util.Objects.requireNonNull(evidence, "Exotel completion evidence is required");
+        if (evidence.forced() && Double.compare(amounts.callDurationSeconds(), evidence.conversationSeconds()) != 0) {
+            throw new IllegalArgumentException("Exotel settlement duration does not match carrier evidence");
+        }
+        if (evidence.forced()) {
+            String rejection = carrierTerminalRejection(roomId, userId, consultantId, waitlist);
+            if (rejection != null) return new ApplyResult(false, 0, null, rejection);
+        }
+        return applyClaim(roomId, userId, consultantId, callStatus, callEndedBy, amounts,
+                waitlist, user, consultant, policy, evidence,null,null,null);
+    }
+
+    /** Cancellation can now refund scheduled prepayment atomically. Positive carrier time does
+     * not authorize taking that refund back. Keep that new business conflict for review rather
+     * than paying the consultant against already-refunded prepayment. The matching waitlist
+     * marker is fenced AGAIN in the money CAS, so a cancellation after this read cannot slip in.
+     */
+    private String carrierTerminalRejection(String roomId, String userId, String consultantId, Document waitlist) {
+        Document info = doc(waitlist.get("session_info"));
+        if (Boolean.TRUE.equals(info.get("terminalEffectsPending"))) return "TERMINAL_RESERVED";
+        Object marker = info.get("terminalIntentId");
+        if (marker == null) return null;
+        if (!(marker instanceof String intentId) || !intentId.matches("CALL_TERMINAL:[a-f0-9]{64}"))
+            return "REFUND_REVIEW_REQUIRED";
+        Document filter = new Document("_id", marker).append("owner", "java").append("state", "COMMITTED")
+                .append("roomId", roomId).append("userId", userId).append("consultantId", consultantId)
+                .append("attemptId", info.get("callAttemptId"));
+        Document receipt = mongo.getCollection(Collections.JAVA_CALL_TERMINALS).find(filter).first();
+        if (receipt == null || filter.entrySet().stream().anyMatch(e -> !java.util.Objects.equals(e.getValue(), receipt.get(e.getKey()))))
+            return "REFUND_REVIEW_REQUIRED";
+        Document result = doc(receipt.get("result"));
+        Object refund = result.get("refund");
+        boolean sameStatus = java.util.Objects.equals(waitlist.get("status"), result.get("status"));
+        // healMissed keeps the durable old intent as audit history. Its zero-refund MISS
+        // receipt may legitimately predate initiated/progress, but never a CANCEL or a
+        // different attempt. Do not turn that established recovery into a review dead-end.
+        boolean healedMiss = "MISS".equals(receipt.get("kind")) && "missed".equals(result.get("status"))
+                && java.util.Set.of("initiated", "progress").contains(String.valueOf(waitlist.get("status")))
+                && info.get("callAttemptId") instanceof String attempt && attempt.equals(info.get("exotelHealAttemptId"));
+        if (!(refund instanceof Number n) || !Double.isFinite(n.doubleValue()) || n.doubleValue() < 0
+                || !(sameStatus || healedMiss) || n.doubleValue() > 0)
+            return "REFUND_REVIEW_REQUIRED";
+        return Boolean.TRUE.equals(receipt.get("effectsCompleted")) ? null : "TERMINAL_RESERVED";
+    }
+
+    @Override
+    @Transactional(transactionManager = "mongoTransactionManager")
+    public ApplyResult claimTimerAndApply(String roomId,String userId,String consultantId,String callStatus,String callEndedBy,
+            Amounts amounts,Document waitlist,Document user,Document consultant,CompletionPolicy policy,
+            JavaCallTimerService.ClaimedTimer timer) {
+        if(timer==null || timer.claimToken()==null || timer.type()!=JavaCallTimerService.Type.CALL_TIMEOUT
+                || !roomId.equals(timer.roomId()))throw new IllegalArgumentException("Invalid timer settlement evidence");
+        Long ttl=redis.getExpire(roomId+":duration",java.util.concurrent.TimeUnit.SECONDS);
+        if(ttl==null || ttl==-1)throw new IllegalStateException("CALL_TIMER_CLOCK_STATE_UNKNOWN");
+        if(ttl>=0)return new ApplyResult(false,0,null,"CLOCK_ACTIVE");
+        // This WRITE participates in the wallet transaction. A concurrent generation/lease change
+        // conflicts or loses the claim BEFORE any waitlist/wallet/ledger mutation can commit.
+        Document claimed=mongo.getCollection(Collections.JAVA_CALL_TIMERS).findOneAndUpdate(
+                JavaCallTimerService.claimFilter(timer).append("attemptId",timer.attemptId()).append("dueAt",new Document("$lte",new Date())),
+                new Document("$inc",new Document("executionVersion",1L)),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if(claimed==null)return new ApplyResult(false,0,null,"STALE_TIMER");
+        return applyClaim(roomId,userId,consultantId,callStatus,callEndedBy,amounts,waitlist,user,consultant,policy,null,timer,null,null);
+    }
+
+    @Override
+    @Transactional(transactionManager="mongoTransactionManager",propagation=Propagation.MANDATORY)
+    public ApplyResult claimTerminalAndApply(String roomId,String userId,String consultantId,Amounts amounts,Document waitlist,
+            Document user,Document consultant,CompletionPolicy policy,TerminalCompletion proof){
+        if(proof==null || !"session".equals(waitlist.get("used_for")))throw new IllegalArgumentException("SCHEDULED_TERMINAL_PROOF_REQUIRED");
+        // A transaction WRITE, not a pre-read authorization check. Lease-independent intent
+        // identity serializes retries; a different intent/state/attempt cannot enter money work.
+        Document receipt=mongo.getCollection(Collections.JAVA_CALL_TERMINALS).findOneAndUpdate(
+                new Document("_id",proof.intentId()).append("owner","java").append("state","COMMITTING").append("kind",proof.kind().name())
+                        .append("callType","session").append("roomId",roomId).append("userId",userId).append("consultantId",consultantId).append("attemptId",proof.attemptId()),
+                new Document("$inc",new Document("settlementExecutionVersion",1L)),new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        if(receipt==null)return new ApplyResult(false,0,null,"STALE_TERMINAL_INTENT");
+        return applyClaim(roomId,userId,consultantId,proof.kind().completionStatus(),proof.kind().endedBy(),amounts,waitlist,user,consultant,policy,null,null,proof,null);
+    }
+
+    private ApplyResult applyClaim(String roomId, String userId, String consultantId,
+                                   String callStatus, String callEndedBy, Amounts amounts,
+                                   Document waitlist, Document user, Document consultant,
+                                   CompletionPolicy policy, ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer,TerminalCompletion terminal,CallCompletionEvidence original) {
+        CallCompletionEvidence proof=terminal!=null?null:original==null?CallCompletionEvidence.from(waitlist,new Date()):original;
+        if(proof!=null && (!roomId.equals(proof.roomId())||!userId.equals(proof.userId())||!consultantId.equals(proof.consultantId())))
+            throw new IllegalArgumentException("COMPLETION_ARGUMENT_BINDING_MISMATCH");
+        Date endedAt = terminal!=null?terminal.endedAt():proof.endedAt();
         Document completion = new Document("baseAmount", amounts.baseAmount())
                 .append("amountToDeduct", amounts.baseAmount())
                 .append("platformAmount", amounts.platformAmount())
@@ -162,12 +218,72 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
             completionSet.append("deviceUsedToken", policy.replacementDeviceToken());
         }
 
-        Document completed = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                new Document("_id", id(roomId)).append("status", "progress"),
-                new Document("$set", completionSet)
-                        .append("$push", new Document("logs", new Document("$each", completionLogs))),
+        Document claim = new Document("_id", id(roomId)).append("status", "progress")
+                .append("user_id", userId).append("consultant_id", consultantId)
+                .append("session_info.callOwner", "java");
+        // A recharge committed after this quote must not settle using stale requested/held amounts.
+        claim.append("requested_time",quoted(waitlist,"requested_time"))
+                .append("session_info.holdAmount",quoted(doc(waitlist.get("session_info")),"holdAmount"));
+        if(proof!=null){
+            claim.append("session_info.callAttemptId",proof.attemptId()).append("timeLap.startTime",proof.startedAt())
+                    .append("session_info.scheduledRejoin.id",proof.rejoinId()).append("session_info.terminalEffectsPending",new Document("$ne",true))
+                    .append("session_info.completionEffectsPending",new Document("$ne",true));
+            completionSet.append("session_info.completionId",proof.id()).append("session_info.completionEffectsPending",true);
+        }
+        if(timer!=null)claim.append("session_info.callAttemptId",timer.attemptId()).append("session_info.callOwner","java");
+        if(terminal!=null){
+            claim.append("used_for","session").append("session_info.callOwner","java").append("session_info.callAttemptId",terminal.attemptId())
+                    .append("session_info.terminalEffectsPending",new Document("$ne",true));
+            completionSet.append("session_info.terminalIntentId",terminal.intentId()).append("session_info.terminalEffectsPending",true)
+                    .append("session_info.terminalSettlementIntentId",terminal.intentId());
+        }
+        if (evidence != null) {
+            // The pre-read is not an authorization boundary. A new owner/SID or simultaneous
+            // completion must lose THIS atomic Mongo claim before any wallet/ledger effects.
+            claim.append("session_info.callOwner", "java").append("session_info.callModeCourier", "exotel")
+                    .append("session_info.exotelCallSid", evidence.sid());
+            if (evidence.attemptId() != null) claim.append("session_info.callAttemptId", evidence.attemptId())
+                    .append("session_info.exotelSubmissionAttempt", evidence.attemptId());
+            if (evidence.forced()) {
+                // Source telecom completion can recover missed/canceled app states when a real
+                // conversation occurred. Only an already completed row is terminal for billing.
+                claim.put("status", new Document("$ne", "completed"));
+                // A null equality matches null OR absent, never a newly committed terminal ID.
+                // If cancellation/refund won after our pre-read, reload instead of moving money
+                // from that stale snapshot. Pending effects must also finish before recovery.
+                claim.append("session_info.terminalIntentId", doc(waitlist.get("session_info")).get("terminalIntentId"))
+                        .append("session_info.terminalEffectsPending", new Document("$ne", true));
+                if (doc(waitlist.get("timeLap")).get("startTime") == null) {
+                    claim.append("timeLap.startTime", null);
+                    completionSet.append("timeLap.startTime", new Date(endedAt.getTime()
+                            - (long) (evidence.conversationSeconds() * 1000)));
+                }
+            }
+            if (evidence.recordingUrl() != null) {
+                completionSet.append("session_info.recordingUrl", evidence.recordingUrl());
+            }
+        }
+
+        Document update = new Document("$set", completionSet)
+                .append("$push", new Document("logs", new Document("$each", completionLogs)));
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(claim);
+        Document completed = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(claim, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
-        if (completed == null) return new ApplyResult(false, 0, null);
+        if (completed == null) {
+            Document binding = new Document(claim);
+            binding.remove("requested_time");
+            binding.remove("session_info.holdAmount");
+            // A failed financial quote is NOT evidence that another completion won. Throwing
+            // rolls back even the timeout execution claim; its worker retries with fresh data.
+            if (mongo.findOne(new org.springframework.data.mongodb.core.query.BasicQuery(binding),
+                    Document.class, Collections.WAITLISTS) != null) throw new CallCompletionStore.StaleQuote();
+            return new ApplyResult(false, 0, null);
+        }
+        if (waitlistTracking != null) waitlistTracking.updated(previous, update);
+
+        if(terminal!=null)new CallTerminalAvailabilityStore(mongo).recordBusy(consultantId,doc(waitlist.get("session_info")).getString("mode"),
+                doc(waitlist.get("timeLap")).getDate("startTime"),endedAt,amounts.callDurationSeconds(),roomId);
+        new ConsultationDiscountFinalizer(mongo).finish(completed, amounts);
 
         Document coupon = doc(waitlist.get("coupon"));
         Document consultantInc = new Document("wallet", Math.max(0, amounts.consultantAmount()));
@@ -181,8 +297,8 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
         if ("first_purchase".equals(coupon.getString("type"))) {
             consultantUpdate.append("$inc", consultantInc.append("quickStats.first_purchase", 1));
         }
-        mongo.getCollection(Collections.CONSULTANTS).updateOne(
-                new Document("_id", id(consultantId)), consultantUpdate);
+        var consultantChanged=mongo.getCollection(Collections.CONSULTANTS).updateOne(new Document("_id", id(consultantId)), consultantUpdate);
+        if(terminal!=null && (consultantChanged==null || consultantChanged.getMatchedCount()!=1))throw new IllegalStateException("SCHEDULED_SETTLEMENT_CONSULTANT_LOST");
 
         if (Boolean.TRUE.equals(sessionsStatus.get("canGoOffline"))
                 || Boolean.TRUE.equals(sessionInfo.get("isOfflineSession"))) {
@@ -211,9 +327,10 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
                     new Document("waitlist_id", id(roomId)),
                     new Document("$set", new Document("status", "completed")));
             if (amounts.userAmount() != 0) {
-                mongo.getCollection(Collections.USERS).updateOne(
+                var userChanged=mongo.getCollection(Collections.USERS).updateOne(
                         new Document("_id", id(userId)),
                         new Document("$inc", new Document("wallet", amounts.userAmount())));
+                if(terminal!=null && (userChanged==null || userChanged.getMatchedCount()!=1))throw new IllegalStateException("SCHEDULED_SETTLEMENT_USER_LOST");
             }
             insertLedger(userId, "user", amounts.userAmount(), amounts.userAmount() > 0 ? 0 : 1,
                     waitlist, consultant, amounts.callDurationSeconds());
@@ -240,6 +357,13 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
         }
 
         insertConsultantLedger(consultantId, user, waitlist, amounts, consultant);
+        // Persist required post-call work before the transaction commits. A process crash or push
+        // outage after commit must not lose coupon finalization, analytics or other durable work.
+        enqueueBoundPostCallWork(userId,consultantId,completed,amounts,actualDeducted,callEndedBy,proof,terminal,endedAt);
+        if(proof!=null){
+            new CallIntegrationOutboxService(mongo).enqueue(proof.id(),"CALL_COMPLETION_EFFECTS",proof.binding()
+                    .append("callEndedBy",callEndedBy).append("showFirstConsultationAgain",policy.showFirstConsultationAgain()));
+        }
         return new ApplyResult(true, actualDeducted, completed);
     }
 
@@ -276,14 +400,7 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
 
     @Override
     public void clearRuntime(String roomId, String consultantId) {
-        try { redis.opsForHash().put(roomId, "status", "completed"); } catch (RuntimeException ignored) {}
-        try { timers.cancelTimeout(roomId); } catch (RuntimeException ignored) {}
-        try { timers.cancelMissed(roomId); } catch (RuntimeException ignored) {}
-        try { redis.delete(roomId); } catch (RuntimeException ignored) {}
-        try {
-            redis.execute(RELEASE_CONSULTANT,
-                    List.of("lock:consultant-call:" + consultantId), roomId);
-        } catch (RuntimeException ignored) {}
+        throw new IllegalStateException("COMPLETION_RUNTIME_REQUIRES_ORIGINAL_COMMITTED_RECEIPT");
     }
 
     @Override
@@ -334,23 +451,27 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
 
     @Override
     public void deleteCallInitiated(String roomId, String userId, String consultantId) {
-        mongo.getCollection(Collections.CALL_INITIATED).deleteMany(
-                new Document("userId", userId).append("consultantId", consultantId)
-                        .append("consultantPayload.sessionId", roomId)
-                        .append("userPayload.sessionId", roomId));
+        throw new IllegalStateException("COMPLETION_PENDING_CLEANUP_REQUIRES_ORIGINAL_RECEIPT");
     }
 
     @Override
     public void enqueuePostCallWork(String userId, String consultantId, Document waitlist,
                                     Amounts amounts, double actualUserDeduction, String callEndedBy) {
-        String id = "CALL_POST:" + waitlist.get("_id");
+        throw new IllegalStateException("POST_CALL_ENQUEUE_REQUIRES_FINANCIAL_RECEIPT");
+    }
+    private void enqueueBoundPostCallWork(String userId,String consultantId,Document waitlist,Amounts amounts,
+                                         double actualUserDeduction,String callEndedBy,CallCompletionEvidence proof,TerminalCompletion terminal,Date endedAt){
         Document payload = new Document("userId", userId).append("consultantId", consultantId)
                 .append("waitlistId", String.valueOf(waitlist.get("_id")))
+                .append("attemptId",terminal!=null?terminal.attemptId():proof.attemptId())
+                .append("receiptKind",terminal!=null?"TERMINAL":"COMPLETION")
+                .append("receiptId",terminal!=null?terminal.intentId():proof.id())
                 .append("threadId", waitlist.get("threadId"))
                 .append("callEndedBy", callEndedBy)
-                .append("sessionTiming", waitlist.get("timeLap"))
+                .append("sessionTiming",new Document(doc(waitlist.get("timeLap"))).append("endTime",endedAt))
                 .append("usedFor", waitlist.get("used_for"))
                 .append("bookType", doc(waitlist.get("session_info")).get("bookType"))
+                .append("couponType",doc(waitlist.get("coupon")).get("type"))
                 .append("sessionType", amounts.sessionType())
                 .append("callDurationSeconds", amounts.callDurationSeconds())
                 .append("actualUserDeduction", actualUserDeduction)
@@ -358,22 +479,17 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
                         .append("consultant", amounts.consultantAmount())
                         .append("platform", amounts.platformAmount())
                         .append("user", amounts.userAmount()));
-        mongo.getCollection(Collections.JAVA_INTEGRATION_OUTBOX).updateOne(
-                new Document("_id", id),
-                new Document("$setOnInsert", new Document("type", "CALL_POST_PROCESSING")
-                        .append("payload", payload).append("status", "PENDING")
-                        .append("owner", "java").append("attempts", 0)
-                        .append("nextAttemptAt", new Date()).append("createdAt", new Date())),
-                new com.mongodb.client.model.UpdateOptions().upsert(true));
+        payload=PostCallEvidence.canonical(payload);String postId=PostCallEvidence.id(payload);payload.put("postCallId",postId);
+        Document parent=PostCallEvidence.parentFilter(payload);parent.put("session_info.postCallId",null);
+        if(mongo.getCollection(Collections.WAITLISTS).updateOne(parent,new Document("$set",new Document("session_info.postCallId",postId)
+                .append("session_info.postCallPending",true))).getMatchedCount()!=1)
+            throw new IllegalStateException("POST_CALL_REQUIRED_RECEIPT_WRITE_LOST");
+        new CallIntegrationOutboxService(mongo).enqueue(postId,"CALL_POST_PROCESSING",payload);
     }
 
     @Override
     public void callNextWaitingUser(Document consultant, String completedRoomId, String callEndedBy) {
-        Document completed = findById(Collections.WAITLISTS, completedRoomId);
-        // The Node /live_event protocol lets the consultant explicitly emit call_next_user.
-        // Do not leak a live-event completion into the ordinary private-call queue.
-        if (completed != null && "live_event".equals(completed.getString("used_for"))) return;
-        continuation.afterCall(consultant, completedRoomId, callEndedBy);
+        throw new IllegalStateException("COMPLETION_CONTINUATION_REQUIRES_ORIGINAL_RECEIPT");
     }
 
     private Document findById(String collection, Object rawId) {
@@ -387,6 +503,7 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
         return ObjectId.isValid(text) ? new ObjectId(text) : value;
     }
 
+    private Document quoted(Document source,String key){return source.containsKey(key)?new Document("$eq",source.get(key)).append("$exists",true):new Document("$exists",false);}
     private Document doc(Object value) { return value instanceof Document d ? d : new Document(); }
     private double number(Object value) {
         if (value instanceof Number n) return n.doubleValue();

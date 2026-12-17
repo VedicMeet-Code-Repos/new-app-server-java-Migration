@@ -4,16 +4,14 @@ import org.springframework.stereotype.Service;
 
 /**
  * SHADOW-ONLY / MONEY. FAITHFUL port of the CURRENT production settlement
- * CallManager.computeCallSettlement (node-production-bf308ee utils/classes/call.js L129-261),
- * migrated as-is. This REPLACES the earlier port of the older handleCallTimeout inline model
- * (fixed_time/first_purchase/5-coin), which no longer matches production.
+ * CallManager.computeCallSettlement (production 735a12d, utils/classes/call.js).
  *
  * Model: typeOfSession is NORMAL, SESSION (used_for==='session'), or the coupon.type when the coupon
  * carries a variantId (PER_MINUTE / FIXED / PERCENT), whose offer is loaded from offerVariant. Platform
  * fee rate: boosted 70, consultant-offer 50, else 100 - platformShare, with a v2 CONSULTANT-coupon
  * consultantShare override. Base amount by type, extra-duration beyond the offer priced at basePrice.
- * consultantWallet = base - platform, except SESSION (left 0 here, as the SESSION block is commented out
- * in production). All amounts run through roundMoney (2dp; NaN to 0).
+ * consultantWallet = base - platform, including prepaid SESSION settlements. All amounts run through
+ * roundMoney (2dp; NaN to 0). Session refunds/extra charges are separate user-wallet deltas.
  */
 @Service
 public final class CallTimeoutSettlementService {
@@ -32,6 +30,9 @@ public final class CallTimeoutSettlementService {
         public Double offerDuration;         // offer.duration (seconds); null => no offer loaded
         public double offerPrice;            // offer.price
         public Double consultantShareOverride; // v2 CONSULTANT-coupon consultantShare (when it applies)
+        public double sessionMinutes;        // session_info.sessionMeta.sessionTimeInMinutes
+        public double consultantDefaultPrice; // current consultant.price.default for SESSION overtime
+        public String callEndedBy;           // cons/consultant refunds unused prepaid minutes
     }
 
     public static final class CallTimeoutSettlement {
@@ -83,7 +84,8 @@ public final class CallTimeoutSettlementService {
                 } else if ("FIXED".equals(typeOfSession)) {
                     baseAmount = in.offerPrice;
                 } else if ("PERCENT".equals(typeOfSession)) {
-                    baseAmount = in.basePrice * (1 - in.offerPrice / 100);
+                    double discountedRate = in.basePrice * (1 - in.offerPrice / 100);
+                    baseAmount = usedMinutes * discountedRate;
                 }
             } else {
                 extraDuration = in.callDurationInSeconds - in.offerDuration;
@@ -93,17 +95,30 @@ public final class CallTimeoutSettlementService {
                 } else if ("FIXED".equals(typeOfSession)) {
                     baseAmount = in.offerPrice + extraDurationAmount;
                 } else if ("PERCENT".equals(typeOfSession)) {
-                    baseAmount = in.basePrice * (1 - in.offerPrice / 100) + extraDurationAmount;
+                    double discountedRate = in.basePrice * (1 - in.offerPrice / 100);
+                    baseAmount = (in.offerDuration / 60) * discountedRate + extraDurationAmount;
                 }
+            }
+        } else if ("SESSION".equals(typeOfSession)) {
+            double sessionSeconds = in.sessionMinutes * 60;
+            double prepaidAmount = in.sessionPrice * in.sessionMinutes;
+            if (in.callDurationInSeconds > sessionSeconds) {
+                double overtime = ((in.callDurationInSeconds - sessionSeconds) / 60)
+                        * in.consultantDefaultPrice;
+                userWallet = -overtime;
+                baseAmount = prepaidAmount + overtime;
+            } else if ("cons".equals(in.callEndedBy) || "consultant".equals(in.callEndedBy)) {
+                baseAmount = (in.callDurationInSeconds / 60) * in.sessionPrice;
+                userWallet = ((sessionSeconds - in.callDurationInSeconds) / 60) * in.sessionPrice;
+            } else {
+                baseAmount = prepaidAmount;
             }
         } else {
             baseAmount = (pos(in.callDurationInSeconds) / 60) * in.sessionPrice;
         }
 
         double platformAmount = baseAmount * (platformFeeRate / 100);
-        if (!"SESSION".equals(typeOfSession)) {
-            consultantWallet = baseAmount - platformAmount;
-        }
+        consultantWallet = baseAmount - platformAmount;
 
         r.baseAmount = roundMoney(baseAmount);
         r.platformAmount = roundMoney(platformAmount);
@@ -116,10 +131,16 @@ public final class CallTimeoutSettlementService {
         return r;
     }
 
-    /** Node roundMoney: NaN -> 0 else Math.round(v*100)/100. */
+    /** Node roundMoney uses a DOUBLE round, not Java's saturating long-returning Math.round.
+     * Preserve its exceptional values/signed zero; the financial service rejects non-finite
+     * results before writes instead of silently turning overflow into a plausible coin amount.
+     */
     static double roundMoney(double value) {
         if (Double.isNaN(value)) return 0;
-        return Math.round(value * 100.0) / 100.0;
+        double scaled=value*100.0;
+        if(Double.isInfinite(scaled))return scaled;
+        double lower=Math.floor(scaled),rounded=scaled-lower>=0.5?lower+1:lower;
+        return rounded==0?Math.copySign(0.0,scaled):rounded/100.0;
     }
 
     private static double pos(double v) {

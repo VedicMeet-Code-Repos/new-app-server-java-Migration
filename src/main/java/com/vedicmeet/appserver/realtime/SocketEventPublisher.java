@@ -31,20 +31,28 @@ public class SocketEventPublisher {
     private final ObjectMapper mapper;
     private final boolean fanoutEnabled;
     private final String instanceId;
+    private final com.vedicmeet.appserver.call.CallJoinDeliveryService joins;
     private final Map<String, SocketIONamespace> namespaces = new ConcurrentHashMap<>();
 
     @Autowired
     public SocketEventPublisher(StringRedisTemplate redis, ObjectMapper mapper,
-                                @Value("${vedicmeet.socket.redis-fanout-enabled:false}") boolean fanoutEnabled) {
-        this(redis, mapper, fanoutEnabled, UUID.randomUUID().toString());
+                                @Value("${vedicmeet.socket.redis-fanout-enabled:false}") boolean fanoutEnabled,
+                                com.vedicmeet.appserver.call.CallJoinDeliveryService joins) {
+        this(redis, mapper, fanoutEnabled, UUID.randomUUID().toString(),joins);
     }
+    public SocketEventPublisher(StringRedisTemplate redis,ObjectMapper mapper,boolean fanoutEnabled){this(redis,mapper,fanoutEnabled,UUID.randomUUID().toString(),null);}
 
     SocketEventPublisher(StringRedisTemplate redis, ObjectMapper mapper,
                          boolean fanoutEnabled, String instanceId) {
+        this(redis,mapper,fanoutEnabled,instanceId,null);
+    }
+    SocketEventPublisher(StringRedisTemplate redis,ObjectMapper mapper,boolean fanoutEnabled,String instanceId,
+                         com.vedicmeet.appserver.call.CallJoinDeliveryService joins) {
         this.redis = redis;
         this.mapper = mapper;
         this.fanoutEnabled = fanoutEnabled;
         this.instanceId = instanceId;
+        this.joins=joins;
     }
 
     void attach(SocketIONamespace namespace) {
@@ -53,14 +61,24 @@ public class SocketEventPublisher {
 
     void attach(String namespace, SocketIONamespace target) {
         if (target != null) namespaces.put(normalize(namespace), target);
+        if(target!=null&&"app".equals(normalize(namespace))&&joins!=null)joins.attach(target);
     }
 
     void detach() {
         namespaces.clear();
+        if(joins!=null)joins.detach();
     }
 
     void detach(String namespace) {
         namespaces.remove(normalize(namespace));
+        if("app".equals(normalize(namespace))&&joins!=null)joins.detach();
+    }
+    public void enqueueJoin(String target,Map<String,Object> payload){
+        if(joins==null)throw new IllegalStateException("JOIN_ACK_NOT_WIRED");joins.enqueue(target,payload);
+    }
+    public boolean joinAckOwnershipApproved(){return joins!=null&&joins.ownershipApproved();}
+    public void enqueueRecoveryJoin(com.vedicmeet.appserver.call.CallIntegrationOutboxService.ClaimedJob job,String target,Map<String,Object> payload){
+        if(joins==null)throw new IllegalStateException("JOIN_ACK_NOT_WIRED");joins.enqueueRecovery(job,target,payload);
     }
 
     void bind(SocketIOClient client) {
@@ -72,6 +90,7 @@ public class SocketEventPublisher {
     }
 
     public void emitToCurrent(String event, Object payload) {
+        payload=com.vedicmeet.appserver.call.CallOpeningPublicProjection.clean(payload);
         SocketIOClient client = currentClient.get();
         if (client != null && client.isChannelOpen()) client.sendEvent(event, payload);
     }
@@ -80,8 +99,73 @@ public class SocketEventPublisher {
         emitToRoom("app", room, event, payload);
     }
 
+    public void emitToNamespace(String namespace, String event, Object payload) {
+        payload=com.vedicmeet.appserver.call.CallOpeningPublicProjection.clean(payload);
+        String targetNamespace=normalize(namespace);
+        SocketIONamespace local=namespaces.get(targetNamespace);
+        if(local!=null)local.getBroadcastOperations().sendEvent(event,payload);
+        if(!fanoutEnabled)return;
+        try {
+            Map<String,Object> envelope=new LinkedHashMap<>();
+            envelope.put("namespace",targetNamespace);envelope.put("event",event);
+            envelope.put("data",payload);envelope.put("broadcast",true);
+            envelope.put("origin","java:"+instanceId);
+            redis.convertAndSend(CHANNEL,mapper.writeValueAsString(envelope));
+        } catch(Exception error) {
+            log.warn("socket namespace fan-out publish failed namespace={} event={}",targetNamespace,event);
+        }
+    }
+
+    /** Durable terminal work must not acknowledge a disabled/missing transport or swallowed error.
+     * This proves submission to Socket.IO/Redis, not an offline mobile client's receipt.
+     */
+    public void emitTerminalToRoom(String room,String event,Object payload){
+        emitTerminalToRoom("app",room,event,payload);
+    }
+    public void emitTerminalToRoom(String namespace,String room,String event,Object payload){
+        payload=com.vedicmeet.appserver.call.CallOpeningPublicProjection.clean(payload);
+        if(room==null || room.isBlank())throw new IllegalArgumentException("TERMINAL_SOCKET_ROOM_REQUIRED");
+        String targetNamespace=normalize(namespace);
+        SocketIONamespace local=namespaces.get(targetNamespace);
+        if(local==null && !fanoutEnabled)throw new IllegalStateException("TERMINAL_SOCKET_TRANSPORT_NOT_READY");
+        if(local!=null)local.getRoomOperations(room).sendEvent(event,payload);
+        if(fanoutEnabled){
+            try{
+                Map<String,Object> envelope=new LinkedHashMap<>();envelope.put("namespace",targetNamespace);envelope.put("room",room);
+                envelope.put("event",event);envelope.put("data",payload);envelope.put("origin","java:"+instanceId);
+                redis.convertAndSend(CHANNEL,mapper.writeValueAsString(envelope));
+            }catch(Exception failure){throw new IllegalStateException("TERMINAL_SOCKET_SUBMISSION_FAILED");}
+        }
+    }
+
+    /** Checked acceptance submission, not proof of a mobile ACK. A worker with no local
+     * namespace needs at least one Redis subscriber; ordinary best-effort emits cannot
+     * authorize a durable JOIN_EMITTED checkpoint. Existing terminal behavior is unchanged.
+     */
+    public void emitRequiredToRoom(String room, String event, Object payload) {
+        payload=com.vedicmeet.appserver.call.CallOpeningPublicProjection.clean(payload);
+        if (room == null || room.isBlank()) throw new IllegalArgumentException("CALL_SOCKET_ROOM_REQUIRED");
+        SocketIONamespace local = namespaces.get("app");
+        if (local == null && !fanoutEnabled) throw new IllegalStateException("CALL_SOCKET_TRANSPORT_NOT_READY");
+        try {
+            if (local != null) local.getRoomOperations(room).sendEvent(event, payload);
+            if (fanoutEnabled) {
+                Map<String, Object> envelope = new LinkedHashMap<>();
+                envelope.put("namespace", "app"); envelope.put("room", room);
+                envelope.put("event", event); envelope.put("data", payload); envelope.put("origin", "java:" + instanceId);
+                Long subscribers = redis.convertAndSend(CHANNEL, mapper.writeValueAsString(envelope));
+                if (local == null && (subscribers == null || subscribers <= 0))
+                    throw new IllegalStateException("CALL_SOCKET_NO_SUBSCRIBERS");
+            }
+        } catch (Exception failure) {
+            // Never retain a provider/Redis exception that may contain connection details.
+            throw new IllegalStateException("CALL_SOCKET_SUBMISSION_FAILED");
+        }
+    }
+
     /** Namespace-aware room delivery; the three-argument form remains the /app default. */
     public void emitToRoom(String namespace, String room, String event, Object payload) {
+        payload=com.vedicmeet.appserver.call.CallOpeningPublicProjection.clean(payload);
         String targetNamespace = normalize(namespace);
         emitLocalToRoom(targetNamespace, room, event, payload);
         if (!fanoutEnabled || room == null || room.isBlank()) return;
@@ -105,18 +189,25 @@ public class SocketEventPublisher {
             JsonNode envelope = mapper.readTree(json);
             if (("java:" + instanceId).equals(envelope.path("origin").asText())) return;
             String namespace = normalize(envelope.path("namespace").asText("app"));
-            String room = envelope.path("room").asText("");
             String event = envelope.path("event").asText("");
-            if (room.isBlank() || event.isBlank()) return;
             Object data = envelope.has("data")
                     ? mapper.convertValue(envelope.get("data"), Object.class) : null;
-            emitLocalToRoom(namespace, room, event, data);
+            if (event.isBlank()) return;
+            if (envelope.path("broadcast").asBoolean(false)) {
+                SocketIONamespace target=namespaces.get(namespace);
+                if(target!=null)target.getBroadcastOperations().sendEvent(event,
+                        com.vedicmeet.appserver.call.CallOpeningPublicProjection.clean(data));
+                return;
+            }
+            String room = envelope.path("room").asText("");
+            if (!room.isBlank()) emitLocalToRoom(namespace, room, event, data);
         } catch (Exception error) {
             log.warn("socket fan-out message rejected");
         }
     }
 
     private void emitLocalToRoom(String namespace, String room, String event, Object payload) {
+        payload=com.vedicmeet.appserver.call.CallOpeningPublicProjection.clean(payload);
         SocketIONamespace target = namespaces.get(normalize(namespace));
         if (target != null && room != null && !room.isBlank()) {
             target.getRoomOperations(room).sendEvent(event, payload);

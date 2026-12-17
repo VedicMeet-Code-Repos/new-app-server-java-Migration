@@ -29,6 +29,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.eq;
 
 class AdminPayoutServiceTest {
 
@@ -130,22 +131,27 @@ class AdminPayoutServiceTest {
     }
 
     @Test
-    void uploadWithSettlementNeverMovesMoneyEvenWhenExecutionEnabled() {
+    void enabledSettlementDelegatesToRealWriterRatherThanAnUnsupportedOperationStub() {
         MongoTemplate mongo = mock(MongoTemplate.class);
+        AdminPayoutSettlementService writer=mock(AdminPayoutSettlementService.class);
+        when(writer.upload(null)).thenReturn(Map.of("totalProcessed",1));
         AdminPayoutService enabled = new AdminPayoutService(mongo, new AdminMongoSupport(mongo),
-                new AppConstants("vedic-meet-bucket", "ap-south-1"), true);
+                new AppConstants("vedic-meet-bucket", "ap-south-1"), true,mock(AdminPayoutWorkbookService.class),writer);
 
-        assertThrows(UnsupportedOperationException.class, () -> enabled.uploadWithSettlement(Map.of()));
+        assertEquals(1,enabled.uploadWithSettlement(Map.of()).get("totalProcessed"));
+        verify(writer).upload(null);
         verifyNoInteractions(mongo);
     }
 
     @Test
-    void excelExportsAreDocumentedSeamsWithNoDbReads() {
+    void exportsDelegateBothSourceVariantsToTheNativeWorkbookBuilder() {
         MongoTemplate mongo = mock(MongoTemplate.class);
-        AdminPayoutService service = service(mongo);
-
-        assertEquals(Map.of(), service.export(Map.of()));
-        assertEquals(Map.of(), service.exportWithPeriod(Map.of()));
+        AdminPayoutWorkbookService workbooks=mock(AdminPayoutWorkbookService.class);
+        var workbook=new AdminPayoutWorkbookService.Export(new byte[]{1,2},"test.xlsx");
+        when(workbooks.build(any(),eq(false))).thenReturn(workbook);when(workbooks.build(any(),eq(true))).thenReturn(workbook);
+        AdminPayoutService service=new AdminPayoutService(mongo,new AdminMongoSupport(mongo),new AppConstants("vedic-meet-bucket","ap-south-1"),false,workbooks,null);
+        assertEquals(workbook,service.export(Map.of()));assertEquals(workbook,service.exportWithPeriod(Map.of()));
+        verify(workbooks).build(Map.of(),false);verify(workbooks).build(Map.of(),true);
         verifyNoInteractions(mongo);
     }
 

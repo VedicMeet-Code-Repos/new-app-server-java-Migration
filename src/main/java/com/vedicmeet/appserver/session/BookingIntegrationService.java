@@ -24,20 +24,23 @@ public class BookingIntegrationService {
     private final CallIntegrationOutboxService outbox;
     private final CallLifecycleService calls;
     private final PushNotificationService push;
-    private final ChatServerClient chat;
+    private final BookingChatFormDeliveryService forms;
 
     public BookingIntegrationService(MongoTemplate mongo, CallIntegrationOutboxService outbox,
                                      CallLifecycleService calls, PushNotificationService push,
-                                     ChatServerClient chat) {
+                                     BookingChatFormDeliveryService forms) {
         this.mongo = mongo;
         this.outbox = outbox;
         this.calls = calls;
         this.push = push;
-        this.chat = chat;
+        this.forms = forms;
     }
 
     public void initiate(CallIntegrationOutboxService.ClaimedJob job) {
-        Document p = job.payload();
+        Document current=outbox.currentClaim(job);
+        if(!"CALL_INITIATE".equals(job.type())||!"CALL_INITIATE".equals(current.get("type"))||!job.id().equals(current.get("_id")))throw new BookingIntakeOrder.ReviewRequired("BOOKING_INITIATE_JOB_INVALID");
+        Document p = doc(current.get("payload"));
+        BookingResponsePublication.requirePublished(mongo,p);
         calls.initiateCall(required(p, "userId"), required(p, "consultantId"),
                 required(p, "waitlistId"), required(p, "callMode"));
     }
@@ -65,12 +68,7 @@ public class BookingIntegrationService {
     }
 
     public void feedChatForm(CallIntegrationOutboxService.ClaimedJob job) {
-        Document p = job.payload();
-        Map<String, Object> payload = new LinkedHashMap<>();
-        payload.put("threadId", required(p, "threadId"));
-        payload.put("form", doc(p.get("form")));
-        Map<String, Object> response = chat.feedFirstMessageForm(payload);
-        if (!Boolean.TRUE.equals(response.get("success"))) throw new IllegalStateException("CHAT_FORM_REJECTED");
+        forms.deliver(job);
     }
 
     private void notifyActor(String id, Document actor, String userType, String title,

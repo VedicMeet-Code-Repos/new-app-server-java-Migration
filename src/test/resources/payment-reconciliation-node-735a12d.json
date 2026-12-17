@@ -1,0 +1,392 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "evidence": "Actual isolated cached source with synthetic model/provider/analytics seams; no Node server or live dependencies.",
+  "phoneCases": [
+    {
+      "input": null,
+      "expected": "error"
+    },
+    {
+      "input": {},
+      "expected": "pending"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "state": "COMPLETED"
+        }
+      },
+      "expected": "success"
+    },
+    {
+      "input": {
+        "success": false,
+        "data": {
+          "state": "COMPLETED"
+        }
+      },
+      "expected": "pending"
+    },
+    {
+      "input": {
+        "success": false,
+        "data": {
+          "state": "paid"
+        }
+      },
+      "expected": "success"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "state": "FAILED"
+        }
+      },
+      "expected": "failed"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "state": "PENDING"
+        }
+      },
+      "expected": "pending"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "state": "CREATED"
+        }
+      },
+      "expected": "pending"
+    }
+  ],
+  "paytmCases": [
+    {
+      "input": null,
+      "expected": "error"
+    },
+    {
+      "input": {},
+      "expected": "error"
+    },
+    {
+      "input": {
+        "success": false,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "TXN_SUCCESS",
+            "resultCode": "01"
+          }
+        }
+      },
+      "expected": "error"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "TXN_SUCCESS",
+            "resultCode": ""
+          }
+        }
+      },
+      "expected": "success"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "txn_success",
+            "resultCode": ""
+          }
+        }
+      },
+      "expected": "success"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "",
+            "resultCode": "01"
+          }
+        }
+      },
+      "expected": "success"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "PENDING",
+            "resultCode": ""
+          }
+        }
+      },
+      "expected": "pending"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "",
+            "resultCode": "402"
+          }
+        }
+      },
+      "expected": "pending"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "TXN_FAILURE",
+            "resultCode": "227"
+          }
+        }
+      },
+      "expected": "failed"
+    },
+    {
+      "input": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "",
+            "resultCode": ""
+          }
+        }
+      },
+      "expected": "failed"
+    }
+  ],
+  "flows": [
+    {
+      "gateway": "phonepe",
+      "options": {
+        "phone": {
+          "success": true,
+          "data": {
+            "state": "PENDING"
+          }
+        }
+      },
+      "calls": [
+        "claimPoll",
+        "phonepe"
+      ]
+    },
+    {
+      "gateway": "phonepe",
+      "options": {
+        "phone": {
+          "success": true,
+          "data": {
+            "state": "FAILED"
+          }
+        }
+      },
+      "calls": [
+        "claimPoll",
+        "phonepe",
+        "markFailed"
+      ]
+    },
+    {
+      "gateway": "phonepe",
+      "options": {
+        "phone": {
+          "success": true,
+          "data": {
+            "state": "COMPLETED"
+          }
+        }
+      },
+      "calls": [
+        "claimPoll",
+        "phonepe",
+        "confirm:ORDER",
+        "isMetaFired",
+        "claimMeta",
+        "fireMeta"
+      ]
+    },
+    {
+      "gateway": "phonepe",
+      "options": {
+        "phone": {
+          "success": true,
+          "data": {
+            "state": "COMPLETED"
+          }
+        },
+        "alreadyFired": true
+      },
+      "calls": [
+        "claimPoll",
+        "phonepe",
+        "confirm:ORDER",
+        "isMetaFired"
+      ]
+    },
+    {
+      "gateway": "phonepe",
+      "options": {
+        "phone": {
+          "success": true,
+          "data": {
+            "state": "COMPLETED"
+          }
+        },
+        "claim": false
+      },
+      "calls": [
+        "claimPoll",
+        "phonepe",
+        "confirm:ORDER",
+        "isMetaFired",
+        "claimMeta"
+      ]
+    },
+    {
+      "gateway": "phonepe",
+      "options": {
+        "phone": {
+          "success": true,
+          "data": {
+            "state": "COMPLETED"
+          }
+        },
+        "confirmError": true
+      },
+      "calls": [
+        "claimPoll",
+        "phonepe",
+        "confirm:ORDER"
+      ]
+    },
+    {
+      "gateway": "paytm",
+      "options": {
+        "paytm": {
+          "success": true,
+          "data": {
+            "resultInfo": {
+              "resultStatus": "TXN_SUCCESS",
+              "resultCode": "01"
+            }
+          }
+        }
+      },
+      "calls": [
+        "claimPoll",
+        "paytm",
+        "confirm:ORDER",
+        "isMetaFired",
+        "claimMeta",
+        "fireMeta"
+      ]
+    },
+    {
+      "gateway": null,
+      "options": {
+        "phone": {
+          "success": true,
+          "data": {
+            "state": "PENDING"
+          }
+        },
+        "paytm": {
+          "success": true,
+          "data": {
+            "resultInfo": {
+              "resultStatus": "TXN_SUCCESS",
+              "resultCode": "01"
+            }
+          }
+        }
+      },
+      "calls": [
+        "claimPoll",
+        "phonepe",
+        "paytm",
+        "confirm:ORDER",
+        "isMetaFired",
+        "claimMeta",
+        "fireMeta"
+      ]
+    },
+    {
+      "gateway": null,
+      "options": {
+        "phone": {
+          "success": true,
+          "data": {
+            "state": "FAILED"
+          }
+        }
+      },
+      "calls": [
+        "claimPoll",
+        "phonepe",
+        "markFailed"
+      ]
+    },
+    {
+      "gateway": null,
+      "options": {},
+      "calls": [
+        "claimPoll",
+        "phonepe",
+        "paytm"
+      ]
+    }
+  ],
+  "query": {
+    "filter": {
+      "status": "INITIATED",
+      "metaEventFired": {
+        "$ne": true
+      },
+      "metaEventRetryCount": {
+        "$lt": 10
+      },
+      "$or": [
+        {
+          "paymentGateway": "phonepe"
+        },
+        {
+          "paymentGateway": "paytm"
+        },
+        {
+          "paymentGateway": {
+            "$in": [
+              null,
+              ""
+            ]
+          },
+          "orderId": {
+            "$not": {
+              "$regex": "^order_"
+            }
+          }
+        }
+      ]
+    },
+    "sort": {
+      "createdAt": 1
+    },
+    "limit": 50
+  }
+}

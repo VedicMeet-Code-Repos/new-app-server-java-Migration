@@ -15,4 +15,7 @@ public interface RedisLock {
      * after a TTL expiry). Returns true iff this call deleted the key.
      */
     boolean delIfMatches(String key, String token);
+
+    /** Renew only the matching token with a positive expiring TTL; never recreate a missing key. */
+    default boolean renewIfMatches(String key,String token,long ttlSeconds){return false;}
 }

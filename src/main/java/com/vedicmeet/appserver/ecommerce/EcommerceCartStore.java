@@ -1,0 +1,45 @@
+package com.vedicmeet.appserver.ecommerce;
+
+import com.mongodb.client.model.*;
+import com.vedicmeet.appserver.config.AppConstants.Collections;
+import org.bson.Document;
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import static com.vedicmeet.appserver.ecommerce.EcommerceValues.*;
+import static com.vedicmeet.appserver.ecommerce.EcommerceCartEngine.*;
+
+/** Per-actor serializable Java mutations. Owner review must also stop the legacy writers. */
+@Repository
+public class EcommerceCartStore implements EcommerceCartEngine.Data {
+    private final MongoTemplate mongo;private final EcommerceCatalogStore catalog;private final EcommerceCatalogService products;private final EcommerceCatalogModels models;private final EcommerceCartEngine engine;
+    public EcommerceCartStore(MongoTemplate mongo,EcommerceCatalogStore catalog,EcommerceCatalogService products,com.vedicmeet.appserver.config.AppConstants constants,EcommerceCartEngine engine){this.mongo=mongo;this.catalog=catalog;this.products=products;this.models=new EcommerceCatalogModels(constants.mediaUrl);this.engine=engine;}
+    @Transactional(transactionManager="mongoTransactionManager")
+    public Map<String,Object> execute(String operation,Map<String,Object> input,Actor actor,Date now){if(actor!=null)fence(actor);return engine.execute(operation,input,actor,now,this);}
+    void fence(Actor actor){boolean cons="consultant".equals(actor.role());if(!cons&&!"user".equals(actor.role()))throw new Rejected("USER_NOT_FOUND");Document q=new Document("_id",actor.id()).append("status",true).append("isDeleted",cons?new Document("$ne",true):false);if(cons)q.append("isAdminVerify",true);
+        if(mongo.getCollection(cons?Collections.CONSULTANTS:Collections.USERS).findOneAndUpdate(q,new Document("$inc",new Document("__v",1)))==null)throw new Rejected("USER_NOT_FOUND");}
+    @Override public Document cart(Actor actor,Date now){var carts=mongo.getCollection(EcommerceCatalogModels.collection("cart"));List<Document> rows=carts.find(new Document("userId",actor.id()).append("status","ACTIVE")).limit(2).maxTime(5,TimeUnit.SECONDS).into(new ArrayList<>());if(rows.size()>1)throw new Rejected("CART_DUPLICATE_REVIEW_REQUIRED");if(!rows.isEmpty())return rows.get(0);
+        // Existing source schema has UNIQUE userId, not a unique active-only index. Never create a second archived owner.
+        if(carts.find(new Document("userId",actor.id())).projection(new Document("_id",1)).maxTime(5,TimeUnit.SECONDS).first()!=null)throw new Rejected("CART_NOT_ACTIVE");
+        Document created=new Document("_id",new ObjectId()).append("userId",actor.id()).append("status","ACTIVE").append("items",new ArrayList<>()).append("couponCode","").append("couponId",null).append("createdAt",now).append("updatedAt",now).append("__v",0);carts.insertOne(created);return created;}
+    @Override public void save(Document cart,Date now){Object previous=cart.get("__v");Document q=new Document("_id",cart.get("_id")).append("userId",cart.get("userId")).append("status","ACTIVE").append("__v",previous);
+        Document set=new Document("items",cart.get("items")).append("couponCode",first(cart.get("couponCode"))).append("couponId",cart.get("couponId")).append("updatedAt",now);
+        if(mongo.getCollection(EcommerceCatalogModels.collection("cart")).updateOne(q,new Document("$set",set).append("$inc",new Document("__v",1))).getMatchedCount()!=1)throw new IllegalStateException("CART_CHANGED_RETRY");cart.put("__v",previous instanceof Number n?n.longValue()+1:1L);cart.put("updatedAt",now);}
+    @Override public Map<ObjectId,Map<String,Object>> products(Set<ObjectId> ids,Date now){if(ids.isEmpty())return Map.of();if(ids.size()>100)throw new Rejected("CART_ITEM_LIMIT_REVIEW");List<Document> rows=mongo.getCollection(EcommerceCatalogModels.collection("product")).find(new Document("_id",new Document("$in",new ArrayList<>(ids))).append("status",true).append("isDeleted",false)).projection(EcommerceCatalogModels.projection("product")).limit(101).maxTime(5,TimeUnit.SECONDS).into(new ArrayList<>());Map<ObjectId,Document> references=catalog.references(rows);Map<ObjectId,Map<String,Object>> out=new LinkedHashMap<>();for(Document raw:rows)out.put(raw.getObjectId("_id"),products.product(raw,references,now));return out;}
+    @Override public List<Map<String,Object>> offers(Date now){List<Document> rows=mongo.getCollection(EcommerceCatalogModels.collection("offer")).find(new Document("status",true).append("isDeleted",false).append("startsAt",new Document("$lte",now)).append("endsAt",new Document("$gte",now))).projection(EcommerceCatalogModels.projection("offer")).sort(new Document("priority",-1).append("createdAt",-1)).limit(10001).maxTime(5,TimeUnit.SECONDS).into(new ArrayList<>());if(rows.size()>10000)throw new Rejected("CATALOG_RESULT_LIMIT_REVIEW");return rows.stream().map(o->models.render("offer",o,now,false)).toList();}
+    @Override public Document coupon(String code,Date now){Document q=new Document("code",code).append("status",true).append("isDeleted",false).append("$and",List.of(new Document("$or",List.of(new Document("startsAt",null),new Document("startsAt",new Document("$lte",now)))),new Document("$or",List.of(new Document("endsAt",null),new Document("endsAt",new Document("$gte",now))))));
+        return mongo.getCollection(EcommerceCatalogModels.collection("coupon")).findOneAndUpdate(q,new Document("$inc",new Document("__v",1)),new FindOneAndUpdateOptions().returnDocument(ReturnDocument.BEFORE).maxTime(5,TimeUnit.SECONDS));}
+    @Override public long syncUsage(Document coupon,Date now){ObjectId id=coupon.getObjectId("_id");List<Document> choices=new ArrayList<>(List.of(new Document("couponId",id)));String code=code(coupon.get("code"));if(!code.isEmpty())choices.add(new Document("couponCode",code));long count=mongo.getCollection("ecommerce_orders").countDocuments(new Document("$or",choices).append("orderStatus",new Document("$ne","CANCELLED")),new CountOptions().maxTime(5,TimeUnit.SECONDS));long version=coupon.get("__v") instanceof Number n?n.longValue()+1:1;
+        if(mongo.getCollection(EcommerceCatalogModels.collection("coupon")).updateOne(new Document("_id",id).append("__v",version),new Document("$set",new Document("usedCount",count).append("updatedAt",now))).getMatchedCount()!=1)throw new IllegalStateException("COUPON_CHANGED_RETRY");return count;}
+    @Override public List<Document> seconds(ObjectId user,List<ObjectId> consultants){return mongo.getCollection(Collections.WAITLISTS).aggregate(consultationPipeline(user,consultants)).maxTime(5,TimeUnit.SECONDS).into(new ArrayList<>());}
+    static List<Object> identities(ObjectId id){return List.of(id.toHexString(),id);}
+    static List<Document> consultationPipeline(ObjectId user,List<ObjectId> consultants){List<Object> ids=new ArrayList<>();consultants.forEach(i->ids.addAll(identities(i)));
+        Document vars=new Document("talkSeconds",new Document("$ifNull",List.of("$onCompletion.callDurationInSeconds",0))).append("fallbackSeconds",new Document("$ifNull",List.of("$onCompletion.duration",0))).append("lapStart","$timeLap.startTime").append("lapEnd","$timeLap.endTime");
+        Document lap=new Document("$cond",List.of(new Document("$and",List.of("$$lapStart","$$lapEnd")),new Document("$max",List.of(0,new Document("$divide",List.of(new Document("$subtract",List.of("$$lapEnd","$$lapStart")),1000)))),0));
+        Document fallback=new Document("$cond",List.of(new Document("$gt",List.of("$$fallbackSeconds",0)),"$$fallbackSeconds",lap)),duration=new Document("$cond",List.of(new Document("$gt",List.of("$$talkSeconds",0)),"$$talkSeconds",fallback));
+        return List.of(new Document("$match",new Document("status","completed").append("user_id",new Document("$in",identities(user))).append("consultant_id",new Document("$in",ids))),new Document("$project",new Document("consultantKey",new Document("$toString","$consultant_id")).append("durationSeconds",new Document("$let",new Document("vars",vars).append("in",duration)))),new Document("$group",new Document("_id","$consultantKey").append("totalSeconds",new Document("$sum","$durationSeconds"))));}
+    @Override public void event(Actor actor,Map<String,Object> event,Date now){Document row=new Document("_id",new ObjectId()).append("userId",actor.id()).append("eventType",string(event.get("eventType")).strip()).append("screen",string(first(event.get("screen")))).append("productId",id(event.get("productId"))).append("cartItemId",string(first(event.get("cartItemId")))).append("orderId",id(event.get("orderId"))).append("metadata",event.getOrDefault("metadata",Map.of())).append("deviceId","").append("platform","").append("createdAt",now).append("updatedAt",now).append("__v",0);mongo.getCollection(EcommerceCatalogModels.collection("event")).insertOne(row);}
+}

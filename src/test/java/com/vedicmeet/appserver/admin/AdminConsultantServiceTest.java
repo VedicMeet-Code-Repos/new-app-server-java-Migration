@@ -9,6 +9,7 @@ import org.bson.Document;
 import org.bson.conversions.Bson;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.data.mongodb.core.MongoTemplate;
 
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class AdminConsultantServiceTest {
@@ -212,8 +214,242 @@ class AdminConsultantServiceTest {
         assertEquals(OID, ((Document) ((List<?>) out).get(0)).getString("id"));
     }
 
+    // ---- consultant-write ports (PROMPT: 25 write methods) ----
+
+    @Test void addConsultantDelegatesToTheConcreteProfileWriter() {
+        AdminConsultantWriteService writes = mock(AdminConsultantWriteService.class);
+        Map<String, Object> body = Map.of("email", "test@example.invalid");
+        Document created = new Document("_id", new ObjectId(OID));
+        when(writes.create(body, null)).thenReturn(created);
+        AdminConsultantService service = new AdminConsultantService(mock(MongoTemplate.class), mock(AdminMongoSupport.class), new AppConstants("test-bucket", "ap-south-1"), false, writes);
+        assertEquals(created, service.addConsultant(body));
+        verify(writes).create(body, null);
+    }
+
+    @Test void updateConsultantDelegatesWithoutTheOldFileTransportStub() {
+        AdminConsultantWriteService writes = mock(AdminConsultantWriteService.class);
+        Map<String, Object> body = Map.of("consultantId", OID);
+        Document updated = new Document("_id", new ObjectId(OID));
+        when(writes.update(body, null)).thenReturn(updated);
+        AdminConsultantService service = new AdminConsultantService(mock(MongoTemplate.class), mock(AdminMongoSupport.class), new AppConstants("test-bucket", "ap-south-1"), false, writes);
+        assertEquals(updated, service.updateConsultant(body));
+        verify(writes).update(body, null);
+    }
+
+    @Test void blockUnblockThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANTS), List.of());
+        assertEquals("CONSULTANT_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).blockUnblock(Map.of("consultantId", OID, "status", false))).getMessage());
+    }
+
+    @Test void toggleFakenessThrowsWhenMissingAndReturnsVoid() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        MongoCollection<Document> coll = collection(mongo, Collections.CONSULTANTS);
+        find(coll, List.of());
+        AdminConsultantService s = service(mongo);
+        assertEquals("CONSULTANT_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> s.toggleFakeness(Map.of("consultantId", OID, "isFake", true))).getMessage());
+    }
+
+    @Test void sendWarningThrowsWhenConsultantMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANTS), List.of());
+        assertEquals("CONSULTANT_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).sendWarning(Map.of("consultantId", OID))).getMessage());
+    }
+
+    @Test void uploadForm16ThrowsWhenConsultantMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANTS), List.of());
+        assertEquals("COSULTANT_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).uploadForm16(Map.of("consultantId", OID, "title", "T"))).getMessage());
+    }
+
+    @Test void uploadForm16AlwaysRequiresFileOnBodyOnlyRoute() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANTS), List.of(new Document("_id", new ObjectId(OID))));
+        find(collection(mongo, Collections.CONSULTANT_FORMS_16), List.of());
+        assertEquals("FILE_REQUIRED",
+                assertThrows(IllegalStateException.class, () -> service(mongo).uploadForm16(Map.of("consultantId", OID, "title", "T"))).getMessage());
+    }
+
+    @Test void updateForm16ThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANT_FORMS_16), List.of());
+        assertEquals("FORM_16_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).updateForm16(Map.of("form16Id", OID, "title", "T"))).getMessage());
+    }
+
+    @Test void blockUnblockForm16ThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        collection(mongo, Collections.CONSULTANT_FORMS_16);
+        assertEquals("FORM_16_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).blockUnblockForm16(Map.of("form16Id", OID, "status", true))).getMessage());
+    }
+
+    @Test void removeFromWaitlistIsNotAFunction() {
+        assertEquals("ConsultantService.removeWaitlist is not a function",
+                assertThrows(IllegalStateException.class, () -> service(mock(MongoTemplate.class)).removeFromWaitlist(Map.of())).getMessage());
+    }
+
+    @Test void walletDeductionFailsClosedWhenDisabled() {
+        assertEquals("Consultant wallet deduction is disabled pending human review",
+                assertThrows(IllegalStateException.class, () -> service(mock(MongoTemplate.class)).walletDeduction(Map.of("consultantId", OID, "amount", 10))).getMessage());
+    }
+
+    @Test void walletDeductionDeductsWhenEnabled() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANTS), List.of(new Document("_id", new ObjectId(OID)).append("status", true).append("wallet", 100)));
+        collection(mongo, Collections.WALLET_TRANSACTIONS);
+        assertEquals(true, service(mongo, true).walletDeduction(Map.of("consultantId", OID, "amount", 10)));
+    }
+
+    @Test void walletAdditionFailsClosedWhenDisabled() {
+        assertEquals("Consultant wallet addition is disabled pending human review",
+                assertThrows(IllegalStateException.class, () -> service(mock(MongoTemplate.class)).walletAddition(Map.of("consultantId", OID, "amount", 10))).getMessage());
+    }
+
+    @Test void walletAdditionAddsWhenEnabled() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANTS), List.of(new Document("_id", new ObjectId(OID)).append("status", true).append("wallet", 100)));
+        collection(mongo, Collections.WALLET_TRANSACTIONS);
+        assertEquals(true, service(mongo, true).walletAddition(Map.of("consultantId", OID, "amount", 50)));
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test void walletDetailsBuildsValidPipelineAndReturnsNullOnEmpty() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.MASTERS), List.of());
+        MongoCollection<Document> cons = collection(mongo, Collections.CONSULTANTS);
+        aggregate(cons, List.of());
+        assertEquals(null, service(mongo).walletDetails(OID, Map.of()));
+        ArgumentCaptor<List> cap = ArgumentCaptor.forClass(List.class);
+        verify(cons).aggregate(cap.capture());
+        assertDoesNotThrow(() -> ((List<Document>) cap.getValue()).forEach(Document::toJson));
+    }
+
+    @Test void markGreenTickThrowsWhenMissingThenReturnsField() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        MongoCollection<Document> coll = collection(mongo, Collections.CONSULTANTS);
+        AdminConsultantService s = service(mongo);
+        assertEquals("CONSULTANT_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> s.markGreenTick(Map.of("consultantId", OID, "status", true))).getMessage());
+        when(coll.findOneAndUpdate(any(Bson.class), any(Bson.class), any())).thenReturn(new Document("greenTick", true));
+        assertEquals(true, ((Document) s.markGreenTick(Map.of("consultantId", OID, "status", true))).get("greenTick"));
+    }
+
+    @Test void goLiveThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        collection(mongo, Collections.CONSULTANTS);
+        assertEquals("CONSULTANT_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).goLive(Map.of("consultantId", OID, "status", true))).getMessage());
+    }
+
+    @Test void highPriorityThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        collection(mongo, Collections.CONSULTANTS);
+        assertEquals("CONSULTANT_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).highPriority(Map.of("consultantId", OID, "status", true))).getMessage());
+    }
+
+    @Test void addShopifyDiscountCouponThrowsOnDuplicate() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.SHOPIFY_DISCOUNT_COUPONS), List.of(new Document("coupon", "X")));
+        assertEquals("SHOPIFY_COUPON_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).addShopifyDiscountCoupon(Map.of("coupon", "X"))).getMessage());
+    }
+
+    @Test void updateShopifyDiscountCouponThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        collection(mongo, Collections.SHOPIFY_DISCOUNT_COUPONS);
+        assertEquals("SHOPIFY_DISCOUNT_COUPON_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).updateShopifyDiscountCoupon(Map.of("shopifyCouponId", OID))).getMessage());
+    }
+
+    @Test void deleteShopifyDiscountCouponThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.SHOPIFY_DISCOUNT_COUPONS), List.of());
+        assertEquals("SHOPIFY_DISCOUNT_COUPON_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).deleteShopifyDiscountCoupon(Map.of("discountCouponId", OID))).getMessage());
+    }
+
+    @Test void updateShopifyDiscountCouponStatusThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        collection(mongo, Collections.SHOPIFY_DISCOUNT_COUPONS);
+        assertEquals("SHOPIFY_DISCOUNT_COUPON_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).updateShopifyDiscountCouponStatus(Map.of("discountCouponId", OID, "status", true))).getMessage());
+    }
+
+    @Test void logOutThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        collection(mongo, Collections.CONSULTANTS);
+        assertEquals("CONSULTANT_NOT_EXIST",
+                assertThrows(IllegalStateException.class, () -> service(mongo).logOut(Map.of("consultantId", OID))).getMessage());
+    }
+
+    @Test void refundConsultationFailsClosedWhenDisabled() {
+        assertEquals("Consultant refund is disabled pending human review",
+                assertThrows(IllegalStateException.class, () -> service(mock(MongoTemplate.class)).refundConsultation(Map.of("waitlistId", OID))).getMessage());
+    }
+
+    @Test void refundConsultationRefundsWhenEnabledNoAmounts() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.WAITLISTS), List.of(new Document("_id", new ObjectId(OID)).append("status", "completed")));
+        Document out = (Document) service(mongo, true).refundConsultation(Map.of(
+                "waitlistId", OID, "consultantId", OID, "userRefundAmount", 0, "consultantDeductionAmount", 0));
+        assertEquals(true, out.get("success"));
+        assertEquals("Consultation refunded successfully", out.getString("message"));
+    }
+
+    @Test void refundConsultationThrowsWhenNotCompleted() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.WAITLISTS), List.of(new Document("_id", new ObjectId(OID)).append("status", "pending")));
+        assertEquals("Can only refund completed sessions",
+                assertThrows(IllegalStateException.class, () -> service(mongo, true).refundConsultation(Map.of("waitlistId", OID))).getMessage());
+    }
+
+    @Test void createTagTrimsNameAndHardcodesDefaults() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANT_TAGS), List.of());
+        Document tag = (Document) service(mongo).createTag(Map.of("name", "  VIP  ", "color", "#fff"));
+        assertEquals("VIP", tag.getString("name"));
+        assertEquals("#000000", tag.getString("color"));
+        assertEquals(true, tag.get("status"));
+    }
+
+    @Test void createTagThrowsOnDuplicate() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANT_TAGS), List.of(new Document("name", "VIP")));
+        assertEquals("Tag with this name already exists",
+                assertThrows(IllegalStateException.class, () -> service(mongo).createTag(Map.of("name", "VIP"))).getMessage());
+    }
+
+    @Test void setTagsRequiresConsultantId() {
+        assertEquals("Consultant ID is required",
+                assertThrows(IllegalStateException.class, () -> service(mock(MongoTemplate.class)).setTags(Map.of())).getMessage());
+    }
+
+    @Test void updateTagThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANT_TAGS), List.of());
+        assertEquals("Tag not found",
+                assertThrows(IllegalStateException.class, () -> service(mongo).updateTag(Map.of("tagId", OID, "name", "X"))).getMessage());
+    }
+
+    @Test void deleteTagThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        find(collection(mongo, Collections.CONSULTANT_TAGS), List.of());
+        assertEquals("Tag not found",
+                assertThrows(IllegalStateException.class, () -> service(mongo).deleteTag(OID)).getMessage());
+    }
+
     private static AdminConsultantService service(MongoTemplate mongo) {
-        return new AdminConsultantService(mongo, new AdminMongoSupport(mongo), new AppConstants("bucket", "ap-south-1"));
+        return service(mongo, false);
+    }
+
+    private static AdminConsultantService service(MongoTemplate mongo, boolean executionEnabled) {
+        return new AdminConsultantService(mongo, new AdminMongoSupport(mongo), new AppConstants("bucket", "ap-south-1"), executionEnabled);
     }
 
     @SuppressWarnings("unchecked")

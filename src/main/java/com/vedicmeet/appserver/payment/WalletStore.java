@@ -69,6 +69,11 @@ public interface WalletStore {
     /** Node side-effect fired after a USER credit: extendOngoingSessionTime(userId, coins). Seam. */
     void extendOngoingSessionTime(Object userId, double coins);
 
+    /** Production extension authority is the freshly inserted credit ledger, not a caller operation ID. */
+    default void extendOngoingSessionTime(Object userId,double coins,Object ledgerId) {
+        extendOngoingSessionTime(userId,coins);
+    }
+
     /** walletTransactionModel.create(payload) — the ledger row (transactionType 0 credit / 1 debit). */
     void insertLedger(Document payloadForWallet);
 }

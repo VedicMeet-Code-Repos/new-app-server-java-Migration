@@ -1,0 +1,82 @@
+{
+  "overall_functional_parity": "NOT_CERTIFIED",
+  "release_status": "NO_GO",
+  "source_commit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "default_suite": {
+    "tests": 12150,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 432,
+    "status": "PASSED",
+    "clean": true,
+    "offline": true,
+    "evidence_log": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-final-app-drift-tracking-20261118.log",
+    "reports_directory": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-final-app-drift-tracking-20261118\\surefire-reports",
+    "scope": "Default unit and mocked integration tests only; not native datastore, differential E2E, provider delivery or production certification."
+  },
+  "source_snapshot": "C:\\Users\\tiwaris5\\vedicmeet-build\\snapshots\\app-drift-tracking-final-20261118",
+  "input_manifest": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\app-drift-tracking-final-20261118-inputs.json",
+  "input_manifest_sha256": "EB987924B7DD138AF58D727E45FE1A441EB903EDC69A67FD7561934412B3FB5F",
+  "source_verification": {
+    "input_files": 1167,
+    "changed_or_removed": 0,
+    "added": 0,
+    "current_inputs_match_tested_snapshot": true,
+    "scope": "pom.xml, all src files except application-local.yml/application-prod.yml, and root tools files. Documentation and generated audit reports are not compiled inputs."
+  },
+  "focused_suite": {
+    "tests": 90,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 8,
+    "status": "PASSED",
+    "evidence_log": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-guard-tracking-20261118.log",
+    "scope": "Account-backed HTTP authorization, Explore validation, call-guard tracking, call lifecycle, booking intake and tracking gates."
+  },
+  "datastore_suite": {
+    "status": "NOT_EXECUTED_USER_CHOSE_DOCKER_STOPPED",
+    "business_methods_executed": 0,
+    "note": "No Docker startup or shared/production datastore substitution. Historical setup failures and compile-only results are not successful integration coverage."
+  },
+  "node_vs_java_http_socket_e2e": "NOT_RUN",
+  "provider_sandbox_delivery": "NOT_RUN",
+  "real_ffmpeg_comparison": "NOT_RUN_NO_CONFIGURED_BINARY",
+  "production_like_load_soak": "NOT_RUN",
+  "static_discovery": {
+    "node_routes": 785,
+    "java_mappings": 762,
+    "mapped": 753,
+    "missing": 9,
+    "stays_on_node": 23,
+    "java_only": 9,
+    "findings": {
+      "AUTH": 23,
+      "DRIFT": 86,
+      "STATUS": 132,
+      "VALIDATION": 189,
+      "VALIDATION_partial": 151
+    },
+    "evidence": "parity_routes.csv",
+    "note": "Static presence and heuristic findings are not verified functional behavior."
+  },
+  "node_drift": {
+    "new": 54,
+    "changed": 156,
+    "same": 575,
+    "changed_mapped_app_calls": 29,
+    "missing_test_only_app_calls": 3,
+    "app_paths_absent_from_node": 8,
+    "evidence": "node-drift-report.md",
+    "note": "Compares two Node revisions, not current Java behavior; changed app calls remain a review inventory."
+  },
+  "remaining_work": "See ..\\REMAINING.md for missing-route dispositions, unresolved source/ownership decisions, wallet-broadcast seam, tracking review and external release gates.",
+  "activation": {
+    "default_off_flags_preserved": true,
+    "gateway_routing_changed": false,
+    "deployed": false,
+    "pushed_or_merged": false,
+    "keys_rotated": false
+  }
+}

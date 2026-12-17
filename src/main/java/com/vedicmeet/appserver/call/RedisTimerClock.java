@@ -21,4 +21,15 @@ public interface RedisTimerClock {
 
     /** DEL key. */
     void delete(String key);
+
+    /** Java-owned durable timers use ordered writes; an older cancel must not delete a newer clock. */
+    default boolean setPendingFenced(String key, long seconds, long revision) {
+        throw new UnsupportedOperationException("Fenced timer clock is required");
+    }
+    default boolean deleteFenced(String key, long revision) {
+        throw new UnsupportedOperationException("Fenced timer clock is required");
+    }
+    default long extendFenced(String key, long additionalSeconds, long revision) {
+        throw new UnsupportedOperationException("Fenced timer clock is required");
+    }
 }

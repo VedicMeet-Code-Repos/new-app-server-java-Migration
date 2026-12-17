@@ -7,6 +7,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.servlet.HandlerMapping;
 
 import java.util.Map;
 
@@ -14,6 +15,36 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class RoleInterceptorTest {
+
+    @Test
+    void matchedPatternNotEncodedUriDeterminesPrefixRoles() throws Exception {
+        AuthUserService users = mock(AuthUserService.class);
+        when(users.loadForHttp(any())).thenReturn(new Document("_id", "consultant"));
+        RoleInterceptor interceptor = new RoleInterceptor(users);
+        MockHttpServletRequest request = requestWith(new AuthPrincipal(Map.of("role", Role.CONSULTANT)));
+        request.setRequestURI("/v2/v1/user%2Fprobe");
+        request.setAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE, "/v2/user/probe");
+        MockHttpServletResponse rejected = new MockHttpServletResponse();
+        assertFalse(interceptor.preHandle(request, rejected, handler("userOnly")));
+        verifyNoInteractions(users);
+
+        request.setRequestURI("/v2/user/probe");
+        request.setAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE, "/v2/v1/user/probe");
+        assertTrue(interceptor.preHandle(request, new MockHttpServletResponse(), handler("userOnly")));
+    }
+
+    @Test
+    void missingRoleIsRejectedRatherThanThrowing() throws Exception {
+        AuthUserService users = mock(AuthUserService.class);
+        MockHttpServletRequest request = requestWith(new AuthPrincipal(Map.of("_id", "account")));
+        request.setAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE, "/v2/user/probe");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        assertFalse(new RoleInterceptor(users).preHandle(request, response, handler("userOnly")));
+        var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+        assertEquals(mapper.readTree("{\"message\":\"Invalid token\",\"success\":false}"),
+                mapper.readTree(response.getContentAsString()));
+        verifyNoInteractions(users);
+    }
 
     @Test
     void validTokenAlsoRequiresCurrentMongoAccountAndCachesIt() throws Exception {

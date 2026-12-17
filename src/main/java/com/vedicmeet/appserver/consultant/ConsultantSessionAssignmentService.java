@@ -2,13 +2,16 @@ package com.vedicmeet.appserver.consultant;
 
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.session.SessionBookingStore;
+import com.vedicmeet.appserver.session.QuickQueryDistributionService;
 import com.vedicmeet.appserver.support.ChatServerClient;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.MongoTransactionManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -34,16 +37,25 @@ public class ConsultantSessionAssignmentService {
     private final SessionBookingStore bookings;
     private final CallIntegrationOutboxService outbox;
     private final TransactionTemplate transactions;
+    private final QuickQueryDistributionService quickQueries;
+    private WaitlistEntryTrackingService waitlistTracking;
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
+    }
 
     public ConsultantSessionAssignmentService(MongoTemplate mongo, ChatServerClient chat,
                                               SessionBookingStore bookings,
                                               CallIntegrationOutboxService outbox,
-                                              MongoTransactionManager transactionManager) {
+                                              MongoTransactionManager transactionManager,
+                                              QuickQueryDistributionService quickQueries) {
         this.mongo = mongo;
         this.chat = chat;
         this.bookings = bookings;
         this.outbox = outbox;
         this.transactions = new TransactionTemplate(transactionManager);
+        this.quickQueries = quickQueries;
     }
 
     public AssignmentResult acceptFixedSession(Document actor, String waitlistId) {
@@ -107,6 +119,17 @@ public class ConsultantSessionAssignmentService {
 
         String currentOwner = text(existing.get("consultant_id"));
         if (!currentOwner.isBlank()) return alreadyAccepted(existing, consultantId, currentOwner);
+
+        String dayKey = text(copyDocument(existing.get("session_info")).get("dayKey"));
+        if (dayKey.isBlank()) dayKey = java.time.LocalDate.now(java.time.ZoneOffset.UTC).toString();
+        int maximumPerDay = quickQueries.maximumPerDayQuery(dayKey);
+        long acceptedToday = mongo.getCollection(Collections.WAITLISTS).countDocuments(
+                new Document("consultant_id", consultantId).append("session_info.dayKey", dayKey)
+                        .append("used_for", "query"));
+        if (acceptedToday >= maximumPerDay) {
+            return new AssignmentResult(false, "DAILY_QUERY_LIMIT_REACHED",
+                    "You have reached your daily limit for queries.", null);
+        }
 
         String token = UUID.randomUUID().toString();
         Date now = new Date();
@@ -191,6 +214,7 @@ public class ConsultantSessionAssignmentService {
         copy.put("session_info", sessionInfo);
 
         mongo.getCollection(Collections.WAITLISTS).insertOne(copy);
+        if (waitlistTracking != null) waitlistTracking.saved(copy);
         long matched = mongo.getCollection(Collections.FIXED_SESSION_WAITLISTS).updateOne(claimFilter,
                 new Document("$set", new Document("waitlist_id", newId)
                         .append("consultant_id", actor.get("_id")).append("updatedAt", now))
@@ -202,16 +226,18 @@ public class ConsultantSessionAssignmentService {
     private Document finalizeQuery(Object queryId, String token, Document claimed, Document actor,
                                    String threadId, String orderId, String consultantName) {
         Date now = new Date();
-        Document updated = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                new Document("_id", queryId).append("javaMigrationClaim.token", token)
-                        .append("consultant_id", text(actor.get("_id"))),
-                new Document("$set", new Document("threadId", threadId).append("orderId", orderId)
+        Document filter = new Document("_id", queryId).append("javaMigrationClaim.token", token)
+                .append("consultant_id", text(actor.get("_id")));
+        Document update = new Document("$set", new Document("threadId", threadId).append("orderId", orderId)
                         .append("updatedAt", now))
                         .append("$unset", new Document("javaMigrationClaim", ""))
                         .append("$push", new Document("logs", new Document("callStatus",
-                                "query accepted by consultant").append("timestamp", System.currentTimeMillis()))),
+                                "query accepted by consultant").append("timestamp", System.currentTimeMillis())));
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        Document updated = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(filter, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
         if (updated == null) return null;
+        if (waitlistTracking != null) waitlistTracking.updated(previous, update);
         String waitlistId = text(updated.get("_id"));
         outbox.enqueue("CONSULTANT_QUERY_ACCEPTED:" + waitlistId, "CONSULTANT_QUERY_ACCEPTED",
                 new Document("waitlistId", waitlistId)

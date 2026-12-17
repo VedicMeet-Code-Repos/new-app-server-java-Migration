@@ -11,6 +11,7 @@ import com.vedicmeet.appserver.crypto.CryptoUtil;
 import com.vedicmeet.appserver.security.Role;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.MongoTransactionManager;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
@@ -36,6 +37,7 @@ public class AdminUserService {
     private final CryptoUtil crypto;
     private final AppConstants constants;
     private final TransactionTemplate transactions;
+    private WaitlistEntryTrackingService waitlistTracking;
 
     public AdminUserService(MongoTemplate mongo, AdminMongoSupport db, AuthDocumentCache authCache,
                             CryptoUtil crypto, AppConstants constants,
@@ -46,6 +48,11 @@ public class AdminUserService {
         this.crypto = crypto;
         this.constants = constants;
         this.transactions = new TransactionTemplate(transactionManager);
+    }
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
     }
 
     public Map<String, Object> grid(int page, int pageSize, String sortField, String sortDirection,
@@ -104,13 +111,16 @@ public class AdminUserService {
 
     public void cancelWaitlist(String waitlistId) {
         Object id = db.id(waitlistId);
-        Document updated = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                new Document("_id", id).append("status", new Document("$in", List.of("waiting", "initiated", "partially_accepted", "booked"))),
-                new Document("$set", new Document("status", "canceled").append("updatedAt", new Date()))
-                        .append("$push", new Document("logs", new Document("callStatus", "cancelled")
-                                .append("message", "Cancelled by admin").append("createdAt", new Date()))),
+        Document filter = new Document("_id", id)
+                .append("status", new Document("$in", List.of("waiting", "initiated", "partially_accepted", "booked")));
+        Document update = new Document("$set", new Document("status", "canceled").append("updatedAt", new Date()))
+                .append("$push", new Document("logs", new Document("callStatus", "cancelled")
+                        .append("message", "Cancelled by admin").append("createdAt", new Date())));
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        Document updated = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(filter, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
         if (updated == null) throw new IllegalStateException("WAITLIST_NOT_EXIST_OR_ALREADY_FINAL");
+        if (waitlistTracking != null) waitlistTracking.updated(previous, update);
     }
 
     public Map<String, Object> deletedUsers(Map<String, Object> input) {

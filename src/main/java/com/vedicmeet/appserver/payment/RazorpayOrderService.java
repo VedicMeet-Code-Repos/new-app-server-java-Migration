@@ -5,28 +5,18 @@ import org.springframework.stereotype.Service;
 import java.util.Map;
 
 /**
- * ⚠ SHADOW-ONLY / MONEY. Faithful port of Node {@code RazorpayService.createOrder}
- * (utils/classes/razorpay.js L16): amount → paise (×100, integer-truncated), currency default INR,
- * receipt = userId. Delegates the actual order creation to {@link RazorpayGateway}. NOT wired to a route.
+ * Node RazorpayService.createOrder delegates wallet recharge creation to payment-service.
  */
 @Service
 public class RazorpayOrderService {
 
-    private final RazorpayGateway gateway;
+    private final RechargePaymentServiceClient gateway;
 
-    public RazorpayOrderService(RazorpayGateway gateway) {
+    public RazorpayOrderService(RechargePaymentServiceClient gateway) {
         this.gateway = gateway;
     }
 
-    /** Node: amount = parseInt(input.amount * 100); currency || 'INR'; receipt = userId. */
-    public Map<String, Object> createOrder(double amount, String currency, String userId) {
-        int amountPaise = toPaise(amount);
-        String cur = (currency == null || currency.isEmpty()) ? "INR" : currency;
-        return gateway.createOrder(amountPaise, cur, userId);
-    }
-
-    /** parseInt(amount * 100) — integer paise (truncated), matching Node. */
-    public static int toPaise(double amount) {
-        return (int) (amount * 100);
+    public Map<String, Object> createOrder(Object amount, String currency, String userId) {
+        return gateway.createWalletOrder(amount, currency, userId);
     }
 }

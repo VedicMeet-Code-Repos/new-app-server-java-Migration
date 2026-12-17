@@ -52,7 +52,7 @@ public class WebConfig implements WebMvcConfigurer {
         var mapping = registry.addMapping("/**")
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
-                .exposedHeaders("X-Correlation-Id")
+                .exposedHeaders("X-Correlation-Id", "ETag")
                 .maxAge(3600);
         if (origins.length == 1 && "*".equals(origins[0])) {
             // Wildcard cannot be combined with credentials; keep credentials off.

@@ -13,16 +13,25 @@ import java.util.Map;
 @Component
 public class JdkPaymentHttpTransport implements PaymentHttpTransport {
 
-    private final HttpClient client = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(10))
-            .build();
+    private final HttpClient client;
+
+    public JdkPaymentHttpTransport() {
+        this(HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build());
+    }
+    JdkPaymentHttpTransport(HttpClient client) { this.client=client; }
 
     @Override
     public Response exchange(String method, String url, Map<String, String> headers,
                              String contentType, String body) {
+        return exchange(method,url,headers,contentType,body,Duration.ofSeconds(30));
+    }
+
+    @Override
+    public Response exchange(String method,String url,Map<String,String> headers,
+                             String contentType,String body,Duration timeout) {
         try {
             HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(url))
-                    .timeout(Duration.ofSeconds(30));
+                    .timeout(timeout);
             if (contentType != null && !contentType.isBlank()) {
                 builder.header("Content-Type", contentType);
             }

@@ -34,8 +34,8 @@ class PaymentOrderServiceTest {
 
         ArgumentCaptor<Document> row = ArgumentCaptor.forClass(Document.class);
         verify(f.saved).insertOne(row.capture());
-        assertEquals("100.00", row.getValue().get("rechargeAmount"));
-        assertEquals("18.00", row.getValue().get("finalGst"));
+        assertEquals(100.0, row.getValue().get("rechargeAmount"));
+        assertEquals(18.0, row.getValue().get("finalGst"));
         assertEquals(f.userId, row.getValue().get("userId"));
         verify(f.saved).deleteMany(new Document("userId", f.userId));
     }
@@ -73,7 +73,7 @@ class PaymentOrderServiceTest {
         f.savedResult(new Document("_id", initiateId).append("userId", f.userId)
                 .append("paidAmount", "100.00").append("gst", "18")
                 .append("sgst", "9").append("igst", "18").append("coins", "100"));
-        when(f.razorpay.createOrder(eq(100.0), eq("INR"), eq(f.userId.toHexString())))
+        when(f.razorpay.createOrder(eq("100.00"), eq("INR"), eq(f.userId.toHexString())))
                 .thenReturn(Map.of("id", "order_TEST", "amount", 10000,
                         "currency", "INR", "created_at", 123456));
         when(f.crypto.encrypt(any())).thenReturn("encrypted");
@@ -83,7 +83,8 @@ class PaymentOrderServiceTest {
         verify(f.transactions).insertOne(tx.capture());
         assertEquals("INITIATED", tx.getValue().get("status"));
         assertEquals("order_TEST", tx.getValue().get("orderId"));
-        assertEquals("100.00", tx.getValue().get("paidAmount"));
+        assertEquals(100.0, tx.getValue().get("paidAmount"));
+        assertEquals(0, tx.getValue().get("metaEventRetryCount"));
         verify(f.saved).deleteOne(new Document("_id", initiateId));
     }
 
@@ -109,7 +110,7 @@ class PaymentOrderServiceTest {
         when(mongo.getCollection(Collections.SAVE_INITIAL_PAYMENTS)).thenReturn(saved);
         when(mongo.getCollection(Collections.TRANSACTIONS)).thenReturn(transactions);
         return new Fixture(mongo, seed, master, saved, transactions,
-                mock(RazorpayOrderService.class), mock(CryptoService.class));
+                mock(RechargePaymentServiceClient.class), mock(CryptoService.class));
     }
 
     private static class Fixture {
@@ -118,7 +119,7 @@ class PaymentOrderServiceTest {
         final MongoCollection<Document> master;
         final MongoCollection<Document> saved;
         final MongoCollection<Document> transactions;
-        final RazorpayOrderService razorpay;
+        final RechargePaymentServiceClient razorpay;
         final CryptoService crypto;
         final Document user;
         final ObjectId userId;
@@ -146,7 +147,7 @@ class PaymentOrderServiceTest {
         }
         Fixture(MongoTemplate mongo, MongoCollection<Document> seed,
                         MongoCollection<Document> master, MongoCollection<Document> saved,
-                        MongoCollection<Document> transactions, RazorpayOrderService razorpay,
+                        MongoCollection<Document> transactions, RechargePaymentServiceClient razorpay,
                         CryptoService crypto) {
             this.mongo = mongo; this.seed = seed; this.master = master; this.saved = saved;
             this.transactions = transactions; this.razorpay = razorpay; this.crypto = crypto;

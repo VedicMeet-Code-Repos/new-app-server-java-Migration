@@ -1,0 +1,126 @@
+# ============================================================================
+# application-prod.yml.example — TEMPLATE for the PRODUCTION profile.
+# ============================================================================
+# Copy to application-prod.yml (git-ignored, jar-excluded) OR — preferred — supply
+# these values straight from the environment / AWS Secrets Manager. Every secret
+# is a ${ENV_VAR} placeholder; fill the env vars, do NOT paste literals here.
+#
+# Required secret env vars:
+#   MONGO_URI, REDIS_PASSWORD, MAIL_PASSWORD, JWT_SECRET, CRYPTO_SECRET_KEY,
+#   MSG91_AUTH_KEY, MSG91_TEMPLATE_ID, AWS_ACCESS_KEY, AWS_SECRET_KEY,
+#   HOROSCOPE_API_KEY, RAZORPAY_WEBHOOK_SECRET
+#
+# Run:  SPRING_PROFILES_ACTIVE=prod  java -jar new-app-server-java.jar
+# Scope: AUTH-FIRST release — payment/call/socket/cron/payout stay OFF.
+# ============================================================================
+
+spring:
+  data:
+    mongodb:
+      # PROD cluster (cluster-main-and-chat)
+      uri: ${MONGO_URI:}
+      auto-index-creation: false
+    redis:
+      # PROD Redis
+      host: redis-16389.crce182.ap-south-1-1.ec2.cloud.redislabs.com
+      port: 16389
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+      connect-timeout: 2s
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: vedicmeet.in@gmail.com
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+server:
+  port: 8081
+
+vedicmeet:
+  jwt:
+    # MUST equal Node prod JWT_SECRET (signs & verifies user/consultant/admin tokens)
+    secret: ${JWT_SECRET:}
+  crypto:
+    secret-key: ${CRYPTO_SECRET_KEY:}
+  chat:
+    server-url: "https://chat-server.vedicmeet.com:8000/api"
+
+  auth:
+    cache-ttl-seconds: 30
+    device-limit: 15
+    legacy-email-login-enabled: true
+    legacy-social-email-enabled: true
+    otp-proof-required-for-register: true
+    admin-bootstrap-enabled: false
+    reset-url: "http://13.235.137.221/vedic_admin_panel_build/#/reset-password"
+    msg91:
+      enabled: true
+      base-url: "https://control.msg91.com"
+      auth-key: ${MSG91_AUTH_KEY:}
+      template-id: ${MSG91_TEMPLATE_ID:}
+    social:
+      google-enabled: false
+    mail:
+      enabled: false
+      from: "vedicmeet.in@gmail.com"
+
+  aws:
+    access-key: ${AWS_ACCESS_KEY:}
+    secret-key: ${AWS_SECRET_KEY:}
+    region: "ap-south-1"
+    bucket: "vedic-meet-bucket"
+    project-name: "Vedic_Meet"
+
+  horoscope:
+    api-key: ${HOROSCOPE_API_KEY:}
+
+  payment:
+    service:
+      enabled: false
+      url: ${PAYMENT_SERVICE_URL:}
+      api-key: ${PAYMENT_SERVICE_API_KEY:}
+    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+
+  cors:
+    allowed-origins: "https://vedicmeet.com"
+
+  # -------------------------------------------------------------------------
+  # AUTH-FIRST RELEASE: keep everything below OFF.
+  # NOTE: migration.writes-enabled is GLOBAL (un-gates payments/calls/etc too).
+  # To serve real logins in prod, add the independent auth-writes flag first OR
+  # route only /v2/auth/** to Java at the ALB (see DEPLOY_EC2_RUNBOOK.md §5).
+  # -------------------------------------------------------------------------
+  migration:
+    writes-enabled: false
+  waitlist-tracking:
+    enabled: false
+  call:
+    execution-enabled: false
+  socket:
+    enabled: false
+  cron:
+    enabled: false
+  payout:
+    execution-enabled: false
+  livekit:
+    enabled: false
+  notification:
+    fcm:
+      enabled: false
+    apns:
+      enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.vedicmeet.appserver: INFO
+
+# App-version gates (PROD)
+ANDROID_USER_APP_VERSION: "1.0.78"
+ANDROID_CONS_APP_VERSION: "1.0.53"
+IOS_USER_APP_VERSION: "1.0.30"
+IOS_CONS_APP_VERSION: "1.0.36"

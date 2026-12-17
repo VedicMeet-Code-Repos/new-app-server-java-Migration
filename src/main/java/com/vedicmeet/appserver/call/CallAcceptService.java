@@ -23,8 +23,8 @@ import java.util.Map;
  *       · the SAME acceptor again → no-op.
  *   - status 'accepted' → rebuild the join payload for a re-join.
  *
- * Node quirk preserved: the phase-2 accessbilities treats coupon {@code 67d1...} as +audio, whereas the
- * 'accepted' re-join path treats the same coupon as a no-op — reproduced exactly.
+ * Current pinned Node uses one shared accessibility resolver in both branches, including FIXED
+ * chat-only coupon restrictions; old KT's phase-two/rejoin discrepancy is no longer current.
  *
  * <p>The first/second accept decision is one atomic Redis operation supplied by
  * {@link CallAcceptStore#claimAcceptance}; all external effects happen after the winner is known.
@@ -40,9 +40,6 @@ public class CallAcceptService {
         NOOP_SAME_ACCEPTOR, ALREADY_ACCEPTED
     }
 
-    private static final String COUPON_A = "67d195c835f0c73d7a488f7d";
-    private static final String COUPON_B = "680218a0e65f3c49bcc45cc2";
-
     private final CallAcceptStore store;
 
     public CallAcceptService(CallAcceptStore store) {
@@ -56,12 +53,24 @@ public class CallAcceptService {
         if (claim.type == CallAcceptStore.ClaimType.GHOST) {
             return AcceptOutcome.GHOST_NO_REDIS;
         }
+        if (claim.type == CallAcceptStore.ClaimType.INVALID_STATE) {
+            return AcceptOutcome.NOOP_SAME_ACCEPTOR;
+        }
 
-        store.markAccepted(userId, consultantId);
+        store.markAccepted(roomId,userId,consultantId,claim.callData);
 
         Map<String, String> callData = claim.callData;
         String storedUserId = callData.get("userId");
         String storedConsultantId = callData.get("consultantId");
+
+        if(claim.type==CallAcceptStore.ClaimType.SECOND || claim.type==CallAcceptStore.ClaimType.SAME_ACCEPTOR
+                || claim.type==CallAcceptStore.ClaimType.ALREADY_ACCEPTED) {
+            Document recovered=store.recoverCommittedProgress(roomId,callData);
+            if(recovered!=null){
+                emitAcceptedJoin(storedUserId,storedConsultantId,joinPayload(recovered,acceptedAccessbilities(recovered)));
+                return AcceptOutcome.ALREADY_ACCEPTED;
+            }
+        }
 
         if (claim.type == CallAcceptStore.ClaimType.FIRST) {
             Map<String, Object> payload = new LinkedHashMap<>();
@@ -78,27 +87,49 @@ public class CallAcceptService {
             return AcceptOutcome.RECONNECTED;
         }
 
-        if (claim.type == CallAcceptStore.ClaimType.SECOND) {
+        // A process can stop after Redis chose the second participant but before Mongo progress.
+        // On retry Redis correctly says ALREADY_ACCEPTED; resume the same guarded Mongo transition
+        // using that original second actor and timestamp, not the retrying actor or current time.
+        String secondAcceptor=currentAcceptor;
+        boolean resumeUncommitted=false;
+        if(claim.type==CallAcceptStore.ClaimType.ALREADY_ACCEPTED && callData.get("secondAcceptedBy")!=null) {
+            Document current=store.findWaitlist(roomId);
+            resumeUncommitted=current!=null && "initiated".equals(current.get("status"));
+            secondAcceptor=callData.get("secondAcceptedBy");
+        }
+        if (claim.type == CallAcceptStore.ClaimType.SECOND || resumeUncommitted) {
+            boolean progressCommitted=false;
             try {
-                store.cancelMissedTimer(roomId);
-                Document entry = store.progressWaitlist(roomId);
+                Document entry = store.progressWaitlist(roomId,callData,secondAcceptor);
                 if (entry == null) {
-                    store.rollbackSecondAcceptance(roomId, currentAcceptor);
+                    store.rollbackSecondAcceptance(roomId, secondAcceptor,callData);
                     return AcceptOutcome.STATE_CONFLICT;
                 }
+                progressCommitted=true;
+                store.cancelMissedTimer(roomId,callData.get("attemptId"));
                 long duration = (long) num(entry.get("requested_time"));
                 store.startDurationTimer(roomId, duration);
 
                 List<String> accessbilities = phase2Accessbilities(entry);
                 Map<String, Object> payload = joinPayload(entry, accessbilities);
 
-                String needToSendJoinRoomTo = currentAcceptor.equals(storedUserId) ? "user" : "consultant";
+                String needToSendJoinRoomTo = secondAcceptor.equals(storedUserId) ? "user" : "consultant";
                 if ("consultant".equals(needToSendJoinRoomTo)) store.emitJoinCallRoom(storedUserId, payload);
                 if ("user".equals(needToSendJoinRoomTo)) store.emitJoinCallRoom(storedConsultantId, payload);
 
                 return AcceptOutcome.PROGRESS_STARTED;
             } catch (RuntimeException e) {
-                store.rollbackSecondAcceptance(roomId, currentAcceptor);
+                // Never undo accepted Redis state after Mongo progress committed. The same Mongo
+                // transaction wrote recovery work, so a clock/push outage is repairable without
+                // inventing a new start time. Unknown commit outcomes must not be blindly undone.
+                if(!progressCommitted){
+                    try{
+                        Document current=store.findWaitlist(roomId);
+                        if(current==null || !"progress".equals(current.get("status"))) {
+                            store.rollbackSecondAcceptance(roomId,secondAcceptor,callData);
+                        }
+                    }catch(RuntimeException unknownCommit){ /* leave accepted for a retry/reconciliation */ }
+                }
                 throw e;
             }
         }
@@ -110,9 +141,17 @@ public class CallAcceptService {
 
         if (claim.type == CallAcceptStore.ClaimType.ALREADY_ACCEPTED) {
             Document entry = store.findWaitlist(roomId);
+            // An old accepted Redis hash is not evidence that a completed/cancelled Mongo call
+            // can rejoin. Legacy rows without the recovery checkpoint still require a live row.
+            Document session=entry!=null && entry.get("session_info") instanceof Document d?d:new Document();
+            if(entry==null || !"progress".equals(entry.get("status"))
+                    || !java.util.Objects.equals(storedUserId,entry.get("user_id"))
+                    || !java.util.Objects.equals(storedConsultantId,entry.get("consultant_id"))
+                    || !java.util.Objects.equals(callData.get("attemptId"),session.get("callAttemptId"))
+                    || session.get("callOwner")!=null && !"java".equals(session.get("callOwner")))return AcceptOutcome.STATE_CONFLICT;
             List<String> accessbilities = acceptedAccessbilities(entry);
             Map<String, Object> payload = joinPayload(entry, accessbilities);
-            store.emitJoinCallRoom(storedUserId, payload);
+            emitAcceptedJoin(storedUserId,storedConsultantId,payload);
             return AcceptOutcome.ALREADY_ACCEPTED;
         }
 
@@ -123,43 +162,24 @@ public class CallAcceptService {
         return userId != null ? userId : (consultantId != null ? consultantId : "unknown");
     }
 
-    /** call.js L1630-1642: 67d1 → +audio; session/video → +audio,video; audio/680.../chat → +audio. */
-    private List<String> phase2Accessbilities(Document e) {
-        List<String> a = new ArrayList<>();
-        a.add("chat");
-        String coupon = couponId(e);
-        String mode = sessionMode(e);
-        String usedFor = e == null ? null : e.getString("used_for");
-        if (COUPON_A.equals(coupon)) {
-            a.add("audio");
-        } else if ("session".equals(usedFor) || "video".equals(mode)) {
-            a.add("audio");
-            a.add("video");
-        } else if ("audio".equals(mode) || COUPON_B.equals(coupon) || "chat".equals(mode)) {
-            a.add("audio");
-        }
-        return a;
+    private void emitAcceptedJoin(String user,String consultant,Map<String,Object> payload) {
+        RuntimeException failure=null;
+        try{store.emitJoinCallRoom(user,payload);}catch(RuntimeException error){failure=error;}
+        try{store.emitJoinCallRoom(consultant,payload);}catch(RuntimeException error){if(failure==null)failure=error;else failure.addSuppressed(error);}
+        if(failure!=null)throw failure;
     }
 
-    /** call.js L1683-1693: 67d1 → NO-OP (empty) — the deliberate difference from phase-2. */
-    private List<String> acceptedAccessbilities(Document e) {
-        List<String> a = new ArrayList<>();
-        a.add("chat");
-        String coupon = couponId(e);
-        String mode = sessionMode(e);
-        String usedFor = e == null ? null : e.getString("used_for");
-        if (COUPON_A.equals(coupon)) {
-            // no-op (Node intentionally empty here)
-        } else if ("session".equals(usedFor) || "video".equals(mode)) {
-            a.add("audio");
-            a.add("video");
-        } else if ("audio".equals(mode) || COUPON_B.equals(coupon) || "chat".equals(mode)) {
-            a.add("audio");
-        }
-        return a;
+    /** Source uses the same resolver for first connection and accepted-state rejoin. */
+    static List<String> phase2Accessbilities(Document e) {
+        return SessionAccessibilities.resolve(e);
     }
 
-    private Map<String, Object> joinPayload(Document e, List<String> accessbilities) {
+    /** Same current-source resolver; no historical coupon special-case divergence. */
+    static List<String> acceptedAccessbilities(Document e) {
+        return SessionAccessibilities.resolve(e);
+    }
+
+    static Map<String, Object> joinPayload(Document e, List<String> accessbilities) {
         Map<String, Object> p = new LinkedHashMap<>();
         p.put("waitlistId", e == null ? null : String.valueOf(e.get("_id")));
         p.put("roomId", e == null ? null : e.get("threadId"));
@@ -168,7 +188,7 @@ public class CallAcceptService {
         return p;
     }
 
-    private String couponId(Document e) {
+    private static String couponId(Document e) {
         if (e != null && e.get("coupon") instanceof Document) {
             Object id = ((Document) e.get("coupon")).get("_id");
             return id == null ? null : id.toString();
@@ -176,7 +196,7 @@ public class CallAcceptService {
         return null;
     }
 
-    private String sessionMode(Document e) {
+    private static String sessionMode(Document e) {
         if (e != null && e.get("session_info") instanceof Document) {
             Object m = ((Document) e.get("session_info")).get("mode");
             return m == null ? null : m.toString();

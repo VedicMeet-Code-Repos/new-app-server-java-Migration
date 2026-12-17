@@ -9,6 +9,12 @@ spring:
   lifecycle:
     timeout-per-shutdown-phase: 25s   # let in-flight requests drain on deploy
 
+  servlet:
+    multipart:
+      # OTA bundles allow 50MiB; MediaUploadService keeps its separate 10MiB domain limit.
+      max-file-size: ${MULTIPART_MAX_FILE_BYTES:${MEDIA_UPLOAD_MAX_BYTES:52428800}}
+      max-request-size: ${MULTIPART_MAX_REQUEST_BYTES:${MEDIA_UPLOAD_MAX_REQUEST_BYTES:54525952}}
+
   data:
     mongodb:
       # SAME database as the Node service. Use the READ connection string for now
@@ -61,6 +67,7 @@ server:
 # Secrets are supplied ONLY via environment variables — never committed.
 # For local parity tests, export the TEST values (see README), not production keys.
 vedicmeet:
+  node-server-time-zone: ${NODE_SERVER_TIME_ZONE:UTC}
   crypto:
     secret-key: ${CRYPTO_SECRET_KEY:}
   jwt:
@@ -71,7 +78,90 @@ vedicmeet:
     server-url: ${CHAT_SERVER_URL:}
   migration:
     # Mutating /v2 routes stay blocked until their contract + data-side-effect sign-off is complete.
+    # TEST deploys from this repo and needs writes on (kept from the 14 Dec change). Set
+    # MIGRATION_WRITES_ENABLED=false wherever this jar must stay read-only.
     writes-enabled: ${MIGRATION_WRITES_ENABLED:true}
+  waitlist-tracking:
+    enabled: ${WAITLIST_TRACKING_ENABLED:false}
+  ownership:
+    # Double-run guard (config/OwnershipGuard, see OWNERSHIP_AND_FLAGS.md). Java shares Node's Mongo
+    # and Redis, so a background-execution flag turned on here while Node still owns that concern would
+    # make BOTH runtimes sweep/settle the same data. Each value must be set to "java" BEFORE enabling the
+    # matching worker/cron flag below; otherwise the app refuses to start. Empty default => with every
+    # execution flag at its safe default (false) this guard is a no-op and startup is unchanged.
+    #   cron          guards vedicmeet.cron.enabled
+    #   call          guards vedicmeet.call.timer-worker-enabled / outbox-worker-enabled
+    #   live-event    guards vedicmeet.live-event.timer-worker-enabled
+    #   task-reminder guards vedicmeet.task-reminder.worker-enabled
+    cron: ${VEDICMEET_OWNERSHIP_CRON:}
+    call: ${VEDICMEET_OWNERSHIP_CALL:}
+    ota: ${VEDICMEET_OWNERSHIP_OTA:}
+    live-event: ${VEDICMEET_OWNERSHIP_LIVE_EVENT:}
+    task-reminder: ${VEDICMEET_OWNERSHIP_TASK_REMINDER:}
+    direct-call: ${VEDICMEET_OWNERSHIP_DIRECT_CALL:}
+    consultant-availability: ${VEDICMEET_OWNERSHIP_CONSULTANT_AVAILABILITY:}
+    consultant-statistics: ${VEDICMEET_OWNERSHIP_CONSULTANT_STATISTICS:}
+    ecommerce-cart: ${VEDICMEET_OWNERSHIP_ECOMMERCE_CART:}
+    ecommerce-checkout: ${VEDICMEET_OWNERSHIP_ECOMMERCE_CHECKOUT:}
+    ecommerce-orders: ${VEDICMEET_OWNERSHIP_ECOMMERCE_ORDERS:}
+    ecommerce-admin: ${VEDICMEET_OWNERSHIP_ECOMMERCE_ADMIN:}
+    ecommerce-events: ${VEDICMEET_OWNERSHIP_ECOMMERCE_EVENTS:}
+    ecommerce-shipping: ${VEDICMEET_OWNERSHIP_ECOMMERCE_SHIPPING:}
+    ecommerce-shipping-webhook: ${VEDICMEET_OWNERSHIP_ECOMMERCE_SHIPPING_WEBHOOK:}
+  ecommerce:
+    shipping-enabled: ${ECOMMERCE_SHIPPING_ENABLED:false}
+    shipping-admission-enabled: ${ECOMMERCE_SHIPPING_ADMISSION_ENABLED:false}
+    shipping-dispatch-enabled: ${ECOMMERCE_SHIPPING_DISPATCH_ENABLED:false}
+    shipping-review-approved: ${ECOMMERCE_SHIPPING_REVIEW_APPROVED:false}
+    shipping-worker-enabled: ${ECOMMERCE_SHIPPING_WORKER_ENABLED:false}
+    shipping-refund-mode: ${ECOMMERCE_SHIPPING_REFUND_MODE:}
+    shipping-webhook-enabled: ${ECOMMERCE_SHIPPING_WEBHOOK_ENABLED:false}
+    shipping-webhook-review-approved: ${ECOMMERCE_SHIPPING_WEBHOOK_REVIEW_APPROVED:false}
+    shipping-webhook-worker-enabled: ${ECOMMERCE_SHIPPING_WEBHOOK_WORKER_ENABLED:false}
+    shiprocket-webhook-token: ${SHIPROCKET_WEBHOOK_TOKEN:}
+    shiprocket-webhook-key-id: ${SHIPROCKET_WEBHOOK_KEY_ID:}
+    events-enabled: ${ECOMMERCE_EVENTS_ENABLED:false}
+    events-review-approved: ${ECOMMERCE_EVENTS_REVIEW_APPROVED:false}
+    # Cart GET and coupon validation can write. Requires reviewed, exclusive writer handoff.
+    cart-enabled: ${ECOMMERCE_CART_ENABLED:false}
+    cart-review-approved: ${ECOMMERCE_CART_REVIEW_APPROVED:false}
+    checkout-enabled: ${ECOMMERCE_CHECKOUT_ENABLED:false}
+    checkout-review-approved: ${ECOMMERCE_CHECKOUT_REVIEW_APPROVED:false}
+    wallet-enabled: ${ECOMMERCE_WALLET_ENABLED:false}
+    wallet-review-approved: ${ECOMMERCE_WALLET_REVIEW_APPROVED:false}
+    orders-enabled: ${ECOMMERCE_ORDERS_ENABLED:false}
+    orders-review-approved: ${ECOMMERCE_ORDERS_REVIEW_APPROVED:false}
+    admin-enabled: ${ECOMMERCE_ADMIN_ENABLED:false}
+    admin-review-approved: ${ECOMMERCE_ADMIN_REVIEW_APPROVED:false}
+    cancel-enabled: ${ECOMMERCE_CANCEL_ENABLED:false}
+    cancel-review-approved: ${ECOMMERCE_CANCEL_REVIEW_APPROVED:false}
+    cancel-worker-enabled: ${ECOMMERCE_CANCEL_WORKER_ENABLED:false}
+    shiprocket-enabled: ${SHIPROCKET_ENABLED:false}
+    shiprocket-base-url: ${SHIPROCKET_BASE_URL:}
+    shiprocket-email: ${SHIPROCKET_EMAIL:}
+    shiprocket-password: ${SHIPROCKET_PASSWORD:}
+    shiprocket-pickup-location: ${SHIPROCKET_PICKUP_LOCATION:}
+    shiprocket-channel-id: ${SHIPROCKET_CHANNEL_ID:}
+    shiprocket-default-email: ${SHIPROCKET_DEFAULT_EMAIL:}
+    shiprocket-length: ${SHIPROCKET_DEFAULT_LENGTH:0}
+    shiprocket-breadth: ${SHIPROCKET_DEFAULT_BREADTH:0}
+    shiprocket-height: ${SHIPROCKET_DEFAULT_HEIGHT:0}
+    shiprocket-weight: ${SHIPROCKET_DEFAULT_WEIGHT:0}
+    coupon-notification-worker-enabled: ${ECOMMERCE_COUPON_NOTIFICATION_WORKER_ENABLED:false}
+    online-enabled: ${ECOMMERCE_ONLINE_ENABLED:false}
+    online-review-approved: ${ECOMMERCE_ONLINE_REVIEW_APPROVED:false}
+    online-worker-enabled: ${ECOMMERCE_ONLINE_WORKER_ENABLED:false}
+    provider-enabled: ${ECOMMERCE_PAYMENT_PROVIDER_ENABLED:false}
+    payment-service-url: ${ECOMMERCE_PAYMENT_SERVICE_URL:}
+    payment-service-api-key: ${ECOMMERCE_PAYMENT_SERVICE_API_KEY:}
+    razorpay-recovery-base-url: ${ECOMMERCE_RAZORPAY_RECOVERY_BASE_URL:}
+  compat:
+    # Routes that Node has intentionally COMMENTED OUT (disabled) in source. Java must not expose a route
+    # Node has disabled, so their controllers are @ConditionalOnProperty-gated on this flag. Default false
+    # => the gated bean is never created and the route 404s, exactly like Node. Turn on ONLY to deliberately
+    # restore a Node-disabled route (e.g. PUT /v1/cons/phone_update). See MIGRATION_STATUS.md.
+    legacy-disabled-routes:
+      enabled: ${LEGACY_DISABLED_ROUTES_ENABLED:false}
   auth:
     # Node-compatible authentication behavior. All mutating auth routes are ALSO protected by the
     # migration write switch above, so adding this code never enables Java auth in production.
@@ -99,6 +189,8 @@ vedicmeet:
       enabled: ${AUTH_MAIL_ENABLED:false}
       from: ${AUTH_MAIL_FROM:}
   socket:
+    join-ack-ownership-approved: ${JAVA_JOIN_ACK_OWNERSHIP_APPROVED:false}
+    online-time-reconcile-enabled: ${ONLINE_TIME_RECONCILE_ENABLED:false}
     # Prompt F Socket.IO server (realtime/SocketIoConfig). OFF by default — enable only after
     # protocol parity has been verified against a live Node peer and reviewed.
     enabled: ${SOCKET_ENABLED:false}
@@ -121,10 +213,18 @@ vedicmeet:
     # chat summary and free-consultation continuation). Required before Java owns calls.
     outbox-worker-enabled: ${CALL_OUTBOX_WORKER_ENABLED:false}
     outbox-poll-ms: ${CALL_OUTBOX_POLL_MS:1000}
+  bundles:
+    dir: ${OTA_BUNDLES_DIR:update-bundles}
+    execution-enabled: ${OTA_EXECUTION_ENABLED:false}
+    review-approved: ${OTA_REVIEW_APPROVED:false}
+    clear-enabled: ${OTA_CLEAR_ENABLED:false}
   session:
     # Independent route-ownership switch for POST /v1/user/session/book. Enabling writes alone must
     # never make Java accept bookings; turn this on only after Node-vs-Java contract tests pass.
     booking-enabled: ${SESSION_BOOKING_ENABLED:false}
+    booking-review-approved: ${SESSION_BOOKING_REVIEW_APPROVED:false}
+    # Separate from booking admission so committed work can drain without accepting new bookings.
+    chat-form-delivery-enabled: ${BOOKING_CHAT_FORM_DELIVERY_ENABLED:false}
     # Remaining user/session mutations are independently gated. Fixed-session booking debits the
     # wallet, so it has a second money-specific switch and cannot be enabled accidentally with the
     # lighter history/screenshot/query commands.
@@ -147,12 +247,55 @@ vedicmeet:
     token-ttl-hours: ${LIVEKIT_TOKEN_TTL_HOURS:10}
   consultant-session:
     execution-enabled: ${CONSULTANT_SESSION_EXECUTION_ENABLED:false}
+    # GET online-time repairs tracking records; exclusive reviewed ownership is required.
+    online-time-enabled: ${CONSULTANT_ONLINE_TIME_ENABLED:false}
+    online-time-review-approved: ${CONSULTANT_ONLINE_TIME_REVIEW_APPROVED:false}
     immediate-refund-enabled: ${CONSULTANT_IMMEDIATE_REFUND_ENABLED:false}
+    direct-call-enabled: ${CONSULTANT_DIRECT_CALL_ENABLED:false}
+    store-coupon-enabled: ${CONSULTANT_STORE_COUPON_ENABLED:false}
+    coupon-zone: ${NODE_SERVER_TIME_ZONE:UTC}
+  exotel:
+    enabled: ${EXOTEL_ENABLED:false}
+    # Region-specific account endpoint; do not assume the account is in Mumbai.
+    base-url: ${EXOTEL_BASE_URL:https://api.exotel.com}
+    account-sid: ${EXOTEL_ACCOUNT_SID:}
+    api-key: ${EXOTEL_API_KEY:}
+    api-token: ${EXOTEL_API_TOKEN:}
+    caller-id: ${EXOTEL_CALLER_ID:}
+    record: ${EXOTEL_RECORD_CALL:true}
+    call-type: ${EXOTEL_CALL_TYPE:trans}
+    timeout-seconds: ${EXOTEL_TIMEOUT_SECONDS:30}
+    status-callback-url: ${EXOTEL_STATUS_CALLBACK_URL:}
+    direct-webhook-enabled: ${EXOTEL_DIRECT_WEBHOOK_ENABLED:false}
+    # Ordinary billed consultations are independent of consultant follow-up/direct calls.
+    consultation-enabled: ${EXOTEL_CONSULTATION_ENABLED:false}
+    consultation-webhook-enabled: ${EXOTEL_CONSULTATION_WEBHOOK_ENABLED:false}
+    consultation-review-approved: ${EXOTEL_CONSULTATION_REVIEW_APPROVED:false}
+    webhook-token: ${EXOTEL_WEBHOOK_TOKEN:}
+    # Ownership is checked by ExotelSafetyGuard via vedicmeet.ownership.direct-call.
   payout:
-    # MONEY. AdminPayoutService.uploadWithSettlement (admin/payout.js upload-with-settlement) moves funds.
-    # This is a SECOND, payout-specific gate on top of @MigrationWrite. Keep false until a human has reviewed
-    # the settlement port AND the multipart-file transport is wired. Never enable to pass a test.
+    # MONEY BOOKKEEPING for bank transfers already marked Paid by an operator; no bank transfer is submitted.
+    # Keep OFF until transaction, reconciliation, private-sheet access and financial sign-off are proven.
+    # PayoutSafetyGuard also requires global writes, media and explicit reviewed Java ownership.
     execution-enabled: ${PAYOUT_EXECUTION_ENABLED:false}
+    review-approved: ${PAYOUT_REVIEW_APPROVED:false}
+    owner: ${VEDICMEET_OWNERSHIP_PAYOUT:node}
+  wallet:
+    # MONEY. UserWalletService create-order (Razorpay) and playstore-review-added (call-time grant) are a
+    # SECOND, wallet-specific gate on top of @MigrationWrite. Keep false until wallet top-up + Razorpay
+    # order creation are signed off in TEST; the payment gateway and live call timer stay untouched while false.
+    execution-enabled: ${WALLET_EXECUTION_ENABLED:false}
+  support:
+    # Pin to the deployed Node process settings after TEST comparison; never inherit a developer PC locale.
+    display-locale: ${SUPPORT_DISPLAY_LOCALE:en-US}
+    display-zone: ${SUPPORT_DISPLAY_ZONE:UTC}
+    # Bot ticket creation is independent from the legacy support-refund gate.
+    bot-ticket-enabled: ${SUPPORT_BOT_TICKET_ENABLED:false}
+    # Legacy support refund: keep the existing SECOND gate in addition to @MigrationWrite.
+    # The pinned Node helper fails before any financial write; do not invent a working refund.
+    # A functional repair needs separate approval/design. This is NOT the scheduled-call refund.
+    refund:
+      execution-enabled: ${SUPPORT_REFUND_EXECUTION_ENABLED:false}
   task-reminder:
     # Durable replacement for Node's in-process node-schedule reminders. It is intentionally
     # independent and disabled until TEST FCM delivery + collection-name parity are signed off.
@@ -168,6 +311,11 @@ vedicmeet:
     matching-window-days: ${TRACKING_MATCHING_WINDOW_DAYS:7}
     click-expiration-days: ${TRACKING_CLICK_EXPIRATION_DAYS:30}
   notification:
+    admin:
+      # Existing sidecar campaign API; no default production host. OFF, independently of FCM.
+      # Also requires MIGRATION_WRITES_ENABLED. Route each request to one runtime only.
+      enabled: ${ADMIN_NOTIFICATION_ENABLED:false}
+      base-url: ${ADMIN_NOTIFICATION_BASE_URL:}
     # Node uses separate Firebase projects for users and consultants plus APNs PushKit for iOS.
     # External credential/key FILE PATHS only; these transports are mandatory before Java owns calls.
     fcm:
@@ -203,6 +351,10 @@ vedicmeet:
     # only after human review + MIGRATION_WRITES_ENABLED + on exactly one instance. Each job also
     # takes the Redis cron lock. Payment reconciliation has an additional independent money switch.
     enabled: ${CRON_ENABLED:false}
+    consultant-daily-stats-enabled: ${CONSULTANT_DAILY_STATS_ENABLED:false}
+    consultant-weekly-stats-enabled: ${CONSULTANT_WEEKLY_STATS_ENABLED:false}
+    consultant-statistics-review-approved: ${CONSULTANT_STATISTICS_REVIEW_APPROVED:false}
+    consultant-statistics-query-seconds: ${CONSULTANT_STATISTICS_QUERY_SECONDS:30}
     payment-reconcile-enabled: ${PAYMENT_RECONCILIATION_ENABLED:false}
     # Every business family is separately armed. CRON_ENABLED alone performs no legacy job.
     maintenance-enabled: ${CRON_MAINTENANCE_ENABLED:false}
@@ -223,15 +375,58 @@ vedicmeet:
   cors:
     # Comma-separated allowed origins. Lock these down in each environment.
     allowed-origins: ${CORS_ALLOWED_ORIGINS:*}
+  media:
+    ffmpeg-path: ${FFMPEG_PATH:}
   aws:
+    upload-enabled: ${MEDIA_UPLOAD_ENABLED:false}
+    max-upload-bytes: ${MEDIA_UPLOAD_MAX_BYTES:10485760}
+    max-image-pixels: ${MEDIA_MAX_IMAGE_PIXELS:40000000}
     # Media upload (utils/aws/upload.js). Client built lazily; supply creds per-environment (never here).
     access-key: ${AWS_ACCESS_KEY:}
     secret-key: ${AWS_SECRET_KEY:}
     region: ${AWS_REGION:}
     bucket: ${AWS_S3_BUCKET:}
     project-name: ${AWS_PROJECT_NAME:Vedic_Meet}
+  admin-consultant:
+    profile-enabled: ${ADMIN_CONSULTANT_PROFILE_ENABLED:false}
   payment:
+    service:
+      enabled: ${PAYMENT_SERVICE_ENABLED:false}
+      url: ${PAYMENT_SERVICE_URL:}
+      api-key: ${PAYMENT_SERVICE_API_KEY:}
+    reconciliation:
+      owner: ${VEDICMEET_OWNERSHIP_PAYMENT_RECONCILIATION:}
+      review-approved: ${PAYMENT_RECONCILIATION_REVIEW_APPROVED:false}
+      lease-seconds: ${PAYMENT_RECONCILIATION_LEASE_SECONDS:3600}
+    receipts:
+      worker-enabled: ${PAYMENT_RECEIPT_WORKER_ENABLED:false}
+      mail-enabled: ${PAYMENT_RECEIPT_MAIL_ENABLED:false}
+      clevertap-enabled: ${PAYMENT_RECEIPT_CLEVERTAP_ENABLED:false}
+      review-approved: ${PAYMENT_RECEIPT_REVIEW_APPROVED:false}
+      owner: ${VEDICMEET_OWNERSHIP_PAYMENT_RECEIPTS:}
+      counter-generation: ${PAYMENT_RECEIPT_COUNTER_GENERATION:}
+      poll-ms: ${PAYMENT_RECEIPT_POLL_MS:1000}
+      smtp:
+        host: ${PAYMENT_RECEIPT_SMTP_HOST:}
+        port: ${PAYMENT_RECEIPT_SMTP_PORT:587}
+        username: ${PAYMENT_RECEIPT_SMTP_USERNAME:}
+        password: ${PAYMENT_RECEIPT_SMTP_PASSWORD:}
+        from: ${PAYMENT_RECEIPT_SMTP_FROM:}
+      clevertap:
+        url: ${PAYMENT_RECEIPT_CLEVERTAP_URL:}
+        account-id: ${PAYMENT_RECEIPT_CLEVERTAP_ACCOUNT_ID:}
+        passcode: ${PAYMENT_RECEIPT_CLEVERTAP_PASSCODE:}
+    recharge-extension:
+      enabled: ${PAYMENT_RECHARGE_EXTENSION_ENABLED:false}
+      poll-ms: ${PAYMENT_RECHARGE_EXTENSION_POLL_MS:500}
+    # New Java-only service-key gate; old Node workers must be updated before TEST activation.
+    internal-api-enabled: ${PAYMENT_INTERNAL_API_ENABLED:false}
+    internal-api-key: ${INTERNAL_API_KEY:}
     razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    legacy-webhooks-disabled: ${DISABLE_LEGACY_PAYMENT_WEBHOOKS:false}
+    razorpay-status:
+      enabled: ${RAZORPAY_STATUS_ENABLED:false}
+      base-url: ${RAZORPAY_STATUS_BASE_URL:}
     phonepe:
       enabled: ${PHONEPE_ENABLED:false}
       client-id: ${PHONEPE_CLIENT_ID:}

@@ -1,0 +1,24 @@
+[
+  {
+    "name": "cons_availability_sessions_status",
+    "nodePath": "/api/cons/availability/sessions-status",
+    "javaPath": "/v2/cons/availability/sessions-status",
+    "method": "PUT",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "key": "chat", "value": true, "nextAvailableTime": "" },
+    "write": true,
+    "note": "@MigrationWrite — toggles a consultation-type availability flag.",
+    "ignore": ["data.updatedAt"]
+  },
+  {
+    "name": "cons_availability_time_slots",
+    "nodePath": "/api/cons/availability/time-slots",
+    "javaPath": "/v2/cons/availability/time-slots",
+    "method": "PUT",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "availabilityFor": "chat", "timeSlots": [] },
+    "write": true,
+    "note": "@MigrationWrite — replaces the consultant's availability time slots.",
+    "ignore": ["data.updatedAt"]
+  }
+]

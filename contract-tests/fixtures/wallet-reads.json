@@ -1,0 +1,11 @@
+[
+  {
+    "name": "wallet_pending_purchase",
+    "nodePath": "/api/v1/user/wallet/pending-purchase",
+    "javaPath": "/v2/v1/user/wallet/pending-purchase",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "pendingPurchase (Node modules/user/wallet.js L140). Reads {userId, eventQueuedFired:true, status:$in[COMPLETED,paid]}, flips eventQueuedFired=false and returns the now-false doc; else {success:false, message:'No pending purchase found'}. GATED @MigrationWrite (it mutates transactions). Rule-C: Java uses an atomic findOneAndUpdate instead of Node's find-then-save — same returned doc + same DB state. WRITE CHECK: re-read the row and confirm eventQueuedFired flipped to false.",
+    "ignore": ["data.id", "data.updatedAt", "data.__v"]
+  }
+]

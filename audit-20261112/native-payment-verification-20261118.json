@@ -1,0 +1,187 @@
+{
+  "OverallFunctionalParity": "NOT_CERTIFIED",
+  "ProductionRelease": "NO_GO",
+  "Scope": "Spec76 native payment verification and six new adversarial methods; production application behavior unchanged",
+  "VerifiedAt": "2026-11-18T10:13:23.2649782+05:30",
+  "NodeReference": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "UserAppReference": "a70b65fdb6ed8dd92293e4b95bc3da6326443c9b",
+  "ReferenceStatus": "READ_ONLY_CACHED_ORIGIN_PRODUCTION_NOT_FRESH_FETCH_OR_DEPLOYED_SHA",
+  "DefaultSuite": {
+    "Status": "PASSED",
+    "Suites": 449,
+    "Tests": 14482,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "Stale": 0,
+    "StartedAt": "2026-11-18T10:02:48.6162483+05:30"
+  },
+  "DefaultFinishedAt": "2026-11-18T10:07:11+05:30",
+  "DefaultDuration": "4m15s",
+  "Native": {
+    "WrittenBusinessMethods": 369,
+    "CompiledBusinessMethods": 369,
+    "DistinctMethodsExecuted": 47,
+    "Unexecuted": 322,
+    "PriorCancellationOfferMethods": 10,
+    "PaymentMethods": 37,
+    "ExistingPaymentMethods": 31,
+    "NewAdversarialMethods": 6,
+    "NewMethodSubcasesDoNotInflateDistinctCount": true,
+    "SuccessfulAllRuns": 2,
+    "CompleteAllFinishedAt": [
+      "2026-11-18T10:00:50+05:30",
+      "2026-11-18T10:02:44+05:30"
+    ],
+    "ErrorsFailuresSkippedInEachPassingRun": 0,
+    "GuardCasesSeparate": 21,
+    "FinalGuardsFinishedAt": "2026-11-18T09:45:07+05:30",
+    "CorrectedAdversarialFinishedAt": "2026-11-18T09:46:12+05:30",
+    "NativeMongoTransactionsReal": true,
+    "PaytmMerchantComparisonReal": true,
+    "ProviderStatusAndTransportsMocked": true,
+    "CouponRewardCollaboratorsMocked": true,
+    "RawCallbackChecksumOrHttpSignatureExercised": false,
+    "FullNativeRedisSuiteExecuted": false,
+    "RunnerAndJavaAllowlistsAndActualCasesMatched": true,
+    "Attempts": [
+      {
+        "Status": "PASSED",
+        "Methods": 31,
+        "FinishedAt": "2026-11-18T09:35:56.4338313+05:30",
+        "Pid": 33968,
+        "Port": 55032,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-payment-proof-20261118\\native-mongo-085d4909c5a34031af294840baef8987"
+      },
+      {
+        "Status": "PASSED",
+        "Methods": 47,
+        "FinishedAt": "2026-11-18T10:00:52.6699865+05:30",
+        "Pid": 8744,
+        "Port": 51196,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-payment-proof-20261118\\native-mongo-241ce382a75e4e8ca61266cc7f25ea48"
+      },
+      {
+        "Status": "FAILED",
+        "Methods": 6,
+        "FinishedAt": "2026-11-18T09:42:51.7657506+05:30",
+        "Pid": 16800,
+        "Port": 51368,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-payment-proof-20261118\\native-mongo-87e7b28b8be248249fd06568a157e3ef"
+      },
+      {
+        "Status": "FAILED",
+        "Methods": 47,
+        "FinishedAt": "2026-11-18T09:47:31.1695453+05:30",
+        "Pid": 41660,
+        "Port": 64499,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-payment-proof-20261118\\native-mongo-aee847bec41442b79685edb13d8da766"
+      },
+      {
+        "Status": "PASSED",
+        "Methods": 47,
+        "FinishedAt": "2026-11-18T10:02:46.9048485+05:30",
+        "Pid": 8288,
+        "Port": 55667,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-payment-proof-20261118\\native-mongo-bccf85a231794a9fbd727e1b38b940ca"
+      },
+      {
+        "Status": "PASSED",
+        "Methods": 6,
+        "FinishedAt": "2026-11-18T09:46:12.653832+05:30",
+        "Pid": 33292,
+        "Port": 59040,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-payment-proof-20261118\\native-mongo-e9659f2024c34fedb21665fec314c614"
+      }
+    ]
+  },
+  "NewScaffoldingCorrections": [
+    "Cross-package merchant-helper mock failed compilation; use real synthetic configured adapter and stub statusDetails only",
+    "Malformed synthetic provider identifiers rejected; retain negative assertion and use valid IDs for terminal-order flow",
+    "One all47 run lacked terminal results; failed receipt/cleanup/input identity checked before new complete runs; interruption cause not proven"
+  ],
+  "ApplicationDefectConfirmedOrProductionBehaviorPatchedThisIncrement": false,
+  "Package": {
+    "Status": "PASSED",
+    "VerifiedAt": "2026-11-18T10:08:56.9680763+05:30",
+    "Jar": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-payment-proof-20261118\\new-app-server-java-0.0.1-SNAPSHOT.jar",
+    "Sha256": "3F6FE750AE950542AB51BE17FDF922918C9DDE92E87CE26376FB8F868276005A",
+    "Bytes": 96242782,
+    "InputDigest": "337ED00373AE620F8487F2200B51EE9225D209658EB507ADAB111D17DF26D52B",
+    "ApplicationEntriesCompared": 913,
+    "ApplicationEntriesByteIdenticalToSpec75": true,
+    "NativeOrTestHelpersPackaged": false,
+    "ActualLocalOrProdYamlPackaged": false,
+    "ProviderOrRuntimeStarted": false
+  },
+  "InputVerification": {
+    "Count": 1215,
+    "Digest": "337ED00373AE620F8487F2200B51EE9225D209658EB507ADAB111D17DF26D52B",
+    "SharedInputsMatchFrozen": true,
+    "BaselineCount": 1215,
+    "BaselineDigest": "2DA77F684A512E8F849F684B5130161D687A82BAFB3ED3B0C5B4CB04E0D42B5B",
+    "Scope": "src/tools/pom excluding actual local/prod YAML; documents backed up and checked separately"
+  },
+  "Delivery": {
+    "Status": "DELIVERED_IDENTICALLY",
+    "At": "2026-11-18T10:09:48.9232219+05:30",
+    "Replaced": [
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstance.java",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstanceTest.java",
+      "tools/run-owned-mongo-qa.ps1",
+      "OWNED_MONGO_QA.md"
+    ],
+    "AddedInputs": 0,
+    "Backup": "C:/Users/tiwaris5/vedicmeet-build/delivery-backups/native-payments-20261118",
+    "ScopedInputCount": 1215,
+    "Digest": "337ED00373AE620F8487F2200B51EE9225D209658EB507ADAB111D17DF26D52B",
+    "DocumentsBackedUp": 6,
+    "GitOrLegacyChanged": false,
+    "MainJavaPomResourcesChanged": false,
+    "SharedDatastoreOrProviderUsed": false,
+    "OwnersFlagsRoutingOrDeploymentChanged": false,
+    "ProductionRelease": "NO_GO"
+  },
+  "Documentation": {
+    "TrackingDocumentsUpdated": 6,
+    "GuideReaderClarityChecked": true,
+    "ReaderScope": "Document comprehension only, not code/security/execution sign-off",
+    "Clarifications": [
+      "pass versus cleanup",
+      "exact method authority and recorded selection",
+      "distinct versus repeated native methods",
+      "mocked provider and signature limits",
+      "shared index/counter and release restrictions"
+    ]
+  },
+  "Safety": {
+    "DockerStarted": false,
+    "ExistingLocalServiceModified": false,
+    "SharedOrProductionDatastoreOrProviderUsed": false,
+    "MainJavaPomResourcesChanged": false,
+    "LegacyOrGitStateChanged": false,
+    "OwnersFlagsRoutingOrDeploymentChanged": false,
+    "AllSixOwnedChildrenStopped": true,
+    "QaArtifactsDeleted": false,
+    "NewDependencyDownloadedOrInstalled": false,
+    "OperatingSystemSecurityTrustFirewallPathChanged": false,
+    "OnlyOwnedSyntheticTestDatabasesCreatedAndDropped": true
+  },
+  "RemainingGates": [
+    "322 native methods and complete Mongo plus Redis suite",
+    "actual provider status callbacks checksums signatures SDK and receipt transports",
+    "full Node Java HTTP socket mobile contract journeys",
+    "Atlas Linux HA failover unknown-commit recovery",
+    "100-user load soak and backup restore",
+    "actual order uniqueness and legacy invoice-number handoff",
+    "global discount writer coordination",
+    "authority privacy financial human review"
+  ]
+}

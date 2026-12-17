@@ -18,7 +18,8 @@ import java.util.Map;
 
 /** Mobile fallback endpoints for call push/VoIP actions; disabled until Java owns calls. */
 @RestController
-@RequestMapping("/v2/v1/user/session")
+// Node dual-mounts the full user module on /user and /v1/user (rest-apis/index.js:19-20).
+@RequestMapping({"/v2/user/session", "/v2/v1/user/session"})
 @RequireRole(Role.USER)
 public class UserSessionCallController {
 

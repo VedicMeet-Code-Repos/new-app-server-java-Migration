@@ -5,31 +5,35 @@ import com.vedicmeet.appserver.integrations.CleverTapClient;
 import com.vedicmeet.appserver.notification.PushNotificationService;
 import com.vedicmeet.appserver.support.ChatServerClient;
 import org.bson.Document;
-import org.bson.types.ObjectId;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+import java.util.ArrayList;
 
 /** Ports the best-effort post-call block in Node call.js handleCallTimeout. */
 @Service
 public class CallPostProcessingService {
+    private static final class IncompleteDelivery extends IllegalStateException {
+        IncompleteDelivery(String code,Throwable cause){super("POST_CALL_"+code,cause);}
+    }
 
-    private final MongoTemplate mongo;
+    private final CallPostCallStore store;
     private final CallIntegrationOutboxService outbox;
     private final CallPostCallMoneyService money;
     private final PushNotificationService push;
     private final CleverTapClient cleverTap;
     private final ChatServerClient chat;
 
-    public CallPostProcessingService(MongoTemplate mongo, CallIntegrationOutboxService outbox,
+    public CallPostProcessingService(CallPostCallStore store, CallIntegrationOutboxService outbox,
                                      CallPostCallMoneyService money, PushNotificationService push,
                                      CleverTapClient cleverTap, ChatServerClient chat) {
-        this.mongo = mongo;
+        this.store = store;
         this.outbox = outbox;
         this.money = money;
         this.push = push;
@@ -38,138 +42,111 @@ public class CallPostProcessingService {
     }
 
     public void process(CallIntegrationOutboxService.ClaimedJob job) {
-        Document payload = job.payload();
-        Document user = require(Collections.USERS, payload.get("userId"), "USER_NOT_FOUND");
-        Document consultant = require(Collections.CONSULTANTS, payload.get("consultantId"),
-                "CONSULTANT_NOT_FOUND");
-        Document waitlist = require(Collections.WAITLISTS, payload.get("waitlistId"),
-                "WAITLIST_NOT_FOUND");
-
+        var state=store.validate(job);Document payload=state.payload(),waitlist=state.waitlist();
+        Document user=store.actor(Collections.USERS,payload.get("userId"));
+        Document consultant=store.actor(Collections.CONSULTANTS,payload.get("consultantId"));
         double reward = money.apply(job);
-        step(job, "wallet-notifications", () -> walletNotifications(job.id(), payload,
-                user, consultant, reward));
-        step(job, "consultation-coupons", () -> couponNotifications(job.id(), user));
-        step(job, "clevertap", () -> cleverTapEvent(payload, user, waitlist));
-        step(job, "chat-summary", () -> chatSummary(payload, waitlist));
+        List<IncompleteDelivery> failures=new ArrayList<>();
+        walletNotifications(job,payload,user,consultant,reward,failures);
+        couponNotifications(job,user,failures);
+        attempt(failures,()->step(job, "clevertap", () -> cleverTapEvent(payload, user, waitlist)));
+        attempt(failures,()->step(job, "chat-summary", () -> chatSummary(payload, waitlist)));
+        if(!failures.isEmpty())throw new IncompleteDelivery("DELIVERY_INCOMPLETE",failures.get(0));
+        store.finish(job);
     }
 
-    private void walletNotifications(String jobId, Document payload, Document user,
-                                     Document consultant, double reward) {
+    private void walletNotifications(CallIntegrationOutboxService.ClaimedJob job, Document payload, Document user,
+                                     Document consultant, double reward,List<IncompleteDelivery> failures) {
         Document amounts = doc(payload.get("amounts"));
         double consultantAmount = number(amounts.get("consultant"));
         if (consultantAmount > 0) {
-            walletNotification(jobId + ":consultant-credit", consultant, "cons",
-                    consultantAmount, true);
+            walletNotification(job, "consultant-credit", consultant, "cons",
+                    consultantAmount, true,failures);
         }
         double userAmount = number(amounts.get("user"));
         if ("session".equals(payload.getString("usedFor")) && userAmount != 0) {
-            walletNotification(jobId + ":session-user", user, "user", userAmount,
-                    userAmount > 0);
+            walletNotification(job, "session-user", user, "user", userAmount,
+                    userAmount > 0,failures);
         }
         double deducted = number(payload.get("actualUserDeduction"));
         if (!"session".equals(payload.getString("usedFor")) && deducted > 0
                 && !"CHAT_AUDIO_LIMITLESS".equals(payload.getString("sessionType"))) {
-            walletNotification(jobId + ":user-debit", user, "user", deducted, false);
+            walletNotification(job, "user-debit", user, "user", deducted, false,failures);
         }
-        if (reward > 0 && !"5COINSPERMIN_99AUDIOENDLESS".equals(payload.getString("sessionType"))) {
-            walletNotification(jobId + ":special-reward", user, "user", reward, true);
+        if (reward > 0) {
+            walletNotification(job, "special-reward", user, "user", reward, true,failures);
         }
     }
 
-    private void walletNotification(String notificationId, Document actor, String userType,
-                                    double coins, boolean added) {
-        String amount = String.format(Locale.ROOT, "%.2f", coins);
-        String message = added ? amount + " Coins have been added to your wallet."
-                : " " + amount + " Coins have been deducted from your wallet.";
-        Map<String, Object> data = Map.of("screen", "MyWallet", "coins", coins);
-        for (String token : tokens(actor)) {
-            push.sendNotificationAndCons(userType, token, message, data,
-                    "Vedic Meet", userType);
-        }
-        saveNotification(notificationId, actor.get("_id"), userType,
-                "Vedic Meet", message, data);
+    private void walletNotification(CallIntegrationOutboxService.ClaimedJob job,String step, Document actor, String userType,
+                                    double coins, boolean added,List<IncompleteDelivery> failures) {
+        deliverNotice(job,step,actor,userType,PostCallNotificationTemplates.wallet(coins,added),true,failures);
     }
 
-    private void couponNotifications(String jobId, Document user) {
-        long count = mongo.getCollection(Collections.WAITLISTS).countDocuments(
-                new Document("user_id", String.valueOf(user.get("_id"))).append("status", "completed"));
+    private void couponNotifications(CallIntegrationOutboxService.ClaimedJob job, Document user,List<IncompleteDelivery> failures) {
+        Document saved=PostCallEvidence.doc(job.raw().get("work"));Object selected=saved.get("completedCount");
+        long count;
+        if(selected instanceof Number n)count=n.longValue();
+        else {store.validate(job);count=store.completedCount(user.get("_id"));outbox.updateWork(job,"completedCount",count);}
         if (count != 1 && count != 2) return;
-
-        String firstTitle = count == 1 ? "Chat/Call ended?" : "Loved your consultation?";
-        String firstBody = count == 1
-                ? "Continue your session at just ₹5/min!"
-                : "Get 50% off on your next recharge-save for future consultations!";
-        String secondTitle = "20% Cashback on Next Recharge!";
-        String secondBody = "Offer expires in 20 minutes";
-        Map<String, Object> data = Map.of("screen", "ConsultancyScreen", "coupon", "FIVEMIN");
-        for (String token : tokens(user)) {
-            push.sendNotificationAndCons("user", token, firstBody, data, firstTitle, "user");
-            push.sendNotificationAndCons("user", token, secondBody, data, secondTitle, "user");
-        }
-        saveNotification(jobId + ":consultation-coupon", user.get("_id"), "user",
-                firstTitle, firstBody, data);
+        deliverNotice(job,"consultation-coupon",user,"user",PostCallNotificationTemplates.coupon(count,false),true,failures);
+        deliverNotice(job,"consultation-cashback",user,"user",PostCallNotificationTemplates.coupon(count,true),false,failures);
     }
 
     private void cleverTapEvent(Document payload, Document user, Document waitlist) {
-        if (!cleverTap.isReady()) return;
+        if (!cleverTap.isReady()) throw new IncompleteDelivery("CLEVERTAP_NOT_CONFIGURED",null);
         Document details = doc(user.get("details"));
         String identity = text(details.get("phone"));
-        if (identity.isBlank()) return;
-        boolean firstPurchase = "first_purchase".equals(doc(waitlist.get("coupon")).getString("type"));
-        cleverTap.uploadEvent(identity, firstPurchase ? "FREE_CONSULTATIONS" : "PAID_CONSULTATIONS",
+        if (identity.isBlank()) throw new IncompleteDelivery("CLEVERTAP_IDENTITY_MISSING",null);
+        boolean firstPurchase = "first_purchase".equals(payload.get("couponType"));
+        try{cleverTap.uploadEvent(identity, firstPurchase ? "FREE_CONSULTATIONS" : "PAID_CONSULTATIONS",
                 Map.of("action", "consultation_completed", "timestamp", new Date().toInstant().toString(),
-                        "source", "server", "amount", firstPurchase ? 0 : number(doc(payload.get("amounts")).get("base"))));
+                        "source", "server", "amount", firstPurchase ? 0 : number(doc(payload.get("amounts")).get("base"))));}
+        catch(RuntimeException error){throw new IncompleteDelivery("CLEVERTAP_FAILED",error);}
     }
 
     private void chatSummary(Document payload, Document waitlist) {
         Document timing = doc(payload.get("sessionTiming"));
         Map<String, Object> sessionTiming = new LinkedHashMap<>();
         sessionTiming.put("startTime", timing.get("startTime"));
-        sessionTiming.put("endTime", timing.get("endTime") == null ? new Date() : timing.get("endTime"));
+        sessionTiming.put("endTime", timing.get("endTime"));
         // Map.of rejects null values. Old waitlists can legitimately have no threadId, and the
         // Node post-call block treats chat summary as best effort rather than failing settlement.
         Map<String, Object> summary = new LinkedHashMap<>();
         summary.put("sessionId", text(payload.get("waitlistId")));
-        summary.put("threadId", value(payload.get("threadId"), waitlist.get("threadId")));
+        summary.put("threadId", payload.get("threadId"));
         summary.put("consultantId", text(payload.get("consultantId")));
         summary.put("userId", text(payload.get("userId")));
         summary.put("sessionTiming", sessionTiming);
-        chat.createSummary(summary);
+        Map<String,Object> result;
+        try{result=chat.createSummary(summary);}catch(RuntimeException error){throw new IncompleteDelivery("CHAT_FAILED",error);}
+        if(result==null||Boolean.FALSE.equals(result.get("success")))throw new IncompleteDelivery("CHAT_SUMMARY_UNCONFIRMED",null);
     }
 
     private void step(CallIntegrationOutboxService.ClaimedJob job, String name, Runnable action) {
         if (outbox.stepCompleted(job, name)) return;
+        store.validate(job);
         action.run();
-        outbox.markStep(job.id(), name);
+        outbox.markStep(job, name);
     }
 
-    private void saveNotification(String id, Object receiverId, String userType,
-                                  String title, String message, Map<String, Object> data) {
-        Date now = new Date();
-        mongo.getCollection(Collections.NOTIFICATIONS).updateOne(new Document("_id", id),
-                new Document("$setOnInsert", new Document("receiverId", objectId(receiverId))
-                        .append("userType", userType).append("senderType", "system")
-                        .append("type", "other").append("title", title).append("message", message)
-                        .append("data", data).append("isRead", false).append("status", true)
-                        .append("readByReceiver", List.of()).append("createdAt", now).append("updatedAt", now)
-                        .append("expireAt", new Date(now.getTime() + 7L * 24 * 60 * 60 * 1000))),
-                new com.mongodb.client.model.UpdateOptions().upsert(true));
+    private void deliverNotice(CallIntegrationOutboxService.ClaimedJob job,String name,Document actor,String role,PostCallNotificationTemplates.Notice notice,boolean persist,List<IncompleteDelivery> failures){
+        // Source history is independent of asynchronous FCM. A bad token must not
+        // prevent the earned-wallet notice appearing in the app's inbox.
+        if(persist)step(job,name+"-history",()->store.saveNotification(job,job.id()+":"+name,actor.get("_id"),role,notice.title(),notice.body(),notice.data()));
+        for(String token:tokens(actor))attempt(failures,()->step(job,name+"-push-"+fingerprint(token),()->{
+            boolean sent;
+            try{sent=push.sendNotificationAndCons(role,token,notice.body(),notice.data(),notice.title(),notice.type());}
+            catch(RuntimeException error){throw new IncompleteDelivery("PUSH_FAILED",error);}
+            if(!sent)throw new IncompleteDelivery("PUSH_NOT_DELIVERED",null);
+        }));
     }
-
-    private Document require(String collection, Object id, String message) {
-        Document value = mongo.getCollection(collection).find(new Document("_id", objectId(id))).first();
-        if (value == null) throw new IllegalStateException(message);
-        return value;
-    }
-
-    private Object objectId(Object value) {
-        if (value instanceof ObjectId) return value;
-        String text = text(value);
-        return ObjectId.isValid(text) ? new ObjectId(text) : value;
-    }
+    /** Only provider failures are isolated. Receipt, lease and database failures stop work. */
+    private void attempt(List<IncompleteDelivery> failures,Runnable action){try{action.run();}catch(IncompleteDelivery failure){failures.add(failure);}}
+    private String fingerprint(String token){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8)));}
+        catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}}
 
     private Document doc(Object value) { return value instanceof Document d ? d : new Document(); }
-    private Object value(Object first, Object second) { return first == null ? second : first; }
     private double number(Object value) {
         if (value instanceof Number n) return n.doubleValue();
         try { return value == null ? 0 : Double.parseDouble(String.valueOf(value)); }

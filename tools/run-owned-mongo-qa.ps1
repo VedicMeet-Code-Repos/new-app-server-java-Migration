@@ -1,0 +1,367 @@
+[CmdletBinding()]
+param([string]$BuildDirectory='',[string]$LogFile='',
+      [ValidateSet('all','cancellation','offers','payments','adversarial','consume','coordination','activation','booking','lifecycle','consultation','intake','wire','entry','supplement','review')][string]$Group='all',[switch]$Offline)
+$ErrorActionPreference='Stop'
+# Portable QA dependency only; no installation, service/firewall/trust/PATH or Docker operations.
+$exe=Join-Path $env:USERPROFILE 'vedicmeet-build\tools\mongodb-8.0.38\bin\mongod.exe'
+$expectedHash='33F04B3C295BA02D39683507C39132A27D38D2D19E5D0711971F3CB2569BCA68'
+if(-not (Test-Path -LiteralPath $exe -PathType Leaf) -or (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $expectedHash){throw 'Pinned vendor-verified portable mongod executable required.'}
+$runs=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'vedicmeet-build\runs')).TrimEnd('\','/')
+if(-not $BuildDirectory){$BuildDirectory=Join-Path $runs ('qa-native-mongo-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))}
+$build=[IO.Path]::GetFullPath($BuildDirectory).TrimEnd('\','/')
+if(-not $build.StartsWith($runs+'\',[StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($build) -notmatch '^qa-[a-zA-Z0-9_-]+$'){throw 'Dedicated qa-* folder under local QA runs required.'}
+if(-not (Test-Path -LiteralPath $build)){[void](New-Item -ItemType Directory -Path $build)}
+foreach($path in @($runs,$build,(Split-Path $exe -Parent))){if((Get-Item -LiteralPath $path).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Reparse-point QA paths are not permitted.'}}
+if(-not $LogFile){$LogFile=Join-Path $build 'owned-mongo-maven.log'}
+$cancel=@('discountRemovalNativeCancelsSelectedOfferAndAllCouponsWithoutChangingUsage','discountRemovalNativeSecondWriteFailureRollsBackFirstCollection',
+ 'waitlistCancellationNativePreservesEarlierOfferAndCouponUsage','scheduledCancellationNativeConcurrentClaimsCanIssueOnlyOneRefund','scheduledCancellationNativeOutboxFailureRollsBackWalletLedgerAndStatus')
+$offers=@('offerFacetSeparatesStringFailureIdsPrivatePhoneCountsAndLatestDeviceCounts','offerSegmentsReadRealTopupAndStringFailureRowsWithoutMutatingWalletOrWaitlists',
+ 'eligibleOfferMongoJoinsUseFailureSegmentAndActualSourceDailyWindowParsing','activeManualCouponNativeAggregationIncludesFixedPricingModesAndDefaults','activeSystemNativeAggregationReturnsAllActiveRuleVariantsNotOnlyStateVariant')
+$payments=@('verifiedPaymentAndOrdinaryConfirmationShareOneRealMongoClaimUnderRetries','verifiedPaymentLedgerFailureRollsBackStatusAndWalletInRealMongo',
+ 'verifiedPaymentRewardFailureRollsBackLedgerStatusAndWalletInRealMongo','verifiedPaymentRejectsFinancialChangeAfterStatusProbeInRealMongo',
+ 'verifiedMobileFacadePersistsAnalyticsFlagAndSingleLedgerInRealMongo','providerUnderpaymentThroughMobileFacadeLeavesRealMongoUntouched',
+ 'verifiedWebhookUsesRealMongoTransactionAndDuplicateIsWalletNoOp','webhookLedgerFailureRollsBackStatusAndWalletButKeepsAuditInRealMongo','webhookCannotAuthorizeAnActualMongoRowChangedDuringProviderIo',
+ 'receiptStagingFailureRollsBackCapturedStatusWalletLedgerAndRechargeWork','capturedDuplicateStagesOnlyOneReceiptAndRequiresNoCounterBeforeCredit',
+ 'receiptCounterAndFinalPayloadRollbackTogetherWithoutUndoingCommittedPayment','twoChannelsReuseOneDurableReceiptNumber',
+ 'concurrentReceiptsHaveDifferentCounterNumbersWithRealMongoConflicts','changedRecipientAfterNumberAllocationCannotEnterSending',
+ 'staleReceiptLeaseCannotDispatchAfterAnotherWorkerReclaimsIt','revokedCounterCannotDispatchAlreadyNumberedReceipt',
+ 'accidentalCounterResetCannotReuseAJavaIssuedInvoiceNumber','reassignedNumberReservationCannotDispatchAnotherReceiptsInvoice',
+ 'abandonedSendingIsReviewNotRunnableAndDoesNotRecreditMoney','transportFailureReviewsOnlyThatChannelWithRealSendingState','sendingReservationRollsBackFinancialVersionFencesWhenReceiptWriteFails',
+ 'onlyOneParallelPollConsumesTheSameSelectedRetry','pendingReconciliationBatchUsesRealSourceFilterOldestSortAndFiftyLimit',
+ 'failedPollCannotDowngradeCompletedOrChangedMoney','anOlderFailureCannotOverrideANewerPollAndFailedOrderNeverReopens',
+ 'metaClaimRequiresUnchangedCompletedFinancialAuthorityAndWinsOnce','retryClaimParticipatesInAnOuterMongoRollback',
+ 'rechargeInitialNativeKeepsSchemaTypesAndExactBinaryGstRounding','rechargeInitialNativeEncryptionFailureRollsBackReplacementSnapshot','rechargeCreateNativeStoresNumericBsonButEncryptsOriginalProjection')
+$adversarial=@('paytmNativeMobileCallbackAndReconciliationShareOneCredit','paytmNativeRejectsFailedWrongOrderAmountCurrencyAndMerchantProof',
+ 'paytmNativeChangedFinancialRowDuringLookupCannotBeCredited','nativePaymentAdmissionRejectsPayerGatewayAndUnsafeIndexesBeforeProviderIo',
+ 'razorpayNativeMobileAndWebhookRaceCommitExactlyOneWalletCredit','razorpayNativeLateEventsCannotDowngradeCompletionOrReopenFailure')
+$consume=@('consumeNativeFreshLimitedMatchesPinnedNode','consumeNativeFreshUnlimitedMatchesPinnedNode','consumeNativeExistingLimitedMatchesPinnedNode',
+ 'consumeNativeLimitedVariantChangePreservesExhaustion','consumeNativeUnlimitedVariantChangeClearsOnlyExhaustion','consumeNativeMissingFieldsKeepStorageAndResponseDefaultsDistinct',
+ 'consumeNativeFirstRechargeExhaustsStorageWithoutRewritingResponse','consumeNativeOtherUsersRechargeMarkerCannotExhaustActor',
+ 'consumeNativeRechargeRuleDoesNotRunAfterTwoConsultations','consumeNativeExhaustedCurrentVariantRetainsSource410')
+$coordination=@('discountConsumeActivationFailureRollsBackPreviousCoupon','discountManualActivationFailureRollsBackPreviousOffer',
+ 'discountRechargeExhaustionFailureRollsBackActivationAndDeactivation','discountConcurrentConsumeAndManualApplyCannotLeaveTwoActiveFamilies',
+ 'discountFenceCanonicalActorRepresentationsShareOneVersionDocument','discountFenceMalformedCounterFailsClosedWithoutChangingLegacyState',
+ 'discountFenceVersionRollsBackWithTheBusinessWrite','discountRechargeCancellationAndSettlementUseTheSameActorFence',
+ 'discountImpressionUnusedConsumeAndStaleCleanupUseTheSameFence','discountFenceDoesNotSerializeUnrelatedActors')
+$booking=@('bookingCommitBothLeaseWritesPrecedeNativeWaitlistAndJobs',
+ 'bookingCommitExpiryAtExactDeadlineRejectsBeforeNativeInsertion',
+ 'bookingCommitOldOwnerCannotWriteAfterBothClaimsAreReclaimed',
+ 'bookingCommitConcurrentDuplicateTransactionsCannotInsertTwoWaitlists',
+ 'bookingCommitDifferentUsersShareOneConsultantQueueFence',
+ 'bookingCommitPartlyAcceptedUserCannotBookAgain',
+ 'bookingCommitPartlyAcceptedQueueDoesNotStartASecondCall',
+ 'bookingCommitWalletChangeDuringChatCannotPersistStaleDuration',
+ 'bookingCommitNewConsultantRateCannotSilentlyReplaceQuotedPrice',
+ 'bookingCommitScheduledLedgerFailureRollsBackWalletSlotAndWaitlist',
+ 'bookingCommitLaterOutboxFailureAlsoRollsBackEarlierJobAndBothClaimFences',
+ 'bookingCommitRepeatedCompletedRequestFindsExistingWaitlistNotAnotherDebitOrThread')
+$lifecycle=@('scheduledBookingOutboxFailureRollsBackWalletLedgerSlotAndWaitlist',
+ 'settlementCommitsWalletLedgerAndOutboxOnceDespiteDuplicateRequest',
+ 'failedLedgerWriteRollsBackCompletionAndBothWallets',
+ 'carrierCompletionRecoversMissedCallWithoutRedisAndCommitsRecordingWalletLedgerAndOutboxOnce',
+ 'staleProviderSidOrOwnerCannotWinTheDatabaseClaimEvenIfPreReadWasValid',
+ 'failedProviderLedgerWriteRollsBackRecordingAndSynthesizedClockAlongWithMoney',
+ 'oneHundredOpenClaimsHaveOneWinnerAndCannotResurrectCompletedOrStealNodeOwner',
+ 'terminalIntentAndRequiredProcessingJobArePersistedTogether',
+ 'failedRequiredIntentOutboxInsertRollsBackTheIntent',
+ 'failedPendingRecordInsertRollsBackItsWaitlistWriteFence',
+ 'sameAttemptCarrierHealingWithZeroPriorRefundRetainsAValidSettlementPath',
+ 'requiredOrdinaryCompletionDeliveryFailureRollsBackBothWalletsAndReceipt',
+ 'ordinaryCompletionOriginalSnapshotCannotClaimAReplacementAttempt')
+$intake=@('bookingIntakeIsPresentAfterCommitWithoutAnInlineAppend',
+ 'bookingIntakeInsertionFailureRollsBackScheduledDebitSlotLedgerAndWaitlist',
+ 'bookingIntakeNativeAckIsDurableAndRetryDoesNotAppendAgain',
+ 'bookingIntakeNativeUnknownDispatchDoesNotReplayRemoteAppend',
+ 'bookingIntakeNativeLeaseReplacementCannotBeAcknowledgedByOldSender',
+ 'bookingIntakeNativeConcurrentConsumersCannotAuthorizeTwoPosts',
+ 'bookingIntakeNativePauseKeepsOriginalAttemptBudgetAndClaimFence',
+ 'intakeOrderPendingCannotCommitAnOpeningOrMutateItsWaitlist',
+ 'intakeOrderReturnedFalseBodyCanOpenWithoutClaimingFormDelivery',
+ 'intakeOrderUnknownTransportCannotOpenOrRepost',
+ 'intakeOrderOpeningFailureRollsBackReceiptFenceAndParentClaim',
+ 'intakeOrderMissingFormCannotBeBypassedByOriginalCallJob',
+ 'intakeOrderExactPriorAckRemainsCompatible',
+ 'intakeOrderAdmissionRepeatsProofBeforeRuntimeCanBegin',
+ 'intakeOrderExactlyExpiredPendingWorkIsReviewNotAHiddenInfiniteWait',
+ 'intakeOrderLostAllOutboxJobsStillFailsClosedAgainstDurableOrigin',
+ 'exotelStoredChatOpensNativeProviderReservationOnceWithoutCallingProvider',
+ 'modeMutationBeforeNativeAdmissionCannotCommitAnyOpeningCheckpoint',
+ 'modeMutationAfterNativeAdmissionCannotCreatePendingOrClock',
+ 'exotelOpeningOutboxFailureRollsBackModeBoundParentAndPartyFences',
+ 'oldPreparationPolicyCannotBeNativeAdmissionAuthority',
+ 'bookingHttpResponseNativeCompletionUsesOnlyOriginalFormAndDoesNotBookAgain',
+ 'bookingHttpResponseNativeFalseBodyCanReleaseHttpWhileFormSaveRemainsReview',
+ 'bookingHttpResponseNativeFailureRetainsExactlyOneScheduledDebitSlotAndLedger',
+ 'nativeTargetedIntakeClaimCannotConsumeAnOlderUnrelatedJob',
+ 'nativeForegroundIntakeClaimsHaveOneWinnerAcrossTwoThreads',
+ 'nativeFormReviewCheckpointCannotOverwriteANewerClaim',
+ 'nativeBookingHttpResponseCannotBypassMissingOriginAuthority',
+ 'nativeBookingResponseCannotRunNetworkInsideAMongoTransaction',
+ 'nativeUnknownDispatchCannotBeReclaimedByForegroundAfterProcessRestart',
+ 'nativeRejectedHttpReturnCheckpointDoesNotTurnIntoMutableInMemoryProof',
+ 'bookingCommitNativePublicationOriginAndHeldCallAreInTheOriginalTransaction',
+ 'nativeResponsePublicationCommitsReceiptAndCallTogetherAndReplaysWithoutNewTimestamp',
+ 'failedNativeResponseOriginWriteRollsBackIntakeFenceAndKeepsCallHeld',
+ 'failedNativeHeldToPendingWriteCannotLeaveAPublishedOrigin',
+ 'nativeBackgroundClaimCannotPickTheInitialHeldCall',
+ 'nativeForcedRunnableBookingJobCannotBypassUnpublishedAuthority',
+ 'nativeConcurrentPublicationsKeepOneOriginalReceipt',
+ 'nativeQueuedScheduledBookingHasNoInitialCallToPublish',
+ 'nativeLostIntakeProofAfterTicketDoesNotAuthorizePublication',
+ 'nativeControllerAndConfiguredWriterPublishOnlyAfterTheResponseIsWritten')
+$wire=@('bookingWireNativeClientFinishesBeforeRealMongoPublicationCommits',
+ 'bookingWireNativePublicationFailureKeepsSentBodyAndRollsBackAuthority')
+$supplement=@(
+ 'parallelDirectCallReservationsCommitOneAttemptForTheSameUser',
+ 'concurrentStoreCouponIssuanceUsesDistinctUniqueCodes',
+ 'failedAdminBoostWriteRollsBackAccountWalletReferralAndFence',
+ 'adminProfileCreateCommitsAccountWalletAndBoostWithLegacyTypes',
+ 'adminProfileUpdatePreservesFundsAndUneditedNestedFieldsAndRejectsDuplicates',
+ 'payoutReplayCommitsExactlyOneLedgerAndOneBalanceChange',
+ 'payoutLedgerValidationFailureRollsBackWalletClaimPayoutAndTrack',
+ 'payoutSnapshotCanBecomePaidWithoutCreatingAnotherPayoutRecord',
+ 'concurrentPayoutImportsCannotBothDebitTheSamePeriod',
+ 'exotelReservationAndSidBindingPersistOnceWithoutProviderNetwork',
+ 'failedExotelReservationInsertRollsBackTheWaitlistClaim',
+ 'exotelCallbackReceiptIsDurableDeduplicatedAndCannotAttachToAnotherSid',
+ 'exotelRejectionOutboxFailureRollsBackCancellationAndSubmissionOutcome',
+ 'completedBusyAccountingIsExactlyOnceInsideItsReceiptTransaction',
+ 'failedBusyDailyWriteRollsBackHistoryAndMarkerButNeverTouchesCommittedMoney',
+ 'notificationCountIsScopedAndCachedIsoDatesDoNotWidenTheAudience',
+ 'notificationMarkReadKeepsPreImageAndRepeatedPushRatherThanChangingNodeContract',
+ 'legacySupportRefundNeverMutatesRealWalletLedgerFormOrEmbeddedBalance',
+ 'postCallRewardMarkerWalletAndLedgerCommitTogetherExactlyOnce',
+ 'failedPostCallRewardLedgerRollsBackOnlyRewardMoneyAndItsClaim',
+ 'stalePostCallWorkerCannotUseANewerRunningLeaseToCreditCoins',
+ 'simultaneousPostCallRewardExecutionCannotDoubleCredit',
+ 'postCallNoticeKeepsOneObjectIdHistoryRowAndSupportsExistingInboxMarkRead',
+ 'failedHeldOpeningInsertRollsBackParentAttemptAndBothPartyFences',
+ 'concurrentOpeningPreparationsSerializeBothSharedUserAndSharedConsultant',
+ 'failedAdmissionCheckpointWriteRollsBackParentAdmissionProof',
+ 'staleOpeningWorkerCannotPinADifferentAdmissionTime',
+ 'concurrentAdmissionWritersCannotCommitTwoOriginalTimes',
+ 'openingPendingCreationAndCheckpointRollbackTogether',
+ 'openingClockParentTimerAndPrivateCheckpointRollbackTogether',
+ 'openingPendingTtlLossDoesNotCreateANewPendingIdentityOrTimestamp',
+ 'joinJobEnqueueFailureRollsBackParentFence',
+ 'acceptanceChildAndEnqueuedCheckpointRollbackTogether',
+ 'staleAckClaimIsReclaimedAfterThirtySecondsButCannotCheckpointTheNewWorker',
+ 'botTicketDuplicateAdmissionsHaveOneRealMongoWinnerAndCounter',
+ 'botTicketTerminalOldTicketAllowsNewClaimWithoutDeletingHistory',
+ 'botTicketInsertFailureRollsBackClaimAndDisplayCounter',
+ 'callBotOptionsDoNotLeakAnotherAccountsSessionThroughModeOr',
+ 'bankHistoryQueriesOnlyOwnedRequestTypesWithRealSortAndCount',
+ 'panHistoryIncludesPanEditButCannotReadBankOrOtherConsultant',
+ 'followUpFacetJoinsOwnedPartyCardsAndWaitlistWithoutFinancialOrStateChanges',
+ 'followUpSearchByConsultantNameRemainsInsideTheAuthenticatedUser',
+ 'consultantFollowUpSearchUsesUserPhoneAndDoesNotDuplicateCount',
+ 'missingPopulatedReferencesRemainNullAndFallbacksAreReadOnly',
+ 'newHistoryHttpFlowUsesRealMongoAndPreservesAllThreeReadEnvelopes',
+ 'onlineDashboardRepairsOnlyPersistedAvailabilityAndDoesNotDoubleCount',
+ 'onlineDashboardCloseFlushesEachIstDayOnlyOnce',
+ 'onlineDashboardDailyFailureRollsBackOpenRowsAndAccountFence',
+ 'onlineDashboardCloseFailureRollsBackAlreadyFlushedDailyMinutes',
+ 'onlineDashboardMalformedBusyProjectionRollsBackEarlierRepair',
+ 'onlineDashboardRejectsBlockedDeletedAndUnapprovedCurrentActors',
+ 'onlineDashboardConcurrentSameActorRepairsCannotCreateDuplicateOpenRows',
+ 'onlineDashboardActorProjectionCannotReadAnotherConsultantsProgress',
+ 'onlineDashboardHttpUsesRealTransactionalTrackingStore',
+ 'ecommerceGuestAndCurrentAudienceUseActualMongoPredicates',
+ 'ecommerceDetailRejectsTargetedProductBeforeReadingReviews',
+ 'ecommerceDetailReviewSummaryCountsOnlyRecentFifty',
+ 'ecommerceCategoryPopulationDoesNotRequireAnActiveCategory',
+ 'ecommerceBannersUseNullableInclusiveBounds',
+ 'ecommerceReadPricingUsesPlatformAndPriorityButNeverCreatesMoneyOrCartWork',
+ 'ecommerceActualMongoProjectionsRemoveUnknownBackofficeFields',
+ 'ecommerceCartRealMongoAddUpdateRemoveJourneyHasOneOwnerAndThreeEvents',
+ 'ecommerceCartEventFailureRollsBackCreationItemAndAccountFence',
+ 'ecommerceCartBlockedCurrentAccountCannotCreateAnything',
+ 'ecommerceCartAnotherActorsItemCannotBeUpdatedAndFailedLookupRollsBackCreation',
+ 'ecommerceCouponUsageRefreshCountsIdOrCodeOnceAndExcludesOnlyCancelled',
+ 'ecommerceSavedInvalidCouponClearsPersistedStateButEchoesOldCodeOnce',
+ 'ecommerceConsultationAggregationUsesRealMixedIdentitiesAndDurationPrecedence',
+ 'ecommerceConcurrentAddsSerializeCreationAndDoNotLoseAnyCommittedQuantity',
+ 'ecommerceRejectedQuoteRollsUsageRefreshBackInsteadOfLeavingPartialWrites',
+ 'ecommerceCodOrderClearAndEventCommitTogetherWithoutWalletStockOrShippingEffects',
+ 'ecommerceCodRequiredEventFailureRollsOrderCartAndActorWritesBack',
+ 'ecommerceCodOrderInsertFailureRestoresConsumedCouponAndOriginalCart',
+ 'ecommerceCodTwoConsumersCannotExceedOneRemainingCouponUse',
+ 'ecommerceCodSameCartConcurrentCheckoutProducesOneOrderAndOneEmptyCartRejection',
+ 'ecommerceCodSameMillisecondOrderNumberCollisionUsesRealUniqueIndexAndRetry',
+ 'ecommerceCodMissingOrderNumberIndexFailsBeforeCartOrAccountMutation',
+ 'ecommerceCodConsultantShareIsHeldButPendingPaymentNeverCreditsOrNotifies',
+ 'ecommerceCodHttpRunsActualTransactionalStoreUnderSyntheticVerifiedPrincipal',
+ 'ecommerceCodPostInsertCountFailureRollsNewOrderAndConsumedCouponBack',
+ 'ecommerceWalletRealOrderDebitLedgerAndCartCommitAsOneJourney',
+ 'ecommerceWalletInsufficientBalanceKeepsAllFinancialRowsUntouched',
+ 'ecommerceWalletRequiredEventFailureRestoresDebitLedgerOrderAndCart',
+ 'ecommerceWalletConsultantCreditAndDurableNoticeShareThePurchaseTransaction',
+ 'ecommerceWalletOutboxFailureRollsBothBalancesAndLedgersBack',
+ 'ecommerceWalletConcurrentSameCartCanDebitOnlyOnce',
+ 'ecommerceWalletLedgerValidationFailureCannotLeaveAnUnrecordedDebit',
+ 'ecommerceWalletNativeMongoPipelineSupportsLegacyNumericStringBalance',
+ 'ecommerceWalletUsesActualMongoRoundingRatherThanJavaPreReadSubtraction',
+ 'ecommerceWalletCouponCapacityRaceCannotDebitTheLosingCustomer',
+ 'ecommerceCouponNoticeLeaseTakeoverRejectsStaleCheckpointWithoutFinancialEffects',
+ 'ecommerceOnlinePhonePeJourneyLinksOneOrderWithoutUserWalletDebit',
+ 'ecommerceOnlineRazorpayBoundCallbackAndDuplicateReturnExactlySameOrder',
+ 'ecommerceOnlineCouponReserveFinalizeAndPaidConsultantLedgerAreAtomic',
+ 'ecommerceOnlineOrderEventFailureRollsAllOrderEffectsBackButKeepsPaidProof',
+ 'ecommerceOnlinePendingCreationDuplicateUsesSingleExternalDispatch',
+ 'ecommerceOnlineConcurrentConfirmationCreatesOnlyOneOrderReceiptAndCouponUse',
+ 'ecommerceOnlineCancelAndConfirmRaceCannotDowngradeCreatedOrderOrDoubleRelease',
+ 'ecommerceOnlineUnknownCreateIsDurableWithoutBlindRetry',
+ 'ecommerceOnlineCartChangedAfterPaymentPersistsTerminalReviewWithoutCreatingAnOrder',
+ 'ecommerceOnlineLatePaidFailedIntentRemainsFailedAndEntersReview',
+ 'ecommerceOnlineCreationAttachmentFailureRetainsObservedProviderId',
+ 'ecommerceOnlineSameMillisecondNewCheckoutAfterCancellationSafelyAdvancesMerchantId',
+ 'ecommerceOnlineUnrepresentableMinorAmountAbortsBeforeProviderAndIntentWrite',
+ 'ecommerceOnlinePrepareReplacesItsOwnExpiredClaimAndCouponReservationAtomically',
+ 'ecommerceOnlineCorruptForeignExpiryRecordDoesNotBlockAnOwnedCheckout',
+ 'ecommerceHistoryCreditsExactlyOnceAcrossRepeatedReads',
+ 'ecommerceHistoryReversalAndRepeatDoNotDoubleDebit',
+ 'ecommerceHistoryConcurrentReadersProduceOneCreditAndNotice',
+ 'ecommerceHistoryRequiredNoticeFailureRollsBackEveryFinancialEffect',
+ 'ecommerceHistoryAmbiguousLegacyCreditIsReviewNotAnotherCredit',
+ 'ecommerceHistorySourceReversalMayTakeConsultantWalletBelowZero',
+ 'ecommerceHistoryRecreditCannotReviveAnOldNotification',
+ 'ecommerceHistoryForeignOrderCannotBeSettled',
+ 'ecommerceCancellationCommitsOneRefundAndOneHistoryEntryOnRepeatedRequest',
+ 'ecommerceCancellationConcurrentAdminsCannotCreditTwice',
+ 'ecommerceCancellationRefundLedgerFailureRollsBackNativeWalletOrderAndHistory',
+ 'ecommerceCancellationMissingDebitCannotCreateMoney',
+ 'ecommerceCancellationRefundSupportsDeletedBlockedCustomerWithoutImpersonatingLogin',
+ 'ecommerceCancellationUsesNativeMongoRoundingOnLegacyStringWallet',
+ 'ecommerceCancellationRecountsCouponOnlyAfterNativeCancellation',
+ 'ecommerceCancellationLateRefundFailureAlsoRollsBackCouponRecount',
+ 'ecommerceCancellationUnknownRemoteOutcomeRecoversByReadWithoutAnotherPost',
+ 'ecommerceCancellationStolenRecoveryLeaseCannotFinalizeFunds',
+ 'ecommerceAdminCatalogCreateUpdateSoftDeleteUseNativeBsonAndSourceDefaults',
+ 'ecommerceAdminUniqueSlugFailureRollsBackTheNativeAuthorityFence',
+ 'ecommerceAdminBlockedNativeAdminCannotWriteWithStaleHttpIdentity',
+ 'ecommerceAdminCouponEditPreservesNativeUsageAndReservationCounters',
+ 'ecommerceAdminSourceCouponCreateEnumFailureCannotLeaveARecordOrAdminFence',
+ 'ecommerceAdminOrderListCreditsOnceWithoutImpersonatingTheCustomer',
+ 'ecommerceAdminOrderListRequiredNoticeFailureRollsBackFinancialChanges',
+ 'ecommerceAdminTrackingUsesRealGroupingButReturnsTheWholeMatchingGroupHistory',
+ 'ecommerceAdminFailedWriteAfterSyntheticUploadCreatesAReviewNotADelete',
+ 'ecommerceAdminGenericDeleteCannotCancelAnOrderOrMoveAnyWallet',
+ 'ecommerceAdminCouponEditCannotOverwriteAConcurrentReservationIncrement',
+ 'ecommerceAdminOrderListRetainsNativeVersionAcrossCreditReverseAndRecredit',
+ 'ecommerceEventInsertUsesNativeBsonAndSourceMinimizedDefaults',
+ 'ecommerceEventGuestCannotForgeIdentityOrStoreNestedCredentialMetadata',
+ 'ecommerceEventSeparateRequestsRemainSeparateAndIdentityIsBson',
+ 'ecommerceEventIndexActivationNeverCreatesMissingIndexes',
+ 'ecommerceShipmentFourOperationsPersistBsonHistoryAndCompletedCommands',
+ 'ecommerceShipmentKeyedRetryCannotRepeatHistoryOrExternalMutation',
+ 'ecommerceShipmentApprovedAtomicModeCancelsRefundsAndReceiptsInOneTransaction',
+ 'ecommerceShipmentFailedRefundLedgerRollsBackOrderWalletAndCompletion',
+ 'ecommerceShipmentExplicitLegacyModePreservesSourceSyncNoRefund',
+ 'ecommerceShipmentAndCancellationSerializeOnTheOrderAcrossDifferentAdmins',
+ 'ecommerceShipmentConcurrentAdmissionsHaveOneActivePointerAndCommand',
+ 'ecommerceShipmentLostNativeLeaseCannotDispatchOrComplete',
+ 'ecommerceShipmentUnknownPostIsRecoveredByReadWithoutRepeatingMutation',
+ 'ecommerceShipmentNativeShareCreditAndKeyedRetryAreAtomic',
+ 'ecommerceShipmentCancellationReversesShareAndRefundsOnceWithPreSaveLabel',
+ 'ecommerceAdminCancellationAlsoPersistsRealMongooseChildTimestamps',
+ 'shippingNoticeDurableDuplicateReceiptHasOneNativeIdentity',
+ 'shippingNoticeCompletesHistoryAndReceiptInOneNativeTransaction',
+ 'shippingNoticeCancellationRefundAndLedgerAreAtomicAndNotRepeated',
+ 'shippingNoticeFailedRefundLedgerRollsBackWalletOrderReceiptAndHistory',
+ 'shippingNoticeLostLeaseCannotWriteOrReleaseOrder',
+ 'shippingNoticeCanFinishMatchingPendingAdminCancellationWithoutForgingAnAdmin',
+ 'shippingNoticeConflictingIdsCannotClaimOrWriteNativeOrder',
+ 'shippingNoticeResolvesAdvancedUnknownCreateWithoutRepeatingAProviderPost',
+ 'shippingNoticeNativeConcurrentReservationsHaveExactlyOneOrderOwner',
+ 'shippingNoticeRetirementPreservesAuditAndReleasesOnlyUndispatchedPointer',
+ 'shippingNoticeDuplicateHttpClaimCannotBypassTheNativeRecoveryDeadline',
+ 'discoveryNativeCallAvailabilityPrecedesModeRankAndBusyIsProgressOnly',
+ 'discoveryNativeChatRankingUsesChatWeeklyTimeBeforeLanguageAndProblems',
+ 'discoveryNativeReviewsAreApprovedAndPageScopedWithDecimalExtras',
+ 'discoveryNativeOnlineFilterAndPagePrefixMatchPinnedPipeline',
+ 'discoveryNativeInvalidPaginationIsNotSilentlyReplacedWithDefaults',
+ 'statisticsNativeDailyUsesSecondThirdCallsAndConversionCallDate',
+ 'statisticsNativeWeeklyPreservesLoyalThresholdBusyUnitsAndOnlineOrWindow',
+ 'statisticsNativeBulkFailureRollsBackResetAndPeriodFence',
+ 'statisticsNativeOldPeriodCannotEraseTheNewerPublishedValues',
+ 'statisticsNativeSamePeriodRepeatRecomputesWithoutDoublingCounters',
+ 'availabilityLateOutboxFailureRollsBackStatusTrackingAndCounters',
+ 'availabilityTrackingInsertFailureRollsBackStatusInsteadOfReportingPartialSuccess',
+ 'availabilityRealOutboxInsertRejectionRollsBackPreviouslyWrittenOnlineRows',
+ 'availabilityReconciliationCannotUseStaleTrueSnapshotToReopenOfflineRecords',
+ 'availabilitySameStateRetriesKeepOneOpenModeAndOneDailyCount',
+ 'availabilityToggleAndDashboardShareOneConsultantWriteFence',
+ 'mobileWalletNativeKeepsPrecisionAndNullRankWithoutWritingMoney',
+ 'mobileWalletNativeRankingUsesTheSourceActiveConsultantLookup',
+ 'mobileWalletNativeTodayStartsAtTheExactIstMidnightBoundary',
+ 'mobileWalletNativeMalformedStoredCoinsFailInsteadOfBecomingZero',
+ 'mobileWalletHistoryNativeKeepsStrictBucketsAndOnlySourceFilteredRows',
+ 'mobileWalletHistoryNativeKeepsStringZeroRatesAndIstDayBoundaries',
+ 'mobilePayoutHistoryNativeUsesRuntimeZoneAndPreservesOriginalDocument',
+ 'mobilePayoutHistoryNativeKeepsFalsyFallbackAndWithinDayOrdering',
+ 'liveKitRecordingPersistsSourceMetadataAndPercentEncodingWithoutWalletOrCallStateChanges',
+ 'liveKitAlreadyCompletedStopRetainsUrlAndRepeatedStopDoesNotDuplicateRecordingMetadata')
+$review=@(
+ 'ecommerceCodSameCartConcurrentCheckoutProducesOneOrderAndOneEmptyCartRejection',
+ 'newHistoryHttpFlowUsesRealMongoAndPreservesAllThreeReadEnvelopes',
+ 'shippingNoticeResolvesAdvancedUnknownCreateWithoutRepeatingAProviderPost',
+ 'ecommerceOnlineConcurrentConfirmationCreatesOnlyOneOrderReceiptAndCouponUse',
+ 'ecommerceOnlineRazorpayBoundCallbackAndDuplicateReturnExactlySameOrder',
+ 'ecommerceReadPricingUsesPlatformAndPriorityButNeverCreatesMoneyOrCartWork',
+ 'failedExotelReservationInsertRollsBackTheWaitlistClaim',
+ 'failedBusyDailyWriteRollsBackHistoryAndMarkerButNeverTouchesCommittedMoney',
+ 'failedPostCallRewardLedgerRollsBackOnlyRewardMoneyAndItsClaim',
+ 'failedHeldOpeningInsertRollsBackParentAttemptAndBothPartyFences',
+ 'failedAdmissionCheckpointWriteRollsBackParentAdmissionProof',
+ 'botTicketInsertFailureRollsBackClaimAndDisplayCounter',
+ 'onlineDashboardDailyFailureRollsBackOpenRowsAndAccountFence',
+ 'onlineDashboardCloseFailureRollsBackAlreadyFlushedDailyMinutes',
+ 'statisticsNativeBulkFailureRollsBackResetAndPeriodFence',
+ 'availabilityTrackingInsertFailureRollsBackStatusInsteadOfReportingPartialSuccess',
+ 'availabilityRealOutboxInsertRejectionRollsBackPreviouslyWrittenOnlineRows')
+$methods=switch($Group){'all'{@($cancel)+@($offers)+@($payments)+@($adversarial)+@($consume)+@($coordination)+@($booking)+@($lifecycle)+@($intake)+@($wire)+@($supplement)}'supplement'{$supplement}'review'{$review}'offers'{$offers}'payments'{@($payments)+@($adversarial)}'adversarial'{$adversarial}'consume'{$consume}'coordination'{$coordination}'activation'{@($coordination|Select-Object -First 4)}'booking'{$booking}'lifecycle'{$lifecycle}'consultation'{@($booking)+@($lifecycle)}'intake'{$intake}'wire'{$wire}'entry'{@($intake)+@($wire)}default{$cancel}}
+$selection='ConsultationDatastoreTest#'+($methods -join '+')
+$nonce=[Guid]::NewGuid().ToString('N');$folder=Join-Path $build ('native-mongo-'+$nonce)
+[void](New-Item -ItemType Directory -Path $folder);$db=Join-Path $folder 'db';[void](New-Item -ItemType Directory -Path $db)
+$reservation=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
+try{$reservation.Start();$port=([Net.IPEndPoint]$reservation.LocalEndpoint).Port}finally{$reservation.Stop()}
+$replica='vmqa'+$nonce;$child=$null;$started=$null;$stopped=$false;$state='FAILED';$failureClass=$null
+try{
+    $launch=@{FilePath=$exe;WindowStyle='Hidden';PassThru=$true;ArgumentList=@('--bind_ip','127.0.0.1','--port',[string]$port,
+      '--dbpath',('"'+$db+'"'),'--replSet',$replica,'--wiredTigerCacheSizeGB','0.25','--oplogSize','32',
+      '--setParameter','diagnosticDataCollectionEnabled=false','--quiet');
+      RedirectStandardOutput=(Join-Path $folder 'mongod-stdout.log');RedirectStandardError=(Join-Path $folder 'mongod-stderr.log')}
+    $child=Start-Process @launch
+    $started=$child.StartTime.ToUniversalTime();$deadline=[DateTime]::UtcNow.AddSeconds(30);$owned=$false
+    while([DateTime]::UtcNow -lt $deadline){
+        $child.Refresh();if($child.HasExited){throw 'Owned mongod exited during startup; inspect retained QA logs.'}
+        $listeners=@(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
+        if($listeners.Count){
+            if(@($listeners|Where-Object{$_.OwningProcess -ne $child.Id -or $_.LocalAddress -ne '127.0.0.1'}).Count){throw 'Port is not exclusively owned on loopback; do not connect.'}
+            $owned=$true;break
+        }
+        Start-Sleep -Milliseconds 200
+    }
+    if(-not $owned){throw 'Owned loopback listener did not become ready.'}
+    $control=Join-Path $folder 'control.json'
+    [ordered]@{version=1;nonce=$nonce;pid=$child.Id;startMillis=([DateTimeOffset]$started).ToUnixTimeMilliseconds();exe=$exe;
+        exeSha256=$expectedHash;port=$port;dbPath=$db;replicaSet=$replica}|ConvertTo-Json|Set-Content -LiteralPath $control -Encoding utf8
+    & (Join-Path $PSScriptRoot 'run-consultation-qa.ps1') -BuildDirectory $build -LogFile $LogFile -Test $selection -NativeMongoControl $control -Offline:$Offline
+    $state='PASSED'
+}catch{$failureClass=$_.Exception.GetType().Name;throw}
+finally{
+    if($child){
+        $child.Refresh()
+        if(-not $child.HasExited){
+            $live=Get-Process -Id $child.Id -ErrorAction SilentlyContinue
+            if($live -and $live.StartTime.ToUniversalTime() -eq $started -and [IO.Path]::GetFullPath($live.Path) -eq [IO.Path]::GetFullPath($exe)){
+                Stop-Process -Id $child.Id;[void]$child.WaitForExit(10000);$child.Refresh();$stopped=$child.HasExited
+            }
+        }else{$stopped=$true}
+    }
+    [ordered]@{Status=$state;FinishedAt=(Get-Date -Format o);Methods=$methods.Count;Selection=$selection;OwnedPid=if($child){$child.Id}else{$null};
+        OwnedProcessStopped=$stopped;DataFolder=$folder;Port=$port;ExecutableSha256=$expectedHash;FailureClass=$failureClass;
+        DockerStarted=$false;ExistingServiceChanged=$false;SharedDatastoreUsed=$false;ArtifactsDeleted=$false}|ConvertTo-Json -Depth 4|
+        Set-Content -LiteralPath (Join-Path $folder 'run-receipt.json') -Encoding utf8
+    if($child -and -not $stopped){throw 'Cannot confirm cleanup of the owned Mongo child; inspect its exact PID, never kill other servers.'}
+}

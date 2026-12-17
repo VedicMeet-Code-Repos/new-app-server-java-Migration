@@ -15,16 +15,24 @@ public class RazorpaySignatureVerifier {
 
     /** Constant-time compare of HMAC-SHA256(secret, signedPayload) hex vs the incoming signature. */
     public boolean isValid(String signedPayload, String incomingSignatureHex, String secret) {
-        if (incomingSignatureHex == null) return false;
-        String generated = hmacSha256Hex(secret, signedPayload);
+        return isValidBytes(signedPayload == null ? null : signedPayload.getBytes(StandardCharsets.UTF_8), incomingSignatureHex, secret);
+    }
+
+    public boolean isValidBytes(byte[] signedPayload, String incomingSignatureHex, String secret) {
+        if (signedPayload == null || incomingSignatureHex == null || secret == null || secret.isBlank()) return false;
+        String generated = hmacSha256Bytes(secret, signedPayload);
         return constantTimeEquals(generated, incomingSignatureHex);
     }
 
     public String hmacSha256Hex(String secret, String message) {
+        return hmacSha256Bytes(secret, message.getBytes(StandardCharsets.UTF_8));
+    }
+
+    public String hmacSha256Bytes(String secret, byte[] message) {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
             mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
-            byte[] digest = mac.doFinal(message.getBytes(StandardCharsets.UTF_8));
+            byte[] digest = mac.doFinal(message);
             StringBuilder sb = new StringBuilder(digest.length * 2);
             for (byte b : digest) sb.append(Character.forDigit((b >> 4) & 0xF, 16)).append(Character.forDigit(b & 0xF, 16));
             return sb.toString();

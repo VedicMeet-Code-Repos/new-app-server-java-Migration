@@ -43,8 +43,15 @@ public class PhonePeGatewayClient {
     }
 
     public PaymentReconciliationService.ReconStatus status(String merchantOrderId) {
+        return statusDetails(merchantOrderId).status();
+    }
+
+    public boolean isStatusReady(){return configured();}
+
+    /** No network when disabled; provider errors are deliberately not exposed to the caller. */
+    public ProviderPaymentStatus statusDetails(String merchantOrderId) {
         if (!configured() || merchantOrderId == null || merchantOrderId.isBlank()) {
-            return PaymentReconciliationService.ReconStatus.ERROR;
+            return ProviderPaymentStatus.unavailable(PaymentReconciliationService.ReconStatus.ERROR);
         }
         try {
             String accessToken = accessToken();
@@ -52,19 +59,20 @@ public class PhonePeGatewayClient {
             PaymentHttpTransport.Response response = http.exchange("GET", url,
                     Map.of("Authorization", "O-Bearer " + accessToken),
                     "application/json", null);
-            if (!response.is2xx()) return response.statusCode >= 500
+            if (!response.is2xx()) return ProviderPaymentStatus.unavailable(response.statusCode >= 500
                     ? PaymentReconciliationService.ReconStatus.ERROR
-                    : PaymentReconciliationService.ReconStatus.FAILED;
+                    : PaymentReconciliationService.ReconStatus.FAILED);
             Map<String, Object> payload = json(response.body);
             String state = string(payload.get("state"));
+            PaymentReconciliationService.ReconStatus status = PaymentReconciliationService.ReconStatus.ERROR;
             if ("COMPLETED".equalsIgnoreCase(state) || "PAID".equalsIgnoreCase(state)) {
-                return PaymentReconciliationService.ReconStatus.SUCCESS;
+                status = PaymentReconciliationService.ReconStatus.SUCCESS;
             }
-            if ("FAILED".equalsIgnoreCase(state)) return PaymentReconciliationService.ReconStatus.FAILED;
-            if ("PENDING".equalsIgnoreCase(state)) return PaymentReconciliationService.ReconStatus.PENDING;
-            return PaymentReconciliationService.ReconStatus.ERROR;
+            if ("FAILED".equalsIgnoreCase(state)) status = PaymentReconciliationService.ReconStatus.FAILED;
+            if ("PENDING".equalsIgnoreCase(state)) status = PaymentReconciliationService.ReconStatus.PENDING;
+            return new ProviderPaymentStatus(true, status, payload);
         } catch (RuntimeException e) {
-            return PaymentReconciliationService.ReconStatus.ERROR;
+            return ProviderPaymentStatus.unavailable(PaymentReconciliationService.ReconStatus.ERROR);
         }
     }
 

@@ -1,7 +1,9 @@
 package com.vedicmeet.appserver.cron;
 
+import com.vedicmeet.appserver.consultant.ConsultantStatisticsService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.context.annotation.Configuration;
@@ -22,6 +24,7 @@ public class LegacyCronScheduler {
 
     private final LegacyCronService jobs;
     private final RedisLockService locks;
+    private final ConsultantStatisticsService statistics;
     private final boolean maintenanceEnabled;
     private final boolean missedRetryEnabled;
     private final boolean fixedSessionEnabled;
@@ -29,17 +32,24 @@ public class LegacyCronScheduler {
     private final boolean uninstallEnabled;
     private final boolean pabblyEnabled;
     private final boolean interaktEnabled;
+    private final boolean consultantDailyStatsEnabled;
+    private final boolean consultantWeeklyStatsEnabled;
 
+    @Autowired
     public LegacyCronScheduler(LegacyCronService jobs, RedisLockService locks,
+            ConsultantStatisticsService statistics,
             @Value("${vedicmeet.cron.maintenance-enabled:false}") boolean maintenanceEnabled,
             @Value("${vedicmeet.cron.missed-retry-enabled:false}") boolean missedRetryEnabled,
             @Value("${vedicmeet.cron.fixed-session-enabled:false}") boolean fixedSessionEnabled,
             @Value("${vedicmeet.cron.next-available-enabled:false}") boolean nextAvailableEnabled,
             @Value("${vedicmeet.cron.uninstall-enabled:false}") boolean uninstallEnabled,
             @Value("${vedicmeet.cron.pabbly-enabled:false}") boolean pabblyEnabled,
-            @Value("${vedicmeet.cron.interakt-enabled:false}") boolean interaktEnabled) {
+            @Value("${vedicmeet.cron.interakt-enabled:false}") boolean interaktEnabled,
+            @Value("${vedicmeet.cron.consultant-daily-stats-enabled:false}") boolean consultantDailyStatsEnabled,
+            @Value("${vedicmeet.cron.consultant-weekly-stats-enabled:false}") boolean consultantWeeklyStatsEnabled) {
         this.jobs = jobs;
         this.locks = locks;
+        this.statistics = statistics;
         this.maintenanceEnabled = maintenanceEnabled;
         this.missedRetryEnabled = missedRetryEnabled;
         this.fixedSessionEnabled = fixedSessionEnabled;
@@ -47,14 +57,16 @@ public class LegacyCronScheduler {
         this.uninstallEnabled = uninstallEnabled;
         this.pabblyEnabled = pabblyEnabled;
         this.interaktEnabled = interaktEnabled;
+        this.consultantDailyStatsEnabled = consultantDailyStatsEnabled;
+        this.consultantWeeklyStatsEnabled = consultantWeeklyStatsEnabled;
     }
 
-    @Scheduled(cron = "${vedicmeet.cron.daily-maintenance:0 0 0 * * *}", zone = "Asia/Kolkata")
+    @Scheduled(cron = "${vedicmeet.cron.daily-maintenance:0 0 0 * * *}", zone = "UTC")
     public void dailyMaintenance() {
         run("every-24-hours-ops", maintenanceEnabled, jobs::resetDailyLimits, 300);
     }
 
-    @Scheduled(cron = "${vedicmeet.cron.monthly-maintenance:0 0 0 L * *}", zone = "Asia/Kolkata")
+    @Scheduled(cron = "${vedicmeet.cron.monthly-maintenance:0 0 0 L * *}", zone = "UTC")
     public void monthlyMaintenance() {
         run("every-month-end-ops", maintenanceEnabled, jobs::resetMonthlyFlagLimits, 300);
     }
@@ -75,7 +87,7 @@ public class LegacyCronScheduler {
                 jobs::notifyUpcomingConsultants, 240);
     }
 
-    @Scheduled(cron = "${vedicmeet.cron.pabbly-new-users:0 0 * * * *}", zone = "Asia/Kolkata")
+    @Scheduled(cron = "${vedicmeet.cron.pabbly-new-users:0 0 * * * *}", zone = "UTC")
     public void pabblyNewUsers() {
         run("whatsapp-ai-sensy", pabblyEnabled, jobs::enqueueNewUsersForPabbly, 300);
     }
@@ -96,21 +108,32 @@ public class LegacyCronScheduler {
                 () -> jobs.enqueueFreeConsultsForPabbly(start, end), 600);
     }
 
-    @Scheduled(cron = "${vedicmeet.cron.uninstall-detection:0 0 2 * * *}", zone = "Asia/Kolkata")
+    @Scheduled(cron = "${vedicmeet.cron.uninstall-detection:0 0 2 * * *}", zone = "UTC")
     public void uninstallDetection() {
         run("detect-app-uninstalls", uninstallEnabled, jobs::detectAppUninstalls, 1800);
     }
 
-    @Scheduled(cron = "${vedicmeet.cron.interakt-unconsulted:0 0 */6 * * *}", zone = "Asia/Kolkata")
+    @Scheduled(cron = "${vedicmeet.cron.interakt-unconsulted:0 0 */6 * * *}", zone = "UTC")
     public void interaktUnconsulted() {
         run("user-registered-last-6-hours-not-taken-consultation", interaktEnabled,
                 jobs::enqueueUnconsultedUsersForInterakt, 1200);
     }
 
-    @Scheduled(cron = "${vedicmeet.cron.interakt-one-consult:0 5 */6 * * *}", zone = "Asia/Kolkata")
+    @Scheduled(cron = "${vedicmeet.cron.interakt-one-consult:0 5 */6 * * *}", zone = "UTC")
     public void interaktOneConsult() {
         run("user-first-consult-done-but-second-not-taken-after-6-hours", interaktEnabled,
                 jobs::enqueueOneConsultUsersForInterakt, 1200);
+    }
+
+    @Scheduled(cron = "${vedicmeet.cron.consultant-daily-stats:0 30 21 * * *}", zone = "UTC")
+    public void consultantDailyStats() {
+        run("update-consultant-daily-stats", consultantDailyStatsEnabled, statistics::runDaily, 600);
+    }
+
+    // Source literal Sunday21:30UTC is Monday03:00IST; preserve the cron,not its stale comment.
+    @Scheduled(cron = "${vedicmeet.cron.consultant-weekly-stats:0 30 21 * * SUN}", zone = "UTC")
+    public void consultantWeeklyStats() {
+        run("update-consultant-weekly-stats", consultantWeeklyStatsEnabled, statistics::runWeekly, 600);
     }
 
     private void run(String name, boolean enabled, Runnable task, long ttlSeconds) {

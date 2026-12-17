@@ -115,6 +115,59 @@ public class UserProfileService {
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
     }
 
+    /**
+     * update(input, userObj, files) — the modules/user/user.js variant (utils/classes/user.js:55),
+     * distinct from updateUser. It $sets the ENTIRE input map (a blunt merge) after three touch-ups.
+     * Collections: users (read for the email-uniqueness probe, then findOneAndUpdate). NOT idempotent in
+     * the sense of streak-style counters, but calling twice with the same body is a stable $set.
+     *
+     * Node quirks preserved:
+     *   - uses JS truthiness (NOT updateUser's usable()): the literal strings "null"/"0" ARE truthy here.
+     *   - email-uniqueness query uses {_id:{$nin: userId}} — Mongoose wraps the scalar id into an array,
+     *     so it means "any OTHER user"; reproduced as {$nin:[userId]}.
+     *   - files?.profileImage is written to the `image` key (NOT profileImage).
+     *   - updateInteraktTraits is best-effort (Node swallows all failures); direct-Interakt is not wired
+     *     in Java, so it is a no-op seam here.
+     *   - the whole input map is $set verbatim via the native driver.
+     */
+    public Document update(Map<String, Object> input, Document userObj, String uploadedImageUrl) {
+        ObjectId userId = userObj.getObjectId("_id");
+
+        // console.log(input.email) — no-op (kept only as a read in Node).
+        Object email = input.get("email");
+        if (truthyJs(email)) {
+            Document emailExist = mongo.getCollection(Collections.USERS).find(
+                    new Document("_id", new Document("$nin", Arrays.asList(userId)))
+                            .append("email", email).append("isDeleted", false)).first();
+            if (emailExist != null) throw new RuntimeException("This Email is already in use");
+        }
+
+        Object gender = input.get("gender");
+        if (truthyJs(gender)) {
+            // FAITHFUL(node): input.gender.toLowerCase() — a non-string gender throws TypeError in Node;
+            // the cast reproduces that failure for the (unused) non-string path.
+            input.put("gender", ((String) gender).toLowerCase());
+        }
+
+        if (uploadedImageUrl != null) input.put("image", uploadedImageUrl); // Node sets `image`, not profileImage
+
+        // updateInteraktTraits({...}) — best-effort external seam; not wired in Java (Node swallows errors).
+
+        return mongo.getCollection(Collections.USERS).findOneAndUpdate(
+                new Document("_id", userId),
+                new Document("$set", new Document(input)),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+    }
+
+    /** JS truthiness: null/undefined, "", 0, false are falsy; "null"/"0" strings are TRUTHY (unlike usable). */
+    private boolean truthyJs(Object v) {
+        if (v == null) return false;
+        if (v instanceof String) return !((String) v).isEmpty();
+        if (v instanceof Boolean) return (Boolean) v;
+        if (v instanceof Number) return ((Number) v).doubleValue() != 0.0;
+        return true;
+    }
+
     /** Node truthiness for these string fields: present, non-empty, and not the literal "null". */
     private boolean usable(Object v) {
         if (v == null) return false;

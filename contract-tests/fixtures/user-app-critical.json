@@ -1,0 +1,44 @@
+[
+  {
+    "name": "user_seed_device",
+    "nodePath": "/api/user/seed/device",
+    "javaPath": "/v2/user/seed/device",
+    "method": "PUT",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "body": { "fcmToken": "${FCM_TOKEN}", "deviceToken": "${DEVICE_TOKEN}", "deviceUUID": "parity-device", "deviceType": "android" },
+    "write": true,
+    "note": "APP-CRITICAL. @MigrationWrite — stores the user's device/FCM token. @JsonAnySetter captures extra keys.",
+    "ignore": ["data.updatedAt"]
+  },
+  {
+    "name": "user_cons_relation_action",
+    "nodePath": "/api/user/cons/relation-action",
+    "javaPath": "/v2/user/cons/relation-action",
+    "method": "PUT",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "body": { "consultantId": "${CONSULTANT_ID}", "action": "follow" },
+    "write": true,
+    "note": "APP-CRITICAL. @MigrationWrite — follow/favourite/block style relation toggle. Node passes req.body straight through.",
+    "ignore": ["data.updatedAt"]
+  },
+  {
+    "name": "user_cons_feedback",
+    "nodePath": "/api/user/cons/feedback",
+    "javaPath": "/v2/user/cons/feedback",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "body": { "waitlistId": "${WAITLIST_ID}", "rating": 5, "feedback": "parity" },
+    "write": true,
+    "note": "APP-CRITICAL. @MigrationWrite — FAITHFUL QUIRK: the waitlist lookup is unguarded, so an unknown/empty waitlistId NPEs into the generic 'Internal server error' envelope. Keep that behaviour; do not add a null check.",
+    "ignore": ["data._id", "data.createdAt", "data.updatedAt"]
+  },
+  {
+    "name": "user_v1_available_balance",
+    "nodePath": "/api/v1/user/available_balance",
+    "javaPath": "/v2/v1/user/available_balance",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "APP-CRITICAL read. The app calls the /v1 prefix, so the golden must be recorded on /api/v1/user/available_balance and replayed on /v2/v1/user/available_balance.",
+    "ignore": ["data.updatedAt"]
+  }
+]

@@ -1,0 +1,4325 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "cases": [
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "user_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "unknown"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "user_answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "user_answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "answered"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "ringing"
+    },
+    {
+      "payload": {
+        "EventType": "answered",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "in-progress",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "user_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "user_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "terminal_unknown"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "terminal_ringing"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "user_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "user_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "user_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "user_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "user_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "user_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "completed",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "busy",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "consultant_missed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "no-answer",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": ""
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "in-progress"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "completed"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "busy"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "no-answer"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 0,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "consultant_declined"
+    },
+    {
+      "payload": {
+        "EventType": "terminal",
+        "Status": "ringing",
+        "ConversationDuration": 5,
+        "Legs[0][Status]": "cancelled",
+        "Legs[1][Status]": "cancelled"
+      },
+      "expected": "call_completed"
+    }
+  ]
+}

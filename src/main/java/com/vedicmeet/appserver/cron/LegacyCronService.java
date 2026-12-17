@@ -3,6 +3,7 @@ package com.vedicmeet.appserver.cron;
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.integrations.InteraktClient;
@@ -59,6 +60,7 @@ public class LegacyCronService {
     private final int uninstallInactiveDays;
     private final int uninstallBatchLimit;
     private final String freeCouponCode;
+    private WaitlistEntryTrackingService waitlistTracking;
 
     @Autowired
     public LegacyCronService(MongoTemplate mongo, CallIntegrationOutboxService outbox,
@@ -95,6 +97,11 @@ public class LegacyCronService {
         this.freeCouponCode = freeCouponCode;
     }
 
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
+    }
+
     /** Node BusinessLogic.every24HoursOps. */
     public MaintenanceResult resetDailyLimits() {
         Date now = now();
@@ -120,6 +127,7 @@ public class LegacyCronService {
         Date firstCutoff = Date.from(current.toInstant().minusSeconds(retryFirstMinutes * 60L));
         Date secondCutoff = Date.from(current.toInstant().minusSeconds(retrySecondHours * 3600L));
         Document due = new Document("used_for", "private_call").append("status", "missed")
+                .append("session_info.terminalEffectsPending", new Document("$ne", true))
                 .append("$or", List.of(
                         new Document("session_info.nextRetryAt", new Document("$lte", current))
                                 .append("session_info.missedRetryCount", new Document("$lt", 2)),
@@ -156,12 +164,15 @@ public class LegacyCronService {
                                 .append("status", "completed").append("coupon.type", "first_purchase"))
                         .projection(new Document("_id", 1)).first();
                 if (used != null) {
-                    mongo.getCollection(Collections.WAITLISTS).updateOne(new Document("_id", waitlistId)
-                                    .append("status", "missed"),
-                            new Document("$set", new Document("status", "canceled").append("updatedAt", current))
-                                    .append("$push", new Document("logs", new Document("callStatus",
-                                            "cancelled due to 1st purchase offer already used")
-                                            .append("timestamp", current))));
+                    Document cancelFilter = new Document("_id", waitlistId).append("status", "missed");
+                    Document cancelUpdate = new Document("$set", new Document("status", "canceled").append("updatedAt", current))
+                            .append("$push", new Document("logs", new Document("callStatus",
+                                    "cancelled due to 1st purchase offer already used")
+                                    .append("timestamp", current)));
+                    Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(cancelFilter);
+                    long modified = mongo.getCollection(Collections.WAITLISTS)
+                            .updateOne(cancelFilter, cancelUpdate).getModifiedCount();
+                    if (modified > 0 && waitlistTracking != null) waitlistTracking.updated(previous, cancelUpdate);
                     continue;
                 }
             }
@@ -179,18 +190,21 @@ public class LegacyCronService {
             Object nextRetry = nextCount < 2
                     ? Date.from(firstMissed.toInstant().plusSeconds(retrySecondHours * 3600L)) : null;
 
-            Document claimed = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                    new Document("_id", waitlistId).append("status", "missed"),
-                    new Document("$set", new Document("status", "waiting").append("updatedAt", current)
+            Document retryFilter = new Document("_id", waitlistId).append("status", "missed")
+                    .append("session_info.terminalEffectsPending", new Document("$ne", true));
+            Document retryUpdate = new Document("$set", new Document("status", "waiting").append("updatedAt", current)
                             .append("session_info.missedRetryCount", nextCount)
                             .append("session_info.isTriedAgainAfterMissed", true)
                             .append("session_info.firstMissedAt", firstMissed)
                             .append("session_info.nextRetryAt", nextRetry))
                             .append("$push", new Document("logs", new Document("callStatus",
                                     "missed call retry claimed by java")
-                                    .append("timestamp", current))),
+                                    .append("timestamp", current)));
+            Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(retryFilter);
+            Document claimed = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(retryFilter, retryUpdate,
                     new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
             if (claimed == null) continue;
+            if (waitlistTracking != null) waitlistTracking.updated(previous, retryUpdate);
 
             String id = text(waitlistId);
             outbox.enqueue("CALL_INITIATE:missed-retry:" + id + ":" + nextCount, "CALL_INITIATE",

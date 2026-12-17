@@ -4,6 +4,15 @@ import com.vedicmeet.appserver.migration.MigrationWrite;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import java.util.Map;
+import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.function.Supplier;
+import org.springframework.http.MediaType;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+import com.vedicmeet.appserver.web.ValidationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,16 +56,80 @@ public class AdminConsultantController {
         return execute("Consultant list fetched successfully", () -> service.deleteListConsultant(query));
     }
 
-    @PostMapping("/add")
+    @PostMapping(value = "/add", consumes = MediaType.APPLICATION_JSON_VALUE)
     @MigrationWrite
     public ResponseEntity<Map<String, Object>> add(@RequestBody(required = false) Map<String, Object> body) {
-        return execute("Consultant created successfully", () -> service.addConsultant(body));
+        return profileResponse("Consultant created successfully", () -> service.addConsultant(body));
     }
 
-    @PutMapping("/update")
+    @PutMapping(value = "/update", consumes = MediaType.APPLICATION_JSON_VALUE)
     @MigrationWrite
     public ResponseEntity<Map<String, Object>> update(@RequestBody(required = false) Map<String, Object> body) {
-        return execute("Consultant updated successfully", () -> service.updateConsultant(body));
+        return profileResponse("Consultant updated successfully", () -> service.updateConsultant(body));
+    }
+
+    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @MigrationWrite
+    public ResponseEntity<Map<String, Object>> addMultipart(@RequestParam MultiValueMap<String, String> fields,
+            @RequestPart(required = false) MultipartFile profileImage, MultipartHttpServletRequest request) {
+        return profileResponse("Consultant created successfully", () -> {
+            singleProfileImage(request);
+            return service.addConsultant(form(fields), profileImage);
+        });
+    }
+    @PutMapping(value = "/update", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @MigrationWrite
+    public ResponseEntity<Map<String, Object>> updateMultipart(@RequestParam MultiValueMap<String, String> fields,
+            @RequestPart(required = false) MultipartFile profileImage, MultipartHttpServletRequest request) {
+        return profileResponse("Consultant updated successfully", () -> {
+            singleProfileImage(request);
+            return service.updateConsultant(form(fields), profileImage);
+        });
+    }
+    @PostMapping(value = "/add", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+    @MigrationWrite
+    public ResponseEntity<Map<String, Object>> addForm(@RequestParam MultiValueMap<String, String> fields) {
+        return add(form(fields));
+    }
+    @PutMapping(value = "/update", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+    @MigrationWrite
+    public ResponseEntity<Map<String, Object>> updateForm(@RequestParam MultiValueMap<String, String> fields) {
+        return update(form(fields));
+    }
+    // The optional @RequestBody JSON mappings already handle an empty request. Separate
+    // !Content-Type mappings tie with them in Spring MVC and cause ambiguous dispatch.
+
+    private void singleProfileImage(MultipartHttpServletRequest request) {
+        if (request.getFiles("profileImage").size() > 1) {
+            // Node's helper fails on the file array. Do not silently pick one and mutate an account.
+            throw new IllegalArgumentException("Only one profileImage file is supported");
+        }
+    }
+
+    private Map<String, Object> form(MultiValueMap<String, String> fields) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        fields.forEach((key, values) -> result.put(key, values.size() == 1 ? values.get(0) : values));
+        return result;
+    }
+    private ResponseEntity<Map<String, Object>> profileResponse(String message, Supplier<?> work) {
+        try { return ResponseEntity.ok(Map.of("code", 200, "success", true, "message", message, "result", work.get())); }
+        catch (ValidationException invalid) { return ResponseEntity.badRequest().body(Map.of("code", 400,
+                "success", false, "error", false, "message", invalid.getMessage(), "result", List.of())); }
+        catch (RuntimeException failure) {
+            String text = failure.getMessage() == null ? "Internal server error" : failure.getMessage();
+            text = switch (text) {
+                case "MOBILE_NUMBER_EXIST" -> "This mobile number is already registered. Kindly login";
+                case "EMAIL_EXIST" -> "This Email is already in use";
+                case "USER_NAME_EXIST" -> "User name is already exist";
+                case "REFER_NOT_VALID" -> "Refer code is invalid, please try with valid refer code";
+                case "CONSULTANT_NOT_EXIST" -> "Consultant does not exist";
+                case "CONSULTANT_ID_REQUIRED" -> "Consultant id is required";
+                default -> failure instanceof IllegalArgumentException || text.startsWith("Java admin consultant")
+                        || text.startsWith("Java media upload") ? text : "Internal server error";
+            };
+            // Node /add and /update catches omit code/result. Do not use the generic admin renderer.
+            return ResponseEntity.ok(Map.of("success", false, "message", text));
+        }
     }
 
     @GetMapping("/details")

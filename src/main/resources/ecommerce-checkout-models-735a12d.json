@@ -1,0 +1,639 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "mongoose": "8.9.3",
+  "models": {
+    "order": {
+      "collection": "ecommerce_orders",
+      "virtuals": false,
+      "fields": [
+        {
+          "name": "userId",
+          "type": "ObjectId"
+        },
+        {
+          "name": "orderNo",
+          "type": "String"
+        },
+        {
+          "name": "items",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "Object",
+            "fields": [
+              {
+                "name": "productId",
+                "type": "ObjectId"
+              },
+              {
+                "name": "title",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "imageUrl",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "quantity",
+                "type": "Number",
+                "default": 1
+              },
+              {
+                "name": "marketPrice",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "normalPrice",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "price",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "pricingPlatform",
+                "type": "String",
+                "default": "default"
+              },
+              {
+                "name": "finalPrice",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "addonTotal",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "gstPercent",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "gstAmount",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "taxableLineTotal",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "marketUnitPrice",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "normalUnitPrice",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "unitPrice",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "addons",
+                "type": "Array",
+                "default": [],
+                "element": {
+                  "type": "Object",
+                  "fields": [
+                    {
+                      "name": "title",
+                      "type": "String",
+                      "default": ""
+                    },
+                    {
+                      "name": "price",
+                      "type": "Number",
+                      "default": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "marketLineTotal",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "normalLineTotal",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "offerDiscountAmount",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "couponDiscountAmount",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "lineTotal",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "linePayable",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "totalSaved",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "offer.offerId",
+                "type": "ObjectId",
+                "default": null
+              },
+              {
+                "name": "offer.title",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "offer.discountType",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "offer.discountValue",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "offer.discountAmount",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "offer.offerPrice",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "offer.endsAt",
+                "type": "Date",
+                "default": null
+              }
+            ]
+          }
+        },
+        {
+          "name": "marketSubtotal",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "normalSubtotal",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "subtotal",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "offerDiscountAmount",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "gstTotal",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "discountAmount",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "couponDiscountAmount",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "withoutDiscountTotal",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "withoutCouponTotal",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "payableAmount",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "totalSaved",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "total",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "couponCode",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "couponId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "couponSnapshot.code",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "couponSnapshot.title",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "couponSnapshot.discountType",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "couponSnapshot.discountValue",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "couponSnapshot.discountAmount",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "couponSnapshot.minOrderAmount",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "consultantId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "consultantShareAmount",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "consultantShareHeld",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "consultantShareHeldAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "consultantShareCredited",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "consultantShareCreditedAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "consultantShareReleasedAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "paymentMethod",
+          "type": "String",
+          "default": "UPI_NETBANKING"
+        },
+        {
+          "name": "paymentStatus",
+          "type": "String",
+          "default": "PENDING"
+        },
+        {
+          "name": "paymentGateway",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "paymentIntentId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "walletTransactionId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "walletRefunded",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "walletRefundedAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "merchantOrderId",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "gatewayOrderId",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "gatewayTransactionId",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "paidAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "orderStatus",
+          "type": "String",
+          "default": "PLACED"
+        },
+        {
+          "name": "shippingStatus",
+          "type": "String",
+          "default": "PLACED"
+        },
+        {
+          "name": "shiprocketOrderId",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shiprocketShipmentId",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shiprocketChannelOrderId",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "awbCode",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "courierCompanyId",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "courierName",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "trackingUrl",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "labelUrl",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "manifestUrl",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "invoiceUrl",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "estimatedDeliveryDate",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "pickupScheduledAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "shippedAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "deliveredAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "shiprocketRaw",
+          "type": "Mixed",
+          "default": null
+        },
+        {
+          "name": "statusHistory",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "Object",
+            "fields": [
+              {
+                "name": "status",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "message",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "location",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "activity",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "date",
+                "type": "Date",
+                "default": null
+              },
+              {
+                "name": "raw",
+                "type": "Mixed",
+                "default": null
+              },
+              {
+                "name": "createdAt",
+                "type": "Date"
+              },
+              {
+                "name": "updatedAt",
+                "type": "Date"
+              }
+            ]
+          }
+        },
+        {
+          "name": "cancelledAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "cancelReason",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "cancelledBy",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "cancelSource",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.fullName",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.address",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.landmark",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.city",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.pincode",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.phone",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.state",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "defaultKind": "AUTO_ID"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "name": "__v",
+          "type": "Number"
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "orderNo": 1
+          },
+          {
+            "unique": true,
+            "background": true
+          }
+        ],
+        [
+          {
+            "userId": 1,
+            "createdAt": -1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "orderStatus": 1,
+            "createdAt": -1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "awbCode": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "shiprocketShipmentId": 1
+          },
+          {
+            "background": true
+          }
+        ]
+      ]
+    }
+  }
+}

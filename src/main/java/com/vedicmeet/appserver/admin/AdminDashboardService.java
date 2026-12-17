@@ -34,7 +34,7 @@ public class AdminDashboardService {
         List<Document> totalEarningRows = aggregate(Collections.WALLET_TRANSACTIONS, Arrays.asList(
                 d("{ '$group': { '_id': null, 'platformEarning': { '$sum': { '$cond': [ { '$and': [ { '$or': [ { '$eq': ['$transactionFor', 'membership'] }, { '$eq': ['$transactionFor', 'consult'] }, { '$eq': ['$transactionFor', 'meditation'] }, { '$eq': ['$transactionFor', 'vastu'] }, { '$eq': ['$transactionFor', 'shopify'] } ] }, { '$eq': ['$transactionType', 1] } ] }, '$totalAmountPayToPlateform', 0 ] } } }, 'refundAmount': { '$sum': { '$cond': [ { '$and': [ { '$eq': ['$transactionFor', 'refund'] }, { '$eq': ['$userType', 'cons'] } ] }, { '$toDouble': '$coins' }, 0 ] } }, 'consultantTotalEarning': { '$sum': { '$cond': [ { '$and': [ { '$or': [ { '$eq': ['$transactionFor', 'membership'] }, { '$eq': ['$transactionFor', 'consult'] }, { '$eq': ['$transactionFor', 'gift'] }, { '$eq': ['$transactionFor', 'shopify'] } ] }, { '$eq': ['$transactionType', 0] }, { '$eq': ['$userType', 'cons'] } ] }, { '$toDouble': '$coins' }, 0 ] } } } }"),
                 d("{ '$project': { '_id': 0, 'refundAmount': 1, 'platformEarning': { '$subtract': ['$platformEarning', '$refundAmount'] }, 'consultantTotalEarning': { '$subtract': ['$consultantTotalEarning', '$refundAmount'] } } }")));
-        Date today = Date.from(LocalDate.now(ZoneId.systemDefault()).atStartOfDay(ZoneOffset.UTC).toInstant());
+        Date today = Date.from(LocalDate.now(KOLKATA).atStartOfDay(ZoneOffset.UTC).toInstant());
         Document goldRange = new Document("startDate", new Document("$lte", today)).append("endDate", new Document("$gte", today));
         List<Document> goldMemeberRows = aggregate(Collections.WALLET_TRANSACTIONS, Arrays.asList(
                 d("{ '$match': { 'transactionFor': 'membership' } }"),
@@ -251,7 +251,7 @@ public class AdminDashboardService {
     }
 
     private List<Date> datesBetween(Date start, Date end) {
-        List<Date> dates = new ArrayList<>(); ZonedDateTime cur = start.toInstant().atZone(ZoneId.systemDefault()), lim = end.toInstant().atZone(ZoneId.systemDefault());
+        List<Date> dates = new ArrayList<>(); ZonedDateTime cur = start.toInstant().atZone(KOLKATA), lim = end.toInstant().atZone(KOLKATA);
         while (!cur.toInstant().isAfter(lim.toInstant())) { dates.add(Date.from(cur.toInstant())); cur = cur.plusDays(1); }
         return dates;
     }

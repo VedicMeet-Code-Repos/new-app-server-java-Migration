@@ -25,13 +25,13 @@ import java.util.Map;
 @RequestMapping("/v2/v1/payment")
 public class MobilePaymentController {
     private final PaymentOrderService orders;
-    private final PaymentConfirmService confirms;
+    private final VerifiedPaymentConfirmationService confirms;
     private final PaymentFromWalletService wallet;
     private final MembershipPurchaseService memberships;
     private final PaymentHistoryService history;
     private final AuthUserService users;
 
-    public MobilePaymentController(PaymentOrderService orders, PaymentConfirmService confirms,
+    public MobilePaymentController(PaymentOrderService orders, VerifiedPaymentConfirmationService confirms,
             PaymentFromWalletService wallet, MembershipPurchaseService memberships,
             PaymentHistoryService history, AuthUserService users) {
         this.orders = orders; this.confirms = confirms; this.wallet = wallet;
@@ -68,8 +68,7 @@ public class MobilePaymentController {
             Map<String, Object> input = orders.decryptIfNeeded(body);
             String orderId = required(input, "orderId"), paymentId = required(input, "paymentId");
             Document actor = actor(principal);
-            orders.assertOrderOwner(orderId, actor.get("_id"));
-            return ApiResponse.ok("Payment confirmed successfully", confirms.confirmPayment(orderId, paymentId,
+            return ApiResponse.ok("Payment confirmed successfully", confirms.mobile(orderId, actor.get("_id"), paymentId,
                     Boolean.TRUE.equals(input.get("eventQueuedFired"))));
         } catch (RuntimeException failure) { return fail(failure); }
     }

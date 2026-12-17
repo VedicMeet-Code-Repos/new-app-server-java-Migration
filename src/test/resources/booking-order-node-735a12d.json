@@ -1,0 +1,156 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "evidence": "Verbatim Node await fragment with controlled synthetic Axios promise. Demonstrates await fulfillment/rejection only, not the whole handler, providers, HTTP or native DB.",
+  "cases": [
+    {
+      "name": "saved message",
+      "status": 200,
+      "body": "{\"success\":true,\"data\":\"000000000000000000000005\"}",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "business false",
+      "status": 200,
+      "body": "{\"success\":false}",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "missing ack",
+      "status": 200,
+      "body": "{}",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "JSON null",
+      "status": 200,
+      "body": "null",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "JSON false",
+      "status": 200,
+      "body": "false",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "array",
+      "status": 200,
+      "body": "[]",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "malformed text",
+      "status": 200,
+      "body": "synthetic not JSON",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "empty body",
+      "status": 200,
+      "body": "",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "no content",
+      "status": 204,
+      "body": "",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": true,
+      "afterRelease": [
+        "request",
+        "response",
+        "source-await-complete"
+      ]
+    },
+    {
+      "name": "server error",
+      "status": 503,
+      "body": "{\"success\":false}",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": false,
+      "afterRelease": [
+        "request"
+      ]
+    },
+    {
+      "name": "transport acknowledgement lost",
+      "status": 0,
+      "body": "",
+      "beforeRelease": [
+        "request"
+      ],
+      "continuationAllowed": false,
+      "afterRelease": [
+        "request"
+      ]
+    }
+  ]
+}

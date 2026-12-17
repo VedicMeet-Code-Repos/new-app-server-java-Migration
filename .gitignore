@@ -26,5 +26,7 @@ ops/*.env
 appserver-prod.env
 application-prod-secrets.*
 
-# Prod config holds real secrets (baked into the jar at build, but never committed).
+# Prod config: placeholders only now, and jar-excluded via pom.xml. Stay git-ignored
+# so a local copy filled with real env values can never be committed. Ship the
+# tracked application-prod.yml.example template instead.
 application-prod.yml

@@ -193,7 +193,9 @@ public class AdminCouponsV2Service {
         throw new IllegalArgumentException("context must be RECHARGE or CONSULTATION.");
     }
 
-    private Map<String, Object> validateCouponForRecharge(Object rawCode, double rechargeBaseAmount,
+    // Exposed (behavior unchanged) so the offer module's /v1/offers/v2/validate-coupon route can reuse the
+    // shared Node CouponV2Service.validateCouponForRecharge, exactly as coupon-v2.controller.js does.
+    public Map<String, Object> validateCouponForRecharge(Object rawCode, double rechargeBaseAmount,
                                                           double gstAmount, Object userId) {
         if (!truthy(rawCode)) throw new IllegalArgumentException("No coupon code provided.");
         Document coupon = fetchActiveCoupon(rawCode, userId);
@@ -228,7 +230,14 @@ public class AdminCouponsV2Service {
         return result;
     }
 
-    private Map<String, Object> validateCouponForConsultation(Object rawCode, Object consultantId, Object userId) {
+    // Exposed (behavior unchanged) so OfferConsumeService.applyManualCoupon can reuse the shared Node
+    // CouponV2Service.validateCouponForConsultation, exactly as offer-consume.service.js does.
+    public Map<String, Object> validateCouponForConsultation(Object rawCode, Object consultantId, Object userId) {
+        return validateCouponForConsultation(rawCode, consultantId, userId, null);
+    }
+
+    public Map<String, Object> validateCouponForConsultation(Object rawCode, Object consultantId,
+                                                              Object userId, Object mode) {
         if (!truthy(rawCode)) throw new IllegalArgumentException("No coupon code provided.");
         Document coupon = fetchActiveCoupon(rawCode, userId);
         if ("INFLUENCER".equals(coupon.getString("type"))) {
@@ -236,6 +245,21 @@ public class AdminCouponsV2Service {
         }
         if (!"CONSULTATION".equals(coupon.getString("appliesOn"))) {
             throw new IllegalStateException("This coupon is not applicable on consultations.");
+        }
+
+        Object rawModes = coupon.get("applicableModes");
+        if (rawModes instanceof List<?> modes && !modes.isEmpty()) {
+            if (!truthy(mode)) {
+                throw new IllegalStateException("This coupon requires a consultation mode (chat or call).");
+            }
+            if (!(mode instanceof String modeText)) {
+                throw new IllegalStateException("mode.toUpperCase is not a function");
+            }
+            String normalizedMode = "AUDIO".equals(modeText.toUpperCase(Locale.ROOT))
+                    ? "CALL" : modeText.toUpperCase(Locale.ROOT);
+            if (!modes.contains(normalizedMode)) {
+                throw new IllegalStateException("This coupon is not valid for this mode.");
+            }
         }
 
         // FAITHFUL(node-quirk): coupon-v2.service.js:158 only checks consultant ownership when consultantId is truthy.

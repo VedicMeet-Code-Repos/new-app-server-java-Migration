@@ -7,6 +7,7 @@ import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,7 +42,10 @@ public class PaymentGatewayController {
     private final GatewayCallbackVerificationService callbackVerification;
     private final ObjectMapper objectMapper;
     private final String razorpayWebhookSecret;
+    private final boolean legacyWebhooksDisabled;
+    private final PhonePePaymentTrackingService phonePeTracking;
 
+    @Autowired
     public PaymentGatewayController(
             GatewayService service,
             PaymentInitiateService initiateService,
@@ -49,7 +53,9 @@ public class PaymentGatewayController {
             RazorpaySignatureVerifier razorpaySignatureVerifier,
             GatewayCallbackVerificationService callbackVerification,
             ObjectMapper objectMapper,
-            @Value("${vedicmeet.payment.razorpay-webhook-secret:}") String razorpayWebhookSecret) {
+            @Value("${vedicmeet.payment.razorpay-webhook-secret:}") String razorpayWebhookSecret,
+            @Value("${vedicmeet.payment.legacy-webhooks-disabled:false}") String legacyDisabled,
+            PhonePePaymentTrackingService phonePeTracking) {
         this.service = service;
         this.initiateService = initiateService;
         this.webhookService = webhookService;
@@ -57,6 +63,25 @@ public class PaymentGatewayController {
         this.callbackVerification = callbackVerification;
         this.objectMapper = objectMapper;
         this.razorpayWebhookSecret = razorpayWebhookSecret;
+        this.legacyWebhooksDisabled = "true".equals(legacyDisabled);
+        this.phonePeTracking = phonePeTracking;
+    }
+
+    /** Source-comparison constructors never create a network-capable tracking adapter. */
+    public PaymentGatewayController(GatewayService service, PaymentInitiateService initiateService,
+            PaymentWebhookService webhookService, RazorpaySignatureVerifier razorpaySignatureVerifier,
+            GatewayCallbackVerificationService callbackVerification, ObjectMapper objectMapper,
+            String razorpayWebhookSecret, String legacyDisabled) {
+        this(service,initiateService,webhookService,razorpaySignatureVerifier,callbackVerification,
+                objectMapper,razorpayWebhookSecret,legacyDisabled,null);
+    }
+
+    /** Focused comparison constructor; production injects the explicit ownership switch above. */
+    public PaymentGatewayController(GatewayService service, PaymentInitiateService initiateService,
+            PaymentWebhookService webhookService, RazorpaySignatureVerifier razorpaySignatureVerifier,
+            GatewayCallbackVerificationService callbackVerification, ObjectMapper objectMapper, String razorpayWebhookSecret) {
+        this(service, initiateService, webhookService, razorpaySignatureVerifier, callbackVerification,
+                objectMapper, razorpayWebhookSecret, "false");
     }
 
     /** Node GET /active-gateways (authorization). */
@@ -76,7 +101,8 @@ public class PaymentGatewayController {
     @PostMapping("/phonepe-callback")
     @MigrationWrite
     @SuppressWarnings("unchecked")
-    public ApiResponse<?> phonePeCallback(@RequestBody(required = false) Map<String, Object> body) {
+    public Object phonePeCallback(@RequestBody(required = false) Map<String, Object> body) {
+        if (legacyWebhooksDisabled) return legacyDisabled();
         try {
             GatewayCallbackVerificationService.Verification verification =
                     callbackVerification.verifyPhonePe(body);
@@ -91,7 +117,8 @@ public class PaymentGatewayController {
     /** Node POST /paytm-callback (public). */
     @PostMapping(value = "/paytm-callback", consumes = MediaType.APPLICATION_JSON_VALUE)
     @MigrationWrite
-    public ApiResponse<?> paytmCallback(@RequestBody(required = false) Map<String, Object> body) {
+    public Object paytmCallback(@RequestBody(required = false) Map<String, Object> body) {
+        if (legacyWebhooksDisabled) return legacyDisabled();
         try {
             return processPaytmCallback(body);
         } catch (RuntimeException e) {
@@ -102,7 +129,8 @@ public class PaymentGatewayController {
     /** Paytm commonly posts callbacks as HTML form fields rather than JSON. */
     @PostMapping(value = "/paytm-callback", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
     @MigrationWrite
-    public ApiResponse<?> paytmFormCallback(@RequestParam MultiValueMap<String, String> form) {
+    public Object paytmFormCallback(@RequestParam MultiValueMap<String, String> form) {
+        if (legacyWebhooksDisabled) return legacyDisabled();
         Map<String, Object> body = new LinkedHashMap<>();
         if (form != null) form.forEach((key, values) ->
                 body.put(key, values == null || values.isEmpty() ? null : values.get(0)));
@@ -113,12 +141,14 @@ public class PaymentGatewayController {
         }
     }
 
-    /** Node POST /phonepe-initiate — DISABLED in production (always errors "Phonepe is not working…"). */
+    /** Node POST /phonepe-initiate delegates to payment-service; Java provider flags default off. */
     @PostMapping("/phonepe-initiate")
     @MigrationWrite
     public ApiResponse<?> phonePeInitiate(@RequestBody(required = false) Map<String, Object> body) {
         try {
-            return ApiResponse.ok("Payment initiated successfully", initiateService.phonePeInitiatePayment(body));
+            Map<String,Object> result=initiateService.phonePeInitiatePayment(body);
+            if(phonePeTracking!=null)phonePeTracking.track(body,result);
+            return ApiResponse.ok("Payment initiated successfully", result);
         } catch (RuntimeException e) {
             return new ApiResponse<>(false, 500, e.getMessage(), new LinkedHashMap<>());
         }
@@ -143,15 +173,16 @@ public class PaymentGatewayController {
      */
     @PostMapping(value = "/confirm/webhook", consumes = MediaType.APPLICATION_JSON_VALUE)
     @MigrationWrite
-    public Map<String, Object> razorpayWebhook(
-            @RequestBody String rawBody,
+    public Map<String, Object> razorpayWebhookBytes(
+            @RequestBody byte[] rawBody,
             @RequestHeader(value = "x-razorpay-signature", required = false) String signature,
             @RequestHeader(value = "x-razorpay-event-id", required = false) String eventId) {
+        if (legacyWebhooksDisabled) return legacyDisabled();
         try {
             if (razorpayWebhookSecret == null || razorpayWebhookSecret.isBlank()) {
                 throw new IllegalStateException("Razorpay webhook verification is not configured");
             }
-            if (!razorpaySignatureVerifier.isValid(rawBody, signature, razorpayWebhookSecret)) {
+            if (!razorpaySignatureVerifier.isValidBytes(rawBody, signature, razorpayWebhookSecret)) {
                 throw new IllegalArgumentException("Invalid payment signature");
             }
 
@@ -166,10 +197,40 @@ public class PaymentGatewayController {
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("code", 500);
             response.put("success", false);
-            response.put("message", e.getMessage() == null ? "Internal error" : e.getMessage());
+            response.put("message", safeWebhookFailure(e));
             response.put("result", new LinkedHashMap<>());
             return response;
         }
+    }
+
+    /** Convenience for source-comparison tests; the HTTP route receives untouched bytes. */
+    public Map<String, Object> razorpayWebhook(String rawBody, String signature, String eventId) {
+        return razorpayWebhookBytes(rawBody == null ? null : rawBody.getBytes(java.nio.charset.StandardCharsets.UTF_8), signature, eventId);
+    }
+
+    /** Node router.use /paytm-callback GET is an acknowledgment, never a payment proof. */
+    @GetMapping("/paytm-callback")
+    public Object paytmCallbackGet() {
+        return legacyWebhooksDisabled ? legacyDisabled()
+                : ApiResponse.ok("Payment callback received successfully", new LinkedHashMap<>());
+    }
+
+    private Map<String, Object> legacyDisabled() {
+        return Map.of("success", true, "message", "Legacy payment webhook disabled; handled by payment-service");
+    }
+
+    private String safeWebhookFailure(Exception failure) {
+        String message = failure.getMessage();
+        return message != null && java.util.Set.of(
+                "Razorpay webhook verification is not configured", "Invalid payment signature",
+                "Payment event and state do not match", "Invalid payment event identifier",
+                "Payment gateway does not match", "Unsupported payment gateway",
+                "Order is not present or this order id and user", "Payment order is missing or ambiguous",
+                "Payment order uniqueness has not been verified", "Stored payment changed; retry status verification",
+                "Payment is not confirmed by provider", "Invalid stored payment amount or currency",
+                "Payment amount does not match", "Payment currency does not match", "Payment order does not match",
+                "Refunded payment requires reconciliation", "Invalid payment amount", "PAYMENT_USER_NOT_FOUND"
+        ).contains(message) ? message : "Payment webhook processing failed";
     }
 
     private ApiResponse<?> processPaytmCallback(Map<String, Object> body) {

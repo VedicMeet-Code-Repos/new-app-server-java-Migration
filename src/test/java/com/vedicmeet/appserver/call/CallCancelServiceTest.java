@@ -1,101 +1,50 @@
 package com.vedicmeet.appserver.call;
 
-import org.bson.Document;
 import org.junit.jupiter.api.Test;
-
-import java.util.HashMap;
-import java.util.List;
+import org.bson.Document;
 import java.util.Map;
-import java.util.concurrent.CopyOnWriteArrayList;
-
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.*;
 
-/** Pins {@link CallCancelService}, including cancellation of both production timer keys. */
+/** Facade routing; timer/event/template effects are checked in CallTerminalEffectsServiceTest,
+ * CallTerminalEffectsNodeTest and CallTerminalNotificationStoreTest, not duplicated before commit.
+ */
 class CallCancelServiceTest {
-
-    @Test
-    void nullHash_isNoData() {
-        Fake s = new Fake();
-        s.hash = null;
-        assertEquals(CallCancelService.CancelOutcome.NO_DATA, new CallCancelService(s).cancelCall("R", "U", null));
+    final CallTerminalEntryService entry=mock(CallTerminalEntryService.class);
+    final CallCancelService service=new CallCancelService(entry);
+    static CallTerminalEntryService.Result done(){return new CallTerminalEntryService.Result(CallTerminalEntryService.State.COMMITTED,"receipt","CANCELLED");}
+    @Test void noOwnedCallIsNoData(){when(entry.cancelCurrent("R","U",null)).thenReturn(new CallTerminalEntryService.Result(CallTerminalEntryService.State.IGNORED,null,null));
+        assertEquals(CallCancelService.CancelOutcome.NO_DATA,service.cancelCall("R","U",null));}
+    @Test void bothIdsKeepNodeCallerIdUndefinedConsultantSemanticsButUseOnlyTheTerminalProtocol(){
+        var plan=CallTerminalPolicy.evaluate(CallTerminalPolicy.Kind.CANCEL,"call",CallTerminalPolicyTest.call("initiated"),CallTerminalPolicyTest.row("initiated"),"U","C");
+        assertEquals("consultant",plan.cancelledBy());assertFalse(plan.flagConsultant());
+        when(entry.cancelCurrent("R","U","C")).thenReturn(done());assertEquals(CallCancelService.CancelOutcome.CANCELLED,service.cancelCall("R","U","C"));
+        verify(entry).cancelCurrent("R","U","C");verifyNoMoreInteractions(entry);
     }
-
-    @Test
-    void bothIds_callerIdUndefined_fallsToConsultant_andCancelsBothTimers() {
-        Fake s = new Fake();
-        s.hash = hash("U", "C");
-        var out = new CallCancelService(s).cancelCall("R", "U", "C");
-        assertEquals(CallCancelService.CancelOutcome.CANCELLED, out);
-        assertTrue(s.statusCancelled);
-        assertEquals("R", s.canceledMissedRoomId);
-        assertEquals("R", s.canceledDurationRoomId);
-        assertEquals("consultant", s.lastCancelledBy, "no callerId in hash -> consultant");
-        assertEquals(2, countEvent(s, "call_canceled"));
+    @Test void consultantOnlyRetainsPenaltyAndRequiredActionPlan(){
+        var plan=CallTerminalPolicy.evaluate(CallTerminalPolicy.Kind.CANCEL,"call",CallTerminalPolicyTest.call("initiated"),CallTerminalPolicyTest.row("initiated"),null,"C");
+        assertTrue(plan.flagConsultant());when(entry.cancelCurrent("R",null,"C")).thenReturn(done());
+        assertEquals(CallCancelService.CancelOutcome.CANCELLED,service.cancelCall("R",null,"C"));verify(entry).cancelCurrent("R",null,"C");
     }
-
-    @Test
-    void onlyConsultant_marksConsultantCancel_andEmitsAppAction() {
-        Fake s = new Fake();
-        s.hash = hash("U", "C");
-        new CallCancelService(s).cancelCall("R", null, "C");
-        assertTrue(s.consultantCancelledCalled);
-        assertEquals(1, countEvent(s, "app_action"));
+    @Test void userOnlyRetainsConsultantNoticePlanWithoutAnyDirectPreCommitPush(){
+        Document row=CallTerminalPolicyTest.row("initiated");var plan=CallTerminalPolicy.evaluate(CallTerminalPolicy.Kind.CANCEL,"call",CallTerminalPolicyTest.call("initiated"),row,"U",null);
+        var request=new MongoCallTerminalStore.Request(CallTerminalPolicy.Kind.CANCEL,"R","U","C","A","U",null,"call",false,null,null);
+        assertTrue(CallTerminalNotificationStore.plan(request,plan,false,new Document("name","User")).stream().anyMatch(n->"user-cancel-consultant".equals(n.key())));
+        when(entry.cancelCurrent("R","U",null)).thenReturn(done());service.cancelCall("R","U",null);verify(entry).cancelCurrent("R","U",null);verifyNoMoreInteractions(entry);
     }
-
-    @Test
-    void onlyUser_userCancel_notifiesConsultantWhenFcmPresent() {
-        Fake s = new Fake();
-        s.hash = hash("U", "C");
-        s.consultant = new Document("device", new Document("fcmToken", List.of("tok1")));
-        new CallCancelService(s).cancelCall("R", "U", null);
-        assertTrue(s.userMissedNotified);
+    @Test void consultantFirstPurchaseRetainsDurableContinuationPlan(){
+        Document row=CallTerminalPolicyTest.row("initiated").append("coupon",new Document("type","first_purchase"));
+        assertTrue(CallTerminalPolicy.evaluate(CallTerminalPolicy.Kind.CANCEL,"call",CallTerminalPolicyTest.call("initiated"),row,null,"C").firstPurchaseContinuation());
+        when(entry.cancelCurrent("R",null,"C")).thenReturn(done());assertEquals(CallCancelService.CancelOutcome.CANCELLED,service.cancelCall("R",null,"C"));
     }
-
-    @Test
-    void consultantCancel_firstPurchaseCoupon_callsNextConsultant() {
-        Fake s = new Fake();
-        s.hash = hash("U", "C");
-        s.updated = new Document("coupon", new Document("type", "first_purchase"));
-        s.next = new CallCancelService.NextCaller();
-        new CallCancelService(s).cancelCall("R", null, "C");
-        assertTrue(s.nextScheduled);
-        assertEquals(1, countEvent(s, "call_missed_calling_next_consultant"));
-    }
-
-    private static Map<String, String> hash(String u, String c) {
-        Map<String, String> h = new HashMap<>();
-        h.put("userId", u);
-        h.put("consultantId", c);
-        h.put("status", "initiated");
-        return h;
-    }
-
-    private static int countEvent(Fake s, String event) {
-        return (int) s.emits.stream().filter(e -> e[1].equals(event)).count();
-    }
-
-    static class Fake implements CallCancelStore {
-        Map<String, String> hash;
-        Document consultant, user, updated;
-        CallCancelService.NextCaller next;
-        boolean statusCancelled, consultantCancelledCalled, userMissedNotified, nextScheduled;
-        String canceledMissedRoomId, canceledDurationRoomId, lastCancelledBy;
-        final List<Object[]> emits = new CopyOnWriteArrayList<>();
-
-        @Override public Map<String, String> getCallHash(String r) { return hash; }
-        @Override public void setStatusCancelled(String r) { statusCancelled = true; }
-        @Override public void cancelMissedTimer(String r) { canceledMissedRoomId = r; }
-        @Override public void cancelDurationTimer(String r) { canceledDurationRoomId = r; }
-        @Override public void consultantCancelledCall(String c, String u, String r) { consultantCancelledCalled = true; }
-        @Override public void emit(String room, String event, Object payload) {
-            emits.add(new Object[]{room, event, payload});
-            if (event.equals("call_canceled") && payload instanceof Map) lastCancelledBy = String.valueOf(((Map<?, ?>) payload).get("cancelledBy"));
-        }
-        @Override public Document pushCancelledLog(String r, String by) { return updated; }
-        @Override public Document findConsultant(String id) { return consultant; }
-        @Override public Document findUser(String id) { return user; }
-        @Override public void notifyUserMissedCall(Document c, String userName) { userMissedNotified = true; }
-        @Override public CallCancelService.NextCaller callToNextConsultantAsItFree(String r) { return next; }
-        @Override public void scheduleInitiateCall(CallCancelService.NextCaller n) { nextScheduled = true; }
-    }
+    @Test void pendingPushCarriesOriginalAttemptAndBeforeAcceptAuthority(){when(entry.cancelPendingAttempt("R","U",null,"A")).thenReturn(done());
+        assertEquals(CallCancelService.CancelOutcome.CANCELLED,service.cancelPendingAttempt("R","U",null,"A"));verify(entry).cancelPendingAttempt("R","U",null,"A");}
+    @Test void providerCancellationCarriesBothActorsAttemptSidAndCancellingParty(){when(entry.cancelProvider("R","U","C","A","SID",null,"C")).thenReturn(done());
+        assertEquals(CallCancelService.CancelOutcome.CANCELLED,service.cancelProvider("R","U","C","A","SID",null,"C"));verify(entry).cancelProvider("R","U","C","A","SID",null,"C");}
+    @Test void unknownCommitPropagatesWithoutFakeSuccess(){when(entry.cancelCurrent(any(),any(),isNull())).thenThrow(new IllegalStateException("unknown commit"));
+        assertThrows(IllegalStateException.class,()->service.cancelCall("R","U",null));}
+    @Test void nullOrWrongCommittedOutcomeCannotBecomeCancelled(){assertThrows(IllegalStateException.class,()->service.cancelCall("R","U",null));
+        when(entry.cancelCurrent("R","U",null)).thenReturn(new CallTerminalEntryService.Result(CallTerminalEntryService.State.COMMITTED,"receipt","USER_MISSED"));
+        assertThrows(IllegalStateException.class,()->service.cancelCall("R","U",null));}
 }

@@ -1,0 +1,1281 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "sourceSha256": "715894c6c3e55331506b275d99e0d1341ea1687e1cd951f2eb0c4ccf4d9e62ff",
+  "clock": 1700000000000,
+  "creds": {
+    "apiKey": "synthetic-livekit-key",
+    "apiSecret": "synthetic-livekit-secret",
+    "access": "synthetic-storage-access",
+    "secret": "synthetic-storage-secret",
+    "region": "ap-south-1",
+    "bucket": "test-recordings"
+  },
+  "cases": [
+    {
+      "name": "audio",
+      "op": "start",
+      "room": "room-test",
+      "session": "session-test",
+      "video": false,
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "roomId": "",
+        "status": "EGRESS_COMPLETE",
+        "error": "",
+        "startedAt": "0",
+        "endedAt": "0",
+        "roomName": "room-test",
+        "streamResults": [],
+        "fileResults": [
+          {
+            "filename": "",
+            "startedAt": "0",
+            "endedAt": "0",
+            "size": "0",
+            "location": "https://recordings.test.invalid/final.ogg",
+            "duration": "9007199254740993"
+          }
+        ],
+        "segmentResults": [],
+        "updatedAt": "0",
+        "imageResults": [],
+        "details": "",
+        "errorCode": 0,
+        "manifestLocation": "",
+        "backupStorageUsed": false,
+        "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+        "retryCount": 0
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StartRoomCompositeEgress",
+          "method": "POST",
+          "request": {
+            "roomName": "room-test",
+            "layout": "",
+            "audioOnly": true,
+            "videoOnly": false,
+            "customBaseUrl": "",
+            "fileOutputs": [
+              {
+                "fileType": "OGG",
+                "filepath": "recordings/session-test-1700000000000.ogg",
+                "s3": {
+                  "accessKey": "synthetic-storage-access",
+                  "secret": "synthetic-storage-secret",
+                  "region": "ap-south-1",
+                  "endpoint": "",
+                  "bucket": "test-recordings",
+                  "forcePathStyle": false,
+                  "metadata": {},
+                  "tagging": "",
+                  "contentDisposition": "",
+                  "sessionToken": "",
+                  "assumeRoleArn": "",
+                  "assumeRoleExternalId": ""
+                },
+                "disableManifest": true
+              }
+            ],
+            "streamOutputs": [],
+            "segmentOutputs": [],
+            "imageOutputs": [],
+            "audioMixing": "DEFAULT_MIXING",
+            "webhooks": []
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "CgdFR19URVNUGANqCXJvb20tdGVzdIIBNCopaHR0cHM6Ly9yZWNvcmRpbmdzLnRlc3QuaW52YWxpZC9maW5hbC5vZ2cwgYCAgICAgBA="
+    },
+    {
+      "name": "video",
+      "op": "start",
+      "room": "room-test",
+      "session": "session-test",
+      "video": true,
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "roomId": "",
+        "status": "EGRESS_COMPLETE",
+        "error": "",
+        "startedAt": "0",
+        "endedAt": "0",
+        "roomName": "room-test",
+        "streamResults": [],
+        "fileResults": [
+          {
+            "filename": "",
+            "startedAt": "0",
+            "endedAt": "0",
+            "size": "0",
+            "location": "https://recordings.test.invalid/final.ogg",
+            "duration": "9007199254740993"
+          }
+        ],
+        "segmentResults": [],
+        "updatedAt": "0",
+        "imageResults": [],
+        "details": "",
+        "errorCode": 0,
+        "manifestLocation": "",
+        "backupStorageUsed": false,
+        "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+        "retryCount": 0
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StartRoomCompositeEgress",
+          "method": "POST",
+          "request": {
+            "roomName": "room-test",
+            "layout": "",
+            "audioOnly": false,
+            "videoOnly": false,
+            "customBaseUrl": "",
+            "fileOutputs": [
+              {
+                "fileType": "MP4",
+                "filepath": "recordings/session-test-1700000000000.mp4",
+                "s3": {
+                  "accessKey": "synthetic-storage-access",
+                  "secret": "synthetic-storage-secret",
+                  "region": "ap-south-1",
+                  "endpoint": "",
+                  "bucket": "test-recordings",
+                  "forcePathStyle": false,
+                  "metadata": {},
+                  "tagging": "",
+                  "contentDisposition": "",
+                  "sessionToken": "",
+                  "assumeRoleArn": "",
+                  "assumeRoleExternalId": ""
+                },
+                "disableManifest": true
+              }
+            ],
+            "streamOutputs": [],
+            "segmentOutputs": [],
+            "imageOutputs": [],
+            "audioMixing": "DEFAULT_MIXING",
+            "webhooks": []
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "CgdFR19URVNUGANqCXJvb20tdGVzdIIBNCopaHR0cHM6Ly9yZWNvcmRpbmdzLnRlc3QuaW52YWxpZC9maW5hbC5vZ2cwgYCAgICAgBA="
+    },
+    {
+      "name": "room-prefix",
+      "op": "start",
+      "room": "room-test",
+      "video": false,
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "roomId": "",
+        "status": "EGRESS_COMPLETE",
+        "error": "",
+        "startedAt": "0",
+        "endedAt": "0",
+        "roomName": "room-test",
+        "streamResults": [],
+        "fileResults": [
+          {
+            "filename": "",
+            "startedAt": "0",
+            "endedAt": "0",
+            "size": "0",
+            "location": "https://recordings.test.invalid/final.ogg",
+            "duration": "9007199254740993"
+          }
+        ],
+        "segmentResults": [],
+        "updatedAt": "0",
+        "imageResults": [],
+        "details": "",
+        "errorCode": 0,
+        "manifestLocation": "",
+        "backupStorageUsed": false,
+        "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+        "retryCount": 0
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StartRoomCompositeEgress",
+          "method": "POST",
+          "request": {
+            "roomName": "room-test",
+            "layout": "",
+            "audioOnly": true,
+            "videoOnly": false,
+            "customBaseUrl": "",
+            "fileOutputs": [
+              {
+                "fileType": "OGG",
+                "filepath": "recordings/room-test-1700000000000.ogg",
+                "s3": {
+                  "accessKey": "synthetic-storage-access",
+                  "secret": "synthetic-storage-secret",
+                  "region": "ap-south-1",
+                  "endpoint": "",
+                  "bucket": "test-recordings",
+                  "forcePathStyle": false,
+                  "metadata": {},
+                  "tagging": "",
+                  "contentDisposition": "",
+                  "sessionToken": "",
+                  "assumeRoleArn": "",
+                  "assumeRoleExternalId": ""
+                },
+                "disableManifest": true
+              }
+            ],
+            "streamOutputs": [],
+            "segmentOutputs": [],
+            "imageOutputs": [],
+            "audioMixing": "DEFAULT_MIXING",
+            "webhooks": []
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "CgdFR19URVNUGANqCXJvb20tdGVzdIIBNCopaHR0cHM6Ly9yZWNvcmRpbmdzLnRlc3QuaW52YWxpZC9maW5hbC5vZ2cwgYCAgICAgBA="
+    },
+    {
+      "name": "empty-prefix",
+      "op": "start",
+      "room": "room-test",
+      "session": "",
+      "video": false,
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "roomId": "",
+        "status": "EGRESS_COMPLETE",
+        "error": "",
+        "startedAt": "0",
+        "endedAt": "0",
+        "roomName": "room-test",
+        "streamResults": [],
+        "fileResults": [
+          {
+            "filename": "",
+            "startedAt": "0",
+            "endedAt": "0",
+            "size": "0",
+            "location": "https://recordings.test.invalid/final.ogg",
+            "duration": "9007199254740993"
+          }
+        ],
+        "segmentResults": [],
+        "updatedAt": "0",
+        "imageResults": [],
+        "details": "",
+        "errorCode": 0,
+        "manifestLocation": "",
+        "backupStorageUsed": false,
+        "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+        "retryCount": 0
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StartRoomCompositeEgress",
+          "method": "POST",
+          "request": {
+            "roomName": "room-test",
+            "layout": "",
+            "audioOnly": true,
+            "videoOnly": false,
+            "customBaseUrl": "",
+            "fileOutputs": [
+              {
+                "fileType": "OGG",
+                "filepath": "recordings/room-test-1700000000000.ogg",
+                "s3": {
+                  "accessKey": "synthetic-storage-access",
+                  "secret": "synthetic-storage-secret",
+                  "region": "ap-south-1",
+                  "endpoint": "",
+                  "bucket": "test-recordings",
+                  "forcePathStyle": false,
+                  "metadata": {},
+                  "tagging": "",
+                  "contentDisposition": "",
+                  "sessionToken": "",
+                  "assumeRoleArn": "",
+                  "assumeRoleExternalId": ""
+                },
+                "disableManifest": true
+              }
+            ],
+            "streamOutputs": [],
+            "segmentOutputs": [],
+            "imageOutputs": [],
+            "audioMixing": "DEFAULT_MIXING",
+            "webhooks": []
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "CgdFR19URVNUGANqCXJvb20tdGVzdIIBNCopaHR0cHM6Ly9yZWNvcmRpbmdzLnRlc3QuaW52YWxpZC9maW5hbC5vZ2cwgYCAgICAgBA="
+    },
+    {
+      "name": "space-prefix",
+      "op": "start",
+      "room": "room-test",
+      "session": " ",
+      "video": false,
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "roomId": "",
+        "status": "EGRESS_COMPLETE",
+        "error": "",
+        "startedAt": "0",
+        "endedAt": "0",
+        "roomName": "room-test",
+        "streamResults": [],
+        "fileResults": [
+          {
+            "filename": "",
+            "startedAt": "0",
+            "endedAt": "0",
+            "size": "0",
+            "location": "https://recordings.test.invalid/final.ogg",
+            "duration": "9007199254740993"
+          }
+        ],
+        "segmentResults": [],
+        "updatedAt": "0",
+        "imageResults": [],
+        "details": "",
+        "errorCode": 0,
+        "manifestLocation": "",
+        "backupStorageUsed": false,
+        "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+        "retryCount": 0
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StartRoomCompositeEgress",
+          "method": "POST",
+          "request": {
+            "roomName": "room-test",
+            "layout": "",
+            "audioOnly": true,
+            "videoOnly": false,
+            "customBaseUrl": "",
+            "fileOutputs": [
+              {
+                "fileType": "OGG",
+                "filepath": "recordings/ -1700000000000.ogg",
+                "s3": {
+                  "accessKey": "synthetic-storage-access",
+                  "secret": "synthetic-storage-secret",
+                  "region": "ap-south-1",
+                  "endpoint": "",
+                  "bucket": "test-recordings",
+                  "forcePathStyle": false,
+                  "metadata": {},
+                  "tagging": "",
+                  "contentDisposition": "",
+                  "sessionToken": "",
+                  "assumeRoleArn": "",
+                  "assumeRoleExternalId": ""
+                },
+                "disableManifest": true
+              }
+            ],
+            "streamOutputs": [],
+            "segmentOutputs": [],
+            "imageOutputs": [],
+            "audioMixing": "DEFAULT_MIXING",
+            "webhooks": []
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "CgdFR19URVNUGANqCXJvb20tdGVzdIIBNCopaHR0cHM6Ly9yZWNvcmRpbmdzLnRlc3QuaW52YWxpZC9maW5hbC5vZ2cwgYCAgICAgBA="
+    },
+    {
+      "name": "room-whitespace",
+      "op": "start",
+      "room": " room-test ",
+      "video": false,
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "roomId": "",
+        "status": "EGRESS_COMPLETE",
+        "error": "",
+        "startedAt": "0",
+        "endedAt": "0",
+        "roomName": "room-test",
+        "streamResults": [],
+        "fileResults": [
+          {
+            "filename": "",
+            "startedAt": "0",
+            "endedAt": "0",
+            "size": "0",
+            "location": "https://recordings.test.invalid/final.ogg",
+            "duration": "9007199254740993"
+          }
+        ],
+        "segmentResults": [],
+        "updatedAt": "0",
+        "imageResults": [],
+        "details": "",
+        "errorCode": 0,
+        "manifestLocation": "",
+        "backupStorageUsed": false,
+        "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+        "retryCount": 0
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StartRoomCompositeEgress",
+          "method": "POST",
+          "request": {
+            "roomName": " room-test ",
+            "layout": "",
+            "audioOnly": true,
+            "videoOnly": false,
+            "customBaseUrl": "",
+            "fileOutputs": [
+              {
+                "fileType": "OGG",
+                "filepath": "recordings/ room-test -1700000000000.ogg",
+                "s3": {
+                  "accessKey": "synthetic-storage-access",
+                  "secret": "synthetic-storage-secret",
+                  "region": "ap-south-1",
+                  "endpoint": "",
+                  "bucket": "test-recordings",
+                  "forcePathStyle": false,
+                  "metadata": {},
+                  "tagging": "",
+                  "contentDisposition": "",
+                  "sessionToken": "",
+                  "assumeRoleArn": "",
+                  "assumeRoleExternalId": ""
+                },
+                "disableManifest": true
+              }
+            ],
+            "streamOutputs": [],
+            "segmentOutputs": [],
+            "imageOutputs": [],
+            "audioMixing": "DEFAULT_MIXING",
+            "webhooks": []
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "CgdFR19URVNUGANqCXJvb20tdGVzdIIBNCopaHR0cHM6Ly9yZWNvcmRpbmdzLnRlc3QuaW52YWxpZC9maW5hbC5vZ2cwgYCAgICAgBA="
+    },
+    {
+      "name": "list",
+      "op": "list",
+      "room": "room-test",
+      "threw": false,
+      "result": [
+        {
+          "egressId": "EG_TEST",
+          "roomId": "",
+          "status": "EGRESS_COMPLETE",
+          "error": "",
+          "startedAt": "0",
+          "endedAt": "0",
+          "roomName": "room-test",
+          "streamResults": [],
+          "fileResults": [
+            {
+              "filename": "",
+              "startedAt": "0",
+              "endedAt": "0",
+              "size": "0",
+              "location": "https://recordings.test.invalid/final.ogg",
+              "duration": "9007199254740993"
+            }
+          ],
+          "segmentResults": [],
+          "updatedAt": "0",
+          "imageResults": [],
+          "details": "",
+          "errorCode": 0,
+          "manifestLocation": "",
+          "backupStorageUsed": false,
+          "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+          "retryCount": 0
+        }
+      ],
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/ListEgress",
+          "method": "POST",
+          "request": {
+            "roomName": "room-test",
+            "egressId": "",
+            "active": true
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "Ck0KB0VHX1RFU1QYA2oJcm9vbS10ZXN0ggE0KilodHRwczovL3JlY29yZGluZ3MudGVzdC5pbnZhbGlkL2ZpbmFsLm9nZzCBgICAgICAEA=="
+    },
+    {
+      "name": "list-room-whitespace",
+      "op": "list",
+      "room": " room-test ",
+      "threw": false,
+      "result": [
+        {
+          "egressId": "EG_TEST",
+          "roomId": "",
+          "status": "EGRESS_COMPLETE",
+          "error": "",
+          "startedAt": "0",
+          "endedAt": "0",
+          "roomName": "room-test",
+          "streamResults": [],
+          "fileResults": [
+            {
+              "filename": "",
+              "startedAt": "0",
+              "endedAt": "0",
+              "size": "0",
+              "location": "https://recordings.test.invalid/final.ogg",
+              "duration": "9007199254740993"
+            }
+          ],
+          "segmentResults": [],
+          "updatedAt": "0",
+          "imageResults": [],
+          "details": "",
+          "errorCode": 0,
+          "manifestLocation": "",
+          "backupStorageUsed": false,
+          "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+          "retryCount": 0
+        }
+      ],
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/ListEgress",
+          "method": "POST",
+          "request": {
+            "roomName": " room-test ",
+            "egressId": "",
+            "active": true
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "Ck0KB0VHX1RFU1QYA2oJcm9vbS10ZXN0ggE0KilodHRwczovL3JlY29yZGluZ3MudGVzdC5pbnZhbGlkL2ZpbmFsLm9nZzCBgICAgICAEA=="
+    },
+    {
+      "name": "list-null",
+      "op": "list",
+      "room": null,
+      "threw": false,
+      "result": [
+        {
+          "egressId": "EG_TEST",
+          "roomId": "",
+          "status": "EGRESS_COMPLETE",
+          "error": "",
+          "startedAt": "0",
+          "endedAt": "0",
+          "roomName": "room-test",
+          "streamResults": [],
+          "fileResults": [
+            {
+              "filename": "",
+              "startedAt": "0",
+              "endedAt": "0",
+              "size": "0",
+              "location": "https://recordings.test.invalid/final.ogg",
+              "duration": "9007199254740993"
+            }
+          ],
+          "segmentResults": [],
+          "updatedAt": "0",
+          "imageResults": [],
+          "details": "",
+          "errorCode": 0,
+          "manifestLocation": "",
+          "backupStorageUsed": false,
+          "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+          "retryCount": 0
+        }
+      ],
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/ListEgress",
+          "method": "POST",
+          "request": {
+            "roomName": "",
+            "egressId": "",
+            "active": true
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "Ck0KB0VHX1RFU1QYA2oJcm9vbS10ZXN0ggE0KilodHRwczovL3JlY29yZGluZ3MudGVzdC5pbnZhbGlkL2ZpbmFsLm9nZzCBgICAgICAEA=="
+    },
+    {
+      "name": "stop-success",
+      "op": "stop",
+      "id": "EG_TEST",
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "roomId": "",
+        "status": "EGRESS_COMPLETE",
+        "error": "",
+        "startedAt": "0",
+        "endedAt": "0",
+        "roomName": "room-test",
+        "streamResults": [],
+        "fileResults": [
+          {
+            "filename": "",
+            "startedAt": "0",
+            "endedAt": "0",
+            "size": "0",
+            "location": "https://recordings.test.invalid/final.ogg",
+            "duration": "9007199254740993"
+          }
+        ],
+        "segmentResults": [],
+        "updatedAt": "0",
+        "imageResults": [],
+        "details": "",
+        "errorCode": 0,
+        "manifestLocation": "",
+        "backupStorageUsed": false,
+        "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+        "retryCount": 0
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "CgdFR19URVNUGANqCXJvb20tdGVzdIIBNCopaHR0cHM6Ly9yZWNvcmRpbmdzLnRlc3QuaW52YWxpZC9maW5hbC5vZ2cwgYCAgICAgBA="
+    },
+    {
+      "name": "stop-empty",
+      "op": "stop",
+      "id": "",
+      "threw": false,
+      "result": null,
+      "requests": []
+    },
+    {
+      "name": "stop-null",
+      "op": "stop",
+      "id": null,
+      "threw": false,
+      "result": null,
+      "requests": []
+    },
+    {
+      "name": "stop-412",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 412,
+      "error": {
+        "code": "unavailable",
+        "msg": "synthetic-other"
+      },
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-code",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "code": "failed_precondition",
+        "msg": "synthetic-other"
+      },
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-complete-message",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "code": "unavailable",
+        "msg": "EGRESS_COMPLETE"
+      },
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-cannot-message",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "code": "unavailable",
+        "msg": "cannot be stopped"
+      },
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-no-response-plain",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 503,
+      "raw": "no response from servers",
+      "contentType": "text/plain",
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-code-charset",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "code": "failed_precondition",
+        "msg": "synthetic-other"
+      },
+      "contentType": "application/json; charset=utf-8",
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "{\"code\":\"failed_precondition\",\"msg\":\"synthetic-other\"}"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-malformed-json",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "raw": "{EGRESS_COMPLETE",
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "Unknown internal error"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-ordinary-error",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "code": "unavailable",
+        "msg": "synthetic-other"
+      },
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "synthetic-other"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-case-sensitive",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "msg": "Cannot be stopped"
+      },
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "Cannot be stopped"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-object-message",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "msg": {
+          "hint": "EGRESS_COMPLETE"
+        }
+      },
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "[object Object]"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-array-message",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "msg": [
+          "EGRESS_COMPLETE"
+        ]
+      },
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-nested-array-message",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "msg": [
+          null,
+          [
+            "EGRESS_COMPLETE"
+          ]
+        ]
+      },
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-bom-json",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "raw": "﻿{\"code\":\"failed_precondition\"}",
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-trailing-json",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "raw": "{\"msg\":\"EGRESS_COMPLETE\"} {}",
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "Unknown internal error"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-null-json",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "raw": "null",
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "Unknown internal error"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-root-array",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": [
+        "EGRESS_COMPLETE"
+      ],
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "Unknown internal error"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-null-message",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "msg": null
+      },
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "null"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-numeric-message",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "msg": 412
+      },
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "412"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-uppercase-code",
+      "op": "stop",
+      "id": "EG_TEST",
+      "status": 500,
+      "error": {
+        "code": "FAILED_PRECONDITION"
+      },
+      "threw": true,
+      "sourceError": {
+        "name": "",
+        "message": "Unknown internal error"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-whitespace-id",
+      "op": "stop",
+      "id": " ",
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "roomId": "",
+        "status": "EGRESS_COMPLETE",
+        "error": "",
+        "startedAt": "0",
+        "endedAt": "0",
+        "roomName": "room-test",
+        "streamResults": [],
+        "fileResults": [
+          {
+            "filename": "",
+            "startedAt": "0",
+            "endedAt": "0",
+            "size": "0",
+            "location": "https://recordings.test.invalid/final.ogg",
+            "duration": "9007199254740993"
+          }
+        ],
+        "segmentResults": [],
+        "updatedAt": "0",
+        "imageResults": [],
+        "details": "",
+        "errorCode": 0,
+        "manifestLocation": "",
+        "backupStorageUsed": false,
+        "sourceType": "EGRESS_SOURCE_TYPE_WEB",
+        "retryCount": 0
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": " "
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ],
+      "responseBinary": "CgdFR19URVNUGANqCXJvb20tdGVzdIIBNCopaHR0cHM6Ly9yZWNvcmRpbmdzLnRlc3QuaW52YWxpZC9maW5hbC5vZ2cwgYCAgICAgBA="
+    },
+    {
+      "name": "stop-network-graceful",
+      "op": "stop",
+      "id": "EG_TEST",
+      "io": "no response from servers",
+      "threw": false,
+      "result": {
+        "egressId": "EG_TEST",
+        "status": "EGRESS_COMPLETE"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    },
+    {
+      "name": "stop-network-failure",
+      "op": "stop",
+      "id": "EG_TEST",
+      "io": "synthetic-transport-error",
+      "threw": true,
+      "sourceError": {
+        "name": "Error",
+        "message": "synthetic-transport-error"
+      },
+      "requests": [
+        {
+          "path": "/twirp/livekit.Egress/StopEgress",
+          "method": "POST",
+          "request": {
+            "egressId": "EG_TEST"
+          },
+          "authorizationPresent": true,
+          "recordGrant": true
+        }
+      ]
+    }
+  ],
+  "versions": {
+    "sdk": "2.15.4",
+    "protocol": "1.46.6"
+  },
+  "evidence": "Actual Docker/npm-locked Node wrapper and SDK request/response/error serializers with global fetch intercepted in memory; no provider, datastore, constants/bootstrap or actual credentials."
+}

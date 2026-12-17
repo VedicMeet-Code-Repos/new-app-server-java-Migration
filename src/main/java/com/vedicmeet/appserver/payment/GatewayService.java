@@ -14,8 +14,8 @@ import org.springframework.stereotype.Service;
  * (utils/classes/razorpay.js L100) + {@code paytmCallback} (utils/classes/transaction.js L2839).
  *
  * <p>Both callbacks are thin adapters that, on a success state, delegate to the shared
- * {@code confirmPayment(orderId, paymentId)} (which credits the wallet) — kept behind
- * {@link GatewayStore#confirmPayment} so the money credit stays unwired until human review. The
+ * {@code confirmPayment(orderId, paymentId)} (which credits the wallet). The Mongo adapter now
+ * requires independent financial proof plus the expected callback gateway, behind disabled gates. The
  * decision logic (state/status branches, orderId resolution, gateway filtering) is ported exactly and
  * unit-tested.</p>
  */
@@ -47,7 +47,7 @@ public class GatewayService {
         if (payload != null && "COMPLETED".equals(payload.get("state"))) {
             String orderId = str(payload.get("merchantOrderId"));
             String paymentId = firstTransactionId(payload.get("paymentDetails"));
-            GatewayStore.ConfirmResult confirm = store.confirmPayment(orderId, paymentId);
+            GatewayStore.ConfirmResult confirm = store.confirmPayment(orderId, paymentId, "phonepe");
             return ok(confirm.success, confirm.message != null ? confirm.message : "Payment confirmed successfully");
         }
         return ok(false, "Payment confirmation failed!");
@@ -84,7 +84,7 @@ public class GatewayService {
         String respMsg = str(data.get("RESPMSG"));
 
         if ("TXN_SUCCESS".equals(resultStatus) || "01".equals(resultCode)) {
-            GatewayStore.ConfirmResult confirm = store.confirmPayment(orderId, txnId);
+            GatewayStore.ConfirmResult confirm = store.confirmPayment(orderId, txnId, "paytm");
             return ok(confirm.success, confirm.message != null ? confirm.message : "Payment confirmed successfully");
         } else if ("PENDING".equals(resultStatus) || "402".equals(resultCode)) {
             return failWithData(respMsg != null ? respMsg : "Payment is pending bank confirmation",

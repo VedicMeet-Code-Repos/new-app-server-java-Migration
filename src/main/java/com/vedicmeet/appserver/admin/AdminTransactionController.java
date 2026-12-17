@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Map;
 
 @RestController
@@ -84,7 +85,7 @@ public class AdminTransactionController {
 
     private ResponseEntity<String> csv(String name, String content) {
         return ResponseEntity.ok().contentType(MediaType.parseMediaType("text/csv"))
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + name + "-" + LocalDate.now() + ".csv\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + name + "-" + LocalDate.now(ZoneId.of("Asia/Kolkata")) + ".csv\"")
                 .body(content);
     }
 }

@@ -44,11 +44,9 @@ public class AdminWaitlistService {
         if (!callExecutionEnabled) throw new IllegalStateException("CALL_EXECUTION_DISABLED");
         Document waitlist = mongo.getCollection(Collections.WAITLISTS)
                 .find(new Document("_id", db.id(waitlistId)).append("status", "progress"))
-                .projection(new Document("user_id", 1).append("consultant_id", 1)).first();
+                .first();
         if (waitlist == null) throw new IllegalStateException("Waitlist not found");
-        CallCompletionService.Result result = completion.complete(waitlistId,
-                String.valueOf(waitlist.get("user_id")), String.valueOf(waitlist.get("consultant_id")),
-                "completed", "admin");
+        CallCompletionService.Result result = completion.completeFromSnapshot(waitlist,"completed","admin");
         if (result.outcome() != CallCompletionService.Outcome.COMPLETED
                 && result.outcome() != CallCompletionService.Outcome.DUPLICATE) {
             throw new IllegalStateException("WAITLIST_END_" + result.outcome());

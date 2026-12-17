@@ -1,0 +1,191 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "mongoose": "8.9.3",
+  "models": {
+    "intent": {
+      "collection": "ecommerce_payment_intents",
+      "fields": [
+        {
+          "name": "userId",
+          "type": "ObjectId"
+        },
+        {
+          "name": "cartId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "orderId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "merchantOrderId",
+          "type": "String"
+        },
+        {
+          "name": "gatewayOrderId",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "gateway",
+          "type": "String",
+          "default": "PHONEPE"
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "default": "INITIATED"
+        },
+        {
+          "name": "amount",
+          "type": "Number"
+        },
+        {
+          "name": "amountPaise",
+          "type": "Number"
+        },
+        {
+          "name": "currency",
+          "type": "String",
+          "default": "INR"
+        },
+        {
+          "name": "pricingPlatform",
+          "type": "String",
+          "default": "default"
+        },
+        {
+          "name": "cartHash",
+          "type": "String"
+        },
+        {
+          "name": "couponCode",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "couponId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "couponUsageReserved",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "shipping.fullName",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.address",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.landmark",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.city",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.pincode",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.phone",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shipping.state",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "paymentResponse",
+          "type": "Mixed",
+          "default": null
+        },
+        {
+          "name": "verifyResponse",
+          "type": "Mixed",
+          "default": null
+        },
+        {
+          "name": "failureReason",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "expiresAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "defaultKind": "AUTO_ID"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "name": "__v",
+          "type": "Number"
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "merchantOrderId": 1
+          },
+          {
+            "unique": true,
+            "background": true
+          }
+        ],
+        [
+          {
+            "userId": 1,
+            "createdAt": -1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "merchantOrderId": 1
+          },
+          {
+            "unique": true,
+            "background": true
+          }
+        ],
+        [
+          {
+            "status": 1,
+            "expiresAt": 1
+          },
+          {
+            "background": true
+          }
+        ]
+      ]
+    }
+  }
+}

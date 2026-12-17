@@ -1,0 +1,393 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "methodSha256": "bd22527abfa8e746404de95e87ba3023c22366a1ce1fa41df22fbafbe3763b1b",
+  "pipelines": [
+    [
+      {
+        "$match": {
+          "consultantId": {
+            "$wallet": "actor"
+          },
+          "userType": {
+            "$wallet": "userType"
+          },
+          "isConsTransfer": false
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "totalCredits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    0
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          },
+          "totalDebits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    1
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "$match": {
+          "consultantId": {
+            "$wallet": "actor"
+          },
+          "userType": {
+            "$wallet": "userType"
+          },
+          "isConsTransfer": false,
+          "createdAt": {
+            "$gte": {
+              "$wallet": "weekStart"
+            }
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "totalCredits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    0
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          },
+          "totalDebits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    1
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "$match": {
+          "consultantId": {
+            "$wallet": "actor"
+          },
+          "userType": {
+            "$wallet": "userType"
+          },
+          "isConsTransfer": false,
+          "createdAt": {
+            "$gte": {
+              "$wallet": "start"
+            },
+            "$lt": {
+              "$wallet": "end"
+            }
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "totalCredits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    0
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          },
+          "totalDebits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    1
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "$match": {
+          "consultantId": {
+            "$wallet": "actor"
+          },
+          "userType": {
+            "$wallet": "userType"
+          },
+          "isConsTransfer": false,
+          "createdAt": {
+            "$gte": {
+              "$wallet": "start"
+            },
+            "$lt": {
+              "$wallet": "end"
+            }
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "totalCredits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    0
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          },
+          "totalDebits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    1
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    [
+      {
+        "$match": {
+          "userType": "cons",
+          "isConsTransfer": false,
+          "createdAt": {
+            "$gte": {
+              "$wallet": "start"
+            },
+            "$lt": {
+              "$wallet": "end"
+            }
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$consultantId",
+          "totalCredits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    0
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          },
+          "totalDebits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    1
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$addFields": {
+          "netEarnings": {
+            "$subtract": [
+              "$totalCredits",
+              "$totalDebits"
+            ]
+          }
+        }
+      },
+      {
+        "$lookup": {
+          "from": "consultants",
+          "let": {
+            "consultantId": "$_id"
+          },
+          "pipeline": [
+            {
+              "$match": {
+                "$expr": {
+                  "$eq": [
+                    "$_id",
+                    "$$consultantId"
+                  ]
+                }
+              }
+            },
+            {
+              "$project": {
+                "isActive": 1
+              }
+            }
+          ],
+          "as": "consultantDetails"
+        }
+      },
+      {
+        "$unwind": {
+          "path": "$consultantDetails",
+          "preserveNullAndEmptyArrays": true
+        }
+      },
+      {
+        "$match": {
+          "consultantDetails.isActive": true,
+          "netEarnings": {
+            "$gt": 0
+          }
+        }
+      },
+      {
+        "$sort": {
+          "netEarnings": -1
+        }
+      }
+    ],
+    [
+      {
+        "$match": {
+          "consultantId": {
+            "$wallet": "actor"
+          },
+          "userType": {
+            "$wallet": "userType"
+          },
+          "isConsTransfer": false,
+          "createdAt": {
+            "$gte": {
+              "$wallet": "start"
+            },
+            "$lt": {
+              "$wallet": "end"
+            }
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "totalCredits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    0
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          },
+          "totalDebits": {
+            "$sum": {
+              "$cond": [
+                {
+                  "$eq": [
+                    "$transactionType",
+                    1
+                  ]
+                },
+                {
+                  "$toDouble": "$coins"
+                },
+                0
+              ]
+            }
+          }
+        }
+      }
+    ]
+  ]
+}

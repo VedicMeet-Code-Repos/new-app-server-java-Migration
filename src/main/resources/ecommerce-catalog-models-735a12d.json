@@ -1,0 +1,659 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "mongoose": "8.9.3",
+  "models": {
+    "category": {
+      "collection": "ecommerce_categories",
+      "virtuals": true,
+      "fields": [
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "slug",
+          "type": "String"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "image",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "sortOrder",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "status",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "defaultKind": "AUTO_ID"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "name": "__v",
+          "type": "Number"
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "slug": 1
+          },
+          {
+            "unique": true,
+            "background": true
+          }
+        ],
+        [
+          {
+            "slug": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "status": 1,
+            "isDeleted": 1,
+            "sortOrder": 1
+          },
+          {
+            "background": true
+          }
+        ]
+      ]
+    },
+    "product": {
+      "collection": "ecommerce_products",
+      "virtuals": true,
+      "fields": [
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "slug",
+          "type": "String"
+        },
+        {
+          "name": "sku",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "categoryId",
+          "type": "ObjectId"
+        },
+        {
+          "name": "shortDescription",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "price",
+          "type": "Number"
+        },
+        {
+          "name": "compareAtPrice",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "androidPrice",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "androidCompareAtPrice",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "iosPrice",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "iosCompareAtPrice",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "gstPercent",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "stock",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "images",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "String"
+          }
+        },
+        {
+          "name": "addons",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "Object",
+            "fields": [
+              {
+                "name": "title",
+                "type": "String"
+              },
+              {
+                "name": "price",
+                "type": "Number",
+                "default": 0
+              },
+              {
+                "name": "description",
+                "type": "String",
+                "default": ""
+              },
+              {
+                "name": "status",
+                "type": "Boolean",
+                "default": true
+              }
+            ]
+          }
+        },
+        {
+          "name": "tags",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "String"
+          }
+        },
+        {
+          "name": "userScope",
+          "type": "String",
+          "default": "ALL_USERS"
+        },
+        {
+          "name": "userIds",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "ObjectId"
+          }
+        },
+        {
+          "name": "isFeatured",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "sortOrder",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "status",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "defaultKind": "AUTO_ID"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "name": "__v",
+          "type": "Number"
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "slug": 1
+          },
+          {
+            "unique": true,
+            "background": true
+          }
+        ],
+        [
+          {
+            "slug": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "categoryId": 1,
+            "status": 1,
+            "isDeleted": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "userScope": 1,
+            "userIds": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "title": "text",
+            "shortDescription": "text",
+            "description": "text",
+            "tags": "text"
+          },
+          {
+            "background": true
+          }
+        ]
+      ]
+    },
+    "banner": {
+      "collection": "ecommerce_banners",
+      "virtuals": true,
+      "fields": [
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "subtitle",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "ctaText",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "ctaLink",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "image",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "productId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "categoryId",
+          "type": "ObjectId",
+          "default": null
+        },
+        {
+          "name": "startsAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "endsAt",
+          "type": "Date",
+          "default": null
+        },
+        {
+          "name": "sortOrder",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "status",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "defaultKind": "AUTO_ID"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "name": "__v",
+          "type": "Number"
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "status": 1,
+            "isDeleted": 1,
+            "sortOrder": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "startsAt": 1,
+            "endsAt": 1
+          },
+          {
+            "background": true
+          }
+        ]
+      ]
+    },
+    "offer": {
+      "collection": "ecommerce_offers",
+      "virtuals": false,
+      "fields": [
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "scope",
+          "type": "String",
+          "default": "ALL_PRODUCTS"
+        },
+        {
+          "name": "productIds",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "ObjectId"
+          }
+        },
+        {
+          "name": "categoryIds",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "ObjectId"
+          }
+        },
+        {
+          "name": "discountType",
+          "type": "String"
+        },
+        {
+          "name": "discountValue",
+          "type": "Number"
+        },
+        {
+          "name": "maxDiscountAmount",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "userScope",
+          "type": "String",
+          "default": "ALL_USERS"
+        },
+        {
+          "name": "userIds",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "ObjectId"
+          }
+        },
+        {
+          "name": "startsAt",
+          "type": "Date"
+        },
+        {
+          "name": "endsAt",
+          "type": "Date"
+        },
+        {
+          "name": "priority",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "status",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "defaultKind": "AUTO_ID"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "name": "__v",
+          "type": "Number"
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "status": 1,
+            "isDeleted": 1,
+            "startsAt": 1,
+            "endsAt": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "productIds": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "categoryIds": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "userIds": 1
+          },
+          {
+            "background": true
+          }
+        ]
+      ]
+    },
+    "review": {
+      "collection": "ecommerce_reviews",
+      "virtuals": true,
+      "fields": [
+        {
+          "name": "productId",
+          "type": "ObjectId"
+        },
+        {
+          "name": "reviewerName",
+          "type": "String"
+        },
+        {
+          "name": "reviewerLocation",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "rating",
+          "type": "Number"
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "comment",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "images",
+          "type": "Array",
+          "default": [],
+          "element": {
+            "type": "String"
+          }
+        },
+        {
+          "name": "isVerifiedBuyer",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "reviewDate",
+          "type": "Date",
+          "defaultKind": "NOW"
+        },
+        {
+          "name": "sortOrder",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "status",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "isDeleted",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "_id",
+          "type": "ObjectId",
+          "defaultKind": "AUTO_ID"
+        },
+        {
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "name": "__v",
+          "type": "Number"
+        }
+      ],
+      "indexes": [
+        [
+          {
+            "productId": 1,
+            "status": 1,
+            "isDeleted": 1
+          },
+          {
+            "background": true
+          }
+        ],
+        [
+          {
+            "reviewerName": "text",
+            "title": "text",
+            "comment": "text"
+          },
+          {
+            "background": true
+          }
+        ]
+      ]
+    }
+  }
+}

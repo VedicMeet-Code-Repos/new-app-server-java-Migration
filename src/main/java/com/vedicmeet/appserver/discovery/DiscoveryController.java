@@ -29,7 +29,8 @@ import java.util.Map;
  * after the diff is clean on the TEST server (see DISCOVERY_PORTING_GUIDE.md).
  */
 @RestController
-@RequestMapping("/v2/user/cons")
+// Node dual-mounts the full user module on /user and /v1/user (rest-apis/index.js:19-20).
+@RequestMapping({"/v2/user/cons", "/v2/v1/user/cons"})
 public class DiscoveryController {
 
     private final ConsDiscoveryService consDiscoveryService;

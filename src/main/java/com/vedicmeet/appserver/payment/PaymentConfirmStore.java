@@ -21,6 +21,12 @@ public interface PaymentConfirmStore {
     /** Atomic findOneAndUpdate({orderId, status:'INITIATED'}, $set COMPLETED...), {new:true}; null if not INITIATED. */
     Document atomicComplete(String orderId, String paymentId, boolean metaEventFired, boolean eventQueuedFired);
 
+    /** Fail closed for any store that has not implemented the verified financial compare-and-set. */
+    default Document atomicCompleteVerified(PaymentConfirmationSnapshot authority, String paymentId,
+                                            boolean metaEventFired, boolean eventQueuedFired) {
+        throw new UnsupportedOperationException("Verified payment claim is unavailable");
+    }
+
     /** creditAndDebitOnWallet('user','credit', input) with coins/transactionId/paymentId/userId from the tx. */
     void creditUserForConfirm(Document updatedTx, String paymentId);
 
@@ -55,6 +61,15 @@ public interface PaymentConfirmStore {
         public Document atomicComplete(String orderId, String paymentId, boolean metaEventFired, boolean eventQueuedFired) {
             return mongo.getCollection(Collections.TRANSACTIONS).findOneAndUpdate(
                     new Document("orderId", orderId).append("status", "INITIATED"),
+                    new Document("$set", new Document("paymentId", paymentId).append("status", "COMPLETED")
+                            .append("metaEventFired", metaEventFired).append("eventQueuedFired", eventQueuedFired)),
+                    new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        }
+
+        @Override
+        public Document atomicCompleteVerified(PaymentConfirmationSnapshot authority, String paymentId,
+                                               boolean metaEventFired, boolean eventQueuedFired) {
+            return mongo.getCollection(Collections.TRANSACTIONS).findOneAndUpdate(authority.claimFilter(),
                     new Document("$set", new Document("paymentId", paymentId).append("status", "COMPLETED")
                             .append("metaEventFired", metaEventFired).append("eventQueuedFired", eventQueuedFired)),
                     new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));

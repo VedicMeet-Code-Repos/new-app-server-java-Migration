@@ -1,0 +1,47 @@
+[
+  {
+    "name": "explore_comments_default",
+    "nodePath": "/api/v1/explore/comments?exploreId=${EXPLORE_ID}",
+    "javaPath": "/v2/v1/explore/comments?exploreId=${EXPLORE_ID}",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "getLikesAndComments default branch (type omitted => COMMENT). Aggregates the comments collection, NOT paginated (Node quirk: no $skip/$limit in the comment facet). isLiked = user._id $in comment.likes. FAITHFUL to utils/classes/explore.js L672.",
+    "ignore": []
+  },
+  {
+    "name": "explore_comments_like",
+    "nodePath": "/api/v1/explore/comments?exploreId=${EXPLORE_ID}&type=LIKE&page=1&limit=10",
+    "javaPath": "/v2/v1/explore/comments?exploreId=${EXPLORE_ID}&type=LIKE&page=1&limit=10",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "getLikesAndComments LIKE branch. Aggregates explores (paginated via $skip/$limit in facet.list). FAITHFUL Node bug preserved: list projects field 'data'='$likes.date' then $sort:{date:-1} sorts by a non-existent 'date' field, so ordering is DB-natural.",
+    "ignore": []
+  },
+  {
+    "name": "explore_bookmark_list",
+    "nodePath": "/api/v1/explore/bookmark_list?mediaType=${MEDIA_TYPE}",
+    "javaPath": "/v2/v1/explore/bookmark_list?mediaType=${MEDIA_TYPE}",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "bookmarkList: match {status:true, bookmark:{$in:[user._id]}, 'media.type':mediaType}. $project KEEPS BOTH media:1 and 'media.videoId':1 (a Mongo path collision, preserved verbatim). Returns {list,total}. FAITHFUL to L1838.",
+    "ignore": []
+  },
+  {
+    "name": "explore_bookmark_list_search",
+    "nodePath": "/api/v1/explore/bookmark_list?mediaType=${MEDIA_TYPE}&search=love",
+    "javaPath": "/v2/v1/explore/bookmark_list?mediaType=${MEDIA_TYPE}&search=love",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "bookmarkList with search => optional $or regex on title and the misspelled 'hastag' field (both '.*'+trim(search)+'.*', $options:i). Preserved misspelling.",
+    "ignore": []
+  },
+  {
+    "name": "explore_counts",
+    "nodePath": "/api/v1/explore/counts?exploreId=${EXPLORE_ID}",
+    "javaPath": "/v2/v1/explore/counts?exploreId=${EXPLORE_ID}",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "getCommentAndLikesCount: likesCounts = exploreExist.likes?.length (empty => 0); commentsCounts = comments.countDocuments({exploreId:ObjectId}). The user arg is unused. FAITHFUL to L1950.",
+    "ignore": []
+  }
+]
