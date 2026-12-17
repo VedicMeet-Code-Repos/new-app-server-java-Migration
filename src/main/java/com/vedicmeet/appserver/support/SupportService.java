@@ -62,7 +62,7 @@ public class SupportService {
         this(mongo, constants, chatServerClient, push, mediaUploadService, legacyRefund, null);
     }
 
-    // ---- Prompt C writes (modules/support.js initiate_query L32 + chat_send L228). Diff-pending. ----
+    // ---- Writes (modules/support.js initiate_query L32 + chat_send L228). ----
 
     private static final String QUERY_EXIST = "Query is already exist in pending state";
     private static final String QUERY_NOT_EXIST = "Query does not exist";
@@ -70,7 +70,7 @@ public class SupportService {
     private static final String SUPPORT_TEAM_REPLY_ON_QUERY =
             "Your query has received a response from our support team. Please check the reply and let us know if you need further assistance.";
 
-    // ---- Prompt C/D writes (consultQuerysupportChatInit + refundAmountToUser). Node throws these
+    // ---- Writes (consultQuerysupportChatInit + refundAmountToUser). Node throws these
     //      RAW: modules/support.js /costomer_query_init and /refund/amount emit `error.message` with
     //      NO locale translation, so the thrown message IS the code the mobile apps switch on. ----
     private static final String QUERY_MESSEGE_LIMIT = "QUERY_MESSEGE_LIMIT"; // sic — Node spelling preserved
@@ -338,7 +338,7 @@ public class SupportService {
     }
 
     // ============================================================================================
-    // PROMPT 5 — Cluster B: support reads. Faithful ports of utils/classes/support.js.
+    // Support reads. Faithful ports of utils/classes/support.js.
     // Services return the INNER payload; SupportController wraps the ApiResponse envelope.
     // ============================================================================================
 

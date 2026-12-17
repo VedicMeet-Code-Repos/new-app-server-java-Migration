@@ -8,8 +8,6 @@
 #   - METHOD is GET / POST / PUT / DELETE / PATCH
 #   - /path is EXACTLY what route_gap.py prints: NO /v2 prefix, Node path as-is,
 #     path parameters shown as {}  (e.g. /updates/checksum/{}).
-# See MIGRATION_STATUS.md "Routes that intentionally stay on Node" for the full
-# rationale and the caller of each route.
 
 # --- auth: dead/disabled dev seed (handler body starts with `return null;`) ---
 GET /auth/create-consultant
@@ -19,7 +17,7 @@ POST /master/add_edit
 POST /master/add_vimshotri
 GET /master/clear
 
-# --- chat/socket server -> server-to-server push callbacks (realtime stack, Prompt F) ---
+# --- chat/socket server -> server-to-server push callbacks (realtime stack) ---
 GET /consultant-accepting-query
 GET /consultant-replied-query
 POST /listening-for-silent-notification

@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.mock;
 
 /**
- * PROMPT 15 — request-validation PARITY with Node's {@code validateRequest(schema)} layer.
+ * Request-validation PARITY with Node's {@code validateRequest(schema)} layer.
  *
  * <p>For every app-called route family that was hardened with {@link JoiValidation}, this test
  * asserts the SAME outcome Node produces:

@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 /**
  * Socket handshake JWT-auth contract for {@link SocketHandshakeAuthenticator}. Signs real tokens with
  * the same {@link JwtService} the REST layer uses and asserts socket auth accepts exactly those (and
- * rejects missing/tampered ones). Shadow-only infra for Prompt F.
+ * rejects missing/tampered ones). Shadow-only infra for Socket.IO.
  */
 class SocketHandshakeAuthenticatorTest {
 

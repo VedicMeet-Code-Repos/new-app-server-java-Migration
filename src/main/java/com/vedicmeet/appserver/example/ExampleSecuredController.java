@@ -13,7 +13,7 @@ import java.util.Map;
 
 /**
  * TEMPLATE — not a real endpoint. Shows the exact pattern every migrated route
- * follows, so a developer (or an AI generating the ports) has a worked example:
+ * follows, so a developer has a worked example:
  *
  *   - @RequireRole gates the route the way the Node middleware did
  *   - @CurrentUser injects the authenticated caller

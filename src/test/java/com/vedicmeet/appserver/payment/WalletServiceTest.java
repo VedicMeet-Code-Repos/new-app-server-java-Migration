@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * an in-memory {@link FakeWalletStore} so the balance arithmetic, low-balance guard (incl. the JS
  * coercion quirk), ledger transactionType, and consultant/gift commission are pinned deterministically.
  *
- * Part of the Prompt-D human-review gate: {@link WalletService} is shadow-only and unwired.
+ * Part of the human-review gate: {@link WalletService} is shadow-only and unwired.
  */
 class WalletServiceTest {
 

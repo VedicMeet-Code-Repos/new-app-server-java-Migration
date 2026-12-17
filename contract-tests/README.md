@@ -54,7 +54,7 @@ Legacy fixtures written before the `write` flag are unaffected (they run as befo
 - `normalize.js` / `diff.js` / `lib.js` — the machinery.
 - `record.js` / `run.js` — the two entry points.
 - `socket/` — socket.io parity harness (`app-parity.js`) that replays the
-  `SOCKET_PARITY.md` event sequence against the Node and Java `/app` namespaces and
+  `/app` event sequence against the Node and Java `/app` namespaces and
   diffs the received events after normalizing ids/timestamps/tokens. Has its own
   `package.json` (needs `socket.io-client`) and `README.md`. Same `RUN_WRITES=1`
   gate for the emit steps that mutate state.

@@ -48,7 +48,7 @@ public class MongoPaymentFromWalletStore implements PaymentFromWalletStore {
 
     @Override
     public void maybeUpdateWaitlist(Object userId) {
-        // Node: reads user.lastBroadcastJoin then updateWaitlistOfUser(...). Call-lifecycle concern (Prompt E).
+        // Node: reads user.lastBroadcastJoin then updateWaitlistOfUser(...). Call-lifecycle concern.
         log.debug("maybeUpdateWaitlist seam (noop) userId={}", userId);
     }
 }

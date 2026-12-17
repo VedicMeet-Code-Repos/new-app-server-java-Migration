@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * userWalletUpdate / consultantWalletUpdate). Uses a REAL {@link CryptoUtil} so the read-decrypt /
  * write-encrypt invariant is exercised for real, with a fake in-memory cipher store.
  *
- * This directly pins the reviewer's #1 rule for Prompt D: the coins balance is NEVER stored plain —
+ * This directly pins the reviewer's #1 rule for the wallet: the coins balance is NEVER stored plain —
  * it is always re-encrypted (crypto-js "Salted__") on write. Shadow-only / human-review gate.
  */
 class AesWalletServiceTest {

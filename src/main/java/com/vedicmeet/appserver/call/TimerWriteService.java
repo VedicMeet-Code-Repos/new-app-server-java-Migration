@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * ⚠ SHADOW-ONLY / REAL-TIME. Faithful port of the Redis billing-clock WRITE ops in Node
- * utils/queues/timer-queue.js — the counterpart to Prompt B's read-side `discovery/TimerReadService`.
+ * utils/queues/timer-queue.js — the counterpart to the read-side `discovery/TimerReadService`.
  * The billing key is {@code "<roomId>:duration"}; it is registered when a call goes to progress,
  * extended on recharge, and stopped at call end (which triggers settlement).
  *
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
  *   - getRemainingTime → EXISTS ? TTL : -2.
  *
  * NOT wired. The BullMQ 'timer-fired' job that Node schedules alongside these (to fire the end-of-call
- * handler on a worker) is intentionally left on Node per COPILOT_HANDOFF.md Prompt F ("keep the queues
+ * handler on a worker) is intentionally left on Node ("keep the queues
  * on Node initially"); wiring a Java worker to the same Redis keys/job names is a later step.
  */
 @Service

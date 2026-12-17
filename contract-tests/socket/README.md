@@ -1,6 +1,6 @@
 # Socket.IO `/app` parity harness
 
-Replays the **same event sequence** from [`SOCKET_PARITY.md`](../../SOCKET_PARITY.md)
+Replays the **same event sequence** (defined in `app-parity.js`)
 against the Node and Java `/app` namespaces, captures every event received (via
 `onAny`), normalizes ids / timestamps / tokens, and deep-diffs the two streams. Any
 behavioural difference exits non-zero — this is the gate for enabling
@@ -19,7 +19,7 @@ npm install
 1. Opens a **user** socket (`USER_JWT`) and, if provided, a **consultant** socket
    (`CONS_JWT`) to `/app`, authenticating with `handshake.auth.token` (same JWT secret
    as REST — see `realtime/SocketHandshakeAuthenticator` on the Java side).
-2. Replays the sequence from `SOCKET_PARITY.md`:
+2. Replays the sequence defined in `app-parity.js`:
    `test_event` (probe) → `user_join_waitlist` → `accept_call` → `end_call`.
 3. Captures every received event + every ack, **normalizes** (reuses the REST
    harness `../normalize.js`, plus a socket scrubber that replaces 24-hex ObjectIds,

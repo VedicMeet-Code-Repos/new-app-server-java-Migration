@@ -19,7 +19,7 @@ request, whether Node (the source of truth) or Java (the shadow) answers.
 A request is proxied to **Java only when BOTH are true**:
 
 1. its `/api` path is on the **generated allow-list** (`$vm_java_allowed`, built from
-   the ticked rows of `PARITY_SIGNOFF.md`), **AND**
+   the ticked rows of `gateway/routes.md`), **AND**
 2. the **active selection mode** (`$vm_mode`) says Java for *this* request.
 
 Anything else — unlisted path, the mode says no, or Java is unreachable on a GET —
@@ -48,7 +48,7 @@ dummy constant key — ignore it. An unknown value **fails safe to Node**.
 | `off`     | never (hard rollback) | — | — |
 
 Default `header` + empty allow-list means **nothing goes to Java today**. No route's
-enabled state changes until you tick rows in `PARITY_SIGNOFF.md` and regenerate.
+enabled state changes until you tick rows in `gateway/routes.md` and regenerate.
 
 ### header mode (default)
 Opt in per request with `X-Use-Java: 1`. Safest: instant rollback by simply not
@@ -129,7 +129,7 @@ off` guarantees no body is copied.
 ## Regenerating the allow-list
 
 The block between the `BEGIN/END GENERATED ALLOW-LIST` markers is produced from the
-**ticked** rows of `PARITY_SIGNOFF.md`. Do not hand-edit it.
+**ticked** rows of `gateway/routes.md`. Do not hand-edit it.
 
 ```bash
 python tools/gen_allowlist.py                 # preview to stdout (safe, no write)
@@ -208,7 +208,7 @@ while a shadow line appears in `vm_mirror.log`.
 
 - **TEST environment only.** Never point this at or test against production.
 - Do **not** change any route's enabled state as a side effect of other work — enabled
-  state comes only from ticking `PARITY_SIGNOFF.md` + regenerating.
+  state comes only from ticking `gateway/routes.md` + regenerating.
 - Keep all defaults off: `$vm_mode=header`, `geo $vm_sig_ip` empty, percent `0%`,
   `$vm_mirror_allowed` empty.
 - The apps point at the gateway hostname, never at Java.

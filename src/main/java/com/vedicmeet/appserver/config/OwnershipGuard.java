@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * Startup guard against Node/Java <b>double-run</b> of background execution owners.
  *
- * <p>Context (see OWNERSHIP_AND_FLAGS.md): this service runs ALONGSIDE the Node service against the
+ * <p>Context: this service runs ALONGSIDE the Node service against the
  * SAME MongoDB and Redis. Node registers every cron and BullMQ worker in each eligible process and
  * relies on a shared Redis lock ({@code cron:lock:<name>}) for single-runner. The Java workers are
  * additionally protected cross-instance by an atomic Mongo claim on Java-only queues. Neither of those
@@ -102,7 +102,7 @@ public class OwnershipGuard {
                     "Refusing to start: a background-execution flag is ON but its ownership variable does "
                     + "not declare Java as the owner. This stops Node and Java from running the same "
                     + "timer/cron/queue at once. Set the ownership variable to 'java' ONLY after Node has "
-                    + "stopped owning that concern (see OWNERSHIP_AND_FLAGS.md). Violations:\n - "
+                    + "stopped owning that concern. Violations:\n - "
                     + String.join("\n - ", violations));
         }
 

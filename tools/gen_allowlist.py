@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen_allowlist.py - generate the nginx strangler allow-list from PARITY_SIGNOFF.md.
+"""gen_allowlist.py - generate the nginx strangler allow-list from gateway/routes.md.
 
 Only the TICKED rows of the per-endpoint parity table become ``1`` in the
 ``map $uri $vm_java_allowed { ... }`` block of ``gateway/nginx-allowlist.conf``.
@@ -15,7 +15,7 @@ Usage
 
 A row counts as "ticked" when its *Diff clean* cell contains one of the tick
 markers (x, X, checkmarks, or a ticked box). An empty box or blank cell is NOT
-ticked, so the current all-unticked PARITY_SIGNOFF.md yields zero app routes -
+ticked, so the current all-unticked gateway/routes.md yields zero app routes -
 exactly matching the "0 application routes diff-verified" state.
 
 Paths are read from the back-ticked tokens in the Endpoint cell. A leading HTTP
@@ -216,8 +216,8 @@ def rewrite_conf(conf_path: str, block: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--signoff", default=os.path.join(repo_root(), "PARITY_SIGNOFF.md"),
-                    help="path to PARITY_SIGNOFF.md (default: repo root)")
+    ap.add_argument("--signoff", default=os.path.join(repo_root(), "gateway", "routes.md"),
+                    help="path to the route list (default: gateway/routes.md)")
     ap.add_argument("--conf", default=os.path.join(repo_root(), "gateway", "nginx-allowlist.conf"),
                     help="path to nginx-allowlist.conf (default: repo gateway/)")
     ap.add_argument("--in-place", action="store_true",

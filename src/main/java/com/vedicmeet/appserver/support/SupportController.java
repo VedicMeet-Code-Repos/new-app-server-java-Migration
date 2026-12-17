@@ -97,7 +97,7 @@ public class SupportController {
         }
     }
 
-    // ---- Prompt C writes (diff-pending). userType comes from the JWT role (user|consultant). ----
+    // ---- Writes. userType comes from the JWT role (user|consultant). ----
 
     /** POST /initiate_query — encrypted reqData body. */
     @PostMapping("/initiate_query")
@@ -176,7 +176,7 @@ public class SupportController {
     }
 
     // ============================================================================================
-    // PROMPT 5 — Cluster B: support reads. authorization middleware -> USER|CONSULTANT.
+    // Support reads. authorization middleware -> USER|CONSULTANT.
     // Services return the inner payload; wrap in the standard envelope here.
     // ============================================================================================
 

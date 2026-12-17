@@ -10,7 +10,7 @@ import static com.vedicmeet.appserver.discovery.ConsultantListQuery.*;
 
 /**
  * Pinned UserService.consultantList: mode-aware discovery + page-batched review enrichment.
- * No Redis/timer reads or writes. See consultant-discovery-parity-20261117.md for limits.
+ * No Redis/timer reads or writes.
  */
 @Service
 public class ConsultantListService {

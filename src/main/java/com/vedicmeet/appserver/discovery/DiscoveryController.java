@@ -26,7 +26,7 @@ import java.util.Map;
  * IMPORTANT: several of these Node handlers respond with a RAW shape
  * ({@code { success, data }}), not the {@code {code,message,result}} envelope —
  * reproduced verbatim so the contract-harness diff matches. Enable on /v2 only
- * after the diff is clean on the TEST server (see DISCOVERY_PORTING_GUIDE.md).
+ * after the diff is clean on the TEST server.
  */
 @RestController
 // Node dual-mounts the full user module on /user and /v1/user (rest-apis/index.js:19-20).

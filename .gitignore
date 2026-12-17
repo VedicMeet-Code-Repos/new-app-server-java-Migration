@@ -30,3 +30,7 @@ application-prod-secrets.*
 # so a local copy filled with real env values can never be committed. Ship the
 # tracked application-prod.yml.example template instead.
 application-prod.yml
+
+# Python caches
+__pycache__/
+*.pyc

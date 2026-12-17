@@ -122,7 +122,7 @@ public class ExploreController {
     }
 
     /**
-     * PUT /action — Prompt C write (diff-pending). Node validateRequest(actionSchema) decrypts
+     * PUT /action — write. Node validateRequest(actionSchema) decrypts
      * reqData into the body; we accept an encrypted {@code reqData} field (preferred) or the plain
      * decrypted fields directly.
      */

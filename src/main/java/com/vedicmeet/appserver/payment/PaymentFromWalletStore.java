@@ -17,7 +17,7 @@ public interface PaymentFromWalletStore {
 
     /**
      * Node reads {@code user.lastBroadcastJoin} and, if set, calls {@code updateWaitlistOfUser}
-     * (a call-lifecycle concern). Seam here — the real update belongs to Prompt E.
+     * (a call-lifecycle concern). Seam here — the real update belongs to the call-lifecycle code.
      */
     void maybeUpdateWaitlist(Object userId);
 }

@@ -79,7 +79,7 @@ public class ConsultantMobileController {
 
     // PUT /phone_update is a Node route that is COMMENTED OUT (disabled) in consultant.js:219, so it is
     // NOT mapped here. Its faithful port lives in ConsultantLegacyDisabledController, registered only when
-    // vedicmeet.compat.legacy-disabled-routes.enabled=true (default false). See MIGRATION_STATUS.md.
+    // vedicmeet.compat.legacy-disabled-routes.enabled=true (default false).
 
     @GetMapping("/wallet")
     @RequireRole(Role.CONSULTANT)

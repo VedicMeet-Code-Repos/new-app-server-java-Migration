@@ -18,6 +18,6 @@
       "result.boostData.lastBoostDate",
       "result.boostData.updatedAt"
     ],
-    "_note": "cons branch WRITES boost state; totalBoostDuration/lastBoostDate depend on wall-clock time so are ignored. The response diff does NOT verify the write itself — assert the consultant_boosts document separately, per BANNER_PHASE2_SPEC.md."
+    "_note": "cons branch WRITES boost state; totalBoostDuration/lastBoostDate depend on wall-clock time so are ignored. The response diff does NOT verify the write itself — assert the consultant_boosts document separately."
   }
 ]

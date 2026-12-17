@@ -11,7 +11,7 @@ import org.bson.Document;
  * user/consultant document — exactly what Node does here. The AES-encrypted {@code coins} field
  * (wallets collection) is a SEPARATE balance that Node only DECRYPTS for read-only time estimates
  * (transaction.js L766/L1365); no canonical encrypted-coins WRITE was found in this class, so that
- * path is intentionally NOT ported yet. See PROMPT_D_STATUS.md.
+ * path is intentionally NOT ported yet.
  */
 public interface WalletStore {
 
