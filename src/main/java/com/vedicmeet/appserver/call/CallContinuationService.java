@@ -46,7 +46,7 @@ public class CallContinuationService {
             redis.delete(SESSION_CACHE_PREFIX + consultantId);
             Document pending = findById(Collections.WAITLISTS, pendingSessionId);
             if (pending != null) {
-                lifecycle.initiateCall(String.valueOf(pending.get("user_id")),
+                lifecycle.initiateCallAs("system",String.valueOf(pending.get("user_id")),
                         String.valueOf(pending.get("consultant_id")),
                         String.valueOf(pending.get("_id")), "session");
             }
@@ -75,7 +75,8 @@ public class CallContinuationService {
         CallQueueService.NextCaller next = queue.sendCallNotificationToNextUser(consultant);
         if (next == null) return;
         try {
-            lifecycle.initiateCall(next.userId, next.consultantId, next.roomId, next.callMode);
+            // The actual callback worker overrides the selector's 'cons' role with 'system'.
+            lifecycle.initiateCallAs("system", next.userId, next.consultantId, next.roomId, next.callMode);
         } catch (RuntimeException error) {
             log.warn("next call initiation failed roomId={}", next.roomId, error);
             throw error;

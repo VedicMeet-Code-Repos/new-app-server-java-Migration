@@ -7,6 +7,7 @@ import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
+import com.vedicmeet.appserver.web.JoiValidation;
 import com.vedicmeet.appserver.migration.MigrationWrite;
 import org.bson.Document;
 import org.bson.types.ObjectId;
@@ -22,7 +23,8 @@ import java.util.Map;
 
 /**
  * Port of Node modules/explore.js `GET /v1/explore` (authed via `authorization` =
- * user OR consultant).
+ * user OR consultant). The action/comments/bookmark/counts routes in the Node file
+ * are writes or extra reads outside this first slice.
  *
  * Resolves the caller's document (for user._id) via AuthUserService, mirroring how
  * Node's middleware attaches req.user.
@@ -59,63 +61,105 @@ public class ExploreController {
         }
     }
 
+    /**
+     * GET /comments — Node modules/explore.js L48 (NO validateRequest). Returns getLikesAndComments.
+     * FAITHFUL: Node returns the copy-pasted message 'Explore action performed successfully' here.
+     */
     @GetMapping("/comments")
     @RequireRole({Role.USER, Role.CONSULTANT})
     public ApiResponse<?> comments(@CurrentUser AuthPrincipal principal,
-                                   @RequestParam String exploreId,
-                                   @RequestParam(required = false) Integer page,
-                                   @RequestParam(required = false) Integer limit,
-                                   @RequestParam(required = false) String type) {
+                                   @RequestParam(required = false) String page,
+                                   @RequestParam(required = false) String limit,
+                                   @RequestParam(required = false) String type,
+                                   @RequestParam(required = false) String exploreId) {
         try {
             Document caller = authUserService.load(principal);
-            return ApiResponse.ok("Explore action performed successfully",
-                    exploreService.getLikesAndComments(caller.getObjectId("_id"), exploreId, page, limit, type));
+            ObjectId userId = caller == null ? null : caller.getObjectId("_id");
+            Map<String, Object> result = exploreService.getLikesAndComments(exploreId, page, limit, type, userId);
+            return ApiResponse.ok("Explore action performed successfully", result);
         } catch (Exception error) {
             return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
         }
     }
 
+    /**
+     * GET /bookmark_list — Node L68 validateRequest(bookmarkListSchema): mediaType required,
+     * page/limit optional. Returns bookmarkList.
+     */
     @GetMapping("/bookmark_list")
     @RequireRole({Role.USER, Role.CONSULTANT})
     public ApiResponse<?> bookmarkList(@CurrentUser AuthPrincipal principal,
-                                       @RequestParam String mediaType,
-                                       @RequestParam(required = false) Integer page,
-                                       @RequestParam(required = false) Integer limit,
+                                       @RequestParam(required = false) String mediaType,
+                                       @RequestParam(required = false) String page,
+                                       @RequestParam(required = false) String limit,
                                        @RequestParam(required = false) String search) {
+        JoiValidation.requireStringParam("mediaType", mediaType);
         try {
             Document caller = authUserService.load(principal);
-            return ApiResponse.ok("Explore bookmark list fetched successfully",
-                    exploreService.bookmarkList(caller.getObjectId("_id"), mediaType, page, limit, search));
+            ObjectId userId = caller == null ? null : caller.getObjectId("_id");
+            Map<String, Object> result = exploreService.bookmarkList(userId, page, limit, search, mediaType);
+            return ApiResponse.ok("Explore bookmark list fetched successfully", result);
         } catch (Exception error) {
             return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
         }
     }
 
+    /**
+     * GET /counts — Node L91 validateRequest(countSchema): exploreId required. Returns
+     * getCommentAndLikesCount. The caller doc is unused by the Node logic but loaded for auth parity.
+     */
     @GetMapping("/counts")
     @RequireRole({Role.USER, Role.CONSULTANT})
     public ApiResponse<?> counts(@CurrentUser AuthPrincipal principal,
-                                 @RequestParam String exploreId) {
+                                 @RequestParam(required = false) String exploreId) {
+        JoiValidation.requireStringParam("exploreId", exploreId);
         try {
-            authUserService.load(principal);
-            return ApiResponse.ok("Explore counts fetched successfully",
-                    exploreService.getCommentAndLikesCount(exploreId));
+            Map<String, Object> result = exploreService.getCommentAndLikesCount(exploreId);
+            return ApiResponse.ok("Explore counts fetched successfully", result);
         } catch (Exception error) {
             return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
         }
     }
 
-    /** The Node action route is a mutation and remains behind the migration write gate. */
+    /**
+     * PUT /action — Prompt C write (diff-pending). Node validateRequest(actionSchema) decrypts
+     * reqData into the body; we accept an encrypted {@code reqData} field (preferred) or the plain
+     * decrypted fields directly.
+     */
     @PutMapping("/action")
     @MigrationWrite
     @RequireRole({Role.USER, Role.CONSULTANT})
     public ApiResponse<?> action(@CurrentUser AuthPrincipal principal,
                                  @RequestBody(required = false) Map<String, Object> body) {
+        Map<String, Object> input = body;
+        if (body != null && body.get("reqData") instanceof String) {
+            try {
+                input = cryptoService.decryptToMap((String) body.get("reqData"));
+            } catch (Exception e) {
+                return new ApiResponse<>(false, 500, "Internal server error during validation",
+                        Collections.emptyMap());
+            }
+        }
+        String actionType = JoiValidation.requireEnum(input, "actionType",
+                "like", "notIntrest", "notRecommand", "bookmark", "comments", "reply", "commentLike", "report");
+        JoiValidation.requireString(input, "exploreId");
+        if ("report".equals(actionType)) {
+            JoiValidation.requireEnum(input, "reason",
+                    "Spam", "Abuse", "Harassment", "Fake Profile", "Sexual Content", "Violence", "Other");
+        } else if (input != null && input.containsKey("reason")) {
+            JoiValidation.requireString(input, "reason");
+        }
+        if ("comments".equals(actionType)) {
+            JoiValidation.requireString(input, "comment");
+        }
+        if ("reply".equals(actionType) || "commentLike".equals(actionType)) {
+            JoiValidation.requireString(input, "commentId");
+        }
+        if ("reply".equals(actionType)) {
+            JoiValidation.requireString(input, "innerComment");
+        }
         try {
             Document caller = authUserService.load(principal);
-            Map<String, Object> input = body;
-            if (body != null && body.get("reqData") instanceof String) {
-                input = cryptoService.decryptToMap((String) body.get("reqData"));
-            }
             exploreService.action(input, caller);
             return ApiResponse.ok("Explore action performed successfully", Collections.emptyMap());
         } catch (Exception error) {

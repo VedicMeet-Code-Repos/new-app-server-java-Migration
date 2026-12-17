@@ -3,12 +3,14 @@ package com.vedicmeet.appserver.consultant;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
 import com.mongodb.client.model.UpdateOptions;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.call.CallAcceptService;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +34,12 @@ public class ConsultantSessionCallService {
     private final MongoTemplate mongo;
     private final CallAcceptService accept;
     private final CallIntegrationOutboxService outbox;
+    private WaitlistEntryTrackingService waitlistTracking;
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
+    }
 
     public ConsultantSessionCallService(MongoTemplate mongo, CallAcceptService accept,
                                         CallIntegrationOutboxService outbox) {
@@ -94,12 +102,14 @@ public class ConsultantSessionCallService {
     @Transactional(transactionManager = "mongoTransactionManager")
     public Document notifyUserToConnect(Document actor, String waitlistId) {
         String consultantId = requiredActor(actor);
-        Document waitlist = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                actorWaitlist(waitlistId, consultantId),
-                new Document("$push", new Document("logs", new Document("callStatus",
-                        "consultant notified user to connect").append("timestamp", System.currentTimeMillis()))),
+        Document filter = actorWaitlist(waitlistId, consultantId);
+        Document update = new Document("$push", new Document("logs", new Document("callStatus",
+                "consultant notified user to connect").append("timestamp", System.currentTimeMillis())));
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        Document waitlist = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(filter, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
         if (waitlist == null) throw new IllegalArgumentException("Waitlist not found");
+        if (waitlistTracking != null) waitlistTracking.updated(previous, update);
         enqueueInitiate(waitlist, consultantId, "notify");
         return waitlist;
     }
@@ -107,14 +117,16 @@ public class ConsultantSessionCallService {
     @Transactional(transactionManager = "mongoTransactionManager")
     public Document takeOfflineSession(Document actor, String waitlistId, boolean quickConnect) {
         String consultantId = requiredActor(actor);
-        Document waitlist = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                actorWaitlist(waitlistId, consultantId),
-                new Document("$set", new Document("session_info.isOfflineSession", true)
+        Document filter = actorWaitlist(waitlistId, consultantId);
+        Document update = new Document("$set", new Document("session_info.isOfflineSession", true)
                         .append("session_info.isQuickCallConnect", quickConnect))
                         .append("$push", new Document("logs", new Document("callStatus",
-                                "offline session tried").append("timestamp", System.currentTimeMillis()))),
+                                "offline session tried").append("timestamp", System.currentTimeMillis())));
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        Document waitlist = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(filter, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
         if (waitlist == null) throw new IllegalArgumentException("Waitlist not found");
+        if (waitlistTracking != null) waitlistTracking.updated(previous, update);
 
         String mode = text(doc(waitlist.get("session_info")).get("mode"));
         String liveField = switch (mode) {

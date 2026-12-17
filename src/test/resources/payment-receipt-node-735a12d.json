@@ -1,0 +1,629 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "evidence": "Actual isolated cached Node method, templates, Mongoose 8.9.3 and number-to-words 1.2.4; all synthetic data, no network/datastore.",
+  "eventName": "WALLET_RECHARGE",
+  "cases": [
+    {
+      "transaction": {
+        "userId": "000000000000000000000011",
+        "couponCode": null,
+        "orderId": "order_TEST",
+        "paymentId": "pay_TEST",
+        "coins": 84.75,
+        "paidAmount": 100,
+        "currency": "INR",
+        "paymentMethod": "razorpay",
+        "platform": "android",
+        "receipt": "",
+        "rechargeAmount": 0,
+        "status": "COMPLETED",
+        "paymentGateway": null,
+        "metaEventFired": false,
+        "metaEventFiredAt": null,
+        "metaEventRetryCount": 0,
+        "supportStatus": "pending",
+        "failureType": null,
+        "supportRemarks": null,
+        "markedBy": null,
+        "markedAt": null,
+        "eventQueuedFired": false,
+        "adminReadStatus": {
+          "isRead": false,
+          "readAt": null,
+          "readBy": null,
+          "lastViewedBy": null,
+          "lastViewedAt": null
+        },
+        "adminMetadata": {
+          "priority": "medium",
+          "tags": [],
+          "notes": "",
+          "assignedTo": null
+        },
+        "_id": "000000000000000000000021",
+        "updatedAt": "2026-11-14T12:00:00.000Z",
+        "extraCoins": []
+      },
+      "user": {
+        "name": "Test Buyer",
+        "details": {
+          "phonePrefix": "91",
+          "phone": "7000000001",
+          "state": "Delhi",
+          "address": "Example road",
+          "email": "buyer@example.invalid"
+        }
+      },
+      "entity": {
+        "id": "pay_TEST",
+        "order_id": "order_TEST",
+        "status": "captured",
+        "method": "upi"
+      },
+      "expected": {
+        "invoicePayload": {
+          "NAME": "Test Buyer",
+          "EMAIL": "buyer@example.invalid",
+          "ADDRESS": "Example road",
+          "MOBILE": "91 7000000001",
+          "INVOICE": "VM-INV265001",
+          "PAYMENT_DATE": "2026-11-14T12:00:00.000Z",
+          "PAYMENT_TYPE": "upi",
+          "GST": 18,
+          "PAID_AMOUNT": 100,
+          "COINS": 84.75,
+          "CGST": 9,
+          "SGST": 9,
+          "IGST": 0,
+          "STATE": "Delhi",
+          "TOTAL_AMOUNT": 118,
+          "PAID_AMOUNT_IN_WORD": "one hundred"
+        },
+        "email": "buyer@example.invalid"
+      },
+      "event": {
+        "identity": "7000000001",
+        "name": "WALLET_RECHARGE",
+        "data": {
+          "action": "recharge_completed",
+          "timestamp": "2026-11-14T12:00:00.000Z",
+          "source": "razorpay",
+          "amount": 118
+        }
+      },
+      "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <title>Document</title>\n\n    <style>\n      body {\n        font-family: \"Roboto\", sans-serif;\n        font-size: 14px;\n        line-height: 1.4;\n      }\n      .page {\n        width: 21cm;\n        background: white;\n        margin: 1cm auto;\n        padding: 20px 15px;\n      }\n      .page_content {\n        border: 1px solid #000;\n      }\n      .page_content .invoice_title {\n        justify-content: space-between;\n        border-bottom: 1px solid;\n        padding: 0 5px;\n      }\n\n      .page_content .invoice_title h2 {\n        margin: 10px 0;\n        width: 100%;\n        /* max-width: 50%; */\n        font-size: 20px;\n      }\n\n      .page_content ul {\n        list-style: none;\n        padding: 0;\n      }\n\n      .page_content {\n        /* padding: 10px; */\n      }\n\n      /* .titleInvoice_content .left_content ul {\n        display: flex;\n        flex-wrap: wrap;\n        padding: 0;\n      } */\n\n      .titleInvoice_content .left_content ul li {\n        width: 100%;\n        padding: 6px 0px;\n        border-bottom: 1px solid #000;\n        /* border-right: 1px solid #000; */\n      }\n\n      .titleInvoice_content .left_content ul li b {\n        width: 100px;\n        display: inline-block;\n      }\n\n      .page_content b {\n        display: inline-block;\n      }\n      .invoice_price_description {\n        display: flex;\n        justify-content: space-between;\n        margin: 15px 0;\n        border: 1px solid #000;\n        border-left: 0;\n        border-right: 0;\n      }\n\n      .invoice_price_description .content_left {\n        width: 100%;\n        max-width: 48%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description .content_right {\n        width: 100%;\n        max-width: 52%;\n      }\n\n      .invoice_price_description .content_left ul li {\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_left ul li b {\n        border-right: 1px solid;\n        margin-right: 5px;\n      }\n\n      .invoice_price_description .content_right ul li {\n        display: flex;\n        justify-content: space-between;\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_right ul li span {\n        width: 50%;\n        text-align: center;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li {\n        font-weight: normal;\n        text-align: left;\n        margin: 0;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li span,\n      .invoice_price_description .content_right ul.bill_description li b {\n        text-align: left;\n        width: 50%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        span:last-child,\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        b:last-child {\n        text-align: right;\n        border-right: 0;\n      }\n      .titleInvoice_content {\n        padding: 0 5px;\n      }\n\n      .invoice_price_description .content_right ul {\n        padding: 0 5px;\n      }\n      .invoice_price_description .content_right ul.bill_description {\n        margin: 0;\n      }\n\n      .table_wrap {\n        padding: 0;\n      }\n\n      .table_wrap table {\n        width: 100%;\n        border-collapse: collapse;\n      }\n\n      .table_wrap table thead {\n        background: #aaaaaa7a;\n      }\n\n      .table_wrap table th,\n      .table_wrap table td {\n        padding: 5px;\n        text-align: left;\n        border: 1px solid #000;\n      }\n\n      .table_wrap table th:first-child,\n      .table_wrap table td:first-child {\n        border-left: 0;\n      }\n\n      .table_wrap table th:last-child,\n      .table_wrap table td:last-child {\n        border-right: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"page\" size=\"A4\">\n      <div class=\"page_content\">\n        <div class=\"invoice_title\">\n          <!-- <h2 style=\"width: 40%;text-transform: uppercase;\">Ripenapps Technologies</h2> -->\n          <h2 style=\"text-align: center\">RECIEPT</h2>\n        </div>\n        <div\n          class=\"titleInvoice_content\"\n          style=\"\n            display: flex;\n            justify-content: space-between;\n            border-bottom: 1px solid #000;\n          \"\n        >\n          <div\n            class=\"right_content\"\n            style=\"width: 40%; border-right: 1px solid #000; margin-right: 5px\"\n          >\n            <ul style=\"border-bottom: 1px solid #000; padding-bottom: 10px\">\n              <li style=\"margin-bottom: 5px;\">VEDIC MEET PRIVATE LIMITED</li>\n              <li style=\"margin-bottom: 5px;\">08/20, Upper Ground Floor, South Patel </li>\n              <li style=\"margin-bottom: 5px;\">Nagar, Metro Station Parking, </li>\n              <li style=\"margin-bottom: 5px;\">New Delhi - 110008</li>\n              <li style=\"margin-bottom: 5px;\">GSTN : 07AAICV5441R1ZL</li>\n              <li style=\"margin-bottom: 5px;\">PAN : AAICV5441R1</li>\n              <li>+91 9355522249</li>\n              <li style=\"margin-bottom: 5px;\">payments@vedicmeet.com</li>\n            </ul>\n            <ul>\n              <li style=\"margin-bottom: 5px; font-size: 1rem\">\n                <b>Bill To :</b>\n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>Name : </b>Test Buyer</li>\n              <li style=\"margin-bottom: 5px;\">\n                <b>Address - </b>Example road \n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>State : </b>Delhi</li>\n              <li style=\"margin-bottom: 5px;\"><b>Email : </b>buyer@example.invalid</li>\n              <li style=\"margin-bottom: 5px;\"><b>Mobile : </b>91 7000000001</li>\n            </ul>\n          </div>\n          <div class=\"left_content\" style=\"width: 60%\">\n            <ul>\n              <li><b>Invoice No :</b>VM-INV265001</li>\n              <li><b>Invoice Date :</b>Sat Nov 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)</li>\n              <li><b>Payment Type: </b>upi</li>\n            </ul>\n          </div>\n        </div>\n        <!-- <div>\n          <p style=\"padding: 0 5px\"><b>Subscription Plan : </b> Gold</p>\n        </div> -->\n\n        <div class=\"table_wrap\">\n          <table class=\"table\">\n            <thead>\n             <tr>\n          <th>Description of Service</th>\n         <th>Recharge Price (INR)</th>\n            <th>Amount (INR)</th>\n          <th>CGST 9%</th><th>SGST 9%</th>\n          <th>Total (INR)</th>\n           </tr>\n\n            </thead>\n            <tbody>\n           <tr>\n          <td>Recharge wallet</td>\n         <td>100</td>\n          <td>84.75</td>\n          <td>9</td><td>9</td>\n          <td>100</td>\n          </tr>\n\n            </tbody>\n          </table>\n          <p style=\"margin: 0; padding: 5px\">\n            Amount in Words :  <strong>one hundred</strong>\n          </p>\n          <!-- <p style=\"margin: 0; padding: 5px; border-bottom: 1px solid #000\">\n            <b>Total Due Amountm</b> <span>INR 97,350.00</span>\n          </p> -->\n        </div>\n        <ul style=\"margin-top: 20px; padding: 5px; padding-left: 20px\">\n          <li><b style=\"font-size: 1rem; margin-bottom: 15px;\">Notes</b></li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The base monthly subscription fee is fixed and independent of the\n            number of employees.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The rate per employee is applied to the number of employees\n            present at the start of the month, and adjustments are made for\n            additions and deductions.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • GST is calculated as per the prevailing rate of 18%.\n          </li>\n        </ul>\n      </div>\n    </div>\n  </body>\n</html>\n"
+    },
+    {
+      "transaction": {
+        "userId": "000000000000000000000011",
+        "couponCode": null,
+        "orderId": "order_TEST",
+        "paymentId": "pay_TEST",
+        "coins": 84.75,
+        "paidAmount": 100,
+        "currency": "INR",
+        "paymentMethod": "razorpay",
+        "platform": "android",
+        "receipt": "",
+        "rechargeAmount": 0,
+        "status": "COMPLETED",
+        "paymentGateway": null,
+        "metaEventFired": false,
+        "metaEventFiredAt": null,
+        "metaEventRetryCount": 0,
+        "supportStatus": "pending",
+        "failureType": null,
+        "supportRemarks": null,
+        "markedBy": null,
+        "markedAt": null,
+        "eventQueuedFired": false,
+        "adminReadStatus": {
+          "isRead": false,
+          "readAt": null,
+          "readBy": null,
+          "lastViewedBy": null,
+          "lastViewedAt": null
+        },
+        "adminMetadata": {
+          "priority": "medium",
+          "tags": [],
+          "notes": "",
+          "assignedTo": null
+        },
+        "_id": "000000000000000000000021",
+        "updatedAt": "2026-11-14T12:00:00.000Z",
+        "extraCoins": []
+      },
+      "user": {
+        "name": "Test Buyer",
+        "details": {
+          "phonePrefix": "91",
+          "phone": "7000000001",
+          "state": "Haryana",
+          "address": "Example road",
+          "email": "buyer@example.invalid"
+        }
+      },
+      "entity": {
+        "id": "pay_TEST",
+        "order_id": "order_TEST",
+        "status": "captured",
+        "method": "upi"
+      },
+      "expected": {
+        "invoicePayload": {
+          "NAME": "Test Buyer",
+          "EMAIL": "buyer@example.invalid",
+          "ADDRESS": "Example road",
+          "MOBILE": "91 7000000001",
+          "INVOICE": "VM-INV265001",
+          "PAYMENT_DATE": "2026-11-14T12:00:00.000Z",
+          "PAYMENT_TYPE": "upi",
+          "GST": 18,
+          "PAID_AMOUNT": 100,
+          "COINS": 84.75,
+          "CGST": 0,
+          "SGST": 0,
+          "IGST": 18,
+          "STATE": "Haryana",
+          "TOTAL_AMOUNT": 118,
+          "PAID_AMOUNT_IN_WORD": "one hundred"
+        },
+        "email": "buyer@example.invalid"
+      },
+      "event": {
+        "identity": "7000000001",
+        "name": "WALLET_RECHARGE",
+        "data": {
+          "action": "recharge_completed",
+          "timestamp": "2026-11-14T12:00:00.000Z",
+          "source": "razorpay",
+          "amount": 118
+        }
+      },
+      "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <title>Document</title>\n\n    <style>\n      body {\n        font-family: \"Roboto\", sans-serif;\n        font-size: 14px;\n        line-height: 1.4;\n      }\n      .page {\n        width: 21cm;\n        background: white;\n        margin: 1cm auto;\n        padding: 20px 15px;\n      }\n      .page_content {\n        border: 1px solid #000;\n      }\n      .page_content .invoice_title {\n        justify-content: space-between;\n        border-bottom: 1px solid;\n        padding: 0 5px;\n      }\n\n      .page_content .invoice_title h2 {\n        margin: 10px 0;\n        width: 100%;\n        /* max-width: 50%; */\n        font-size: 20px;\n      }\n\n      .page_content ul {\n        list-style: none;\n        padding: 0;\n      }\n\n      .page_content {\n        /* padding: 10px; */\n      }\n\n      /* .titleInvoice_content .left_content ul {\n        display: flex;\n        flex-wrap: wrap;\n        padding: 0;\n      } */\n\n      .titleInvoice_content .left_content ul li {\n        width: 100%;\n        padding: 6px 0px;\n        border-bottom: 1px solid #000;\n        /* border-right: 1px solid #000; */\n      }\n\n      .titleInvoice_content .left_content ul li b {\n        width: 100px;\n        display: inline-block;\n      }\n\n      .page_content b {\n        display: inline-block;\n      }\n      .invoice_price_description {\n        display: flex;\n        justify-content: space-between;\n        margin: 15px 0;\n        border: 1px solid #000;\n        border-left: 0;\n        border-right: 0;\n      }\n\n      .invoice_price_description .content_left {\n        width: 100%;\n        max-width: 48%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description .content_right {\n        width: 100%;\n        max-width: 52%;\n      }\n\n      .invoice_price_description .content_left ul li {\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_left ul li b {\n        border-right: 1px solid;\n        margin-right: 5px;\n      }\n\n      .invoice_price_description .content_right ul li {\n        display: flex;\n        justify-content: space-between;\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_right ul li span {\n        width: 50%;\n        text-align: center;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li {\n        font-weight: normal;\n        text-align: left;\n        margin: 0;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li span,\n      .invoice_price_description .content_right ul.bill_description li b {\n        text-align: left;\n        width: 50%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        span:last-child,\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        b:last-child {\n        text-align: right;\n        border-right: 0;\n      }\n      .titleInvoice_content {\n        padding: 0 5px;\n      }\n\n      .invoice_price_description .content_right ul {\n        padding: 0 5px;\n      }\n      .invoice_price_description .content_right ul.bill_description {\n        margin: 0;\n      }\n\n      .table_wrap {\n        padding: 0;\n      }\n\n      .table_wrap table {\n        width: 100%;\n        border-collapse: collapse;\n      }\n\n      .table_wrap table thead {\n        background: #aaaaaa7a;\n      }\n\n      .table_wrap table th,\n      .table_wrap table td {\n        padding: 5px;\n        text-align: left;\n        border: 1px solid #000;\n      }\n\n      .table_wrap table th:first-child,\n      .table_wrap table td:first-child {\n        border-left: 0;\n      }\n\n      .table_wrap table th:last-child,\n      .table_wrap table td:last-child {\n        border-right: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"page\" size=\"A4\">\n      <div class=\"page_content\">\n        <div class=\"invoice_title\">\n          <!-- <h2 style=\"width: 40%;text-transform: uppercase;\">Ripenapps Technologies</h2> -->\n          <h2 style=\"text-align: center\">RECIEPT</h2>\n        </div>\n        <div\n          class=\"titleInvoice_content\"\n          style=\"\n            display: flex;\n            justify-content: space-between;\n            border-bottom: 1px solid #000;\n          \"\n        >\n          <div\n            class=\"right_content\"\n            style=\"width: 40%; border-right: 1px solid #000; margin-right: 5px\"\n          >\n            <ul style=\"border-bottom: 1px solid #000; padding-bottom: 10px\">\n              <li style=\"margin-bottom: 5px;\">VEDIC MEET PRIVATE LIMITED</li>\n              <li style=\"margin-bottom: 5px;\">08/20, Upper Ground Floor, South Patel </li>\n              <li style=\"margin-bottom: 5px;\">Nagar, Metro Station Parking, </li>\n              <li style=\"margin-bottom: 5px;\">New Delhi - 110008</li>\n              <li style=\"margin-bottom: 5px;\">GSTN : 07AAICV5441R1ZL</li>\n              <li style=\"margin-bottom: 5px;\">PAN : AAICV5441R1</li>\n              <li>+91 9355522249</li>\n              <li style=\"margin-bottom: 5px;\">payments@vedicmeet.com</li>\n            </ul>\n            <ul>\n              <li style=\"margin-bottom: 5px; font-size: 1rem\">\n                <b>Bill To :</b>\n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>Name : </b>Test Buyer</li>\n              <li style=\"margin-bottom: 5px;\">\n                <b>Address - </b>Example road \n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>State : </b>Haryana</li>\n              <li style=\"margin-bottom: 5px;\"><b>Email : </b>buyer@example.invalid</li>\n              <li style=\"margin-bottom: 5px;\"><b>Mobile : </b>91 7000000001</li>\n            </ul>\n          </div>\n          <div class=\"left_content\" style=\"width: 60%\">\n            <ul>\n              <li><b>Invoice No :</b>VM-INV265001</li>\n              <li><b>Invoice Date :</b>Sat Nov 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)</li>\n              <li><b>Payment Type: </b>upi</li>\n            </ul>\n          </div>\n        </div>\n        <!-- <div>\n          <p style=\"padding: 0 5px\"><b>Subscription Plan : </b> Gold</p>\n        </div> -->\n\n        <div class=\"table_wrap\">\n          <table class=\"table\">\n            <thead>\n             <tr>\n          <th>Description of Service</th>\n         <th>Recharge Price (INR)</th>\n            <th>Amount (INR)</th>\n          <th>IGST 18%</th>\n          <th>Total (INR)</th>\n           </tr>\n\n            </thead>\n            <tbody>\n           <tr>\n          <td>Recharge wallet</td>\n         <td>100</td>\n          <td>84.75</td>\n          <td>18</td>\n          <td>100</td>\n          </tr>\n\n            </tbody>\n          </table>\n          <p style=\"margin: 0; padding: 5px\">\n            Amount in Words :  <strong>one hundred</strong>\n          </p>\n          <!-- <p style=\"margin: 0; padding: 5px; border-bottom: 1px solid #000\">\n            <b>Total Due Amountm</b> <span>INR 97,350.00</span>\n          </p> -->\n        </div>\n        <ul style=\"margin-top: 20px; padding: 5px; padding-left: 20px\">\n          <li><b style=\"font-size: 1rem; margin-bottom: 15px;\">Notes</b></li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The base monthly subscription fee is fixed and independent of the\n            number of employees.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The rate per employee is applied to the number of employees\n            present at the start of the month, and adjustments are made for\n            additions and deductions.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • GST is calculated as per the prevailing rate of 18%.\n          </li>\n        </ul>\n      </div>\n    </div>\n  </body>\n</html>\n"
+    },
+    {
+      "transaction": {
+        "userId": "000000000000000000000011",
+        "couponCode": null,
+        "orderId": "order_TEST",
+        "paymentId": "pay_TEST",
+        "coins": 85.38,
+        "paidAmount": 100.75,
+        "currency": "INR",
+        "paymentMethod": "razorpay",
+        "platform": "android",
+        "receipt": "",
+        "rechargeAmount": 0,
+        "status": "COMPLETED",
+        "paymentGateway": null,
+        "metaEventFired": false,
+        "metaEventFiredAt": null,
+        "metaEventRetryCount": 0,
+        "supportStatus": "pending",
+        "failureType": null,
+        "supportRemarks": null,
+        "markedBy": null,
+        "markedAt": null,
+        "eventQueuedFired": false,
+        "adminReadStatus": {
+          "isRead": false,
+          "readAt": null,
+          "readBy": null,
+          "lastViewedBy": null,
+          "lastViewedAt": null
+        },
+        "adminMetadata": {
+          "priority": "medium",
+          "tags": [],
+          "notes": "",
+          "assignedTo": null
+        },
+        "_id": "000000000000000000000021",
+        "updatedAt": "2026-11-14T12:00:00.000Z",
+        "extraCoins": []
+      },
+      "user": {
+        "name": "Test Buyer",
+        "details": {
+          "phonePrefix": "91",
+          "phone": "7000000001",
+          "state": " hARYaNA ",
+          "address": "Delhi address",
+          "email": "buyer@example.invalid"
+        }
+      },
+      "entity": {
+        "id": "pay_TEST",
+        "order_id": "order_TEST",
+        "status": "captured",
+        "method": "upi"
+      },
+      "expected": {
+        "invoicePayload": {
+          "NAME": "Test Buyer",
+          "EMAIL": "buyer@example.invalid",
+          "ADDRESS": "Delhi address",
+          "MOBILE": "91 7000000001",
+          "INVOICE": "VM-INV265001",
+          "PAYMENT_DATE": "2026-11-14T12:00:00.000Z",
+          "PAYMENT_TYPE": "upi",
+          "GST": 18,
+          "PAID_AMOUNT": 100.75,
+          "COINS": 85.38,
+          "CGST": 9.0675,
+          "SGST": 9.0675,
+          "IGST": 0,
+          "STATE": " hARYaNA ",
+          "TOTAL_AMOUNT": 118.88,
+          "PAID_AMOUNT_IN_WORD": "one hundred"
+        },
+        "email": "buyer@example.invalid"
+      },
+      "event": {
+        "identity": "7000000001",
+        "name": "WALLET_RECHARGE",
+        "data": {
+          "action": "recharge_completed",
+          "timestamp": "2026-11-14T12:00:00.000Z",
+          "source": "razorpay",
+          "amount": 118.88
+        }
+      },
+      "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <title>Document</title>\n\n    <style>\n      body {\n        font-family: \"Roboto\", sans-serif;\n        font-size: 14px;\n        line-height: 1.4;\n      }\n      .page {\n        width: 21cm;\n        background: white;\n        margin: 1cm auto;\n        padding: 20px 15px;\n      }\n      .page_content {\n        border: 1px solid #000;\n      }\n      .page_content .invoice_title {\n        justify-content: space-between;\n        border-bottom: 1px solid;\n        padding: 0 5px;\n      }\n\n      .page_content .invoice_title h2 {\n        margin: 10px 0;\n        width: 100%;\n        /* max-width: 50%; */\n        font-size: 20px;\n      }\n\n      .page_content ul {\n        list-style: none;\n        padding: 0;\n      }\n\n      .page_content {\n        /* padding: 10px; */\n      }\n\n      /* .titleInvoice_content .left_content ul {\n        display: flex;\n        flex-wrap: wrap;\n        padding: 0;\n      } */\n\n      .titleInvoice_content .left_content ul li {\n        width: 100%;\n        padding: 6px 0px;\n        border-bottom: 1px solid #000;\n        /* border-right: 1px solid #000; */\n      }\n\n      .titleInvoice_content .left_content ul li b {\n        width: 100px;\n        display: inline-block;\n      }\n\n      .page_content b {\n        display: inline-block;\n      }\n      .invoice_price_description {\n        display: flex;\n        justify-content: space-between;\n        margin: 15px 0;\n        border: 1px solid #000;\n        border-left: 0;\n        border-right: 0;\n      }\n\n      .invoice_price_description .content_left {\n        width: 100%;\n        max-width: 48%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description .content_right {\n        width: 100%;\n        max-width: 52%;\n      }\n\n      .invoice_price_description .content_left ul li {\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_left ul li b {\n        border-right: 1px solid;\n        margin-right: 5px;\n      }\n\n      .invoice_price_description .content_right ul li {\n        display: flex;\n        justify-content: space-between;\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_right ul li span {\n        width: 50%;\n        text-align: center;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li {\n        font-weight: normal;\n        text-align: left;\n        margin: 0;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li span,\n      .invoice_price_description .content_right ul.bill_description li b {\n        text-align: left;\n        width: 50%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        span:last-child,\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        b:last-child {\n        text-align: right;\n        border-right: 0;\n      }\n      .titleInvoice_content {\n        padding: 0 5px;\n      }\n\n      .invoice_price_description .content_right ul {\n        padding: 0 5px;\n      }\n      .invoice_price_description .content_right ul.bill_description {\n        margin: 0;\n      }\n\n      .table_wrap {\n        padding: 0;\n      }\n\n      .table_wrap table {\n        width: 100%;\n        border-collapse: collapse;\n      }\n\n      .table_wrap table thead {\n        background: #aaaaaa7a;\n      }\n\n      .table_wrap table th,\n      .table_wrap table td {\n        padding: 5px;\n        text-align: left;\n        border: 1px solid #000;\n      }\n\n      .table_wrap table th:first-child,\n      .table_wrap table td:first-child {\n        border-left: 0;\n      }\n\n      .table_wrap table th:last-child,\n      .table_wrap table td:last-child {\n        border-right: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"page\" size=\"A4\">\n      <div class=\"page_content\">\n        <div class=\"invoice_title\">\n          <!-- <h2 style=\"width: 40%;text-transform: uppercase;\">Ripenapps Technologies</h2> -->\n          <h2 style=\"text-align: center\">RECIEPT</h2>\n        </div>\n        <div\n          class=\"titleInvoice_content\"\n          style=\"\n            display: flex;\n            justify-content: space-between;\n            border-bottom: 1px solid #000;\n          \"\n        >\n          <div\n            class=\"right_content\"\n            style=\"width: 40%; border-right: 1px solid #000; margin-right: 5px\"\n          >\n            <ul style=\"border-bottom: 1px solid #000; padding-bottom: 10px\">\n              <li style=\"margin-bottom: 5px;\">VEDIC MEET PRIVATE LIMITED</li>\n              <li style=\"margin-bottom: 5px;\">08/20, Upper Ground Floor, South Patel </li>\n              <li style=\"margin-bottom: 5px;\">Nagar, Metro Station Parking, </li>\n              <li style=\"margin-bottom: 5px;\">New Delhi - 110008</li>\n              <li style=\"margin-bottom: 5px;\">GSTN : 07AAICV5441R1ZL</li>\n              <li style=\"margin-bottom: 5px;\">PAN : AAICV5441R1</li>\n              <li>+91 9355522249</li>\n              <li style=\"margin-bottom: 5px;\">payments@vedicmeet.com</li>\n            </ul>\n            <ul>\n              <li style=\"margin-bottom: 5px; font-size: 1rem\">\n                <b>Bill To :</b>\n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>Name : </b>Test Buyer</li>\n              <li style=\"margin-bottom: 5px;\">\n                <b>Address - </b>Delhi address \n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>State : </b> hARYaNA </li>\n              <li style=\"margin-bottom: 5px;\"><b>Email : </b>buyer@example.invalid</li>\n              <li style=\"margin-bottom: 5px;\"><b>Mobile : </b>91 7000000001</li>\n            </ul>\n          </div>\n          <div class=\"left_content\" style=\"width: 60%\">\n            <ul>\n              <li><b>Invoice No :</b>VM-INV265001</li>\n              <li><b>Invoice Date :</b>Sat Nov 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)</li>\n              <li><b>Payment Type: </b>upi</li>\n            </ul>\n          </div>\n        </div>\n        <!-- <div>\n          <p style=\"padding: 0 5px\"><b>Subscription Plan : </b> Gold</p>\n        </div> -->\n\n        <div class=\"table_wrap\">\n          <table class=\"table\">\n            <thead>\n             <tr>\n          <th>Description of Service</th>\n         <th>Recharge Price (INR)</th>\n            <th>Amount (INR)</th>\n          <th>IGST 18%</th>\n          <th>Total (INR)</th>\n           </tr>\n\n            </thead>\n            <tbody>\n           <tr>\n          <td>Recharge wallet</td>\n         <td>100.75</td>\n          <td>85.38</td>\n          <td>0</td>\n          <td>100.75</td>\n          </tr>\n\n            </tbody>\n          </table>\n          <p style=\"margin: 0; padding: 5px\">\n            Amount in Words :  <strong>one hundred</strong>\n          </p>\n          <!-- <p style=\"margin: 0; padding: 5px; border-bottom: 1px solid #000\">\n            <b>Total Due Amountm</b> <span>INR 97,350.00</span>\n          </p> -->\n        </div>\n        <ul style=\"margin-top: 20px; padding: 5px; padding-left: 20px\">\n          <li><b style=\"font-size: 1rem; margin-bottom: 15px;\">Notes</b></li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The base monthly subscription fee is fixed and independent of the\n            number of employees.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The rate per employee is applied to the number of employees\n            present at the start of the month, and adjustments are made for\n            additions and deductions.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • GST is calculated as per the prevailing rate of 18%.\n          </li>\n        </ul>\n      </div>\n    </div>\n  </body>\n</html>\n"
+    },
+    {
+      "transaction": {
+        "userId": "000000000000000000000011",
+        "couponCode": null,
+        "orderId": "order_TEST",
+        "paymentId": "pay_TEST",
+        "coins": 42.37,
+        "paidAmount": 50,
+        "currency": "INR",
+        "paymentMethod": "razorpay",
+        "platform": "android",
+        "receipt": "",
+        "rechargeAmount": 0,
+        "status": "COMPLETED",
+        "paymentGateway": null,
+        "metaEventFired": false,
+        "metaEventFiredAt": null,
+        "metaEventRetryCount": 0,
+        "supportStatus": "pending",
+        "failureType": null,
+        "supportRemarks": null,
+        "markedBy": null,
+        "markedAt": null,
+        "eventQueuedFired": false,
+        "adminReadStatus": {
+          "isRead": false,
+          "readAt": null,
+          "readBy": null,
+          "lastViewedBy": null,
+          "lastViewedAt": null
+        },
+        "adminMetadata": {
+          "priority": "medium",
+          "tags": [],
+          "notes": "",
+          "assignedTo": null
+        },
+        "_id": "000000000000000000000021",
+        "updatedAt": "2026-11-14T12:00:00.000Z",
+        "extraCoins": []
+      },
+      "user": {
+        "name": "Test Buyer",
+        "details": {
+          "phonePrefix": "91",
+          "phone": "7000000001",
+          "state": "NEW DELHI",
+          "address": "Example road",
+          "email": ""
+        }
+      },
+      "entity": {
+        "id": "pay_TEST",
+        "order_id": "order_TEST",
+        "status": "captured",
+        "method": "upi"
+      },
+      "expected": {
+        "invoicePayload": {
+          "NAME": "Test Buyer",
+          "EMAIL": "",
+          "ADDRESS": "Example road",
+          "MOBILE": "91 7000000001",
+          "INVOICE": "VM-INV265001",
+          "PAYMENT_DATE": "2026-11-14T12:00:00.000Z",
+          "PAYMENT_TYPE": "upi",
+          "GST": 18,
+          "PAID_AMOUNT": 50,
+          "COINS": 42.37,
+          "CGST": 4.5,
+          "SGST": 4.5,
+          "IGST": 0,
+          "STATE": "NEW DELHI",
+          "TOTAL_AMOUNT": 59,
+          "PAID_AMOUNT_IN_WORD": "fifty"
+        },
+        "email": null
+      },
+      "event": {
+        "identity": "7000000001",
+        "name": "WALLET_RECHARGE",
+        "data": {
+          "action": "recharge_completed",
+          "timestamp": "2026-11-14T12:00:00.000Z",
+          "source": "razorpay",
+          "amount": 59
+        }
+      },
+      "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <title>Document</title>\n\n    <style>\n      body {\n        font-family: \"Roboto\", sans-serif;\n        font-size: 14px;\n        line-height: 1.4;\n      }\n      .page {\n        width: 21cm;\n        background: white;\n        margin: 1cm auto;\n        padding: 20px 15px;\n      }\n      .page_content {\n        border: 1px solid #000;\n      }\n      .page_content .invoice_title {\n        justify-content: space-between;\n        border-bottom: 1px solid;\n        padding: 0 5px;\n      }\n\n      .page_content .invoice_title h2 {\n        margin: 10px 0;\n        width: 100%;\n        /* max-width: 50%; */\n        font-size: 20px;\n      }\n\n      .page_content ul {\n        list-style: none;\n        padding: 0;\n      }\n\n      .page_content {\n        /* padding: 10px; */\n      }\n\n      /* .titleInvoice_content .left_content ul {\n        display: flex;\n        flex-wrap: wrap;\n        padding: 0;\n      } */\n\n      .titleInvoice_content .left_content ul li {\n        width: 100%;\n        padding: 6px 0px;\n        border-bottom: 1px solid #000;\n        /* border-right: 1px solid #000; */\n      }\n\n      .titleInvoice_content .left_content ul li b {\n        width: 100px;\n        display: inline-block;\n      }\n\n      .page_content b {\n        display: inline-block;\n      }\n      .invoice_price_description {\n        display: flex;\n        justify-content: space-between;\n        margin: 15px 0;\n        border: 1px solid #000;\n        border-left: 0;\n        border-right: 0;\n      }\n\n      .invoice_price_description .content_left {\n        width: 100%;\n        max-width: 48%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description .content_right {\n        width: 100%;\n        max-width: 52%;\n      }\n\n      .invoice_price_description .content_left ul li {\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_left ul li b {\n        border-right: 1px solid;\n        margin-right: 5px;\n      }\n\n      .invoice_price_description .content_right ul li {\n        display: flex;\n        justify-content: space-between;\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_right ul li span {\n        width: 50%;\n        text-align: center;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li {\n        font-weight: normal;\n        text-align: left;\n        margin: 0;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li span,\n      .invoice_price_description .content_right ul.bill_description li b {\n        text-align: left;\n        width: 50%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        span:last-child,\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        b:last-child {\n        text-align: right;\n        border-right: 0;\n      }\n      .titleInvoice_content {\n        padding: 0 5px;\n      }\n\n      .invoice_price_description .content_right ul {\n        padding: 0 5px;\n      }\n      .invoice_price_description .content_right ul.bill_description {\n        margin: 0;\n      }\n\n      .table_wrap {\n        padding: 0;\n      }\n\n      .table_wrap table {\n        width: 100%;\n        border-collapse: collapse;\n      }\n\n      .table_wrap table thead {\n        background: #aaaaaa7a;\n      }\n\n      .table_wrap table th,\n      .table_wrap table td {\n        padding: 5px;\n        text-align: left;\n        border: 1px solid #000;\n      }\n\n      .table_wrap table th:first-child,\n      .table_wrap table td:first-child {\n        border-left: 0;\n      }\n\n      .table_wrap table th:last-child,\n      .table_wrap table td:last-child {\n        border-right: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"page\" size=\"A4\">\n      <div class=\"page_content\">\n        <div class=\"invoice_title\">\n          <!-- <h2 style=\"width: 40%;text-transform: uppercase;\">Ripenapps Technologies</h2> -->\n          <h2 style=\"text-align: center\">RECIEPT</h2>\n        </div>\n        <div\n          class=\"titleInvoice_content\"\n          style=\"\n            display: flex;\n            justify-content: space-between;\n            border-bottom: 1px solid #000;\n          \"\n        >\n          <div\n            class=\"right_content\"\n            style=\"width: 40%; border-right: 1px solid #000; margin-right: 5px\"\n          >\n            <ul style=\"border-bottom: 1px solid #000; padding-bottom: 10px\">\n              <li style=\"margin-bottom: 5px;\">VEDIC MEET PRIVATE LIMITED</li>\n              <li style=\"margin-bottom: 5px;\">08/20, Upper Ground Floor, South Patel </li>\n              <li style=\"margin-bottom: 5px;\">Nagar, Metro Station Parking, </li>\n              <li style=\"margin-bottom: 5px;\">New Delhi - 110008</li>\n              <li style=\"margin-bottom: 5px;\">GSTN : 07AAICV5441R1ZL</li>\n              <li style=\"margin-bottom: 5px;\">PAN : AAICV5441R1</li>\n              <li>+91 9355522249</li>\n              <li style=\"margin-bottom: 5px;\">payments@vedicmeet.com</li>\n            </ul>\n            <ul>\n              <li style=\"margin-bottom: 5px; font-size: 1rem\">\n                <b>Bill To :</b>\n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>Name : </b>Test Buyer</li>\n              <li style=\"margin-bottom: 5px;\">\n                <b>Address - </b>Example road \n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>State : </b>NEW DELHI</li>\n              <li style=\"margin-bottom: 5px;\"><b>Email : </b></li>\n              <li style=\"margin-bottom: 5px;\"><b>Mobile : </b>91 7000000001</li>\n            </ul>\n          </div>\n          <div class=\"left_content\" style=\"width: 60%\">\n            <ul>\n              <li><b>Invoice No :</b>VM-INV265001</li>\n              <li><b>Invoice Date :</b>Sat Nov 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)</li>\n              <li><b>Payment Type: </b>upi</li>\n            </ul>\n          </div>\n        </div>\n        <!-- <div>\n          <p style=\"padding: 0 5px\"><b>Subscription Plan : </b> Gold</p>\n        </div> -->\n\n        <div class=\"table_wrap\">\n          <table class=\"table\">\n            <thead>\n             <tr>\n          <th>Description of Service</th>\n         <th>Recharge Price (INR)</th>\n            <th>Amount (INR)</th>\n          <th>CGST 9%</th><th>SGST 9%</th>\n          <th>Total (INR)</th>\n           </tr>\n\n            </thead>\n            <tbody>\n           <tr>\n          <td>Recharge wallet</td>\n         <td>50</td>\n          <td>42.37</td>\n          <td>4.5</td><td>4.5</td>\n          <td>50</td>\n          </tr>\n\n            </tbody>\n          </table>\n          <p style=\"margin: 0; padding: 5px\">\n            Amount in Words :  <strong>fifty</strong>\n          </p>\n          <!-- <p style=\"margin: 0; padding: 5px; border-bottom: 1px solid #000\">\n            <b>Total Due Amountm</b> <span>INR 97,350.00</span>\n          </p> -->\n        </div>\n        <ul style=\"margin-top: 20px; padding: 5px; padding-left: 20px\">\n          <li><b style=\"font-size: 1rem; margin-bottom: 15px;\">Notes</b></li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The base monthly subscription fee is fixed and independent of the\n            number of employees.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The rate per employee is applied to the number of employees\n            present at the start of the month, and adjustments are made for\n            additions and deductions.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • GST is calculated as per the prevailing rate of 18%.\n          </li>\n        </ul>\n      </div>\n    </div>\n  </body>\n</html>\n"
+    },
+    {
+      "transaction": {
+        "userId": "000000000000000000000011",
+        "couponCode": null,
+        "orderId": "order_TEST",
+        "paymentId": "pay_TEST",
+        "coins": 8473.73,
+        "paidAmount": 9999,
+        "currency": "INR",
+        "paymentMethod": "razorpay",
+        "platform": "android",
+        "receipt": "",
+        "rechargeAmount": 0,
+        "status": "COMPLETED",
+        "paymentGateway": null,
+        "metaEventFired": false,
+        "metaEventFiredAt": null,
+        "metaEventRetryCount": 0,
+        "supportStatus": "pending",
+        "failureType": null,
+        "supportRemarks": null,
+        "markedBy": null,
+        "markedAt": null,
+        "eventQueuedFired": false,
+        "adminReadStatus": {
+          "isRead": false,
+          "readAt": null,
+          "readBy": null,
+          "lastViewedBy": null,
+          "lastViewedAt": null
+        },
+        "adminMetadata": {
+          "priority": "medium",
+          "tags": [],
+          "notes": "",
+          "assignedTo": null
+        },
+        "_id": "000000000000000000000021",
+        "updatedAt": "2026-11-14T12:00:00.000Z",
+        "extraCoins": []
+      },
+      "user": {
+        "name": "Test Buyer",
+        "details": {
+          "phonePrefix": "91",
+          "phone": "7000000001",
+          "state": "Maharashtra",
+          "address": "",
+          "email": "buyer@example.invalid"
+        }
+      },
+      "entity": {
+        "id": "pay_TEST",
+        "order_id": "order_TEST",
+        "status": "captured",
+        "method": "upi"
+      },
+      "expected": {
+        "invoicePayload": {
+          "NAME": "Test Buyer",
+          "EMAIL": "buyer@example.invalid",
+          "ADDRESS": "",
+          "MOBILE": "91 7000000001",
+          "INVOICE": "VM-INV265001",
+          "PAYMENT_DATE": "2026-11-14T12:00:00.000Z",
+          "PAYMENT_TYPE": "upi",
+          "GST": 18,
+          "PAID_AMOUNT": 9999,
+          "COINS": 8473.73,
+          "CGST": 0,
+          "SGST": 0,
+          "IGST": 1799.82,
+          "STATE": "Maharashtra",
+          "TOTAL_AMOUNT": 11798.82,
+          "PAID_AMOUNT_IN_WORD": "nine thousand, nine hundred ninety-nine"
+        },
+        "email": "buyer@example.invalid"
+      },
+      "event": {
+        "identity": "7000000001",
+        "name": "WALLET_RECHARGE",
+        "data": {
+          "action": "recharge_completed",
+          "timestamp": "2026-11-14T12:00:00.000Z",
+          "source": "razorpay",
+          "amount": 11798.82
+        }
+      },
+      "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <title>Document</title>\n\n    <style>\n      body {\n        font-family: \"Roboto\", sans-serif;\n        font-size: 14px;\n        line-height: 1.4;\n      }\n      .page {\n        width: 21cm;\n        background: white;\n        margin: 1cm auto;\n        padding: 20px 15px;\n      }\n      .page_content {\n        border: 1px solid #000;\n      }\n      .page_content .invoice_title {\n        justify-content: space-between;\n        border-bottom: 1px solid;\n        padding: 0 5px;\n      }\n\n      .page_content .invoice_title h2 {\n        margin: 10px 0;\n        width: 100%;\n        /* max-width: 50%; */\n        font-size: 20px;\n      }\n\n      .page_content ul {\n        list-style: none;\n        padding: 0;\n      }\n\n      .page_content {\n        /* padding: 10px; */\n      }\n\n      /* .titleInvoice_content .left_content ul {\n        display: flex;\n        flex-wrap: wrap;\n        padding: 0;\n      } */\n\n      .titleInvoice_content .left_content ul li {\n        width: 100%;\n        padding: 6px 0px;\n        border-bottom: 1px solid #000;\n        /* border-right: 1px solid #000; */\n      }\n\n      .titleInvoice_content .left_content ul li b {\n        width: 100px;\n        display: inline-block;\n      }\n\n      .page_content b {\n        display: inline-block;\n      }\n      .invoice_price_description {\n        display: flex;\n        justify-content: space-between;\n        margin: 15px 0;\n        border: 1px solid #000;\n        border-left: 0;\n        border-right: 0;\n      }\n\n      .invoice_price_description .content_left {\n        width: 100%;\n        max-width: 48%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description .content_right {\n        width: 100%;\n        max-width: 52%;\n      }\n\n      .invoice_price_description .content_left ul li {\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_left ul li b {\n        border-right: 1px solid;\n        margin-right: 5px;\n      }\n\n      .invoice_price_description .content_right ul li {\n        display: flex;\n        justify-content: space-between;\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_right ul li span {\n        width: 50%;\n        text-align: center;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li {\n        font-weight: normal;\n        text-align: left;\n        margin: 0;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li span,\n      .invoice_price_description .content_right ul.bill_description li b {\n        text-align: left;\n        width: 50%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        span:last-child,\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        b:last-child {\n        text-align: right;\n        border-right: 0;\n      }\n      .titleInvoice_content {\n        padding: 0 5px;\n      }\n\n      .invoice_price_description .content_right ul {\n        padding: 0 5px;\n      }\n      .invoice_price_description .content_right ul.bill_description {\n        margin: 0;\n      }\n\n      .table_wrap {\n        padding: 0;\n      }\n\n      .table_wrap table {\n        width: 100%;\n        border-collapse: collapse;\n      }\n\n      .table_wrap table thead {\n        background: #aaaaaa7a;\n      }\n\n      .table_wrap table th,\n      .table_wrap table td {\n        padding: 5px;\n        text-align: left;\n        border: 1px solid #000;\n      }\n\n      .table_wrap table th:first-child,\n      .table_wrap table td:first-child {\n        border-left: 0;\n      }\n\n      .table_wrap table th:last-child,\n      .table_wrap table td:last-child {\n        border-right: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"page\" size=\"A4\">\n      <div class=\"page_content\">\n        <div class=\"invoice_title\">\n          <!-- <h2 style=\"width: 40%;text-transform: uppercase;\">Ripenapps Technologies</h2> -->\n          <h2 style=\"text-align: center\">RECIEPT</h2>\n        </div>\n        <div\n          class=\"titleInvoice_content\"\n          style=\"\n            display: flex;\n            justify-content: space-between;\n            border-bottom: 1px solid #000;\n          \"\n        >\n          <div\n            class=\"right_content\"\n            style=\"width: 40%; border-right: 1px solid #000; margin-right: 5px\"\n          >\n            <ul style=\"border-bottom: 1px solid #000; padding-bottom: 10px\">\n              <li style=\"margin-bottom: 5px;\">VEDIC MEET PRIVATE LIMITED</li>\n              <li style=\"margin-bottom: 5px;\">08/20, Upper Ground Floor, South Patel </li>\n              <li style=\"margin-bottom: 5px;\">Nagar, Metro Station Parking, </li>\n              <li style=\"margin-bottom: 5px;\">New Delhi - 110008</li>\n              <li style=\"margin-bottom: 5px;\">GSTN : 07AAICV5441R1ZL</li>\n              <li style=\"margin-bottom: 5px;\">PAN : AAICV5441R1</li>\n              <li>+91 9355522249</li>\n              <li style=\"margin-bottom: 5px;\">payments@vedicmeet.com</li>\n            </ul>\n            <ul>\n              <li style=\"margin-bottom: 5px; font-size: 1rem\">\n                <b>Bill To :</b>\n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>Name : </b>Test Buyer</li>\n              <li style=\"margin-bottom: 5px;\">\n                <b>Address - </b> \n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>State : </b>Maharashtra</li>\n              <li style=\"margin-bottom: 5px;\"><b>Email : </b>buyer@example.invalid</li>\n              <li style=\"margin-bottom: 5px;\"><b>Mobile : </b>91 7000000001</li>\n            </ul>\n          </div>\n          <div class=\"left_content\" style=\"width: 60%\">\n            <ul>\n              <li><b>Invoice No :</b>VM-INV265001</li>\n              <li><b>Invoice Date :</b>Sat Nov 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)</li>\n              <li><b>Payment Type: </b>upi</li>\n            </ul>\n          </div>\n        </div>\n        <!-- <div>\n          <p style=\"padding: 0 5px\"><b>Subscription Plan : </b> Gold</p>\n        </div> -->\n\n        <div class=\"table_wrap\">\n          <table class=\"table\">\n            <thead>\n             <tr>\n          <th>Description of Service</th>\n         <th>Recharge Price (INR)</th>\n            <th>Amount (INR)</th>\n          <th>IGST 18%</th>\n          <th>Total (INR)</th>\n           </tr>\n\n            </thead>\n            <tbody>\n           <tr>\n          <td>Recharge wallet</td>\n         <td>9999</td>\n          <td>8473.73</td>\n          <td>1799.82</td>\n          <td>9999</td>\n          </tr>\n\n            </tbody>\n          </table>\n          <p style=\"margin: 0; padding: 5px\">\n            Amount in Words :  <strong>nine thousand, nine hundred ninety-nine</strong>\n          </p>\n          <!-- <p style=\"margin: 0; padding: 5px; border-bottom: 1px solid #000\">\n            <b>Total Due Amountm</b> <span>INR 97,350.00</span>\n          </p> -->\n        </div>\n        <ul style=\"margin-top: 20px; padding: 5px; padding-left: 20px\">\n          <li><b style=\"font-size: 1rem; margin-bottom: 15px;\">Notes</b></li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The base monthly subscription fee is fixed and independent of the\n            number of employees.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The rate per employee is applied to the number of employees\n            present at the start of the month, and adjustments are made for\n            additions and deductions.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • GST is calculated as per the prevailing rate of 18%.\n          </li>\n        </ul>\n      </div>\n    </div>\n  </body>\n</html>\n"
+    },
+    {
+      "transaction": {
+        "userId": "000000000000000000000011",
+        "couponCode": null,
+        "orderId": "order_TEST",
+        "paymentId": "pay_TEST",
+        "coins": 0.01,
+        "paidAmount": 0.01,
+        "currency": "INR",
+        "paymentMethod": "razorpay",
+        "platform": "android",
+        "receipt": "",
+        "rechargeAmount": 0,
+        "status": "COMPLETED",
+        "paymentGateway": null,
+        "metaEventFired": false,
+        "metaEventFiredAt": null,
+        "metaEventRetryCount": 0,
+        "supportStatus": "pending",
+        "failureType": null,
+        "supportRemarks": null,
+        "markedBy": null,
+        "markedAt": null,
+        "eventQueuedFired": false,
+        "adminReadStatus": {
+          "isRead": false,
+          "readAt": null,
+          "readBy": null,
+          "lastViewedBy": null,
+          "lastViewedAt": null
+        },
+        "adminMetadata": {
+          "priority": "medium",
+          "tags": [],
+          "notes": "",
+          "assignedTo": null
+        },
+        "_id": "000000000000000000000021",
+        "updatedAt": "2026-11-14T12:00:00.000Z",
+        "extraCoins": []
+      },
+      "user": {
+        "name": "Test Buyer",
+        "details": {
+          "phonePrefix": "91",
+          "phone": "7000000001",
+          "state": "",
+          "address": "",
+          "email": "buyer@example.invalid"
+        }
+      },
+      "entity": {
+        "id": "pay_TEST",
+        "order_id": "order_TEST",
+        "status": "captured",
+        "method": "upi"
+      },
+      "expected": {
+        "invoicePayload": {
+          "NAME": "Test Buyer",
+          "EMAIL": "buyer@example.invalid",
+          "ADDRESS": "",
+          "MOBILE": "91 7000000001",
+          "INVOICE": "VM-INV265001",
+          "PAYMENT_DATE": "2026-11-14T12:00:00.000Z",
+          "PAYMENT_TYPE": "upi",
+          "GST": 18,
+          "PAID_AMOUNT": 0.01,
+          "COINS": 0.01,
+          "CGST": 0,
+          "SGST": 0,
+          "IGST": 0.0018,
+          "STATE": "",
+          "TOTAL_AMOUNT": 0.01,
+          "PAID_AMOUNT_IN_WORD": "zero"
+        },
+        "email": "buyer@example.invalid"
+      },
+      "event": {
+        "identity": "7000000001",
+        "name": "WALLET_RECHARGE",
+        "data": {
+          "action": "recharge_completed",
+          "timestamp": "2026-11-14T12:00:00.000Z",
+          "source": "razorpay",
+          "amount": 0.01
+        }
+      },
+      "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <title>Document</title>\n\n    <style>\n      body {\n        font-family: \"Roboto\", sans-serif;\n        font-size: 14px;\n        line-height: 1.4;\n      }\n      .page {\n        width: 21cm;\n        background: white;\n        margin: 1cm auto;\n        padding: 20px 15px;\n      }\n      .page_content {\n        border: 1px solid #000;\n      }\n      .page_content .invoice_title {\n        justify-content: space-between;\n        border-bottom: 1px solid;\n        padding: 0 5px;\n      }\n\n      .page_content .invoice_title h2 {\n        margin: 10px 0;\n        width: 100%;\n        /* max-width: 50%; */\n        font-size: 20px;\n      }\n\n      .page_content ul {\n        list-style: none;\n        padding: 0;\n      }\n\n      .page_content {\n        /* padding: 10px; */\n      }\n\n      /* .titleInvoice_content .left_content ul {\n        display: flex;\n        flex-wrap: wrap;\n        padding: 0;\n      } */\n\n      .titleInvoice_content .left_content ul li {\n        width: 100%;\n        padding: 6px 0px;\n        border-bottom: 1px solid #000;\n        /* border-right: 1px solid #000; */\n      }\n\n      .titleInvoice_content .left_content ul li b {\n        width: 100px;\n        display: inline-block;\n      }\n\n      .page_content b {\n        display: inline-block;\n      }\n      .invoice_price_description {\n        display: flex;\n        justify-content: space-between;\n        margin: 15px 0;\n        border: 1px solid #000;\n        border-left: 0;\n        border-right: 0;\n      }\n\n      .invoice_price_description .content_left {\n        width: 100%;\n        max-width: 48%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description .content_right {\n        width: 100%;\n        max-width: 52%;\n      }\n\n      .invoice_price_description .content_left ul li {\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_left ul li b {\n        border-right: 1px solid;\n        margin-right: 5px;\n      }\n\n      .invoice_price_description .content_right ul li {\n        display: flex;\n        justify-content: space-between;\n        border-bottom: 1px solid #000;\n        margin: 10px 0;\n        font-weight: bold;\n      }\n\n      .invoice_price_description .content_right ul li span {\n        width: 50%;\n        text-align: center;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li {\n        font-weight: normal;\n        text-align: left;\n        margin: 0;\n      }\n\n      .invoice_price_description .content_right ul.bill_description li span,\n      .invoice_price_description .content_right ul.bill_description li b {\n        text-align: left;\n        width: 50%;\n        border-right: 1px solid #000;\n      }\n\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        span:last-child,\n      .invoice_price_description\n        .content_right\n        ul.bill_description\n        li\n        b:last-child {\n        text-align: right;\n        border-right: 0;\n      }\n      .titleInvoice_content {\n        padding: 0 5px;\n      }\n\n      .invoice_price_description .content_right ul {\n        padding: 0 5px;\n      }\n      .invoice_price_description .content_right ul.bill_description {\n        margin: 0;\n      }\n\n      .table_wrap {\n        padding: 0;\n      }\n\n      .table_wrap table {\n        width: 100%;\n        border-collapse: collapse;\n      }\n\n      .table_wrap table thead {\n        background: #aaaaaa7a;\n      }\n\n      .table_wrap table th,\n      .table_wrap table td {\n        padding: 5px;\n        text-align: left;\n        border: 1px solid #000;\n      }\n\n      .table_wrap table th:first-child,\n      .table_wrap table td:first-child {\n        border-left: 0;\n      }\n\n      .table_wrap table th:last-child,\n      .table_wrap table td:last-child {\n        border-right: 0;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"page\" size=\"A4\">\n      <div class=\"page_content\">\n        <div class=\"invoice_title\">\n          <!-- <h2 style=\"width: 40%;text-transform: uppercase;\">Ripenapps Technologies</h2> -->\n          <h2 style=\"text-align: center\">RECIEPT</h2>\n        </div>\n        <div\n          class=\"titleInvoice_content\"\n          style=\"\n            display: flex;\n            justify-content: space-between;\n            border-bottom: 1px solid #000;\n          \"\n        >\n          <div\n            class=\"right_content\"\n            style=\"width: 40%; border-right: 1px solid #000; margin-right: 5px\"\n          >\n            <ul style=\"border-bottom: 1px solid #000; padding-bottom: 10px\">\n              <li style=\"margin-bottom: 5px;\">VEDIC MEET PRIVATE LIMITED</li>\n              <li style=\"margin-bottom: 5px;\">08/20, Upper Ground Floor, South Patel </li>\n              <li style=\"margin-bottom: 5px;\">Nagar, Metro Station Parking, </li>\n              <li style=\"margin-bottom: 5px;\">New Delhi - 110008</li>\n              <li style=\"margin-bottom: 5px;\">GSTN : 07AAICV5441R1ZL</li>\n              <li style=\"margin-bottom: 5px;\">PAN : AAICV5441R1</li>\n              <li>+91 9355522249</li>\n              <li style=\"margin-bottom: 5px;\">payments@vedicmeet.com</li>\n            </ul>\n            <ul>\n              <li style=\"margin-bottom: 5px; font-size: 1rem\">\n                <b>Bill To :</b>\n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>Name : </b>Test Buyer</li>\n              <li style=\"margin-bottom: 5px;\">\n                <b>Address - </b> \n              </li>\n              <li style=\"margin-bottom: 5px;\"><b>State : </b></li>\n              <li style=\"margin-bottom: 5px;\"><b>Email : </b>buyer@example.invalid</li>\n              <li style=\"margin-bottom: 5px;\"><b>Mobile : </b>91 7000000001</li>\n            </ul>\n          </div>\n          <div class=\"left_content\" style=\"width: 60%\">\n            <ul>\n              <li><b>Invoice No :</b>VM-INV265001</li>\n              <li><b>Invoice Date :</b>Sat Nov 14 2026 12:00:00 GMT+0000 (Coordinated Universal Time)</li>\n              <li><b>Payment Type: </b>upi</li>\n            </ul>\n          </div>\n        </div>\n        <!-- <div>\n          <p style=\"padding: 0 5px\"><b>Subscription Plan : </b> Gold</p>\n        </div> -->\n\n        <div class=\"table_wrap\">\n          <table class=\"table\">\n            <thead>\n             <tr>\n          <th>Description of Service</th>\n         <th>Recharge Price (INR)</th>\n            <th>Amount (INR)</th>\n          <th>IGST 18%</th>\n          <th>Total (INR)</th>\n           </tr>\n\n            </thead>\n            <tbody>\n           <tr>\n          <td>Recharge wallet</td>\n         <td>0.01</td>\n          <td>0.01</td>\n          <td>0.0018</td>\n          <td>0.01</td>\n          </tr>\n\n            </tbody>\n          </table>\n          <p style=\"margin: 0; padding: 5px\">\n            Amount in Words :  <strong>zero</strong>\n          </p>\n          <!-- <p style=\"margin: 0; padding: 5px; border-bottom: 1px solid #000\">\n            <b>Total Due Amountm</b> <span>INR 97,350.00</span>\n          </p> -->\n        </div>\n        <ul style=\"margin-top: 20px; padding: 5px; padding-left: 20px\">\n          <li><b style=\"font-size: 1rem; margin-bottom: 15px;\">Notes</b></li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The base monthly subscription fee is fixed and independent of the\n            number of employees.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • The rate per employee is applied to the number of employees\n            present at the start of the month, and adjustments are made for\n            additions and deductions.\n          </li>\n          <li style=\"margin-bottom: 10px;padding-left: 15px;\">\n            • GST is calculated as per the prevailing rate of 18%.\n          </li>\n        </ul>\n      </div>\n    </div>\n  </body>\n</html>\n"
+    }
+  ],
+  "wordCases": [
+    {
+      "value": 0,
+      "expected": "zero"
+    },
+    {
+      "value": 0.01,
+      "expected": "zero"
+    },
+    {
+      "value": 1,
+      "expected": "one"
+    },
+    {
+      "value": 12,
+      "expected": "twelve"
+    },
+    {
+      "value": 19,
+      "expected": "nineteen"
+    },
+    {
+      "value": 20,
+      "expected": "twenty"
+    },
+    {
+      "value": 21,
+      "expected": "twenty-one"
+    },
+    {
+      "value": 99,
+      "expected": "ninety-nine"
+    },
+    {
+      "value": 100,
+      "expected": "one hundred"
+    },
+    {
+      "value": 100.75,
+      "expected": "one hundred"
+    },
+    {
+      "value": 101,
+      "expected": "one hundred one"
+    },
+    {
+      "value": 110,
+      "expected": "one hundred ten"
+    },
+    {
+      "value": 999,
+      "expected": "nine hundred ninety-nine"
+    },
+    {
+      "value": 1000,
+      "expected": "one thousand"
+    },
+    {
+      "value": 1001,
+      "expected": "one thousand, one"
+    },
+    {
+      "value": 1100,
+      "expected": "one thousand, one hundred"
+    },
+    {
+      "value": 9999,
+      "expected": "nine thousand, nine hundred ninety-nine"
+    },
+    {
+      "value": 1000000,
+      "expected": "one million"
+    },
+    {
+      "value": 1000001,
+      "expected": "one million, one"
+    },
+    {
+      "value": 9007199254740991,
+      "expected": "nine quadrillion, seven trillion, one hundred ninety-nine billion, two hundred fifty-four million, seven hundred forty thousand, nine hundred ninety-one"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "appRef": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "chatRef": "367678b2e047a1d0904be65c30fba18e535ae3c4",
+  "evidence": "Verbatim Node form destructuring and chat append handler over synthetic Message/sequence/numerology ports. Not DB,actual numerology,HTTP,delivery or transaction proof.",
+  "forms": [
+    {
+      "name": "pinned raw form 0",
+      "input": {
+        "firstName": "Synthetic",
+        "dateOfBirth": "2000-01-02"
+      },
+      "expected": {
+        "firstName": "Synthetic",
+        "dateOfBirth": "2000-01-02"
+      }
+    },
+    {
+      "name": "pinned raw form 1",
+      "input": {
+        "question": "career",
+        "fcmToken": "synthetic",
+        "sessionMeta": {
+          "mode": "chat"
+        },
+        "trafficSource": {
+          "mode": "chat"
+        }
+      },
+      "expected": {
+        "question": "career"
+      }
+    },
+    {
+      "name": "pinned raw form 2",
+      "input": {
+        "phoneNumber": "caller-supplied",
+        "firstName": "Test"
+      },
+      "expected": {
+        "phoneNumber": "caller-supplied",
+        "firstName": "Test"
+      }
+    },
+    {
+      "name": "pinned raw form 3",
+      "input": {
+        "firstName": null,
+        "concern": "",
+        "extra": false,
+        "zero": 0
+      },
+      "expected": {
+        "firstName": null,
+        "concern": "",
+        "extra": false,
+        "zero": 0
+      }
+    },
+    {
+      "name": "pinned raw form 4",
+      "input": {
+        "nested": {
+          "a": [
+            1,
+            null,
+            "qa"
+          ],
+          "b": {
+            "x": "y"
+          }
+        }
+      },
+      "expected": {
+        "nested": {
+          "a": [
+            1,
+            null,
+            "qa"
+          ],
+          "b": {
+            "x": "y"
+          }
+        }
+      }
+    },
+    {
+      "name": "pinned raw form 5",
+      "input": {
+        "sessionMeta": null,
+        "fcmToken": null,
+        "isOfferApply": false,
+        "couponCode": "synthetic",
+        "trafficSource": null
+      },
+      "expected": {}
+    },
+    {
+      "name": "pinned raw form 6",
+      "input": {
+        "language": "हिंदी",
+        "placeOfBirth": "New Delhi"
+      },
+      "expected": {
+        "language": "हिंदी",
+        "placeOfBirth": "New Delhi"
+      }
+    },
+    {
+      "name": "pinned raw form 7",
+      "input": {
+        "question": "   ",
+        "lastName": "",
+        "array": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "question": "   ",
+        "lastName": "",
+        "array": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  ],
+  "append": [
+    {
+      "name": "success",
+      "body": {
+        "threadId": "000000000000000000000003",
+        "form": {
+          "firstName": "Synthetic",
+          "dateOfBirth": "2000-01-02"
+        }
+      },
+      "responses": [
+        {
+          "success": true,
+          "message": "successfully created!",
+          "data": "000000000000000000000001"
+        }
+      ],
+      "saved": [
+        {
+          "threadId": "000000000000000000000003",
+          "seq": 1,
+          "type": "html",
+          "status": "SERVER_ACK"
+        }
+      ],
+      "sequenceCalls": 1
+    },
+    {
+      "name": "repeat same append",
+      "repeats": 2,
+      "body": {
+        "threadId": "000000000000000000000003",
+        "form": {
+          "firstName": "Synthetic"
+        }
+      },
+      "responses": [
+        {
+          "success": true,
+          "message": "successfully created!",
+          "data": "000000000000000000000001"
+        },
+        {
+          "success": true,
+          "message": "successfully created!",
+          "data": "000000000000000000000002"
+        }
+      ],
+      "saved": [
+        {
+          "threadId": "000000000000000000000003",
+          "seq": 1,
+          "type": "html",
+          "status": "SERVER_ACK"
+        },
+        {
+          "threadId": "000000000000000000000003",
+          "seq": 2,
+          "type": "html",
+          "status": "SERVER_ACK"
+        }
+      ],
+      "sequenceCalls": 2
+    },
+    {
+      "name": "idempotency extra ignored",
+      "repeats": 2,
+      "body": {
+        "threadId": "000000000000000000000003",
+        "form": {},
+        "idempotencyKey": "same"
+      },
+      "responses": [
+        {
+          "success": true,
+          "message": "successfully created!",
+          "data": "000000000000000000000001"
+        },
+        {
+          "success": true,
+          "message": "successfully created!",
+          "data": "000000000000000000000002"
+        }
+      ],
+      "saved": [
+        {
+          "threadId": "000000000000000000000003",
+          "seq": 1,
+          "type": "html",
+          "status": "SERVER_ACK"
+        },
+        {
+          "threadId": "000000000000000000000003",
+          "seq": 2,
+          "type": "html",
+          "status": "SERVER_ACK"
+        }
+      ],
+      "sequenceCalls": 2
+    },
+    {
+      "name": "missing thread",
+      "body": {
+        "form": {}
+      },
+      "responses": [
+        {
+          "success": false,
+          "message": "Thread id or form is missing"
+        }
+      ],
+      "saved": [],
+      "sequenceCalls": 0
+    },
+    {
+      "name": "missing form",
+      "body": {
+        "threadId": "000000000000000000000003"
+      },
+      "responses": [
+        {
+          "success": false,
+          "message": "Thread id or form is missing"
+        }
+      ],
+      "saved": [],
+      "sequenceCalls": 0
+    },
+    {
+      "name": "save rejection",
+      "fail": "before",
+      "body": {
+        "threadId": "000000000000000000000003",
+        "form": {}
+      },
+      "responses": [
+        {
+          "success": false,
+          "message": "synthetic save unavailable",
+          "data": null
+        }
+      ],
+      "saved": [],
+      "sequenceCalls": 1
+    },
+    {
+      "name": "save outcome uncertain",
+      "fail": "after",
+      "body": {
+        "threadId": "000000000000000000000003",
+        "form": {}
+      },
+      "responses": [
+        {
+          "success": false,
+          "message": "synthetic save acknowledgement lost",
+          "data": null
+        }
+      ],
+      "saved": [
+        {
+          "threadId": "000000000000000000000003",
+          "seq": 1,
+          "type": "html",
+          "status": "SERVER_ACK"
+        }
+      ],
+      "sequenceCalls": 1
+    },
+    {
+      "name": "invalid object id",
+      "body": {
+        "threadId": "bad-id",
+        "form": {}
+      },
+      "responses": [
+        {
+          "success": false,
+          "message": "synthetic invalid id",
+          "data": null
+        }
+      ],
+      "saved": [],
+      "sequenceCalls": 1
+    }
+  ]
+}

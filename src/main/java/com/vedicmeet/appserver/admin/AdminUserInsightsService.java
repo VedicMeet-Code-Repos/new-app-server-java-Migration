@@ -428,7 +428,7 @@ public class AdminUserInsightsService {
     private static double divOr0(Object a, Object b) { double v = num(a) / num(b); return Double.isNaN(v) || v == 0 ? 0 : v; }
     private static String formatMoment(Object value) {
         Instant instant = value instanceof Date d ? d.toInstant() : value instanceof Instant i ? i : Instant.now();
-        ZonedDateTime z = instant.atZone(ZoneId.systemDefault());
+        ZonedDateTime z = instant.atZone(KOLKATA);
         int hour = z.getHour() % 12; if (hour == 0) hour = 12;
         return String.format(Locale.ENGLISH, "%02d %s %04d, %02d:%02d %s", z.getDayOfMonth(), MONTHS[z.getMonthValue() - 1], z.getYear(), hour, z.getMinute(), z.getHour() < 12 ? "AM" : "PM");
     }

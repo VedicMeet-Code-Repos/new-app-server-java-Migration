@@ -1,0 +1,13 @@
+[
+  {
+    "name": "cons_seed_device",
+    "nodePath": "/api/cons/seed/device",
+    "javaPath": "/v2/cons/seed/device",
+    "method": "PUT",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "fcmToken": "${FCM_TOKEN}", "deviceToken": "${DEVICE_TOKEN}", "deviceUUID": "parity-device", "deviceType": "android" },
+    "write": true,
+    "note": "@MigrationWrite — stores the consultant's device/FCM token. @JsonAnySetter captures extra keys.",
+    "ignore": ["data.updatedAt"]
+  }
+]

@@ -1,0 +1,2528 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "source": "utils/classes/call.js:initiateCall payload literals",
+  "sentAt": 1700000000000,
+  "expressionSha256": "fcb20795f3e6be2bf4febd19f6602523e1b429c46763935c79c0cbf1b1e1678c",
+  "cases": [
+    {
+      "label": "user/chat/app/minimal",
+      "callBy": "user",
+      "mode": "chat",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/chat/app/named",
+      "callBy": "user",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/chat/app/explicit-null-id",
+      "callBy": "user",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/chat/app/empty-names-images",
+      "callBy": "user",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/chat/app/null-names-images",
+      "callBy": "user",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/app/minimal",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/app/named",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/app/explicit-null-id",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/app/empty-names-images",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/app/null-names-images",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/video/app/minimal",
+      "callBy": "user",
+      "mode": "video",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/video/app/named",
+      "callBy": "user",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/video/app/explicit-null-id",
+      "callBy": "user",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/video/app/empty-names-images",
+      "callBy": "user",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/video/app/null-names-images",
+      "callBy": "user",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/exotel/minimal",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": true,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/exotel/named",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/exotel/explicit-null-id",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/exotel/empty-names-images",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/audio/exotel/null-names-images",
+      "callBy": "user",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/session/app/minimal",
+      "callBy": "user",
+      "mode": "session",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/session/app/named",
+      "callBy": "user",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/session/app/explicit-null-id",
+      "callBy": "user",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/session/app/empty-names-images",
+      "callBy": "user",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "user/session/app/null-names-images",
+      "callBy": "user",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "true"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "cons/chat/app/minimal",
+      "callBy": "cons",
+      "mode": "chat",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/chat/app/named",
+      "callBy": "cons",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/chat/app/explicit-null-id",
+      "callBy": "cons",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": null,
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/chat/app/empty-names-images",
+      "callBy": "cons",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/chat/app/null-names-images",
+      "callBy": "cons",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/app/minimal",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/app/named",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/app/explicit-null-id",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": null,
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/app/empty-names-images",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/app/null-names-images",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/video/app/minimal",
+      "callBy": "cons",
+      "mode": "video",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/video/app/named",
+      "callBy": "cons",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/video/app/explicit-null-id",
+      "callBy": "cons",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": null,
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/video/app/empty-names-images",
+      "callBy": "cons",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/video/app/null-names-images",
+      "callBy": "cons",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/exotel/minimal",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": true,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/exotel/named",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/exotel/explicit-null-id",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": null,
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/exotel/empty-names-images",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/audio/exotel/null-names-images",
+      "callBy": "cons",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/session/app/minimal",
+      "callBy": "cons",
+      "mode": "session",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/session/app/named",
+      "callBy": "cons",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/session/app/explicit-null-id",
+      "callBy": "cons",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": null,
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/session/app/empty-names-images",
+      "callBy": "cons",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": "U-TEST",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "cons/session/app/null-names-images",
+      "callBy": "cons",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "true"
+      }
+    },
+    {
+      "label": "system/chat/app/minimal",
+      "callBy": "system",
+      "mode": "chat",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/chat/app/named",
+      "callBy": "system",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/chat/app/explicit-null-id",
+      "callBy": "system",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/chat/app/empty-names-images",
+      "callBy": "system",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/chat/app/null-names-images",
+      "callBy": "system",
+      "mode": "chat",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/app/minimal",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/app/named",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/app/explicit-null-id",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/app/empty-names-images",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/app/null-names-images",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "audio",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/video/app/minimal",
+      "callBy": "system",
+      "mode": "video",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/video/app/named",
+      "callBy": "system",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/video/app/explicit-null-id",
+      "callBy": "system",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/video/app/empty-names-images",
+      "callBy": "system",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/video/app/null-names-images",
+      "callBy": "system",
+      "mode": "video",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "video",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/exotel/minimal",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": true,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/exotel/named",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/exotel/explicit-null-id",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/exotel/empty-names-images",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/audio/exotel/null-names-images",
+      "callBy": "system",
+      "mode": "audio",
+      "pstn": true,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "chat",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/session/app/minimal",
+      "callBy": "system",
+      "mode": "session",
+      "pstn": false,
+      "user": {},
+      "consultant": {},
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/session/app/named",
+      "callBy": "system",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "profileImage": "user.png",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "Test Consultant",
+        "profileImage": "cons.png"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "cons.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "user.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/session/app/explicit-null-id",
+      "callBy": "system",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "Test User",
+        "userId": null
+      },
+      "consultant": {
+        "accountName": "Test Consultant"
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Test User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": null,
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/session/app/empty-names-images",
+      "callBy": "system",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": "",
+        "profileImage": "",
+        "userId": "U-TEST"
+      },
+      "consultant": {
+        "accountName": "",
+        "profileImage": ""
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "userId": "U-TEST",
+        "autoAccept": "false"
+      }
+    },
+    {
+      "label": "system/session/app/null-names-images",
+      "callBy": "system",
+      "mode": "session",
+      "pstn": false,
+      "user": {
+        "name": null,
+        "profileImage": null
+      },
+      "consultant": {
+        "accountName": null,
+        "profileImage": null
+      },
+      "expectedUser": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "Consultant",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      },
+      "expectedConsultant": {
+        "sentAt": 1700000000000,
+        "type": "incoming_call",
+        "callId": "6a0000000000000000000001",
+        "callerName": "User",
+        "callerImage": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+        "sessionId": "6a0000000000000000000001",
+        "callMode": "session",
+        "autoAccept": "false"
+      }
+    }
+  ]
+}

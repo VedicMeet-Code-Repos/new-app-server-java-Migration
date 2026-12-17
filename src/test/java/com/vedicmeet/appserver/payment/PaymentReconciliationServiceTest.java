@@ -82,6 +82,19 @@ class PaymentReconciliationServiceTest {
         assertTrue(s.confirmed, "falls back to paytm and confirms");
     }
 
+    @Test void lostPollClaimCannotProbeFailConfirmOrPublish(){
+        ReconciliationStore store=org.mockito.Mockito.mock(ReconciliationStore.class);
+        new PaymentReconciliationService(store).processOne(tx("phonepe"));
+        org.mockito.Mockito.verify(store).claimPoll(org.mockito.ArgumentMatchers.any());org.mockito.Mockito.verifyNoMoreInteractions(store);
+    }
+    @Test void selectedCandidateIsDeepCopiedBeforeProviderCanMutateTheCaller(){
+        Document original=tx("phonepe").append("coins",84.75).append("nested",new Document("value",1));
+        Fake s=new Fake(){@Override public ReconStatus phonePeStatus(String o){original.put("coins",999);original.get("nested",Document.class).put("value",9);return ReconStatus.SUCCESS;}
+            @Override public void confirmPayment(Document c){assertEquals(84.75,c.get("coins"));assertEquals(1,c.get("nested",Document.class).get("value"));confirmed=true;}};
+        new PaymentReconciliationService(s).processOne(original);assertTrue(s.confirmed);
+    }
+    @Test void disabledPublisherDoesNotBurnMetaClaim(){Fake s=new Fake(){@Override public boolean isMetaPublisherReady(){return false;}@Override public boolean claimMetaEvent(Document c){fail("publisher is disabled");return false;}};s.phonePe=ReconStatus.SUCCESS;new PaymentReconciliationService(s).processOne(tx("phonepe"));assertTrue(s.confirmed);assertFalse(s.metaFired);}
+
     private Document tx(String gateway) {
         Document d = new Document("_id", "T1").append("orderId", "ORD").append("userId", "U1");
         if (gateway != null) d.append("paymentGateway", gateway);
@@ -98,13 +111,13 @@ class PaymentReconciliationServiceTest {
         boolean claim, alreadyFired, confirmed, markedFailed, metaFired;
 
         @Override public List<Document> getPendingPayments() { return List.of(); }
-        @Override public void incrementRetryCount(Object id) { }
+        @Override public boolean claimPoll(Document candidate) { return true; }
         @Override public ReconStatus phonePeStatus(String orderId) { return phonePe; }
         @Override public ReconStatus paytmStatus(String orderId) { return paytm; }
-        @Override public void markTransactionFailed(Object id) { markedFailed = true; }
-        @Override public void confirmPayment(String orderId, String userId, String paymentId) { confirmed = true; }
+        @Override public void markTransactionFailed(Document candidate) { markedFailed = true; }
+        @Override public void confirmPayment(Document candidate) { confirmed = true; }
         @Override public boolean isMetaEventFired(Object id) { return alreadyFired; }
-        @Override public boolean claimMetaEvent(Object id) { return claim; }
+        @Override public boolean claimMetaEvent(Document candidate) { return claim; }
         @Override public void fireMetaPurchaseEvent(Document tx) { metaFired = true; }
     }
 }

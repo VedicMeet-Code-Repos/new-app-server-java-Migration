@@ -53,8 +53,10 @@ public class OfferService {
                 .find(new Document("userId", userId).append("consultantId", consultantId)
                         .append("isConsultantCompleted", "complete")).first();
 
-        String couponUserType = offersCoupon.getString("userType");
-        Number couponDiscount = offersCoupon.get("couponDiscount", Number.class);
+        // Read leniently, as JS does: a string or odd value must not fail the whole Home/profile call.
+        Object rawUserType = offersCoupon.get("userType");
+        String couponUserType = rawUserType == null ? null : String.valueOf(rawUserType);
+        Number couponDiscount = numberOrNull(offersCoupon.get("couponDiscount"));
 
         if (userOrderExist != null && "LOYALUSERS".equals(couponUserType)) {
             Date sevenDaysAgo = new Date(System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000);
@@ -79,6 +81,19 @@ public class OfferService {
         double c = charge == null ? 0 : charge.doubleValue();
         double d = couponDiscount == null ? 0 : couponDiscount.doubleValue();
         return c - (c * d) / 100;
+    }
+
+    /** JS numeric coercion: numbers as-is, numeric strings parsed, anything else null (treated as 0). */
+    private static Number numberOrNull(Object value) {
+        if (value instanceof Number) return (Number) value;
+        if (value instanceof String) {
+            try {
+                return Double.valueOf(((String) value).trim());
+            } catch (NumberFormatException ignored) {
+                return null;
+            }
+        }
+        return null;
     }
 
     /** Preserve the original charge value/type when returning the no-offer case. */

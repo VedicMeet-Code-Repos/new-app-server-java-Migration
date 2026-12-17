@@ -3,6 +3,7 @@ package com.vedicmeet.appserver.admin;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Map;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -69,7 +70,7 @@ public class AdminAnalyticsController {
 
     private ResponseEntity<String> csv(String name, String content) {
         return ResponseEntity.ok().contentType(MediaType.parseMediaType("text/csv"))
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + name + "-" + LocalDate.now() + ".csv\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + name + "-" + LocalDate.now(ZoneId.of("Asia/Kolkata")) + ".csv\"")
                 .body(content);
     }
 

@@ -1,65 +1,62 @@
 package com.vedicmeet.appserver.admin;
 
 import com.vedicmeet.appserver.migration.MigrationWrite;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import com.vedicmeet.appserver.security.RequireRole;
+import com.vedicmeet.appserver.security.Role;
+import com.vedicmeet.appserver.web.ValidationException;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.function.Supplier;
 
-import java.time.LocalDate;
-import java.util.Map;
-
-import static com.vedicmeet.appserver.admin.AdminResponses.execute;
-
-/** MONEY-MOVING: intentionally not implemented; must not move funds; requires human sign-off before real porting. */
+/** Deliberate security fix: Node accidentally exposes bank exports and settlement without admin auth. */
 @RestController
 @RequestMapping("/v2/admin/payout")
-// Node mounts this WITHOUT adminAuthMiddleware.
+@RequireRole({Role.ADMIN,Role.SUB_ADMIN})
 public class AdminPayoutController {
-
     private final AdminPayoutService service;
-
-    public AdminPayoutController(AdminPayoutService service) {
-        this.service = service;
-    }
-
-    @GetMapping(value = "/export", produces = "text/csv")
-    public ResponseEntity<String> export(@RequestParam Map<String, String> query) {
-        service.export(query);
-        return csv("payout-export");
-    }
-
-    @GetMapping(value = "/export-with-period", produces = "text/csv")
-    public ResponseEntity<String> exportWithPeriod(@RequestParam Map<String, String> query) {
-        service.exportWithPeriod(query);
-        return csv("payout-export-with-period");
-    }
-
-    @PostMapping("/upload-with-settlement")
+    public AdminPayoutController(AdminPayoutService service){this.service=service;}
+    @GetMapping("/export")
+    public ResponseEntity<?> export(@RequestParam Map<String,String> query){return download(()->{validate(query);return service.export(query);});}
+    @GetMapping("/export-with-period")
+    public ResponseEntity<?> exportWithPeriod(@RequestParam Map<String,String> query){return download(()->service.exportWithPeriod(query));}
+    @PostMapping(value="/upload-with-settlement",consumes=MediaType.APPLICATION_JSON_VALUE)
     @MigrationWrite
-    public ResponseEntity<Map<String, Object>> uploadWithSettlement(
-            @RequestBody(required = false) Map<String, Object> body) {
-        return execute("Payout settlement completed successfully", () -> service.uploadWithSettlement(body));
+    public ResponseEntity<?> uploadWithSettlement(@RequestBody(required=false)Map<String,Object> body){return response("Payout settlement completed successfully",()->service.uploadWithSettlement(body));}
+    @PostMapping(value="/upload-with-settlement",consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
+    @MigrationWrite
+    public ResponseEntity<?> uploadMultipart(@RequestParam Map<String,String> fields,@RequestPart(required=false)MultipartFile payOut,MultipartHttpServletRequest request){
+        return response("Payout settlement completed successfully",()->{
+            if(request.getFiles("payOut").size()>1)throw new IllegalArgumentException("Only one payOut file is supported");
+            return service.uploadWithSettlement(new LinkedHashMap<>(fields),payOut);
+        });
     }
-
+    @PostMapping(value="/upload-with-settlement",consumes=MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+    @MigrationWrite
+    public ResponseEntity<?> uploadForm(@RequestParam Map<String,String> fields){return uploadWithSettlement(new LinkedHashMap<>(fields));}
     @GetMapping
-    public ResponseEntity<Map<String, Object>> list(@RequestParam Map<String, String> query) {
-        return execute("Payout list fetched successfully", () -> service.list(query));
-    }
-
+    public ResponseEntity<?> list(@RequestParam Map<String,String> query){return response("Payout list fetched successfully",()->{validate(query);return service.list(query);});}
     @GetMapping("/specific-month")
-    public ResponseEntity<Map<String, Object>> specificMonth(@RequestParam Map<String, String> query) {
-        return execute("Payout list fetched successfully", () -> service.specificMonth(query));
+    public ResponseEntity<?> specificMonth(@RequestParam Map<String,String> query){return response("Payout list fetched successfully",()->{validate(query);return service.specificMonth(query);});}
+    private ResponseEntity<?> download(Supplier<AdminPayoutWorkbookService.Export> work){
+        try{var file=work.get();return ResponseEntity.ok().contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION,ContentDisposition.attachment().filename(file.filename(),StandardCharsets.UTF_8).build().toString()).body(file.bytes());}
+        catch(RuntimeException failure){return failure(failure);}
     }
-
-    private ResponseEntity<String> csv(String name) {
-        return ResponseEntity.ok().contentType(MediaType.parseMediaType("text/csv"))
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + name + "-" + LocalDate.now() + ".csv\"")
-                .body("");
+    private ResponseEntity<?> response(String message,Supplier<?> work){
+        try{return ResponseEntity.ok(Map.of("code",200,"success",true,"message",message,"result",work.get()));}
+        catch(RuntimeException failure){return failure(failure);}
+    }
+    private ResponseEntity<?> failure(RuntimeException failure){
+        if(failure instanceof ValidationException)return ResponseEntity.badRequest().body(Map.of("code",400,"success",false,"error",false,"message",failure.getMessage(),"result",List.of()));
+        String message=failure instanceof IllegalArgumentException||failure.getMessage()!=null&&failure.getMessage().startsWith("Payout settlement ")?failure.getMessage():"Internal server error";
+        return ResponseEntity.ok(Map.of("code",500,"success",false,"message",message==null?"Internal server error":message,"result",Map.of()));
+    }
+    private void validate(Map<String,String> query){
+        for(String key:List.of("page","limit","search","month","year"))if(query.containsKey(key)&&query.get(key).isEmpty())throw new ValidationException("\""+key+"\" is not allowed to be empty");
+        for(String key:query.keySet())if(!Set.of("page","limit","search","month","year").contains(key))throw new ValidationException("\""+key+"\" is not allowed");
     }
 }

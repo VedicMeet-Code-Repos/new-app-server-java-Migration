@@ -1,12 +1,19 @@
 package com.vedicmeet.appserver.payment;
 
 import java.util.Map;
+import java.time.Duration;
 
 /** Small HTTP port used by gateway adapters so provider calls can be unit-tested offline. */
 public interface PaymentHttpTransport {
 
     Response exchange(String method, String url, Map<String, String> headers,
                       String contentType, String body);
+
+    /** Backwards-compatible seam for the source tracking route's shorter deadline. */
+    default Response exchange(String method,String url,Map<String,String> headers,
+                              String contentType,String body,Duration timeout) {
+        return exchange(method,url,headers,contentType,body);
+    }
 
     final class Response {
         public final int statusCode;

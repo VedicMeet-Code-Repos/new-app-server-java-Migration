@@ -1,0 +1,395 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "evidence": "Cached handlers only; synthetic gateway/core services, not a running server or money/DB test.",
+  "cases": [
+    {
+      "name": "phonepe-PENDING",
+      "route": "/check-phonepe-status",
+      "input": {
+        "merchantOrderId": "TEST-ORDER"
+      },
+      "result": {
+        "success": false,
+        "data": {
+          "state": "PENDING",
+          "amount": 10000,
+          "orderId": "TEST-PROVIDER-ORDER",
+          "transactionId": ""
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": false,
+          "message": "Failed to check payment status",
+          "data": {
+            "state": "PENDING",
+            "amount": 10000,
+            "orderId": "TEST-PROVIDER-ORDER",
+            "transactionId": ""
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "phonepe-FAILED",
+      "route": "/check-phonepe-status",
+      "input": {
+        "merchantOrderId": "TEST-ORDER"
+      },
+      "result": {
+        "success": false,
+        "data": {
+          "state": "FAILED",
+          "amount": 10000,
+          "orderId": "TEST-PROVIDER-ORDER",
+          "transactionId": ""
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": false,
+          "message": "Failed to check payment status",
+          "data": {
+            "state": "FAILED",
+            "amount": 10000,
+            "orderId": "TEST-PROVIDER-ORDER",
+            "transactionId": ""
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "phonepe-COMPLETED",
+      "route": "/check-phonepe-status",
+      "input": {
+        "merchantOrderId": "TEST-ORDER"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "state": "COMPLETED",
+          "amount": 10000,
+          "orderId": "TEST-PROVIDER-ORDER",
+          "transactionId": ""
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "state": "COMPLETED",
+            "amount": 10000,
+            "orderId": "TEST-PROVIDER-ORDER",
+            "transactionId": ""
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "paytm-PENDING",
+      "route": "/check-paytm-status",
+      "input": {
+        "orderId": "TEST-ORDER"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "PENDING"
+          },
+          "orderId": "TEST-ORDER",
+          "txnId": "TEST-PAY",
+          "txnAmount": "100.00"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "resultInfo": {
+              "resultStatus": "PENDING"
+            },
+            "orderId": "TEST-ORDER",
+            "txnId": "TEST-PAY",
+            "txnAmount": "100.00"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "paytm-TXN_FAILURE",
+      "route": "/check-paytm-status",
+      "input": {
+        "orderId": "TEST-ORDER"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "TXN_FAILURE"
+          },
+          "orderId": "TEST-ORDER",
+          "txnId": "TEST-PAY",
+          "txnAmount": "100.00"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "resultInfo": {
+              "resultStatus": "TXN_FAILURE"
+            },
+            "orderId": "TEST-ORDER",
+            "txnId": "TEST-PAY",
+            "txnAmount": "100.00"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "paytm-TXN_SUCCESS",
+      "route": "/check-paytm-status",
+      "input": {
+        "orderId": "TEST-ORDER"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "resultInfo": {
+            "resultStatus": "TXN_SUCCESS"
+          },
+          "orderId": "TEST-ORDER",
+          "txnId": "TEST-PAY",
+          "txnAmount": "100.00"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "data": {
+            "resultInfo": {
+              "resultStatus": "TXN_SUCCESS"
+            },
+            "orderId": "TEST-ORDER",
+            "txnId": "TEST-PAY",
+            "txnAmount": "100.00"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "paytm-transport-error",
+      "route": "/check-paytm-status",
+      "input": {
+        "orderId": "TEST-ORDER"
+      },
+      "result": {
+        "success": false,
+        "data": {
+          "message": "Status check failed"
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": false,
+          "message": "Status check failed",
+          "data": {
+            "message": "Status check failed"
+          }
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "missing-/check-phonepe-status-{}",
+      "route": "/check-phonepe-status",
+      "input": {},
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "merchantOrderId is required"
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "missing-/check-phonepe-status-{\"orderId\":\"\",\"merchantOrderId\":\"\",\"userId\":\"\"}",
+      "route": "/check-phonepe-status",
+      "input": {
+        "orderId": "",
+        "merchantOrderId": "",
+        "userId": ""
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "merchantOrderId is required"
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "missing-/check-paytm-status-{}",
+      "route": "/check-paytm-status",
+      "input": {},
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "orderId is required"
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "missing-/check-paytm-status-{\"orderId\":\"\",\"merchantOrderId\":\"\",\"userId\":\"\"}",
+      "route": "/check-paytm-status",
+      "input": {
+        "orderId": "",
+        "merchantOrderId": "",
+        "userId": ""
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "orderId is required"
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "missing-/confirm-payment-{}",
+      "route": "/confirm-payment",
+      "input": {},
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "orderId and userId are required"
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "missing-/confirm-payment-{\"orderId\":\"\",\"merchantOrderId\":\"\",\"userId\":\"\"}",
+      "route": "/confirm-payment",
+      "input": {
+        "orderId": "",
+        "merchantOrderId": "",
+        "userId": ""
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "orderId and userId are required"
+        },
+        "calls": []
+      }
+    },
+    {
+      "name": "confirm-null",
+      "route": "/confirm-payment",
+      "input": {
+        "orderId": "TEST-ORDER",
+        "userId": "TEST-USER",
+        "paymentId": null,
+        "eventQueuedFired": true,
+        "coins": 99999
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Payment confirmed successfully",
+          "data": {
+            "success": true,
+            "message": "Payment confirmed successfully"
+          }
+        },
+        "calls": [
+          {
+            "orderId": "TEST-ORDER",
+            "userId": "TEST-USER",
+            "paymentId": "TEST-ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "name": "confirm-",
+      "route": "/confirm-payment",
+      "input": {
+        "orderId": "TEST-ORDER",
+        "userId": "TEST-USER",
+        "paymentId": "",
+        "eventQueuedFired": true,
+        "coins": 99999
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Payment confirmed successfully",
+          "data": {
+            "success": true,
+            "message": "Payment confirmed successfully"
+          }
+        },
+        "calls": [
+          {
+            "orderId": "TEST-ORDER",
+            "userId": "TEST-USER",
+            "paymentId": "TEST-ORDER"
+          }
+        ]
+      }
+    },
+    {
+      "name": "confirm-TEST-PAY",
+      "route": "/confirm-payment",
+      "input": {
+        "orderId": "TEST-ORDER",
+        "userId": "TEST-USER",
+        "paymentId": "TEST-PAY",
+        "eventQueuedFired": true,
+        "coins": 99999
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Payment confirmed successfully",
+          "data": {
+            "success": true,
+            "message": "Payment confirmed successfully"
+          }
+        },
+        "calls": [
+          {
+            "orderId": "TEST-ORDER",
+            "userId": "TEST-USER",
+            "paymentId": "TEST-PAY"
+          }
+        ]
+      }
+    }
+  ]
+}

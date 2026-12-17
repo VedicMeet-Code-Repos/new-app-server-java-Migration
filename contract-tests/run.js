@@ -15,10 +15,20 @@ const { deepDiff } = require('./diff');
 
 async function main() {
   const javaBase = process.env.JAVA_BASE_URL || 'http://localhost:8081';
+  const runWrites = process.env.RUN_WRITES === '1';
   const cases = loadFixtures();
   let failures = 0;
+  let skipped = 0;
 
   for (const c of cases) {
+    // Write-gating: cases marked {"write": true} mutate state (and some move money
+    // or send FCM/SMS). They only run when RUN_WRITES=1 against a disposable TEST
+    // target. Legacy fixtures without a `write` field are unaffected.
+    if (c.write && !runWrites) {
+      console.log(`WRITE-SKIP ${c.name} (set RUN_WRITES=1 to replay on TEST)`);
+      skipped++;
+      continue;
+    }
     const gp = goldenPath(c.name);
     if (!fs.existsSync(gp)) {
       console.error(`SKIP  ${c.name}: no golden file (run record.js first)`);
@@ -51,7 +61,8 @@ async function main() {
     }
   }
 
-  console.log(`\n${cases.length - failures}/${cases.length} passed.`);
+  const ran = cases.length - skipped;
+  console.log(`\n${ran - failures}/${ran} passed` + (skipped ? `, ${skipped} write-skipped` : '') + '.');
   process.exit(failures === 0 ? 0 : 1);
 }
 

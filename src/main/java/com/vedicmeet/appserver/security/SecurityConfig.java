@@ -1,8 +1,10 @@
 package com.vedicmeet.appserver.security;
 
+import com.vedicmeet.appserver.web.NodeBodyParserFilter;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -20,6 +22,14 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
  */
 @Configuration
 public class SecurityConfig {
+
+    @Bean
+    FilterRegistrationBean<NodeBodyParserFilter> nodeBodyParserRegistration() {
+        FilterRegistrationBean<NodeBodyParserFilter> registration =
+                new FilterRegistrationBean<>(new NodeBodyParserFilter());
+        registration.setOrder(Ordered.HIGHEST_PRECEDENCE + 10);
+        return registration;
+    }
 
     @Bean
     PasswordEncoder passwordEncoder() {

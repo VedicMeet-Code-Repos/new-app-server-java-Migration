@@ -59,11 +59,12 @@ class MediaUploadServiceTest {
     }
 
     @Test
-    void uploadMultipart_reallyInvokesS3PutObject_andReturnsTheStoredKey() {
+    void uploadMultipart_reallyInvokesS3PutObject_andReturnsTheStoredKey() throws Exception {
         S3Client s3 = mock(S3Client.class);
         MediaUploadService service = new MediaUploadService("ap-south-1", "test-bucket", "Vedic_Meet", s3);
-        MockMultipartFile file = new MockMultipartFile(
-                "profileImage", "avatar.png", "image/png", "image".getBytes(StandardCharsets.UTF_8));
+        java.io.ByteArrayOutputStream encoded = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(2, 1, java.awt.image.BufferedImage.TYPE_INT_RGB), "png", encoded);
+        MockMultipartFile file = new MockMultipartFile("profileImage", "avatar.png", "image/png", encoded.toByteArray());
 
         String key = service.upload(file, "user");
 

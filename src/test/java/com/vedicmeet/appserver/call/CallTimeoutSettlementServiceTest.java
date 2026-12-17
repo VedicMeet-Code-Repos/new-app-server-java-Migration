@@ -88,7 +88,7 @@ class CallTimeoutSettlementServiceTest {
         in.offerDuration = 600.0;
         in.offerPrice = 20;   // 20% off
         in.basePrice = 100;
-        assertEquals(80, svc.compute(in).baseAmount, 1e-6); // 100 * 0.8
+        assertEquals(160, svc.compute(in).baseAmount, 1e-6); // 2 minutes * 100 * 0.8 (735a12d)
     }
 
     @Test
@@ -107,13 +107,15 @@ class CallTimeoutSettlementServiceTest {
     }
 
     @Test
-    void session_usesPerMinuteBase_butConsultantWalletStaysZero() {
+    void session_userEndingEarly_keepsPrepaidAmount_andPaysConsultant() {
         var in = base(120);
         in.isSession = true;
+        in.sessionMinutes = 15;
+        in.callEndedBy = "user";
         var r = svc.compute(in);
         assertEquals("SESSION", r.typeOfSession);
-        assertEquals(20, r.baseAmount, 1e-6);
-        assertEquals(16, r.platformAmount, 1e-6);
-        assertEquals(0, r.consultantWallet, 1e-6, "SESSION consultantWallet left 0 (block commented out in prod)");
+        assertEquals(150, r.baseAmount, 1e-6);
+        assertEquals(120, r.platformAmount, 1e-6);
+        assertEquals(30, r.consultantWallet, 1e-6, "Current production pays the consultant on SESSION too");
     }
 }

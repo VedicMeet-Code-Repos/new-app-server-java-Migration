@@ -14,8 +14,8 @@ import java.util.Map;
  * Port of Node modules/app-updates.js `GET /updates/manifest.json` (PUBLIC).
  * Returns the manifest object directly (not the ApiResponse envelope), matching Node.
  * Missing manifest -> HTTP 404 {success:false,message}; error -> HTTP 500
- * {success:false,message,error}. The bundle upload/serve/theme routes in the Node file
- * are admin/file operations outside this read slice.
+ * {success:false,message,error}. Other source routes are in UpdatesOperationsController;
+ * release writes are separately default-OFF/admin-only, not anonymous Node write compatibility.
  */
 @RestController
 @RequestMapping("/v2/updates")
@@ -30,19 +30,15 @@ public class UpdatesController {
     @GetMapping("/manifest.json")
     public ResponseEntity<Object> manifest(@RequestParam(required = false) String platform) {
         try {
-            Document manifest = updatesService.getManifest(platform);
-            if (manifest == null) {
-                Map<String, Object> body = new LinkedHashMap<>();
-                body.put("success", false);
-                body.put("message", "Manifest file not found. Please upload bundles first.");
-                return ResponseEntity.status(404).body(body);
-            }
-            return ResponseEntity.ok(manifest);
+            Object manifest = updatesService.getManifest(platform);
+            return ResponseEntity.ok(OtaJsonBody.of(manifest));
+        } catch (UpdatesOperationsService.Rejected rejected) {
+            return ResponseEntity.status(rejected.status).body(Map.of("success",false,"message",rejected.getMessage()));
         } catch (Exception error) {
             Map<String, Object> body = new LinkedHashMap<>();
             body.put("success", false);
             body.put("message", "Error reading manifest file");
-            body.put("error", error.getMessage());
+            body.put("error", "OTA_OPERATION_FAILED");
             return ResponseEntity.status(500).body(body);
         }
     }

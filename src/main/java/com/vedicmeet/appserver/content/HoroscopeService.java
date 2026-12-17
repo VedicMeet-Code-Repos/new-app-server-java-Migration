@@ -9,6 +9,8 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -37,7 +39,7 @@ public class HoroscopeService {
         int limit = limitParam == null ? 10 : limitParam;
         if (page < 1 || limit < 1) throw new IllegalArgumentException("Invalid pagination");
         String term = search == null ? "" : search;
-        String cacheKey = term.isEmpty() ? "horoscope:list:" + java.time.LocalDate.now()
+        String cacheKey = term.isEmpty() ? "horoscope:list:" + LocalDate.now(ZoneOffset.UTC)
                 + ":" + page + ":" + limit : null;
         if (cacheKey != null) {
             Map<String, Object> hit = cache.get(cacheKey, Map.class);
@@ -59,9 +61,9 @@ public class HoroscopeService {
         result.put("list", rows);
         result.put("total", mongo.getCollection(Collections.HOROSCOPES).countDocuments(match));
         if (cacheKey != null) {
-            long ttl = Math.max(1, Duration.between(ZonedDateTime.now(),
-                    ZonedDateTime.now().toLocalDate().plusDays(1).atStartOfDay(
-                            ZonedDateTime.now().getZone())).getSeconds());
+            ZonedDateTime now = ZonedDateTime.now(ZoneOffset.UTC);
+            long ttl = Math.max(1, Duration.between(now,
+                    now.toLocalDate().plusDays(1).atStartOfDay(ZoneOffset.UTC)).getSeconds());
             cache.set(cacheKey, result, ttl);
         }
         return result;

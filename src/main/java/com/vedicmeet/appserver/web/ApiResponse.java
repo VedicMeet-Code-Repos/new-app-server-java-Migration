@@ -1,5 +1,7 @@
 package com.vedicmeet.appserver.web;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 /**
  * The Node service's universal response envelope. Crucially, VedicMeet returns
  * HTTP 200 even for logical failures, with success=false in the body — the mobile
@@ -13,6 +15,7 @@ public class ApiResponse<T> {
 
     private boolean success;
     private int code;
+    private Boolean error;
     private String message;
     private T result;
 
@@ -41,11 +44,25 @@ public class ApiResponse<T> {
         return new ApiResponse<>(false, code, message, null);
     }
 
+    /**
+     * Node's {@code validateRequest} failure body: {@code {code, success:false,
+     * message, result:[]}} — note {@code result} is an empty array, not null.
+     */
+    public static ApiResponse<Object> validationFail(int code, String message) {
+        ApiResponse<Object> response = new ApiResponse<>(false, code, message, java.util.Collections.emptyList());
+        response.setError(false);
+        return response;
+    }
+
     public boolean isSuccess() { return success; }
     public void setSuccess(boolean success) { this.success = success; }
 
     public int getCode() { return code; }
     public void setCode(int code) { this.code = code; }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public Boolean getError() { return error; }
+    public void setError(Boolean error) { this.error = error; }
 
     public String getMessage() { return message; }
     public void setMessage(String message) { this.message = message; }

@@ -1,0 +1,213 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "evidence": "Actual cached Mongoose schema and verification-only Node handler; synthetic dependencies, no HTTP/DB/provider process.",
+  "ledger": {
+    "input": {
+      "userId": "000000000000000000000011",
+      "consultantId": null,
+      "transactionId": "000000000000000000000021",
+      "walletDeductReason": "",
+      "transactionFor": "topup",
+      "userType": "user",
+      "coins": 84.75,
+      "totalAmountPayToPlateform": 0,
+      "startDate": "2026-11-14T12:00:00.000Z",
+      "endDate": "2026-11-14T12:00:00.000Z",
+      "planDuration": 1,
+      "discountPercentage": 0,
+      "transactionType": 0,
+      "isConsTransfer": false,
+      "invoiceURI": null,
+      "meta": null
+    },
+    "expected": {
+      "userId": "000000000000000000000011",
+      "consultantId": null,
+      "transactionId": "000000000000000000000021",
+      "walletDeductReason": "",
+      "invoiceURI": null,
+      "transactionFor": "topup",
+      "userType": "user",
+      "coins": 84.75,
+      "totalAmountPayToPlateform": 0,
+      "startDate": "2026-11-14T12:00:00.000Z",
+      "endDate": "2026-11-14T12:00:00.000Z",
+      "planDuration": "1",
+      "discountPercentage": 0,
+      "transactionType": 0,
+      "isConsTransfer": false,
+      "isPayout": false,
+      "payoutDate": {
+        "startDate": null,
+        "endDate": null
+      },
+      "meta": null
+    }
+  },
+  "cases": [
+    {
+      "name": "payment.captured-true",
+      "raw": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_TEST\",\"order_id\":\"order_TEST\",\"status\":\"captured\",\"amount\":10000,\"currency\":\"INR\"}}}}",
+      "signature": "27bd8d6790abc10c0a11bf4385c515c817f2272d3d17514bd6f355cdb77bfb46",
+      "expected": {
+        "status": 200,
+        "body": {
+          "status": true
+        }
+      }
+    },
+    {
+      "name": "payment.captured-false",
+      "raw": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_TEST\",\"order_id\":\"order_TEST\",\"status\":\"captured\",\"amount\":10000,\"currency\":\"INR\"}}}}",
+      "signature": "wrong",
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": false,
+          "message": "Payment verification failed"
+        }
+      }
+    },
+    {
+      "name": "payment.failed-true",
+      "raw": "{\"event\":\"payment.failed\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_TEST\",\"order_id\":\"order_TEST\",\"status\":\"captured\",\"amount\":10000,\"currency\":\"INR\"}}}}",
+      "signature": "fd3090365156f4e0afa01fbe7e27464a745794f91953997b39e498c1889959de",
+      "expected": {
+        "status": 200,
+        "body": {
+          "status": true
+        }
+      }
+    },
+    {
+      "name": "payment.failed-false",
+      "raw": "{\"event\":\"payment.failed\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_TEST\",\"order_id\":\"order_TEST\",\"status\":\"captured\",\"amount\":10000,\"currency\":\"INR\"}}}}",
+      "signature": "wrong",
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": false,
+          "message": "Payment verification failed"
+        }
+      }
+    },
+    {
+      "name": "payment.authorized-true",
+      "raw": "{\"event\":\"payment.authorized\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_TEST\",\"order_id\":\"order_TEST\",\"status\":\"captured\",\"amount\":10000,\"currency\":\"INR\"}}}}",
+      "signature": "e6b8d5f850c169efc82ff96f1e907936d914042fc3afe255db42d5086a98b6c6",
+      "expected": {
+        "status": 200,
+        "body": {
+          "status": true
+        }
+      }
+    },
+    {
+      "name": "payment.authorized-false",
+      "raw": "{\"event\":\"payment.authorized\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_TEST\",\"order_id\":\"order_TEST\",\"status\":\"captured\",\"amount\":10000,\"currency\":\"INR\"}}}}",
+      "signature": "wrong",
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": false,
+          "message": "Payment verification failed"
+        }
+      }
+    },
+    {
+      "name": "something.unknown-true",
+      "raw": "{\"event\":\"something.unknown\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_TEST\",\"order_id\":\"order_TEST\",\"status\":\"captured\",\"amount\":10000,\"currency\":\"INR\"}}}}",
+      "signature": "160347f98cd9aa0781dcd3162c3a5995defee14e459de01a134da1fc71444a68",
+      "expected": {
+        "status": 200,
+        "body": {
+          "status": true
+        }
+      }
+    },
+    {
+      "name": "something.unknown-false",
+      "raw": "{\"event\":\"something.unknown\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_TEST\",\"order_id\":\"order_TEST\",\"status\":\"captured\",\"amount\":10000,\"currency\":\"INR\"}}}}",
+      "signature": "wrong",
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": false,
+          "message": "Payment verification failed"
+        }
+      }
+    }
+  ],
+  "callbackCases": [
+    {
+      "name": "disabled-/confirm/webhook",
+      "route": "/confirm/webhook",
+      "method": "POST",
+      "disabledSetting": "true",
+      "input": {},
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Legacy payment webhook disabled; handled by payment-service"
+        }
+      }
+    },
+    {
+      "name": "disabled-/phonepe-callback",
+      "route": "/phonepe-callback",
+      "method": "POST",
+      "disabledSetting": "true",
+      "input": {},
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Legacy payment webhook disabled; handled by payment-service"
+        }
+      }
+    },
+    {
+      "name": "disabled-/paytm-callback",
+      "route": "/paytm-callback",
+      "method": "POST",
+      "disabledSetting": "true",
+      "input": {},
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Legacy payment webhook disabled; handled by payment-service"
+        }
+      }
+    },
+    {
+      "name": "get-paytm-false",
+      "route": "/paytm-callback",
+      "method": "GET",
+      "disabledSetting": "false",
+      "expected": {
+        "status": 200,
+        "body": {
+          "code": 200,
+          "success": true,
+          "message": "Payment callback received successfully",
+          "result": {}
+        }
+      }
+    },
+    {
+      "name": "get-paytm-true",
+      "route": "/paytm-callback",
+      "method": "GET",
+      "disabledSetting": "true",
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Legacy payment webhook disabled; handled by payment-service"
+        }
+      }
+    }
+  ]
+}

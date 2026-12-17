@@ -6,5 +6,15 @@
     "method": "GET",
     "headers": {},
     "ignore": []
+  },
+  {
+    "name": "gallery_add_mobile",
+    "nodePath": "/api/v1/gallery/add",
+    "javaPath": "/v2/v1/gallery/add",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${CONS_JWT}" },
+    "multipart": { "galleryType": "profile", "images": "@fixtures/assets/sample.jpg" },
+    "ignore": ["result"],
+    "_note": "WRITE + S3 + @MigrationWrite (inert by default). Mobile mount of the shared Node GalleryService.addGallery — consultantId is ALWAYS the authenticated caller's _id (Node passes req.user), NOT a body field. NOT auto-recordable by record.js/run.js: it is multipart (file upload to S3) AND a gated write, so capturing a golden mutates S3 + Mongo on the TEST server. Verify MANUALLY per PARITY_SIGNOFF once APP_SOCKET/migration writes are enabled on TEST; never record against production. galleryType 'profile'->imageType image, else video. result (created Document / null on the array branch) is volatile -> envelope-only diff."
   }
 ]

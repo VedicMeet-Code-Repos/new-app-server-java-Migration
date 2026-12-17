@@ -1,0 +1,2841 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "mongoose": "8.9.3",
+  "joi": "17.13.3",
+  "media": "https://media.example.invalid/",
+  "evidence": "Actual isolated cached methods/helper/Joi/Mongoose hydrate and follow-up route over already-populated synthetic rows; no Mongo population/server/provider execution.",
+  "requestCollection": "requests",
+  "histories": [
+    {
+      "bank": true,
+      "raw": {
+        "_id": "000000000000000000000014",
+        "consultantId": "000000000000000000000001",
+        "requestType": "BANK_EDIT",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z"
+      },
+      "input": {},
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000014",
+            "requestType": "BANK_EDIT",
+            "approveStatus": 1,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": null,
+            "statusLabel": "Pending",
+            "title": "Edit access request"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 20
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "BANK",
+            "BANK_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 20
+    },
+    {
+      "bank": true,
+      "raw": {
+        "_id": "000000000000000000000015",
+        "consultantId": "000000000000000000000001",
+        "requestType": "BANK",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": null,
+        "newData": "{\"accountNumber\":\"TEST-ACCOUNT\",\"attachment\":{\"uri\":\" /bank/test.jpg \"}}"
+      },
+      "input": {
+        "page": "2tail",
+        "limit": "3"
+      },
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000015",
+            "requestType": "BANK",
+            "approveStatus": 1,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": {
+              "accountNumber": "TEST-ACCOUNT",
+              "attachment": "https://media.example.invalid/bank/test.jpg",
+              "attachmentUrl": "https://media.example.invalid/bank/test.jpg"
+            },
+            "statusLabel": "Pending",
+            "title": "Bank details submitted"
+          }
+        ],
+        "total": 1,
+        "page": 2,
+        "limit": 3
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "BANK",
+            "BANK_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3
+    },
+    {
+      "bank": true,
+      "raw": {
+        "_id": "000000000000000000000016",
+        "consultantId": "000000000000000000000001",
+        "requestType": "BANK",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "{}",
+        "newData": "{\"attachment\":\"https://cdn.example.invalid/https://files.example.invalid/a.jpg\"}",
+        "approveStatus": "2"
+      },
+      "input": {},
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000016",
+            "requestType": "BANK",
+            "approveStatus": 2,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": {
+              "attachment": "",
+              "attachmentUrl": ""
+            },
+            "newData": {
+              "attachment": "https://files.example.invalid/a.jpg",
+              "attachmentUrl": "https://files.example.invalid/a.jpg"
+            },
+            "statusLabel": "Approved",
+            "title": "Bank details update"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 20
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "BANK",
+            "BANK_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 20
+    },
+    {
+      "bank": true,
+      "raw": {
+        "_id": "000000000000000000000017",
+        "consultantId": "000000000000000000000001",
+        "requestType": "BANK_EDIT",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "{bad",
+        "newData": "{\"panNumber\":\"TEST-PAN\",\"panImage\":{\"path\":\"/private/var/tmp/test.jpg\"},\"pancardImage\":\"pan/test.jpg\"}",
+        "approveStatus": 3
+      },
+      "input": {
+        "page": "2tail",
+        "limit": "3"
+      },
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000017",
+            "requestType": "BANK_EDIT",
+            "approveStatus": 3,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": {
+              "panNumber": "TEST-PAN",
+              "panImage": {
+                "path": "/private/var/tmp/test.jpg"
+              },
+              "pancardImage": "pan/test.jpg",
+              "attachment": "",
+              "attachmentUrl": ""
+            },
+            "statusLabel": "Rejected",
+            "title": "Edit access request"
+          }
+        ],
+        "total": 1,
+        "page": 2,
+        "limit": 3
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "BANK",
+            "BANK_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3
+    },
+    {
+      "bank": true,
+      "raw": {
+        "_id": "000000000000000000000018",
+        "consultantId": "000000000000000000000001",
+        "requestType": "BANK",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "false",
+        "newData": "null",
+        "approveStatus": 0
+      },
+      "input": {},
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000018",
+            "requestType": "BANK",
+            "approveStatus": 0,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": null,
+            "statusLabel": "Unknown",
+            "title": "Bank details submitted"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 20
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "BANK",
+            "BANK_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 20
+    },
+    {
+      "bank": true,
+      "raw": {
+        "_id": "000000000000000000000019",
+        "consultantId": "000000000000000000000001",
+        "requestType": "BANK",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "[]",
+        "newData": "\"text\"",
+        "approveStatus": null
+      },
+      "input": {
+        "page": "2tail",
+        "limit": "3"
+      },
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000019",
+            "requestType": "BANK",
+            "approveStatus": null,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": {
+              "attachment": "",
+              "attachmentUrl": ""
+            },
+            "newData": {
+              "0": "t",
+              "1": "e",
+              "2": "x",
+              "3": "t",
+              "attachment": "",
+              "attachmentUrl": ""
+            },
+            "statusLabel": "Unknown",
+            "title": "Bank details update"
+          }
+        ],
+        "total": 1,
+        "page": 2,
+        "limit": 3
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "BANK",
+            "BANK_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3
+    },
+    {
+      "bank": true,
+      "raw": {
+        "_id": "00000000000000000000001a",
+        "consultantId": "000000000000000000000001",
+        "requestType": "BANK_EDIT",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": {
+          "mustNotAppear": "not-a-string"
+        },
+        "newData": 42,
+        "review": {
+          "private": "not-a-string"
+        },
+        "approveStatus": "bad"
+      },
+      "input": {},
+      "expected": {
+        "list": [
+          {
+            "_id": "00000000000000000000001a",
+            "requestType": "BANK_EDIT",
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": {
+              "attachment": "",
+              "attachmentUrl": ""
+            },
+            "statusLabel": "Unknown",
+            "title": "Edit access request"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 20
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "BANK",
+            "BANK_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 20
+    },
+    {
+      "bank": true,
+      "raw": {
+        "_id": "00000000000000000000001b",
+        "consultantId": "000000000000000000000001",
+        "requestType": "BANK",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "0",
+        "newData": "{\"attachment\":\"[object Object]\",\"attachmentUrl\":\"file/test.jpg\"}",
+        "approveStatus": true
+      },
+      "input": {
+        "page": "2tail",
+        "limit": "3"
+      },
+      "expected": {
+        "list": [
+          {
+            "_id": "00000000000000000000001b",
+            "requestType": "BANK",
+            "approveStatus": 1,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": {
+              "attachment": "https://media.example.invalid/file/test.jpg",
+              "attachmentUrl": "https://media.example.invalid/file/test.jpg"
+            },
+            "statusLabel": "Pending",
+            "title": "Bank details submitted"
+          }
+        ],
+        "total": 1,
+        "page": 2,
+        "limit": 3
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "BANK",
+            "BANK_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3
+    },
+    {
+      "bank": false,
+      "raw": {
+        "_id": "00000000000000000000001c",
+        "consultantId": "000000000000000000000001",
+        "requestType": "PAN_EDIT",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z"
+      },
+      "input": {},
+      "expected": {
+        "list": [
+          {
+            "_id": "00000000000000000000001c",
+            "requestType": "PAN_EDIT",
+            "approveStatus": 1,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": null,
+            "statusLabel": "Pending",
+            "title": "Edit access request"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 20
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "PANCARD",
+            "PAN_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 20
+    },
+    {
+      "bank": false,
+      "raw": {
+        "_id": "00000000000000000000001d",
+        "consultantId": "000000000000000000000001",
+        "requestType": "PANCARD",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": null,
+        "newData": "{\"accountNumber\":\"TEST-ACCOUNT\",\"attachment\":{\"uri\":\" /bank/test.jpg \"}}"
+      },
+      "input": {
+        "page": "2tail",
+        "limit": "3"
+      },
+      "expected": {
+        "list": [
+          {
+            "_id": "00000000000000000000001d",
+            "requestType": "PANCARD",
+            "approveStatus": 1,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": {
+              "accountNumber": "TEST-ACCOUNT",
+              "attachment": {
+                "uri": " /bank/test.jpg "
+              },
+              "panImage": "",
+              "pancardImage": ""
+            },
+            "statusLabel": "Pending",
+            "title": "PAN card submitted"
+          }
+        ],
+        "total": 1,
+        "page": 2,
+        "limit": 3
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "PANCARD",
+            "PAN_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3
+    },
+    {
+      "bank": false,
+      "raw": {
+        "_id": "00000000000000000000001e",
+        "consultantId": "000000000000000000000001",
+        "requestType": "PANCARD",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "{}",
+        "newData": "{\"attachment\":\"https://cdn.example.invalid/https://files.example.invalid/a.jpg\"}",
+        "approveStatus": "2"
+      },
+      "input": {},
+      "expected": {
+        "list": [
+          {
+            "_id": "00000000000000000000001e",
+            "requestType": "PANCARD",
+            "approveStatus": 2,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": {
+              "panImage": "",
+              "pancardImage": ""
+            },
+            "newData": {
+              "attachment": "https://cdn.example.invalid/https://files.example.invalid/a.jpg",
+              "panImage": "",
+              "pancardImage": ""
+            },
+            "statusLabel": "Approved",
+            "title": "PAN card update"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 20
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "PANCARD",
+            "PAN_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 20
+    },
+    {
+      "bank": false,
+      "raw": {
+        "_id": "00000000000000000000001f",
+        "consultantId": "000000000000000000000001",
+        "requestType": "PAN_EDIT",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "{bad",
+        "newData": "{\"panNumber\":\"TEST-PAN\",\"panImage\":{\"path\":\"/private/var/tmp/test.jpg\"},\"pancardImage\":\"pan/test.jpg\"}",
+        "approveStatus": 3
+      },
+      "input": {
+        "page": "2tail",
+        "limit": "3"
+      },
+      "expected": {
+        "list": [
+          {
+            "_id": "00000000000000000000001f",
+            "requestType": "PAN_EDIT",
+            "approveStatus": 3,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": {
+              "panNumber": "TEST-PAN",
+              "panImage": "https://media.example.invalid/pan/test.jpg",
+              "pancardImage": "https://media.example.invalid/pan/test.jpg"
+            },
+            "statusLabel": "Rejected",
+            "title": "Edit access request"
+          }
+        ],
+        "total": 1,
+        "page": 2,
+        "limit": 3
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "PANCARD",
+            "PAN_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3
+    },
+    {
+      "bank": false,
+      "raw": {
+        "_id": "000000000000000000000020",
+        "consultantId": "000000000000000000000001",
+        "requestType": "PANCARD",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "false",
+        "newData": "null",
+        "approveStatus": 0
+      },
+      "input": {},
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000020",
+            "requestType": "PANCARD",
+            "approveStatus": 0,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": null,
+            "statusLabel": "Unknown",
+            "title": "PAN card submitted"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 20
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "PANCARD",
+            "PAN_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 20
+    },
+    {
+      "bank": false,
+      "raw": {
+        "_id": "000000000000000000000021",
+        "consultantId": "000000000000000000000001",
+        "requestType": "PANCARD",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "[]",
+        "newData": "\"text\"",
+        "approveStatus": null
+      },
+      "input": {
+        "page": "2tail",
+        "limit": "3"
+      },
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000021",
+            "requestType": "PANCARD",
+            "approveStatus": null,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": {
+              "panImage": "",
+              "pancardImage": ""
+            },
+            "newData": {
+              "0": "t",
+              "1": "e",
+              "2": "x",
+              "3": "t",
+              "panImage": "",
+              "pancardImage": ""
+            },
+            "statusLabel": "Unknown",
+            "title": "PAN card update"
+          }
+        ],
+        "total": 1,
+        "page": 2,
+        "limit": 3
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "PANCARD",
+            "PAN_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3
+    },
+    {
+      "bank": false,
+      "raw": {
+        "_id": "000000000000000000000022",
+        "consultantId": "000000000000000000000001",
+        "requestType": "PAN_EDIT",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": {
+          "mustNotAppear": "not-a-string"
+        },
+        "newData": 42,
+        "review": {
+          "private": "not-a-string"
+        },
+        "approveStatus": "bad"
+      },
+      "input": {},
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000022",
+            "requestType": "PAN_EDIT",
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": {
+              "panImage": "",
+              "pancardImage": ""
+            },
+            "statusLabel": "Unknown",
+            "title": "Edit access request"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "limit": 20
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "PANCARD",
+            "PAN_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 20
+    },
+    {
+      "bank": false,
+      "raw": {
+        "_id": "000000000000000000000023",
+        "consultantId": "000000000000000000000001",
+        "requestType": "PANCARD",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "currentData": "0",
+        "newData": "{\"attachment\":\"[object Object]\",\"attachmentUrl\":\"file/test.jpg\"}",
+        "approveStatus": true
+      },
+      "input": {
+        "page": "2tail",
+        "limit": "3"
+      },
+      "expected": {
+        "list": [
+          {
+            "_id": "000000000000000000000023",
+            "requestType": "PANCARD",
+            "approveStatus": 1,
+            "review": "",
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "currentData": null,
+            "newData": {
+              "attachment": "[object Object]",
+              "attachmentUrl": "file/test.jpg",
+              "panImage": "",
+              "pancardImage": ""
+            },
+            "statusLabel": "Pending",
+            "title": "PAN card submitted"
+          }
+        ],
+        "total": 1,
+        "page": 2,
+        "limit": 3
+      },
+      "query": {
+        "consultantId": "000000000000000000000001",
+        "requestType": {
+          "$in": [
+            "PANCARD",
+            "PAN_EDIT"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3
+    }
+  ],
+  "followUps": [
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 0,
+        "recordingUrl": null,
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 0,
+              "durationFormatted": "0 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": -1,
+        "recordingUrl": null,
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": -1,
+              "durationFormatted": "0 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 29,
+        "recordingUrl": null,
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 29,
+              "durationFormatted": "29 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 30,
+        "recordingUrl": null,
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 30,
+              "durationFormatted": "30 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 59,
+        "recordingUrl": null,
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 59,
+              "durationFormatted": "59 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 60,
+        "recordingUrl": null,
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 60,
+              "durationFormatted": "1 min 0 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 89.5,
+        "recordingUrl": "https://recording.example.invalid/test.wav",
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 89.5,
+              "durationFormatted": "1 min 29.5 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": "https://recording.example.invalid/test.wav",
+              "recordingUrls": [
+                "https://recording.example.invalid/test.wav"
+              ],
+              "recordings": [
+                {
+                  "url": "https://recording.example.invalid/test.wav"
+                }
+              ],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 90,
+        "recordingUrl": "https://recording.example.invalid/test.wav",
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 90,
+              "durationFormatted": "1 min 30 sec",
+              "totalUserUsedCallMinutes": 2,
+              "recordingUrl": "https://recording.example.invalid/test.wav",
+              "recordingUrls": [
+                "https://recording.example.invalid/test.wav"
+              ],
+              "recordings": [
+                {
+                  "url": "https://recording.example.invalid/test.wav"
+                }
+              ],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 90.5,
+        "recordingUrl": "https://recording.example.invalid/test.wav",
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 90.5,
+              "durationFormatted": "1 min 30.5 sec",
+              "totalUserUsedCallMinutes": 2,
+              "recordingUrl": "https://recording.example.invalid/test.wav",
+              "recordingUrls": [
+                "https://recording.example.invalid/test.wav"
+              ],
+              "recordings": [
+                {
+                  "url": "https://recording.example.invalid/test.wav"
+                }
+              ],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {},
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 3599,
+        "recordingUrl": "https://recording.example.invalid/test.wav",
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "TEST-ORDER",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 3599,
+              "durationFormatted": "59 min 59 sec",
+              "totalUserUsedCallMinutes": 60,
+              "recordingUrl": "https://recording.example.invalid/test.wav",
+              "recordingUrls": [
+                "https://recording.example.invalid/test.wav"
+              ],
+              "recordings": [
+                {
+                  "url": "https://recording.example.invalid/test.wav"
+                }
+              ],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    },
+    {
+      "input": {
+        "page": "2tail",
+        "limit": "3",
+        "search": " Test.* ",
+        "listFor": "user"
+      },
+      "role": "consultant",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000063",
+        "waitlistId": "000000000000000000000063",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": 120,
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [],
+        "_historyWaitlist": []
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": null,
+              "waitlistId": null,
+              "orderId": "00000046",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 120,
+              "durationFormatted": "2 min 0 sec",
+              "totalUserUsedCallMinutes": 2,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Customer",
+                "lastName": "",
+                "phoneNumber": ""
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "name": "User",
+                "phone": "",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "consultantId": "000000000000000000000002",
+        "userId": {
+          "$in": [
+            "000000000000000000000009"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 3,
+      "limit": 3,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": [
+        {
+          "kind": "user",
+          "query": {
+            "$or": [
+              {
+                "name": {
+                  "$regex": "Test.*",
+                  "$options": "i"
+                }
+              },
+              {
+                "details.phone": {
+                  "$regex": "Test.*",
+                  "$options": "i"
+                }
+              }
+            ]
+          },
+          "projection": {
+            "_id": 1
+          }
+        }
+      ]
+    },
+    {
+      "input": {
+        "search": "Consultant"
+      },
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000063",
+        "userId": "000000000000000000000003",
+        "waitlistId": "000000000000000000000004",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "updatedAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "callSid": "TEST-CALL",
+        "status": "completed",
+        "duration": "61",
+        "_historyConsultant": [],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": " Single",
+            "details": {}
+          }
+        ],
+        "_historyWaitlist": [
+          {
+            "_id": "000000000000000000000004",
+            "request_form": {},
+            "session_info": {}
+          }
+        ]
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": null,
+              "userId": "000000000000000000000003",
+              "waitlistId": "000000000000000000000004",
+              "orderId": "00000046",
+              "callSid": "TEST-CALL",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 61,
+              "durationFormatted": "1 min 1 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "updatedAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": false,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {},
+              "session_info": {},
+              "consultantDetail": {
+                "name": "Consultant",
+                "image": "",
+                "isCallLive": false,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": false
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": " Single",
+                "phone": "",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003",
+        "consultantId": {
+          "$in": [
+            "000000000000000000000008"
+          ]
+        }
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 0,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": [
+        {
+          "kind": "consultant",
+          "query": {
+            "$or": [
+              {
+                "name": {
+                  "$regex": "Consultant",
+                  "$options": "i"
+                }
+              },
+              {
+                "accountName": {
+                  "$regex": "Consultant",
+                  "$options": "i"
+                }
+              },
+              {
+                "userName": {
+                  "$regex": "Consultant",
+                  "$options": "i"
+                }
+              }
+            ]
+          },
+          "projection": {
+            "_id": 1
+          }
+        }
+      ]
+    },
+    {
+      "input": {
+        "page": "0x2",
+        "limit": "0"
+      },
+      "role": "user",
+      "raw": {
+        "_id": "000000000000000000000046",
+        "consultantId": "000000000000000000000002",
+        "userId": "000000000000000000000003",
+        "createdAt": "2026-11-16T12:00:00.000Z",
+        "dayKey": "2026-11-16",
+        "status": "completed",
+        "duration": 1,
+        "_historyConsultant": [
+          {
+            "_id": "000000000000000000000002",
+            "userName": "Test Consultant",
+            "image": "cons/test.jpg",
+            "sessionsStatus": {
+              "isVoiceLive": true
+            }
+          }
+        ],
+        "_historyUser": [
+          {
+            "_id": "000000000000000000000003",
+            "name": "Test Customer",
+            "details": {
+              "phone": "7000000001"
+            },
+            "isDeleted": false
+          }
+        ],
+        "_historyWaitlist": []
+      },
+      "expected": {
+        "code": 200,
+        "success": true,
+        "message": "Follow up history",
+        "result": {
+          "total": 1,
+          "list": [
+            {
+              "_id": "000000000000000000000046",
+              "consultantId": "000000000000000000000002",
+              "userId": "000000000000000000000003",
+              "orderId": "00000046",
+              "status": "completed",
+              "dayKey": "2026-11-16",
+              "duration": 1,
+              "durationFormatted": "1 sec",
+              "totalUserUsedCallMinutes": 1,
+              "recordingUrl": null,
+              "recordingUrls": [],
+              "recordings": [],
+              "createdAt": "2026-11-16T12:00:00.000Z",
+              "typeOfConsult": "audio",
+              "consultationType": "Follow Up Call",
+              "isConsultantCompleted": "completed",
+              "consIsOnline": true,
+              "consultantFinalCallChargeCoinMin": 0,
+              "totalAmountPayToConsultant": 0,
+              "totalAmountPayToPlateform": 0,
+              "request_form": {
+                "firstName": "Test",
+                "lastName": "Customer",
+                "phoneNumber": "7000000001"
+              },
+              "session_info": {
+                "mode": "call",
+                "price": 0
+              },
+              "consultantDetail": {
+                "_id": "000000000000000000000002",
+                "name": "Test Consultant",
+                "image": "https://media.example.invalid/cons/test.jpg",
+                "isCallLive": true,
+                "isChatLive": false,
+                "isVideoLive": false,
+                "consIsOnline": true
+              },
+              "userDetail": {
+                "_id": "000000000000000000000003",
+                "name": "Test Customer",
+                "phone": "7000000001",
+                "isDeleted": false
+              }
+            }
+          ]
+        }
+      },
+      "query": {
+        "userId": "000000000000000000000003"
+      },
+      "sort": {
+        "createdAt": -1
+      },
+      "skip": 10,
+      "limit": 10,
+      "populates": [
+        [
+          "consultantId",
+          "name accountName userName image price sessionsStatus"
+        ],
+        [
+          "userId",
+          "name image details.phone isDeleted"
+        ],
+        [
+          {
+            "path": "waitlistId",
+            "model": {
+              "modelName": "Waitlist"
+            },
+            "select": "orderId request_form session_info"
+          }
+        ]
+      ],
+      "searches": []
+    }
+  ],
+  "validation": [
+    {
+      "input": {},
+      "expected": null
+    },
+    {
+      "input": {
+        "page": "",
+        "limit": "1"
+      },
+      "expected": "\"page\" is not allowed to be empty"
+    },
+    {
+      "input": {
+        "page": null
+      },
+      "expected": "\"page\" must be a string"
+    },
+    {
+      "input": {
+        "page": 1
+      },
+      "expected": "\"page\" must be a string"
+    },
+    {
+      "input": {
+        "limit": []
+      },
+      "expected": "\"limit\" must be a string"
+    },
+    {
+      "input": {
+        "limit": " "
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "page": "2abc",
+        "limit": "0"
+      },
+      "expected": null
+    },
+    {
+      "input": {
+        "other": "x"
+      },
+      "expected": "\"other\" is not allowed"
+    },
+    {
+      "input": {
+        "page": [
+          "1",
+          "2"
+        ]
+      },
+      "expected": "\"page\" must be a string"
+    }
+  ],
+  "policyDifference": {
+    "input": {
+      "listFor": "cons"
+    },
+    "role": "user",
+    "raw": {
+      "_id": "000000000000000000000046",
+      "consultantId": "000000000000000000000002",
+      "userId": "000000000000000000000003",
+      "waitlistId": "000000000000000000000004",
+      "createdAt": "2026-11-16T12:00:00.000Z",
+      "updatedAt": "2026-11-16T12:00:00.000Z",
+      "dayKey": "2026-11-16",
+      "callSid": "TEST-CALL",
+      "status": "completed",
+      "duration": 1,
+      "_historyConsultant": [
+        {
+          "_id": "000000000000000000000002",
+          "userName": "Test Consultant",
+          "image": "cons/test.jpg",
+          "sessionsStatus": {
+            "isVoiceLive": true
+          }
+        }
+      ],
+      "_historyUser": [
+        {
+          "_id": "000000000000000000000003",
+          "name": "Test Customer",
+          "details": {
+            "phone": "7000000001"
+          },
+          "isDeleted": false
+        }
+      ],
+      "_historyWaitlist": [
+        {
+          "_id": "000000000000000000000004",
+          "orderId": "TEST-ORDER",
+          "request_form": {
+            "firstName": "Test"
+          },
+          "session_info": {
+            "mode": "call",
+            "price": 0
+          }
+        }
+      ]
+    },
+    "expected": {
+      "code": 200,
+      "success": true,
+      "message": "Follow up history",
+      "result": {
+        "total": 1,
+        "list": [
+          {
+            "_id": "000000000000000000000046",
+            "consultantId": "000000000000000000000002",
+            "userId": "000000000000000000000003",
+            "waitlistId": "000000000000000000000004",
+            "orderId": "TEST-ORDER",
+            "callSid": "TEST-CALL",
+            "status": "completed",
+            "dayKey": "2026-11-16",
+            "duration": 1,
+            "durationFormatted": "1 sec",
+            "totalUserUsedCallMinutes": 1,
+            "recordingUrl": null,
+            "recordingUrls": [],
+            "recordings": [],
+            "createdAt": "2026-11-16T12:00:00.000Z",
+            "updatedAt": "2026-11-16T12:00:00.000Z",
+            "typeOfConsult": "audio",
+            "consultationType": "Follow Up Call",
+            "isConsultantCompleted": "completed",
+            "consIsOnline": true,
+            "consultantFinalCallChargeCoinMin": 0,
+            "totalAmountPayToConsultant": 0,
+            "totalAmountPayToPlateform": 0,
+            "request_form": {
+              "firstName": "Test"
+            },
+            "session_info": {
+              "mode": "call",
+              "price": 0
+            },
+            "consultantDetail": {
+              "_id": "000000000000000000000002",
+              "name": "Test Consultant",
+              "image": "https://media.example.invalid/cons/test.jpg",
+              "isCallLive": true,
+              "isChatLive": false,
+              "isVideoLive": false,
+              "consIsOnline": true
+            },
+            "userDetail": {
+              "_id": "000000000000000000000003",
+              "name": "Test Customer",
+              "phone": "7000000001",
+              "isDeleted": false
+            }
+          }
+        ]
+      }
+    },
+    "query": {
+      "consultantId": "000000000000000000000003"
+    },
+    "sort": {
+      "createdAt": -1
+    },
+    "skip": 0,
+    "limit": 10,
+    "populates": [
+      [
+        "consultantId",
+        "name accountName userName image price sessionsStatus"
+      ],
+      [
+        "userId",
+        "name image details.phone isDeleted"
+      ],
+      [
+        {
+          "path": "waitlistId",
+          "model": {
+            "modelName": "Waitlist"
+          },
+          "select": "orderId request_form session_info"
+        }
+      ]
+    ],
+    "searches": []
+  }
+}

@@ -1,0 +1,694 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "schemas": {
+    "list": {
+      "type": "object",
+      "keys": {
+        "type": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "required"
+          },
+          "allow": [
+            "category",
+            "product",
+            "banner",
+            "offer",
+            "coupon",
+            "review",
+            "order",
+            "tracking"
+          ]
+        },
+        "page": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "limit": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "search": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "status": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "categoryId": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "sortBy": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "sortOrder": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "optional"
+          },
+          "allow": [
+            "asc",
+            "desc"
+          ]
+        }
+      }
+    },
+    "id": {
+      "type": "object",
+      "keys": {
+        "type": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "required"
+          },
+          "allow": [
+            "category",
+            "product",
+            "banner",
+            "offer",
+            "coupon",
+            "review",
+            "order",
+            "tracking"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "flags": {
+            "presence": "required"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "keys": {
+        "type": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "required"
+          },
+          "allow": [
+            "category",
+            "product",
+            "banner",
+            "offer",
+            "coupon",
+            "review",
+            "order",
+            "tracking"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "flags": {
+            "presence": "required"
+          }
+        },
+        "status": {
+          "type": "boolean",
+          "flags": {
+            "presence": "required"
+          }
+        }
+      }
+    },
+    "upsert": {
+      "type": "object",
+      "flags": {
+        "unknown": true
+      },
+      "keys": {
+        "id": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "title": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "slug": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "description": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "shortDescription": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "icon": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "sku": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "categoryId": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            "",
+            null
+          ]
+        },
+        "productId": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            "",
+            null
+          ]
+        },
+        "reviewerName": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "reviewerLocation": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "rating": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "comment": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "isVerifiedBuyer": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "reviewDate": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            "",
+            null
+          ]
+        },
+        "price": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "compareAtPrice": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "stock": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "sortOrder": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "status": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "isFeatured": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "tags": {
+          "type": "alternatives",
+          "flags": {
+            "presence": "optional"
+          },
+          "matches": [
+            {
+              "schema": {
+                "type": "string",
+                "allow": [
+                  ""
+                ]
+              }
+            },
+            {
+              "schema": {
+                "type": "array"
+              }
+            },
+            {
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        },
+        "addons": {
+          "type": "alternatives",
+          "flags": {
+            "presence": "optional"
+          },
+          "matches": [
+            {
+              "schema": {
+                "type": "string",
+                "allow": [
+                  ""
+                ]
+              }
+            },
+            {
+              "schema": {
+                "type": "array"
+              }
+            },
+            {
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        },
+        "existingImages": {
+          "type": "alternatives",
+          "flags": {
+            "presence": "optional"
+          },
+          "matches": [
+            {
+              "schema": {
+                "type": "string",
+                "allow": [
+                  ""
+                ]
+              }
+            },
+            {
+              "schema": {
+                "type": "array"
+              }
+            },
+            {
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        },
+        "subtitle": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "ctaText": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "ctaLink": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "startsAt": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            "",
+            null
+          ]
+        },
+        "endsAt": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            "",
+            null
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "optional"
+          },
+          "allow": [
+            "ALL_PRODUCTS",
+            "CATEGORY",
+            "PRODUCT"
+          ]
+        },
+        "productIds": {
+          "type": "alternatives",
+          "flags": {
+            "presence": "optional"
+          },
+          "matches": [
+            {
+              "schema": {
+                "type": "string",
+                "allow": [
+                  ""
+                ]
+              }
+            },
+            {
+              "schema": {
+                "type": "array"
+              }
+            },
+            {
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        },
+        "categoryIds": {
+          "type": "alternatives",
+          "flags": {
+            "presence": "optional"
+          },
+          "matches": [
+            {
+              "schema": {
+                "type": "string",
+                "allow": [
+                  ""
+                ]
+              }
+            },
+            {
+              "schema": {
+                "type": "array"
+              }
+            },
+            {
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        },
+        "discountType": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "optional"
+          },
+          "allow": [
+            "PERCENTAGE",
+            "FLAT"
+          ]
+        },
+        "discountValue": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "maxDiscountAmount": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "priority": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "minOrderAmount": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "usageLimit": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "code": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          },
+          "allow": [
+            ""
+          ]
+        },
+        "consultantScope": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "optional"
+          },
+          "allow": [
+            "ALL_CONSULTANTS",
+            "SPECIFIC_CONSULTANTS"
+          ]
+        },
+        "consultantIds": {
+          "type": "alternatives",
+          "flags": {
+            "presence": "optional"
+          },
+          "matches": [
+            {
+              "schema": {
+                "type": "string",
+                "allow": [
+                  ""
+                ]
+              }
+            },
+            {
+              "schema": {
+                "type": "array"
+              }
+            },
+            {
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        },
+        "consultantShareType": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "optional"
+          },
+          "allow": [
+            "NONE",
+            "PERCENTAGE",
+            "FLAT"
+          ]
+        },
+        "consultantShareValue": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "consultantShareOn": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "optional"
+          },
+          "allow": [
+            "TOTAL_PRICE",
+            "DISCOUNT_AMOUNT"
+          ]
+        },
+        "minConsultationMinutes": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "userScope": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "optional"
+          },
+          "allow": [
+            "ALL_USERS",
+            "SPECIFIC_USERS"
+          ]
+        },
+        "userIds": {
+          "type": "alternatives",
+          "flags": {
+            "presence": "optional"
+          },
+          "matches": [
+            {
+              "schema": {
+                "type": "string",
+                "allow": [
+                  ""
+                ]
+              }
+            },
+            {
+              "schema": {
+                "type": "array"
+              }
+            },
+            {
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        },
+        "image": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          },
+          "metas": [
+            {
+              "swaggerType": "file"
+            }
+          ]
+        },
+        "images": {
+          "type": "any",
+          "flags": {
+            "presence": "optional"
+          },
+          "metas": [
+            {
+              "swaggerType": "file"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

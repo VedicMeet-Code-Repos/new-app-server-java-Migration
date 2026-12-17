@@ -1,0 +1,17 @@
+{
+  "Status": "PASSED",
+  "Jar": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/new-app-server-java-0.0.1-SNAPSHOT.jar",
+  "Sha256": "43EFDB798BD70A8508B2BD0508EA7247BA9ED6A97B291A72934BBB6837D3ABE6",
+  "ApplicationEntries": 914,
+  "Unchanged": 910,
+  "Changed": [
+    "BOOT-INF/classes/com/vedicmeet/appserver/ecommerce/EcommerceCodService.class",
+    "BOOT-INF/classes/com/vedicmeet/appserver/ecommerce/EcommerceOnlinePlan.class",
+    "BOOT-INF/classes/com/vedicmeet/appserver/ecommerce/EcommerceOnlineService.class",
+    "BOOT-INF/classes/com/vedicmeet/appserver/ecommerce/EcommerceOnlineStore.class"
+  ],
+  "Added": [],
+  "Removed": [],
+  "Reference": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/new-app-server-java-0.0.1-SNAPSHOT.jar",
+  "TestHelpersAndActualLocalProdYamlAbsent": true
+}

@@ -88,14 +88,16 @@ public class WalletService {
                 if (!store.incrementUserWallet(userId, walletDelta)) {
                     throw new IllegalStateException("PAYMENT_USER_NOT_FOUND");
                 }
-                store.extendOngoingSessionTime(userId, coins);
             }
 
             double ledgerCoins = isCons ? (isGift ? coins : consultantCharge) : (coins + extraCoins);
-            store.insertLedger(baseLedger(input, userId, consultantId, userType, invoiceURI)
+            Document ledger=baseLedger(input, userId, consultantId, userType, invoiceURI)
+                    .append("_id",new org.bson.types.ObjectId())
                     .append("coins", ledgerCoins)
                     .append("totalAmountPayToPlateform", 0)
-                    .append("transactionType", 0));
+                    .append("transactionType", 0);
+            store.insertLedger(ledger);
+            if(!isCons)store.extendOngoingSessionTime(userId,coins,ledger.get("_id"));
         } else if ("debit".equals(requestType)) {
             if (isCons) {
                 if (!store.incrementConsultantWallet(consultantId, -coins)) {

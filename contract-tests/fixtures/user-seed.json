@@ -1,0 +1,26 @@
+[
+  {
+    "name": "user_seed_get_seed_data",
+    "nodePath": "/api/user/seed/get-seed-data?type=home",
+    "javaPath": "/v2/user/seed/get-seed-data?type=home",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": []
+  },
+  {
+    "name": "user_seed_get_seed_data_alias_v1",
+    "nodePath": "/api/v1/user/seed/get-seed-data?type=home",
+    "javaPath": "/v2/v1/user/seed/get-seed-data?type=home",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": []
+  },
+  {
+    "name": "user_seed_messages",
+    "nodePath": "/api/user/seed/messages",
+    "javaPath": "/v2/user/seed/messages",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": []
+  }
+]

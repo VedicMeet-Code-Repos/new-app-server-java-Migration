@@ -95,6 +95,7 @@ public class SocketIoConfig {
 
     @PostConstruct
     public void start() {
+        if(callExecutionEnabled&&!events.joinAckOwnershipApproved())throw new IllegalStateException("CALL_EXECUTION_ENABLED requires approved Java socket ACK ownership");
         Configuration config = new Configuration();
         config.setPort(port);
 

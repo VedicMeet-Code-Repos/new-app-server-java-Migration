@@ -21,14 +21,17 @@ import static org.mockito.Mockito.*;
 class UserSessionCallServiceTest {
 
     @Test
-    void cancel_deletesPendingPushRecordThenUsesSharedCancelStateMachine() {
+    void cancel_persistsTerminalBeforeDeletingOnlyTheOriginalPendingPushRecord() {
         Fixture f = fixture();
         String room = new ObjectId().toHexString();
-        when(f.initiated.findOneAndDelete(any(Bson.class))).thenReturn(
-                new Document("userPayload", new Document("sessionId", room)));
+        ObjectId ringId=new ObjectId();findResult(f.initiated,new Document("_id",ringId).append("userId","user-1").append("owner","java").append("attemptId","A")
+                .append("userPayload",new Document("sessionId",room)));
+        when(f.cancel.cancelPendingAttempt(room,"user-1",null,"A")).thenReturn(CallCancelService.CancelOutcome.CANCELLED);
 
         assertNull(f.service.callStatus("user-1", "cancel", null));
-        verify(f.cancel).cancelCall(room, "user-1", null);
+        var order=inOrder(f.cancel,f.initiated);order.verify(f.cancel).cancelPendingAttempt(room,"user-1",null,"A");
+        order.verify(f.initiated).findOneAndDelete(new Document("_id",ringId).append("userId","user-1").append("owner","java").append("attemptId","A")
+                .append("roomId",room).append("isAcceptedByUser",false));
     }
 
     @Test
@@ -42,6 +45,19 @@ class UserSessionCallServiceTest {
         assertSame(row, f.service.callStatus("user-1", "pick", null));
         verify(f.accept).acceptCall(room, "user-1", null, null);
     }
+
+    @Test void failedCancellationKeepsThePendingLookupForRecovery(){Fixture f=fixture();findResult(f.initiated,new Document("_id",new ObjectId()).append("userId","user-1").append("owner","java")
+            .append("attemptId","A").append("userPayload",new Document("sessionId","R")));
+        when(f.cancel.cancelPendingAttempt("R","user-1",null,"A")).thenThrow(new IllegalStateException("unknown commit"));
+        assertThrows(IllegalStateException.class,()->f.service.callStatus("user-1","cancel",null));verify(f.initiated,never()).findOneAndDelete(any(Bson.class));}
+    @Test void missingAttemptCannotCancelTheCurrentReplacement(){Fixture f=fixture();findResult(f.initiated,new Document("_id",new ObjectId()).append("userId","user-1").append("owner","java")
+            .append("userPayload",new Document("sessionId","R")));assertThrows(IllegalStateException.class,()->f.service.callStatus("user-1","cancel",null));
+        verifyNoInteractions(f.cancel);verify(f.initiated,never()).findOneAndDelete(any(Bson.class));}
+    @Test void noPendingRecordKeepsLegacyNullSuccessContract(){Fixture f=fixture();findResult(f.initiated,null);assertNull(f.service.callStatus("user-1","cancel",null));
+        verifyNoInteractions(f.cancel);verify(f.initiated,never()).findOneAndDelete(any(Bson.class));}
+    @Test void nodeOwnedRecordCannotBeMutatedByJavaCancellation(){Fixture f=fixture();findResult(f.initiated,new Document("_id",new ObjectId()).append("userId","user-1").append("owner","node")
+            .append("attemptId","A").append("userPayload",new Document("sessionId","R")));
+        assertThrows(IllegalStateException.class,()->f.service.callStatus("user-1","cancel",null));verifyNoInteractions(f.cancel);verify(f.initiated,never()).findOneAndDelete(any(Bson.class));}
 
     @Test
     void voipAccepted_inBackground_doesNotDoubleAccept() {

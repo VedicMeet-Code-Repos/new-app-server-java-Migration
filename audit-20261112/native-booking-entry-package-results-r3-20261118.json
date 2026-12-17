@@ -1,0 +1,12 @@
+{
+  "Status": "PASSED",
+  "Jar": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/new-app-server-java-0.0.1-SNAPSHOT.jar",
+  "Sha256": "9587C990070B1A24EFD3FCFD5CECAF400188CB5AE0260651FDCFA44DCB887D00",
+  "ApplicationEntries": 914,
+  "Unchanged": 914,
+  "Changed": [],
+  "Added": [],
+  "Removed": [],
+  "Reference": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-consultation-proof-20261118/new-app-server-java-0.0.1-SNAPSHOT.jar",
+  "TestHelpersAndActualLocalProdYamlAbsent": true
+}

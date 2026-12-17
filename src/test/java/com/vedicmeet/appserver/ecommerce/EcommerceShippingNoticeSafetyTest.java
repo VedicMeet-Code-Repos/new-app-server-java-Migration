@@ -1,0 +1,41 @@
+package com.vedicmeet.appserver.ecommerce;
+import com.mongodb.client.*;
+import org.bson.Document;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.*;
+import static com.vedicmeet.appserver.ecommerce.ShippingNoticeFixture.*;
+import static com.vedicmeet.appserver.ecommerce.ShipmentFixture.NOW;
+import static com.vedicmeet.appserver.ecommerce.EcommerceShipmentCommand.*;
+
+class EcommerceShippingNoticeSafetyTest {
+    final ShippingNoticeFixture.Rig r=new ShippingNoticeFixture.Rig();
+    @SuppressWarnings("unchecked") void indexes(List<Document> rows){
+        doCallRealMethod().when(r.store).verify();Set<String> names=new HashSet<>(r.base.core.mongo.getCollectionNames());names.add(EcommerceShippingNoticePlan.COLLECTION);when(r.base.core.mongo.getCollectionNames()).thenReturn(names);
+        ListIndexesIterable<Document> indexes=mock(ListIndexesIterable.class);MongoCursor<Document> cursor=mock(MongoCursor.class);Iterator<Document> it=rows.iterator();when(indexes.iterator()).thenReturn(cursor);when(cursor.hasNext()).thenAnswer(i->it.hasNext());when(cursor.next()).thenAnswer(i->it.next());when(r.base.core.collection(EcommerceShippingNoticePlan.COLLECTION).listIndexes()).thenReturn(indexes);
+    }
+    Document recovery(){return new Document("key",new Document("phase",1).append("nextAttemptAt",1));}
+    @Test void reviewedOrderedRecoveryIndexCanActivate(){indexes(List.of(new Document("key",new Document("_id",1)),recovery()));assertDoesNotThrow(r.store::verify);}
+    @Test void namespaceMustAlreadyExistAndIsNeverAutomaticallyCreated(){doCallRealMethod().when(r.store).verify();assertThrows(EcommerceValues.Rejected.class,r.store::verify);verify(r.base.core.mongo,never()).createCollection(anyString());}
+    @Test void missingRecoveryIndexRefusesActivation(){indexes(List.of(new Document("key",new Document("_id",1))));assertThrows(EcommerceValues.Rejected.class,r.store::verify);}
+    @ParameterizedTest @ValueSource(strings={"unique","sparse","hidden","partialFilterExpression"})void unsuitableRecoveryIndexCannotMasqueradeAsTheReviewedIndex(String flag){Document index=recovery().append(flag,"partialFilterExpression".equals(flag)?new Document("phase","BOUND"):true);indexes(List.of(index));assertThrows(EcommerceValues.Rejected.class,r.store::verify);}
+    @Test void anyTtlIndexOnFinancialUncertaintyReceiptsRefusesActivation(){indexes(List.of(recovery(),new Document("key",new Document("createdAt",1)).append("expireAfterSeconds",3600)));assertThrows(EcommerceValues.Rejected.class,r.store::verify);}
+    @Test void reversedCompoundIndexDoesNotPassReview(){indexes(List.of(new Document("key",new Document("nextAttemptAt",1).append("phase",1))));assertThrows(EcommerceValues.Rejected.class,r.store::verify);}
+    @Test void differentJsonTypesDoNotCollideInTheReceiptHash(){assertNotEquals(EcommerceShippingNoticePlan.id(new Document("awb","QA").append("event",1)),EcommerceShippingNoticePlan.id(new Document("awb","QA").append("event","1")));}
+    @Test void aSecondNoticeCannotStealTheFirstNoticePointer(){Document b=body(),safe=EcommerceShippingNoticePlan.clean(b);Document one=r.store.accept(safe,EcommerceShippingNoticePlan.identities(safe),"x-api-key","qa",NOW);Document first=r.store.claim(one.getString("_id"),NOW);r.store.reserve(first,NOW);Document different=body().append("event","second"),two=r.store.accept(different,EcommerceShippingNoticePlan.identities(different),"x-api-key","qa",NOW),second=r.store.claim(two.getString("_id"),NOW);assertThrows(EcommerceValues.Rejected.class,()->r.store.reserve(second,NOW));assertEquals(one.get("_id"),r.order().get(POINTER));assertEquals("RECEIVED",r.store.receipt(two.getString("_id")).get("phase"));}
+    @Test void orderWithoutNativeProviderBindingCannotBeAdoptedFromABodyAlone(){r.order().remove("shiprocketShipmentId");r.receive();assertEquals("RECEIVED",r.receipt().get("phase"));verifyNoInteractions(r.base.gateway);}
+    @Test void nativeRefundedButNotCancelledOrderRequiresReview(){r.order().put("walletRefunded",true);r.receive();assertEquals("REVIEW",r.receipt().get("phase"));assertEquals("CONFIRMED",r.order().get("orderStatus"));assertTrue(r.base.core.rows("wallet_transactions").isEmpty());}
+    @Test void freshPendingCancellationDispatchCannotBeOvertaken(){r.base.core.rows(EcommerceCancelPlan.COMMANDS).add(new Document("_id",ShipmentFixture.ORDER).append("phase","DISPATCHING").append("dispatchAt",NOW));r.receive();assertEquals("RECEIVED",r.receipt().get("phase"));verifyNoInteractions(r.base.gateway);}
+    @Test void pendingAdminCancellationCanBeResolvedWithoutChangingItsOriginalAuthority(){r.base.cancellation.prepare(ShipmentFixture.ORDER,"intent",r.base.admin(),NOW);doReturn(r.proof("CANCELLED")).when(r.base.gateway).inspect(any(),any());r.receive();Document command=r.base.core.first(EcommerceCancelPlan.COMMANDS);assertEquals("COMPLETED",command.get("phase"));assertEquals(ShipmentFixture.ADMIN,command.get("adminId"));assertEquals("ADMIN",command.get("source"));assertEquals(r.receipt().get("_id"),command.get("resolvedByNotice"));assertEquals("SHIPROCKET",r.order().get("cancelSource"));}
+    @Test void nonCancelledProviderStateParksContradictoryAdminCancelForReview(){r.base.cancellation.prepare(ShipmentFixture.ORDER,"intent",r.base.admin(),NOW);r.receive();assertEquals("REVIEW",r.base.core.first(EcommerceCancelPlan.COMMANDS).get("phase"));assertEquals("SHIPPED",r.order().get("orderStatus"));assertTrue(r.base.core.rows("wallet_transactions").isEmpty());}
+    @Test void exhaustedRecoveryRetainsPointerAndParkedCommandInsteadOfDeletingUncertainty(){r.pendingCommand(Operation.CREATE,"UNKNOWN");doReturn(new EcommerceShipmentGateway.Proof("UNAVAILABLE","","","QA-STORE","",new Document(),new Document(),NOW)).when(r.base.gateway).inspect(any(),any());r.receive();r.receipt().put("attempts",48);r.receipt().put("nextAttemptAt",NOW);r.service.reconcileOne();assertEquals("REVIEW",r.receipt().get("phase"));assertEquals(r.receipt().get("_id"),r.order().get(POINTER));assertEquals("AWAITING_PROVIDER_NOTICE",r.base.command().get("phase"));}
+    @Test void mismatchedRequestedCourierRestoresUnknownWithoutAnyNewPost(){r.pendingCommand(Operation.AWB,"UNKNOWN");r.base.command().put("courierId",99);doReturn(r.proof("AWB_ASSIGNED")).when(r.base.gateway).inspect(any(),any());r.receive();assertEquals("UNKNOWN",r.base.command().get("phase"));assertEquals(binding(r.order()),r.base.command().get("binding"));verify(r.base.gateway,never()).dispatch(any(),any(),any());}
+    @Test void lostParkedCommandCannotBeSilentlyReleased(){r.pendingCommand(Operation.AWB,"UNKNOWN");doAnswer(i->{r.base.command().put("noticeId","changed");return r.proof("IN_TRANSIT");}).when(r.base.gateway).inspect(any(),any());r.receive();assertEquals("REVIEW",r.receipt().get("phase"));assertNotNull(r.order().get(POINTER));}
+    @Test void repeatedHttpDeliveriesCannotBypassBackoffOrExhaustRecoveryBudget(){doReturn(new EcommerceShipmentGateway.Proof("UNAVAILABLE","","","QA-STORE","",new Document(),new Document(),NOW)).when(r.base.gateway).inspect(any(),any());r.receive();for(int i=0;i<60;i++)r.receive();assertEquals(1,((Number)r.receipt().get("attempts")).intValue());assertEquals("BOUND",r.receipt().get("phase"));verify(r.base.gateway,times(1)).inspect(any(),any());}
+    @Test void receiptBecomesClaimableExactlyAtTheBackoffDeadline(){r.base.core.rows("ecommerce_orders").clear();r.receive();Date deadline=(Date)r.receipt().get("nextAttemptAt");assertNull(r.store.claim(r.receipt().getString("_id"),new Date(deadline.getTime()-1)));assertNotNull(r.store.claim(r.receipt().getString("_id"),deadline));}
+    @Test void workerCarriesNoHttpCredentialsAndCannotBypassDisabledOwner(){var service=mock(EcommerceShippingNoticeService.class);doThrow(new EcommerceShippingNoticeService.Unavailable()).when(service).requireOwnership();assertThrows(EcommerceShippingNoticeService.Unavailable.class,()->new EcommerceShippingNoticeWorker(service).activation());verify(service,never()).reconcileOne();}
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "offer_analytics_coupon_offer",
+    "nodePath": "/api/v1/offers/analytics/coupon-offer",
+    "javaPath": "/v2/v1/offers/analytics/coupon-offer",
+    "method": "GET",
+    "headers": { "authorization": "${USER_JWT}" },
+    "note": "couponV2Controller.getAnalyticsCouponOffer -> coupon-v2.service.js analyticsCouponOffer (Node modules/offer/routes/offer.routes.js, mounted /v1/offers behind generic authorization). Aggregates waitlists {status:'completed'} into {summary, perCoupon}. FAITHFUL: adds coupon.code match only when ?couponCode present; consultant_id kept as a RAW STRING (native aggregate does not cast) so ?consultantId must be a real completed-session consultant to match; optional ?from/?to build timeLap.endTime range; ?limit (def 10) / ?page (def 0) paginate perCoupon via $skip page*limit. Envelope {code:200,success:true,message:'Coupon/offer analytics fetched',data}. Service try/catch collapses any aggregation error to {summary:{},perCoupon:[]}. Pure read.",
+    "ignore": []
+  },
+  {
+    "name": "offer_analytics_consultant_coupon",
+    "nodePath": "/api/v1/offers/analytics/consultant-coupon?consultantId=${CONSULTANT_ID}",
+    "javaPath": "/v2/v1/offers/analytics/consultant-coupon?consultantId=${CONSULTANT_ID}",
+    "method": "GET",
+    "headers": { "authorization": "${USER_JWT}" },
+    "note": "couponV2Controller.getAnalyticsConsultantCoupon -> coupon-v2.service.js analyticsConsultantCoupon. Controller pre-check returns HTTP-200 {code:400,success:false,message:'consultantId is required'} when consultantId missing/!ObjectId.isValid. FAITHFUL DOUBLE-NEST: service returns { data:{overall,couponBreakdown,recentSessions} } which the controller nests again under its own data -> wire shape is data.data.{...}. recentSessions earned/revenue use `||0` (falsy->0); durationMins=round1(callDurationInSeconds/60); endedAt/mode have NO fallback (null when absent). consultant_id matched as a raw string. No internal try/catch (throws -> controller {code:500}). Envelope success msg 'Consultant coupon analytics fetched'.",
+    "ignore": []
+  },
+  {
+    "name": "offer_consultant_coupons",
+    "nodePath": "/api/v1/offers/consultant/coupons",
+    "javaPath": "/v2/v1/offers/consultant/coupons",
+    "method": "GET",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "note": "couponV2Controller.getConsultantCoupons. Uses req.user._id (principal.getId()) as the consultant id -> new ObjectId(id) (bad id throws -> {code:500}). Finds v2_coupons {consultantId:ObjectId(id), type:'CONSULTANT'}. A USER token yields [] (its _id won't match a consultant). Envelope {code:200,success:true,message:'Consultant coupons fetched',data:[...]}. Pure read; needs a CONSULTANT token.",
+    "ignore": []
+  }
+]

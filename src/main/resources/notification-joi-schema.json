@@ -1,0 +1,123 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "joi": "17.13.3",
+  "schemas": {
+    "SendNotificationSchema": {
+      "type": "object",
+      "keys": {
+        "activeUserType": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "required"
+          },
+          "allow": [
+            "all",
+            "active",
+            "inactive"
+          ]
+        },
+        "userType": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "required"
+          },
+          "allow": [
+            "user",
+            "cons",
+            "all"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "message": {
+          "type": "string",
+          "flags": {
+            "presence": "required"
+          }
+        },
+        "age": {
+          "type": "string",
+          "flags": {
+            "presence": "optional"
+          }
+        },
+        "gender": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "optional"
+          },
+          "allow": [
+            "male",
+            "female",
+            "others"
+          ]
+        }
+      }
+    },
+    "AddScheduledNotificationSchema": {
+      "type": "object",
+      "keys": {
+        "title": {
+          "type": "string",
+          "flags": {
+            "presence": "required"
+          }
+        },
+        "message": {
+          "type": "string",
+          "flags": {
+            "presence": "required"
+          }
+        },
+        "scheduledAt": {
+          "type": "string",
+          "flags": {
+            "presence": "required"
+          }
+        },
+        "activeUserType": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "required"
+          },
+          "allow": [
+            "all",
+            "active",
+            "inactive"
+          ]
+        },
+        "userType": {
+          "type": "string",
+          "flags": {
+            "only": true,
+            "presence": "required"
+          },
+          "allow": [
+            "user",
+            "cons",
+            "all"
+          ]
+        }
+      }
+    },
+    "CancelScheduledNotificationSchema": {
+      "type": "object",
+      "keys": {
+        "notificationId": {
+          "type": "string",
+          "flags": {
+            "presence": "required"
+          }
+        }
+      }
+    }
+  }
+}

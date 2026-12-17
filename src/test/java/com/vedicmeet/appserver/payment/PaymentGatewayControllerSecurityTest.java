@@ -71,8 +71,8 @@ class PaymentGatewayControllerSecurityTest {
 
     @Test
     void phonePeAndPaytmCallbacks_failClosedUntilProviderVerificationSucceeds() {
-        assertFalse(controller.phonePeCallback(Map.of()).isSuccess());
-        assertFalse(controller.paytmCallback(Map.of()).isSuccess());
+        assertFalse(((com.vedicmeet.appserver.web.ApiResponse<?>)controller.phonePeCallback(Map.of())).isSuccess());
+        assertFalse(((com.vedicmeet.appserver.web.ApiResponse<?>)controller.paytmCallback(Map.of())).isSuccess());
         verify(gatewayService, never()).phonePeCallback(any());
         verify(gatewayService, never()).paytmCallback(any());
     }

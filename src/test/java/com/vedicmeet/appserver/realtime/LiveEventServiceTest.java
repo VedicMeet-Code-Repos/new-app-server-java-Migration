@@ -33,7 +33,8 @@ class LiveEventServiceTest {
         verify(f.store).insertWaitlist(result.waitlist());
         verify(f.runtime).claimConsultantCall(eq(f.consultantId), anyString(), eq(900L));
         verify(f.runtime).writeCallHash(anyString(), argThat(hash ->
-                "accepted".equals(hash.get("status")) && "live_event".equals(hash.get("usedFor"))), eq(900L));
+                "accepted".equals(hash.get("status")) && "live_event".equals(hash.get("usedFor"))
+                        && "java".equals(hash.get("owner")) && "live-attempt-test".equals(hash.get("attemptId"))), eq(900L));
         verify(f.callTimers).scheduleTimeout(anyString(), eq(f.userId), eq(f.consultantId), eq(600L));
     }
 
@@ -85,7 +86,7 @@ class LiveEventServiceTest {
         assertThrows(IllegalStateException.class,
                 () -> f.service.joinWaitlist(f.userId, Role.USER, f.eventId, Map.of()));
 
-        verify(f.store).revertProgress(anyString(), contains("runtime failed"));
+        verify(f.store).revertProgress(anyString(), contains("runtime failed"),eq("live-attempt-test"));
         verify(f.runtime).releaseConsultantCall(eq(f.consultantId), anyString());
     }
 
@@ -130,6 +131,7 @@ class LiveEventServiceTest {
         when(runtime.claimConsultantCall(eq(consultantId), anyString(), anyLong())).thenReturn(true);
         when(store.claimProgress(anyString())).thenAnswer(invocation ->
                 new Document("_id", new ObjectId((String) invocation.getArgument(0)))
+                        .append("session_info",new Document("callOwner","java").append("callAttemptId","live-attempt-test"))
                         .append("timeLap", new Document("startTime", new java.util.Date())));
         LiveEventService service = new LiveEventService(store, chat, replay, leases, runtime,
                 timers, chatServer);

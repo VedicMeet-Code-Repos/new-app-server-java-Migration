@@ -22,5 +22,14 @@
     "method": "GET",
     "headers": {},
     "ignore": []
+  },
+  {
+    "name": "master_getCategory_dead_route",
+    "nodePath": "/api/master/getCategory",
+    "javaPath": "/v2/master/getCategory",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": [],
+    "_note": "FAITHFUL dead-route: MasterService.getCategory is undefined -> HTTP-200 {code:500,success:false,message:'MasterService.getCategory is not a function'} on every call."
   }
 ]

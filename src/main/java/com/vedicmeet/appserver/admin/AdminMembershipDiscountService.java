@@ -23,6 +23,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class AdminMembershipDiscountService {
+    private static final ZoneId KOLKATA = ZoneId.of("Asia/Kolkata");
 
     private static final String COUPON_PREFIX = "COU";
     private static final int COUPON_LENGTH = 3;
@@ -548,7 +549,7 @@ public class AdminMembershipDiscountService {
             return Date.from(Instant.parse(str(raw)));
         } catch (Exception first) {
             try {
-                return Date.from(LocalDate.parse(str(raw)).atStartOfDay(ZoneId.systemDefault()).toInstant());
+                return Date.from(LocalDate.parse(str(raw)).atStartOfDay(KOLKATA).toInstant());
             } catch (Exception second) {
                 if (error != null) throw new IllegalArgumentException(error);
                 throw new IllegalArgumentException("Invalid time value");
@@ -558,7 +559,7 @@ public class AdminMembershipDiscountService {
 
     private Date utcMidnight(Object raw) {
         Date parsed = date(raw, null);
-        LocalDate local = parsed.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate local = parsed.toInstant().atZone(KOLKATA).toLocalDate();
         return Date.from(local.atStartOfDay(ZoneOffset.UTC).toInstant());
     }
 

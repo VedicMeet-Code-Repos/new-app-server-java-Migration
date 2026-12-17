@@ -10,17 +10,16 @@ import java.util.List;
 
 /**
  * Production {@link GatewayStore}. Reads the {@code userMasterSettings} active-gateway list from
- * {@code seed_masters}. {@code confirmPayment} (the wallet-crediting money core, Node
- * {@code TransactionService.confirmPayment}) is intentionally NOT wired here — it stays a seam behind
- * the human-review gate, so the ported callbacks are safe to expose without moving money.
+ * {@code seed_masters}. Money callbacks are provider-amount verified, transactionally claimed,
+ * and still behind disabled migration gates. This is not a production sign-off.
  */
 @Repository
 public class MongoGatewayStore implements GatewayStore {
 
     private final MongoTemplate mongo;
-    private final PaymentConfirmService confirmService;
+    private final VerifiedPaymentConfirmationService confirmService;
 
-    public MongoGatewayStore(MongoTemplate mongo, PaymentConfirmService confirmService) {
+    public MongoGatewayStore(MongoTemplate mongo, VerifiedPaymentConfirmationService confirmService) {
         this.mongo = mongo;
         this.confirmService = confirmService;
     }
@@ -45,8 +44,13 @@ public class MongoGatewayStore implements GatewayStore {
 
     @Override
     public ConfirmResult confirmPayment(String orderId, String paymentId) {
-        // Faithful idempotent confirm (atomic INITIATED->COMPLETED + single-winner wallet credit).
-        // Reached only via the @MigrationWrite-gated callbacks, so it does not move money in shadow.
-        return confirmService.confirmPayment(orderId, paymentId, false);
+        // The source-compatible service seam does not identify the provider. Production callers
+        // must use the gateway-bound overload instead of silently accepting any stored gateway.
+        throw new IllegalStateException("Callback payment gateway is required");
+    }
+
+    @Override
+    public ConfirmResult confirmPayment(String orderId, String paymentId, String expectedGateway) {
+        return confirmService.callback(orderId, paymentId, expectedGateway);
     }
 }

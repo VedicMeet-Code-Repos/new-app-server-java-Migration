@@ -1,0 +1,12 @@
+{
+  "Status": "PASSED",
+  "Jar": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-consultation-proof-20261118/new-app-server-java-0.0.1-SNAPSHOT.jar",
+  "Sha256": "0B6918FAA9235DB39C36E66BD045B2B10B98DD945D7C12550CFEFC48700BA6E9",
+  "ApplicationEntries": 914,
+  "Unchanged": 914,
+  "Changed": [],
+  "Added": [],
+  "Removed": [],
+  "Reference": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-discount-fence-proof-20261118/new-app-server-java-0.0.1-SNAPSHOT.jar",
+  "TestHelpersAndActualLocalProdYamlAbsent": true
+}

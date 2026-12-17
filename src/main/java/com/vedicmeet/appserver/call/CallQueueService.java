@@ -6,14 +6,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * ⚠ SHADOW-ONLY. FAITHFUL port of Node {@code businessLogics.sendCallNotificationToNextUser}
- * (utils/classes/business-logics.js L341-390) — the waitlist queue-advance that {@code handleCallTimeout}
- * uses to ring the next waiting user once a consultant is free. Plain class, unwired.
+ * Gated runtime port of current Node {@code businessLogics.sendCallNotificationToNextUser}.
+ * Exotel audio sessions are stored as chat; voice availability must include that stored mode and
+ * restore audio before dialing. The source propagates DB failures, rather than declaring no caller.
  *
  * <p>Exactly as Node: only if the consultant has a live mode; the active modes are
  * {@code [chat|audio|video]} filtered by the {@code isChatLive/isVoiceLive/isVideoLive} flags; the
  * waitlist is matched on {@code status:'waiting', used_for:'private_call', session_info.mode ∈ activeModes},
- * sorted {@code priority desc, createdAt asc}, and the first entry becomes the next caller. Any error → null.</p>
+ * sorted {@code priority desc, createdAt asc}, and the first entry becomes the next caller.</p>
  */
 public class CallQueueService {
 
@@ -32,7 +32,7 @@ public class CallQueueService {
     }
 
     public NextCaller sendCallNotificationToNextUser(Document cons) {
-        try {
+            if (cons == null || cons.get("_id") == null) return null;
             Document ss = cons.get("sessionsStatus") instanceof Document ? (Document) cons.get("sessionsStatus") : null;
             boolean chat = ss != null && Boolean.TRUE.equals(ss.get("isChatLive"));
             boolean voice = ss != null && Boolean.TRUE.equals(ss.get("isVoiceLive"));
@@ -45,6 +45,7 @@ public class CallQueueService {
             if (chat) activeModes.add("chat");
             if (voice) activeModes.add("audio");
             if (video) activeModes.add("video");
+            if (voice) activeModes.add("chat"); // source intentionally keeps a duplicate when chat is also live
 
             String consultantId = String.valueOf(cons.get("_id"));
             List<Document> entries = store.findWaitingPrivateCalls(consultantId, activeModes);
@@ -57,13 +58,10 @@ public class CallQueueService {
                 next.userId = str(first.get("user_id"));
                 next.consultantId = consultantId;
                 next.roomId = String.valueOf(first.get("_id"));
-                next.callMode = str(sessionInfo.get("mode"));
+                next.callMode = "exotel".equals(sessionInfo.get("callModeCourier")) ? "audio" : str(sessionInfo.get("mode"));
                 return next;
             }
             return null;
-        } catch (RuntimeException e) {
-            return null; // Node: catch → return null
-        }
     }
 
     private String str(Object o) {

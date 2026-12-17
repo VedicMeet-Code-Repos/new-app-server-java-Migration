@@ -2,11 +2,13 @@ package com.vedicmeet.appserver.consultant;
 
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.MongoTransactionManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -21,6 +23,12 @@ public class ConsultantRefundService {
     private final MongoTemplate mongo;
     private final CallIntegrationOutboxService outbox;
     private final TransactionTemplate transactions;
+    private WaitlistEntryTrackingService waitlistTracking;
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
+    }
 
     public ConsultantRefundService(MongoTemplate mongo, CallIntegrationOutboxService outbox,
                                    MongoTransactionManager transactionManager) {
@@ -79,18 +87,20 @@ public class ConsultantRefundService {
 
         Document result = transactions.execute(status -> {
             Date now = new Date();
-            Document claimed = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(
-                    new Document("_id", key)
+            Document filter = new Document("_id", key)
                             .append("consultant_id", new Document("$in", MongoIds.variants(consultantId)))
                             .append("status", "completed")
                             .append("coupon.type", new Document("$ne", "first_purchase"))
-                            .append("onCompletion.isAmountRefunded", new Document("$ne", true)),
-                    new Document("$set", new Document("onCompletion.isAmountRefunded", true)
+                            .append("onCompletion.isAmountRefunded", new Document("$ne", true));
+            Document update = new Document("$set", new Document("onCompletion.isAmountRefunded", true)
                             .append("updatedAt", now))
                             .append("$push", new Document("logs", new Document("callStatus", "refunded")
-                                    .append("timestamp", System.currentTimeMillis()))),
+                                    .append("timestamp", System.currentTimeMillis())));
+            Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+            Document claimed = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(filter, update,
                     new FindOneAndUpdateOptions().returnDocument(ReturnDocument.BEFORE));
             if (claimed == null) throw new IllegalStateException("Amount already refunded");
+            if (waitlistTracking != null) waitlistTracking.updated(previous, update);
 
             Document completion = doc(claimed.get("onCompletion"));
             double userAmount = number(completion.get("amountToDeduct"));

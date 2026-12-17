@@ -28,13 +28,17 @@ import java.time.ZoneOffset;
 
 /** Shadow-safe mobile session reads; route suffixes match the production Node API. */
 @RestController
-@RequestMapping("/v2/v1/user/session")
+// Node dual-mounts the full user module on /user and /v1/user (rest-apis/index.js:19-20);
+// the app calls POST /user/session/book on the non-v1 prefix.
+@RequestMapping({"/v2/user/session", "/v2/v1/user/session"})
 @RequireRole(Role.USER)
 public class UserSessionController {
 
     private final UserSessionReadService reads;
     private final AuthUserService users;
     private final SessionBookingService bookings;
+    private final BookingHttpResponseService bookingResponses;
+    private final BookingResponsePublication bookingPublication;
     private final UserSessionCouponService coupons;
     private final UserFixedSessionBookingService fixedBookings;
     private final UserSessionCommandService commands;
@@ -47,7 +51,7 @@ public class UserSessionController {
     private final boolean outboxWorkerEnabled;
 
     public UserSessionController(UserSessionReadService reads, AuthUserService users,
-                                 SessionBookingService bookings, UserSessionCouponService coupons,
+                                 SessionBookingService bookings, BookingHttpResponseService bookingResponses, BookingResponsePublication bookingPublication, UserSessionCouponService coupons,
                                  UserFixedSessionBookingService fixedBookings,
                                  UserSessionCommandService commands,
                                  @Value("${vedicmeet.session.booking-enabled:false}") boolean bookingEnabled,
@@ -60,6 +64,8 @@ public class UserSessionController {
         this.reads = reads;
         this.users = users;
         this.bookings = bookings;
+        this.bookingResponses = bookingResponses;
+        this.bookingPublication = bookingPublication;
         this.coupons = coupons;
         this.fixedBookings = fixedBookings;
         this.commands = commands;
@@ -100,12 +106,19 @@ public class UserSessionController {
             return ResponseEntity.ok(failure("Java call execution is disabled"));
         }
         try {
-            SessionBookingService.BookingResult result = bookings.book(requireUser(principal), body);
-            return ResponseEntity.ok(success(result.data()));
+            Document user=requireUser(principal);
+            SessionBookingService.BookingResult result = bookings.book(user, body);
+            bookingResponses.complete(result.data(),userId(user));
+            var ticket=bookingPublication.prepare(result.data(),userId(user));
+            return ResponseEntity.ok(ticket==null?success(result.data()):new BookingResponseEnvelope(result.data(),ticket));
+        } catch (BookingHttpResponseService.Failure | BookingIntakeOrder.ReviewRequired unproven) {
+            Map<String,Object> response=failure("Internal server error");
+            response.put("code",500);response.put("error","CHAT_SERVER_CALL_FAILED");
+            return ResponseEntity.ok(response);
         } catch (SessionBookingService.ConsultantUnavailableException unavailable) {
             Map<String, Object> response = failure(message(unavailable));
-            response.put("data", null);
-            return ResponseEntity.badRequest().body(response);
+            response.put("code",400);response.put("error",message(unavailable));
+            return ResponseEntity.ok(response);
         } catch (Exception error) {
             return ResponseEntity.ok(failure(message(error)));
         }
@@ -209,7 +222,12 @@ public class UserSessionController {
     public Map<String, Object> waitlistStatus(@CurrentUser AuthPrincipal principal,
                                               @RequestHeader(value = "platform-type", required = false)
                                               String platform) {
-        return read(() -> reads.waitlistStatus(requireUser(principal), platform));
+        Map<String, Object> response = read(() -> reads.waitlistStatus(requireUser(principal), platform));
+        // Node answers a failure with { success:false, message, data: DEFAULT_WAITLIST_STATUS_DATA }.
+        if (Boolean.FALSE.equals(response.get("success"))) {
+            response.put("data", UserSessionReadService.defaultWaitlistStatusData());
+        }
+        return response;
     }
 
     @GetMapping("/waitlist-history")

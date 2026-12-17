@@ -1,0 +1,337 @@
+[
+  {
+    "Name": "verifiedWebhookUsesRealMongoTransactionAndDuplicateIsWalletNoOp",
+    "Seconds": 7.839,
+    "Passed": true
+  },
+  {
+    "Name": "discountFenceMalformedCounterFailsClosedWithoutChangingLegacyState",
+    "Seconds": 1.593,
+    "Passed": true
+  },
+  {
+    "Name": "webhookCannotAuthorizeAnActualMongoRowChangedDuringProviderIo",
+    "Seconds": 1.617,
+    "Passed": true
+  },
+  {
+    "Name": "metaClaimRequiresUnchangedCompletedFinancialAuthorityAndWinsOnce",
+    "Seconds": 1.832,
+    "Passed": true
+  },
+  {
+    "Name": "receiptCounterAndFinalPayloadRollbackTogetherWithoutUndoingCommittedPayment",
+    "Seconds": 1.592,
+    "Passed": true
+  },
+  {
+    "Name": "razorpayNativeLateEventsCannotDowngradeCompletionOrReopenFailure",
+    "Seconds": 1.652,
+    "Passed": true
+  },
+  {
+    "Name": "discountRechargeExhaustionFailureRollsBackActivationAndDeactivation",
+    "Seconds": 1.797,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeMissingFieldsKeepStorageAndResponseDefaultsDistinct",
+    "Seconds": 2.306,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeFreshLimitedMatchesPinnedNode",
+    "Seconds": 1.735,
+    "Passed": true
+  },
+  {
+    "Name": "retryClaimParticipatesInAnOuterMongoRollback",
+    "Seconds": 1.384,
+    "Passed": true
+  },
+  {
+    "Name": "failedPollCannotDowngradeCompletedOrChangedMoney",
+    "Seconds": 1.588,
+    "Passed": true
+  },
+  {
+    "Name": "scheduledCancellationNativeConcurrentClaimsCanIssueOnlyOneRefund",
+    "Seconds": 1.68,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeOtherUsersRechargeMarkerCannotExhaustActor",
+    "Seconds": 1.934,
+    "Passed": true
+  },
+  {
+    "Name": "verifiedPaymentRewardFailureRollsBackLedgerStatusAndWalletInRealMongo",
+    "Seconds": 1.838,
+    "Passed": true
+  },
+  {
+    "Name": "nativePaymentAdmissionRejectsPayerGatewayAndUnsafeIndexesBeforeProviderIo",
+    "Seconds": 1.968,
+    "Passed": true
+  },
+  {
+    "Name": "onlyOneParallelPollConsumesTheSameSelectedRetry",
+    "Seconds": 1.699,
+    "Passed": true
+  },
+  {
+    "Name": "discountRemovalNativeSecondWriteFailureRollsBackFirstCollection",
+    "Seconds": 2.309,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeFirstRechargeExhaustsStorageWithoutRewritingResponse",
+    "Seconds": 2.268,
+    "Passed": true
+  },
+  {
+    "Name": "rechargeInitialNativeKeepsSchemaTypesAndExactBinaryGstRounding",
+    "Seconds": 2.678,
+    "Passed": true
+  },
+  {
+    "Name": "verifiedPaymentRejectsFinancialChangeAfterStatusProbeInRealMongo",
+    "Seconds": 1.518,
+    "Passed": true
+  },
+  {
+    "Name": "concurrentReceiptsHaveDifferentCounterNumbersWithRealMongoConflicts",
+    "Seconds": 1.605,
+    "Passed": true
+  },
+  {
+    "Name": "paytmNativeChangedFinancialRowDuringLookupCannotBeCredited",
+    "Seconds": 1.335,
+    "Passed": true
+  },
+  {
+    "Name": "discountConcurrentConsumeAndManualApplyCannotLeaveTwoActiveFamilies",
+    "Seconds": 1.599,
+    "Passed": true
+  },
+  {
+    "Name": "verifiedPaymentLedgerFailureRollsBackStatusAndWalletInRealMongo",
+    "Seconds": 1.44,
+    "Passed": true
+  },
+  {
+    "Name": "discountRemovalNativeCancelsSelectedOfferAndAllCouponsWithoutChangingUsage",
+    "Seconds": 1.353,
+    "Passed": true
+  },
+  {
+    "Name": "discountRechargeCancellationAndSettlementUseTheSameActorFence",
+    "Seconds": 2.052,
+    "Passed": true
+  },
+  {
+    "Name": "transportFailureReviewsOnlyThatChannelWithRealSendingState",
+    "Seconds": 1.533,
+    "Passed": true
+  },
+  {
+    "Name": "staleReceiptLeaseCannotDispatchAfterAnotherWorkerReclaimsIt",
+    "Seconds": 1.36,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeExhaustedCurrentVariantRetainsSource410",
+    "Seconds": 1.581,
+    "Passed": true
+  },
+  {
+    "Name": "scheduledCancellationNativeOutboxFailureRollsBackWalletLedgerAndStatus",
+    "Seconds": 1.481,
+    "Passed": true
+  },
+  {
+    "Name": "webhookLedgerFailureRollsBackStatusAndWalletButKeepsAuditInRealMongo",
+    "Seconds": 1.556,
+    "Passed": true
+  },
+  {
+    "Name": "providerUnderpaymentThroughMobileFacadeLeavesRealMongoUntouched",
+    "Seconds": 1.872,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeRechargeRuleDoesNotRunAfterTwoConsultations",
+    "Seconds": 1.853,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeExistingLimitedMatchesPinnedNode",
+    "Seconds": 1.87,
+    "Passed": true
+  },
+  {
+    "Name": "offerFacetSeparatesStringFailureIdsPrivatePhoneCountsAndLatestDeviceCounts",
+    "Seconds": 1.548,
+    "Passed": true
+  },
+  {
+    "Name": "activeSystemNativeAggregationReturnsAllActiveRuleVariantsNotOnlyStateVariant",
+    "Seconds": 1.446,
+    "Passed": true
+  },
+  {
+    "Name": "reassignedNumberReservationCannotDispatchAnotherReceiptsInvoice",
+    "Seconds": 1.408,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeLimitedVariantChangePreservesExhaustion",
+    "Seconds": 1.594,
+    "Passed": true
+  },
+  {
+    "Name": "activeManualCouponNativeAggregationIncludesFixedPricingModesAndDefaults",
+    "Seconds": 1.86,
+    "Passed": true
+  },
+  {
+    "Name": "discountFenceCanonicalActorRepresentationsShareOneVersionDocument",
+    "Seconds": 1.533,
+    "Passed": true
+  },
+  {
+    "Name": "paytmNativeRejectsFailedWrongOrderAmountCurrencyAndMerchantProof",
+    "Seconds": 1.579,
+    "Passed": true
+  },
+  {
+    "Name": "twoChannelsReuseOneDurableReceiptNumber",
+    "Seconds": 2.391,
+    "Passed": true
+  },
+  {
+    "Name": "waitlistCancellationNativePreservesEarlierOfferAndCouponUsage",
+    "Seconds": 1.662,
+    "Passed": true
+  },
+  {
+    "Name": "offerSegmentsReadRealTopupAndStringFailureRowsWithoutMutatingWalletOrWaitlists",
+    "Seconds": 1.51,
+    "Passed": true
+  },
+  {
+    "Name": "rechargeInitialNativeEncryptionFailureRollsBackReplacementSnapshot",
+    "Seconds": 1.424,
+    "Passed": true
+  },
+  {
+    "Name": "discountFenceDoesNotSerializeUnrelatedActors",
+    "Seconds": 1.548,
+    "Passed": true
+  },
+  {
+    "Name": "razorpayNativeMobileAndWebhookRaceCommitExactlyOneWalletCredit",
+    "Seconds": 1.509,
+    "Passed": true
+  },
+  {
+    "Name": "verifiedPaymentAndOrdinaryConfirmationShareOneRealMongoClaimUnderRetries",
+    "Seconds": 1.499,
+    "Passed": true
+  },
+  {
+    "Name": "verifiedMobileFacadePersistsAnalyticsFlagAndSingleLedgerInRealMongo",
+    "Seconds": 1.406,
+    "Passed": true
+  },
+  {
+    "Name": "capturedDuplicateStagesOnlyOneReceiptAndRequiresNoCounterBeforeCredit",
+    "Seconds": 1.395,
+    "Passed": true
+  },
+  {
+    "Name": "anOlderFailureCannotOverrideANewerPollAndFailedOrderNeverReopens",
+    "Seconds": 1.373,
+    "Passed": true
+  },
+  {
+    "Name": "rechargeCreateNativeStoresNumericBsonButEncryptsOriginalProjection",
+    "Seconds": 1.491,
+    "Passed": true
+  },
+  {
+    "Name": "changedRecipientAfterNumberAllocationCannotEnterSending",
+    "Seconds": 1.473,
+    "Passed": true
+  },
+  {
+    "Name": "eligibleOfferMongoJoinsUseFailureSegmentAndActualSourceDailyWindowParsing",
+    "Seconds": 1.58,
+    "Passed": true
+  },
+  {
+    "Name": "receiptStagingFailureRollsBackCapturedStatusWalletLedgerAndRechargeWork",
+    "Seconds": 1.579,
+    "Passed": true
+  },
+  {
+    "Name": "revokedCounterCannotDispatchAlreadyNumberedReceipt",
+    "Seconds": 1.651,
+    "Passed": true
+  },
+  {
+    "Name": "discountConsumeActivationFailureRollsBackPreviousCoupon",
+    "Seconds": 1.616,
+    "Passed": true
+  },
+  {
+    "Name": "paytmNativeMobileCallbackAndReconciliationShareOneCredit",
+    "Seconds": 1.503,
+    "Passed": true
+  },
+  {
+    "Name": "accidentalCounterResetCannotReuseAJavaIssuedInvoiceNumber",
+    "Seconds": 1.585,
+    "Passed": true
+  },
+  {
+    "Name": "discountFenceVersionRollsBackWithTheBusinessWrite",
+    "Seconds": 1.588,
+    "Passed": true
+  },
+  {
+    "Name": "pendingReconciliationBatchUsesRealSourceFilterOldestSortAndFiftyLimit",
+    "Seconds": 1.959,
+    "Passed": true
+  },
+  {
+    "Name": "abandonedSendingIsReviewNotRunnableAndDoesNotRecreditMoney",
+    "Seconds": 1.547,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeFreshUnlimitedMatchesPinnedNode",
+    "Seconds": 1.53,
+    "Passed": true
+  },
+  {
+    "Name": "discountImpressionUnusedConsumeAndStaleCleanupUseTheSameFence",
+    "Seconds": 1.541,
+    "Passed": true
+  },
+  {
+    "Name": "discountManualActivationFailureRollsBackPreviousOffer",
+    "Seconds": 1.395,
+    "Passed": true
+  },
+  {
+    "Name": "sendingReservationRollsBackFinancialVersionFencesWhenReceiptWriteFails",
+    "Seconds": 1.533,
+    "Passed": true
+  },
+  {
+    "Name": "consumeNativeUnlimitedVariantChangeClearsOnlyExhaustion",
+    "Seconds": 2.793,
+    "Passed": true
+  }
+]

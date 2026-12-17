@@ -1,0 +1,363 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "scope": "Actual pure notification template functions and toMinutes; declared terminal branch inputs. No whole-helper, Mongo/Redis, network or financial execution.",
+  "templatesCases": [
+    {
+      "name": "Caller",
+      "scenario": "both-missed",
+      "expected": [
+        {
+          "title": "Missed Call Alert",
+          "body": "User tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "User"
+          }
+        },
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Caller",
+      "scenario": "consultant-missed",
+      "expected": [
+        {
+          "title": "Missed Call Alert",
+          "body": "Caller tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "Caller"
+          }
+        },
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Caller",
+      "scenario": "user-missed",
+      "expected": [
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Caller",
+      "scenario": "consultant-cancel",
+      "expected": [
+        {
+          "title": "Call Cancelled",
+          "body": "Consultant cancelled the call.",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "Caller",
+      "scenario": "user-cancel",
+      "expected": [
+        {
+          "title": "User Missed the Call",
+          "body": "Caller missed your call.",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "Caller"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Caller",
+      "scenario": "both-id-cancel",
+      "expected": []
+    },
+    {
+      "name": "Caller",
+      "scenario": "repeated-user-miss",
+      "expected": []
+    },
+    {
+      "name": "अर्जुन",
+      "scenario": "both-missed",
+      "expected": [
+        {
+          "title": "Missed Call Alert",
+          "body": "User tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "User"
+          }
+        },
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "अर्जुन",
+      "scenario": "consultant-missed",
+      "expected": [
+        {
+          "title": "Missed Call Alert",
+          "body": "अर्जुन tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "अर्जुन"
+          }
+        },
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "अर्जुन",
+      "scenario": "user-missed",
+      "expected": [
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "अर्जुन",
+      "scenario": "consultant-cancel",
+      "expected": [
+        {
+          "title": "Call Cancelled",
+          "body": "Consultant cancelled the call.",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "अर्जुन",
+      "scenario": "user-cancel",
+      "expected": [
+        {
+          "title": "User Missed the Call",
+          "body": "अर्जुन missed your call.",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "अर्जुन"
+          }
+        }
+      ]
+    },
+    {
+      "name": "अर्जुन",
+      "scenario": "both-id-cancel",
+      "expected": []
+    },
+    {
+      "name": "अर्जुन",
+      "scenario": "repeated-user-miss",
+      "expected": []
+    },
+    {
+      "name": "User",
+      "scenario": "both-missed",
+      "expected": [
+        {
+          "title": "Missed Call Alert",
+          "body": "User tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "User"
+          }
+        },
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "scenario": "consultant-missed",
+      "expected": [
+        {
+          "title": "Missed Call Alert",
+          "body": "User tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "User"
+          }
+        },
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "scenario": "user-missed",
+      "expected": [
+        {
+          "title": "Vedic Meet",
+          "body": "Consultant tried to call you. The system will retry within 30 minutes. Please be available to accept the call..",
+          "data": {
+            "screen": "order-history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "scenario": "consultant-cancel",
+      "expected": [
+        {
+          "title": "Call Cancelled",
+          "body": "Consultant cancelled the call.",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "scenario": "user-cancel",
+      "expected": [
+        {
+          "title": "User Missed the Call",
+          "body": "User missed your call.",
+          "data": {
+            "screen": "waitlist-history",
+            "userName": "User"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "scenario": "both-id-cancel",
+      "expected": []
+    },
+    {
+      "name": "User",
+      "scenario": "repeated-user-miss",
+      "expected": []
+    }
+  ],
+  "roundingCases": [
+    {
+      "milliseconds": -100000,
+      "expected": 0
+    },
+    {
+      "milliseconds": -1,
+      "expected": 0
+    },
+    {
+      "milliseconds": 0,
+      "expected": 0
+    },
+    {
+      "milliseconds": 1,
+      "expected": 0
+    },
+    {
+      "milliseconds": 299,
+      "expected": 0
+    },
+    {
+      "milliseconds": 300,
+      "expected": 0.01
+    },
+    {
+      "milliseconds": 301,
+      "expected": 0.01
+    },
+    {
+      "milliseconds": 599,
+      "expected": 0.01
+    },
+    {
+      "milliseconds": 600,
+      "expected": 0.01
+    },
+    {
+      "milliseconds": 1000,
+      "expected": 0.02
+    },
+    {
+      "milliseconds": 59000,
+      "expected": 0.98
+    },
+    {
+      "milliseconds": 59999,
+      "expected": 1
+    },
+    {
+      "milliseconds": 60000,
+      "expected": 1
+    },
+    {
+      "milliseconds": 60001,
+      "expected": 1
+    },
+    {
+      "milliseconds": 90000,
+      "expected": 1.5
+    },
+    {
+      "milliseconds": 123456,
+      "expected": 2.06
+    },
+    {
+      "milliseconds": 3600000,
+      "expected": 60
+    },
+    {
+      "milliseconds": 86399999,
+      "expected": 1440
+    },
+    {
+      "milliseconds": 86400000,
+      "expected": 1440
+    }
+  ]
+}

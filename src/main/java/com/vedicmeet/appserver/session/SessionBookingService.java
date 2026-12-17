@@ -13,6 +13,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import com.mongodb.MongoException;
 
 /**
  * Safe port of Node POST /v1/user/session/book. Unlike Node, this does not insert an orphan waitlist
@@ -35,17 +36,21 @@ public class SessionBookingService {
     private final SessionBookingPricingService pricing;
     private final ChatServerClient chat;
     private final String audioCourier;
+    private final SessionBookingSafetyGuard guard;
 
     public SessionBookingService(SessionBookingStore store, SessionBookingPricingService pricing,
                                  ChatServerClient chat,
-                                 @Value("${vedicmeet.session.audio-courier:}") String audioCourier) {
+                                 @Value("${vedicmeet.session.audio-courier:}") String audioCourier,
+                                 SessionBookingSafetyGuard guard) {
         this.store = store;
         this.pricing = pricing;
         this.chat = chat;
         this.audioCourier = audioCourier == null ? "" : audioCourier;
+        this.guard=guard;
     }
 
     public BookingResult book(Document authenticatedUser, Map<String, Object> request) {
+        guard.requireEnabled();
         if (authenticatedUser == null || authenticatedUser.get("_id") == null) {
             throw new IllegalStateException("Unauthorized");
         }
@@ -74,9 +79,9 @@ public class SessionBookingService {
             }
             if (store.hasActiveWaitlist(userId)) throw new IllegalStateException("You are already in waitlist!");
 
-            normalizeFcm(user, text(input.get("fcmToken")));
+            normalizeFcm(user, input.get("fcmToken"));
             boolean scheduled = "session-book".equals(requestedMode);
-            boolean applyOffer = !scheduled && bool(input.get("isOfferApply"));
+            boolean applyOffer = !scheduled && !Boolean.FALSE.equals(input.get("isOfferApply"));
             SessionBookingPricingService.Quote quote = pricing.quote(requestedMode, user, consultant,
                     applyOffer, text(input.get("couponCode")));
             if (!scheduled && quote.minimumBalanceMissing()) {
@@ -87,40 +92,41 @@ public class SessionBookingService {
             boolean modeLive = scheduled || modeLive(consultant, requestedMode);
             if (!modeLive) {
                 throw new ConsultantUnavailableException(
-                        "Consultant is not available  right now. we will call you as soon as they are online.");
+                        "Consultant is not available right now. we will call you as soon as they are online.");
             }
 
             SessionBookingStore.ScheduledCharge scheduledCharge = scheduled
                     ? scheduledCharge(sessionMeta, quote.basePrice(), number(user.get("wallet"))) : null;
-            Document form = bookingForm(input, user);
+            Document form = bookingForm(input);
+            BookingCommitAuthority authority=BookingCommitAuthority.capture(userLease,consultantLease,user,consultant,form);
             String threadId = createThread(user, consultant);
             Document waitlist = waitlist(user, consultant, sessionMeta, requestedMode, quote,
                     scheduledCharge, form, threadId, input.get("trafficSource"));
 
-            SessionBookingStore.PersistResult persisted = store.persist(waitlist, quote, scheduledCharge,
-                    modeLive, text(user.get("name")), text(consultant.get("accountName")));
-            try {
-                Map<String, Object> feed = new LinkedHashMap<>();
-                feed.put("threadId", threadId);
-                feed.put("form", form);
-                Map<String, Object> response = chat.feedFirstMessageForm(feed);
-                if (!Boolean.TRUE.equals(response.get("success"))) throw new IllegalStateException("CHAT_FORM_REJECTED");
-            } catch (RuntimeException integrationFailure) {
-                // Node leaves an inserted waitlist and returns failure here. A durable retry preserves
-                // the booking and makes the external chat write eventually consistent instead.
-                store.enqueueChatFormRetry(text(waitlist.get("_id")), threadId, form);
-            }
+            SessionBookingStore.PersistResult persisted = persist(waitlist,quote,scheduledCharge,
+                    modeLive,text(user.get("name")),text(consultant.get("accountName")),authority);
+            // Intake delivery is already durably staged in the booking transaction. Never make
+            // an unrecorded append here: the legacy chat endpoint has no idempotency contract.
 
             boolean clientReady = persisted.callInitiationQueued() && !"exotel".equalsIgnoreCase(audioCourier);
             persisted.waitlist().put("isConsultantJustReadyToConnect", clientReady);
             return new BookingResult(persisted.waitlist(), !scheduled);
         } finally {
-            store.release(consultantLease);
-            store.release(userLease);
+            release(consultantLease);
+            release(userLease);
         }
     }
 
+    private void release(SessionBookingStore.Lease lease){if(lease==null)return;try{store.release(lease);}catch(RuntimeException unavailable){org.slf4j.LoggerFactory.getLogger(getClass()).warn("Booking claim release deferred; original lease expiry remains in force");}}
+
     public boolean chatServerReady() { return chat.isReady(); }
+
+    private SessionBookingStore.PersistResult persist(Document waitlist,SessionBookingPricingService.Quote quote,
+            SessionBookingStore.ScheduledCharge charge,boolean modeLive,String userName,String consultantName,BookingCommitAuthority authority){
+        for(int attempt=0;;attempt++)try{return store.persist(waitlist,quote,charge,modeLive,userName,consultantName,authority);}
+        catch(RuntimeException failed){boolean aborted=false,unknown=false;for(Throwable cause=failed;cause!=null;cause=cause.getCause())if(cause instanceof MongoException mongo){aborted|=mongo.hasErrorLabel("TransientTransactionError");unknown|=mongo.hasErrorLabel("UnknownTransactionCommitResult");}
+            if(unknown)throw new IllegalStateException("BOOKING_COMMIT_OUTCOME_UNKNOWN");if(!aborted||attempt>=4)throw failed;}
+    }
 
     private String createThread(Document user, Document consultant) {
         Map<String, Object> cons = new LinkedHashMap<>();
@@ -173,7 +179,8 @@ public class SessionBookingService {
         return new Document("_id", new ObjectId()).append("orderId", store.nextOrderId())
                 .append("deviceUsedToken", uuid).append("user_id", text(user.get("_id")))
                 .append("consultant_id", text(consultant.get("_id")))
-                .append("requested_time", requestedSeconds).append("request_form", form)
+                .append("requested_time", requestedSeconds).append("request_form", new Document(form)
+                        .append("phoneNumber",doc(user.get("details")).get("phone")))
                 .append("coupon", quote.couponSnapshot()).append("session_info", session)
                 .append("used_for", isScheduled ? "session" : "private_call")
                 .append("status", "waiting").append("logs", new ArrayList<>())
@@ -198,24 +205,25 @@ public class SessionBookingService {
         return new SessionBookingStore.ScheduledCharge(amount, minutes, discount, slotDay, slot);
     }
 
-    private Document bookingForm(Document input, Document user) {
+    private Document bookingForm(Document input) {
         Document form = new Document();
         input.forEach((key, value) -> { if (!RESERVED_BODY_FIELDS.contains(key)) form.put(key, value); });
-        form.put("phoneNumber", doc(user.get("details")).get("phone"));
         return form;
     }
 
-    private void normalizeFcm(Document user, String incoming) {
-        List<String> before = strings(doc(user.get("device")).get("fcmToken"));
+    private void normalizeFcm(Document user, Object supplied) {
+        String incoming=supplied instanceof String s?s:"";
+        Object stored=doc(user.get("device")).get("fcmToken");
+        List<String> before = strings(stored);
         LinkedHashSet<String> clean = new LinkedHashSet<>();
-        before.stream().filter(v -> v != null && !v.isBlank()).forEach(clean::add);
-        if (incoming != null && !incoming.isBlank()) {
+        before.stream().filter(this::validFcm).forEach(clean::add);
+        if (validFcm(incoming)) {
             clean.remove(incoming);
             clean.add(incoming);
         }
         List<String> finalTokens = new ArrayList<>(clean);
         if (finalTokens.size() > 3) finalTokens = new ArrayList<>(finalTokens.subList(finalTokens.size() - 3, finalTokens.size()));
-        if (!before.equals(finalTokens)) store.updateFcmTokens(user.get("_id"), finalTokens);
+        if (!java.util.Objects.equals(stored,finalTokens)) store.updateFcmTokens(user.get("_id"), finalTokens);
         doc(user.computeIfAbsent("device", ignored -> new Document())).put("fcmToken", finalTokens);
     }
 
@@ -270,8 +278,9 @@ public class SessionBookingService {
     private Object asDocumentOrValue(Object value) { return value instanceof Map<?, ?> map ? document(map) : value; }
     private List<String> strings(Object value) {
         if (!(value instanceof List<?> list)) return new ArrayList<>();
-        return list.stream().filter(v -> v != null).map(String::valueOf).toList();
+        return list.stream().filter(String.class::isInstance).map(String.class::cast).toList();
     }
+    private boolean validFcm(String token){return token!=null&&!token.matches("[\\s\\p{Z}\\uFEFF]*");}
     private Document document(Map<?, ?> map) {
         Document out = new Document();
         if (map != null) map.forEach((key, value) -> out.put(String.valueOf(key), convert(value)));

@@ -4,11 +4,11 @@ import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -18,9 +18,8 @@ import java.util.regex.Pattern;
 
 /**
  * Admin consultant-payout module. Port of utils/classes/payout-service.js (routed by
- * rest-apis/modules/admin/payout.js). The two read paths (list, listForSpecificMonth) are ported
- * faithfully. The Excel export and the settlement upload are file-transport / money seams — see the
- * per-method comments. Money movement (uploadExcelWithSettlement) is DOUBLE-gated and NOT ported.
+ * rest-apis/modules/admin/payout.js). Native workbook and transactional bookkeeping delegates
+ * replace the former file stubs. Execution stays default-off pending financial/provider review.
  */
 @Service
 public class AdminPayoutService {
@@ -32,44 +31,49 @@ public class AdminPayoutService {
     private final AdminMongoSupport support;
     private final AppConstants constants;
     private final boolean payoutExecutionEnabled;
+    private final AdminPayoutWorkbookService workbooks;
+    private final AdminPayoutSettlementService settlements;
+
+    @Autowired
+    public AdminPayoutService(MongoTemplate mongo, AdminMongoSupport support, AppConstants constants,
+                              @Value("${vedicmeet.payout.execution-enabled:false}") boolean payoutExecutionEnabled,
+                              AdminPayoutWorkbookService workbooks, AdminPayoutSettlementService settlements) {
+        this.mongo=mongo;this.support=support;this.constants=constants;this.payoutExecutionEnabled=payoutExecutionEnabled;
+        this.workbooks=workbooks;this.settlements=settlements;
+    }
 
     public AdminPayoutService(MongoTemplate mongo, AdminMongoSupport support, AppConstants constants,
-                              @Value("${vedicmeet.payout.execution-enabled:false}") boolean payoutExecutionEnabled) {
-        this.mongo = mongo;
-        this.support = support;
-        this.constants = constants;
-        this.payoutExecutionEnabled = payoutExecutionEnabled;
+                              boolean payoutExecutionEnabled) {
+        this(mongo,support,constants,payoutExecutionEnabled,new AdminPayoutWorkbookService(mongo,"UTC"),null);
     }
 
-    /**
-     * SEAM(file-transport): payout.js:8-24 -> PayoutService.downloadExel(query) writes an .xlsx to disk and
-     * streams it via res.download(). AdminPayoutController returns an empty CSV (file streaming is not wired in
-     * this migration), so the generated file is unobservable. The sheet-building reads are intentionally not
-     * re-run here (unobservable + money-adjacent). Documented seam for the manual transfer.
-     */
-    public Map<String, Object> export(Map<String, String> query) {
-        return new LinkedHashMap<>();
+    /** Source downloadExel: actual XLSX bytes, not an empty CSV or JSON success seam. */
+    public AdminPayoutWorkbookService.Export export(Map<String, String> query) {
+        return workbooks.build(query,false);
     }
 
-    /** SEAM(file-transport): payout.js:27-42 -> PayoutService.downloadExcelWithPeriod(query). Same seam as export(). */
-    public Map<String, Object> exportWithPeriod(Map<String, String> query) {
-        return new LinkedHashMap<>();
+    /** Source period-filtered workbook, retaining its inclusive-end query and display timezone. */
+    public AdminPayoutWorkbookService.Export exportWithPeriod(Map<String, String> query) {
+        return workbooks.build(query,true);
     }
 
     /**
      * MONEY / HUMAN-REVIEW REQUIRED — payout.js:45-63 -> PayoutService.uploadExcelWithSettlement(req.body, req.files)
      * parses an uploaded settlement spreadsheet and writes payout + wallet records (moves money). Double-gated:
      * (1) {@code @MigrationWrite} on the controller (MIGRATION_WRITES_ENABLED=false blocks the route before this
-     * runs) and (2) {@code vedicmeet.payout.execution-enabled} (PAYOUT_EXECUTION_ENABLED=false) below. The
-     * multipart file (req.files) is also not wired in the Java controller (@RequestBody JSON only), so the
-     * settlement source is unavailable. Do NOT implement fund movement without human sign-off.
+     * runs) and (2) {@code vedicmeet.payout.execution-enabled} (PAYOUT_EXECUTION_ENABLED=false) below.
+     * Startup additionally requires explicit Java ownership, media and recorded review approval.
+     * This records already-processed bank transfers; it does not send money to a bank provider.
      */
     public Map<String, Object> uploadWithSettlement(Map<String, Object> body) {
+        return uploadWithSettlement(body,null);
+    }
+    public Map<String, Object> uploadWithSettlement(Map<String, Object> body, MultipartFile file) {
         if (!payoutExecutionEnabled) {
             throw new IllegalStateException("Payout settlement execution is disabled pending human review");
         }
-        throw new UnsupportedOperationException(
-                "Payout settlement not ported: requires multipart file transport and human sign-off before moving money");
+        if(settlements==null)throw new IllegalStateException("Payout settlement service is not configured");
+        return settlements.upload(file);
     }
 
     public Map<String, Object> list(Map<String, String> query) {
@@ -138,21 +142,12 @@ public class AdminPayoutService {
     /**
      * FAITHFUL: payout-service.js:24-47 getThePayableAmount. Reads master.payment.PG/TDS (defaults 2.5/10 when
      * falsy) and applies PG then TDS, re-rounding each intermediate to 2 decimals (JS toFixed) before subtracting.
-     * PARITY-RISK(node-quirk): JS Number.prototype.toFixed has float-boundary rounding (e.g. (1.005).toFixed(2)
-     * === "1.00"); this uses BigDecimal HALF_UP, which can differ on exact .xx5 boundaries. Returns a String,
-     * exactly like Node.
+     * PayoutMath rounds the exact binary double, including float boundaries and negative zero.
      */
     private String getThePayableAmount(double availableBalance) {
         Document master = mongo.getCollection(Collections.MASTERS).find(new Document()).first();
         Document payment = master == null ? null : (Document) master.get("payment");
-        double pgCharge = payment != null && truthy(payment.get("PG")) ? number(payment.get("PG")) : 2.5;
-        double tdsCharge = payment != null && truthy(payment.get("TDS")) ? number(payment.get("TDS")) : 10;
-
-        double paymentGatewayAmount = round2(availableBalance * pgCharge / 100.0);
-        double subtotal = availableBalance - paymentGatewayAmount;
-        double tdsChargeAmount = round2(subtotal * tdsCharge / 100.0);
-        double payableAmount = subtotal - tdsChargeAmount;
-        return toFixed2(payableAmount);
+        return PayoutMath.payable(availableBalance,payment);
     }
 
     public Map<String, Object> specificMonth(Map<String, String> query) {
@@ -208,18 +203,4 @@ public class AdminPayoutService {
         catch (NumberFormatException e) { return Double.NaN; }
     }
 
-    private static boolean truthy(Object value) {
-        if (value == null) return false;
-        if (value instanceof Boolean b) return b;
-        if (value instanceof Number n) { double d = n.doubleValue(); return d != 0 && !Double.isNaN(d); }
-        return !String.valueOf(value).isEmpty();
-    }
-
-    private static double round2(double value) {
-        return BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP).doubleValue();
-    }
-
-    private static String toFixed2(double value) {
-        return BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP).toPlainString();
-    }
 }

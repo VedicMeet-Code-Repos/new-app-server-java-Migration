@@ -17,8 +17,10 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** From PR #5 on GitHub; the banner check now follows the user-branch read / consultant-branch write split. */
 class ExploreControllerRouteTest {
 
     @Test
@@ -47,10 +49,12 @@ class ExploreControllerRouteTest {
     }
 
     @Test
-    void bannerHomeRemainsAuthenticatedAndBehindMigrationWriteGate() {
+    void bannerHomeIsAuthenticatedAndOnlyItsConsultantBranchFollowsTheWriteSwitch() {
         Method home = Arrays.stream(BannerController.class.getDeclaredMethods())
                 .filter(method -> method.getName().equals("home")).findFirst().orElseThrow();
-        assertNotNull(home.getAnnotation(MigrationWrite.class));
+        // The user branch is a read. BannerController checks the write switch itself for userType=cons
+        // (covered by BannerControllerTest), so the whole route is not annotated.
+        assertNull(home.getAnnotation(MigrationWrite.class));
         assertNotNull(home.getAnnotation(RequireRole.class));
         assertTrue(Arrays.asList(home.getAnnotation(RequireRole.class).value())
                 .containsAll(Arrays.asList(Role.USER, Role.CONSULTANT)));

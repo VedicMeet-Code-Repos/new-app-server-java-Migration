@@ -107,7 +107,13 @@ public class PaytmGatewayClient {
     }
 
     public PaymentReconciliationService.ReconStatus status(String orderId) {
-        if (!present(orderId)) return PaymentReconciliationService.ReconStatus.ERROR;
+        return statusDetails(orderId).status();
+    }
+
+    public boolean isStatusReady(){return configured(false);}
+
+    public ProviderPaymentStatus statusDetails(String orderId) {
+        if (!present(orderId)) return ProviderPaymentStatus.unavailable(PaymentReconciliationService.ReconStatus.ERROR);
         try {
             requireConfigured(false);
             Map<String, Object> body = new LinkedHashMap<>();
@@ -121,23 +127,25 @@ public class PaytmGatewayClient {
             PaymentHttpTransport.Response response = http.exchange("POST",
                     stripTrailingSlash(baseUrl) + "/v3/order/status", Map.of(),
                     "application/json", request);
-            if (!response.is2xx()) return PaymentReconciliationService.ReconStatus.ERROR;
+            if (!response.is2xx()) return ProviderPaymentStatus.unavailable(PaymentReconciliationService.ReconStatus.ERROR);
 
             Map<String, Object> responseBody = map(json(response.body).get("body"));
             Map<String, Object> resultInfo = map(responseBody.get("resultInfo"));
             String status = upper(resultInfo.get("resultStatus"));
             String code = string(resultInfo.get("resultCode"));
+            PaymentReconciliationService.ReconStatus outcome = PaymentReconciliationService.ReconStatus.FAILED;
             if ("TXN_SUCCESS".equals(status) || "01".equals(code)) {
-                return PaymentReconciliationService.ReconStatus.SUCCESS;
+                outcome = PaymentReconciliationService.ReconStatus.SUCCESS;
+            } else if ("PENDING".equals(status) || "402".equals(code)) {
+                outcome = PaymentReconciliationService.ReconStatus.PENDING;
             }
-            if ("PENDING".equals(status) || "402".equals(code)) {
-                return PaymentReconciliationService.ReconStatus.PENDING;
-            }
-            return PaymentReconciliationService.ReconStatus.FAILED;
+            return new ProviderPaymentStatus(true, outcome, responseBody);
         } catch (Exception e) {
-            return PaymentReconciliationService.ReconStatus.ERROR;
+            return ProviderPaymentStatus.unavailable(PaymentReconciliationService.ReconStatus.ERROR);
         }
     }
+
+    boolean matchesMerchant(Object value) { return value != null && merchantId.equals(String.valueOf(value)); }
 
     /** Verify the provider checksum on the callback fields before any status lookup or write. */
     public boolean verifyCallback(Map<String, Object> callback) {

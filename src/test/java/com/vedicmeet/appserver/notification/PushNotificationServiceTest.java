@@ -84,4 +84,13 @@ class PushNotificationServiceTest {
         assertEquals("45000ms", sub(m, "android").get("ttl"));
         assertFalse(sub(sub(sub(m, "apns"), "payload"), "aps").containsKey("alert"));
     }
+
+    @Test
+    void directTtlMessageSetsAndroidAndApnsExpiration() {
+        var m = msg(svc.buildDirectFcmMessageWithTtl("tok", "title", "body",
+                Map.of("type", "styled_test"), null, false, 60));
+        assertEquals("60s", sub(m, "android").get("ttl"));
+        assertTrue(sub(m, "apns").containsKey("headers"));
+        assertFalse(sub(sub(sub(m, "apns"), "payload"), "aps").containsKey("alert"));
+    }
 }

@@ -1,0 +1,1190 @@
+{
+  "CREATE": {
+    "type": "object",
+    "keys": {
+      "profileImage": {
+        "type": "any",
+        "flags": {
+          "presence": "optional"
+        },
+        "metas": [
+          {
+            "swaggerType": "file"
+          }
+        ]
+      },
+      "name": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "min",
+            "args": {
+              "limit": 2
+            }
+          },
+          {
+            "name": "max",
+            "args": {
+              "limit": 50
+            }
+          },
+          {
+            "name": "pattern",
+            "args": {
+              "regex": "/^(?=.*[a-zA-Z])[a-zA-Z0-9!@#$%^&*()_+{}|:\"<>?[\\];',.\\/\\\\ -]+$/"
+            }
+          }
+        ],
+        "preferences": {
+          "messages": {
+            "string.pattern.base": "Name must contain at least one letter or number."
+          }
+        }
+      },
+      "userName": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        }
+      },
+      "email": {
+        "type": "string",
+        "flags": {
+          "presence": "required"
+        },
+        "rules": [
+          {
+            "name": "email",
+            "args": {
+              "options": {
+                "minDomainSegments": 2
+              }
+            }
+          },
+          {
+            "name": "pattern",
+            "args": {
+              "regex": "/^[a-zA-Z0-9]+(?:[._][a-zA-Z0-9]+)*@[a-zA-Z0-9]+(?:\\.[a-zA-Z0-9]+)*$/"
+            }
+          }
+        ],
+        "preferences": {
+          "messages": {
+            "string.pattern.base": "Email must be in the format \"user@example.com\"."
+          }
+        }
+      },
+      "countryCode": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "score": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "0",
+          "",
+          null
+        ]
+      },
+      "mobile": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "min",
+            "args": {
+              "limit": 10
+            }
+          },
+          {
+            "name": "max",
+            "args": {
+              "limit": 15
+            }
+          }
+        ],
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "gender": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "male",
+          "female",
+          "",
+          null
+        ]
+      },
+      "dob": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "consType": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "trim",
+            "args": {
+              "enabled": true
+            }
+          }
+        ],
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "language": {
+        "type": "alternatives",
+        "flags": {
+          "presence": "optional"
+        },
+        "matches": [
+          {
+            "schema": {
+              "type": "array",
+              "flags": {
+                "single": true
+              },
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "primarySkills": {
+        "type": "alternatives",
+        "flags": {
+          "presence": "optional"
+        },
+        "matches": [
+          {
+            "schema": {
+              "type": "array",
+              "flags": {
+                "single": true
+              },
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "otherSkills": {
+        "type": "alternatives",
+        "flags": {
+          "presence": "optional"
+        },
+        "matches": [
+          {
+            "schema": {
+              "type": "array",
+              "flags": {
+                "single": true
+              },
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "expertise": {
+        "type": "alternatives",
+        "flags": {
+          "presence": "optional"
+        },
+        "matches": [
+          {
+            "schema": {
+              "type": "array",
+              "flags": {
+                "single": true
+              },
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "avgLiveBrier": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "deviceToken": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "fcmToken": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "address": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "city": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "state": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "country": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "pincode": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "reasonOfOnboard": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "mainSourceIncome": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "qualification": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "highestQualification": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "learnAstrologyFrom": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "instaLink": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "faceBookLink": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "linkedinLink": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "youTubeLink": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "foreignCountryNo": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "workingFullTimeJob": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "greaterChallengeAndConquer": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "bio": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "isRefer": {
+        "type": "boolean",
+        "flags": {
+          "presence": "optional"
+        }
+      },
+      "referCode": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        }
+      },
+      "experienceYear": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "integer"
+          }
+        ]
+      },
+      "dailyWorkHour": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "integer"
+          }
+        ]
+      },
+      "hearAboutUs": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "otherOnlinePlatformWork": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "minimumEarningExpectation": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "price": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "integer"
+          }
+        ]
+      },
+      "whenHearAboutUs": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "onlinePlatformWork": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "onlinePlatformName": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "problems": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "uuid": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "lastDevice": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "dateOfBirth": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      }
+    }
+  },
+  "UPDATE": {
+    "type": "object",
+    "keys": {
+      "profileImage": {
+        "type": "any",
+        "flags": {
+          "presence": "optional"
+        },
+        "metas": [
+          {
+            "swaggerType": "file"
+          }
+        ]
+      },
+      "userName": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        }
+      },
+      "name": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "min",
+            "args": {
+              "limit": 2
+            }
+          },
+          {
+            "name": "max",
+            "args": {
+              "limit": 50
+            }
+          },
+          {
+            "name": "pattern",
+            "args": {
+              "regex": "/^(?=.*[a-zA-Z])[a-zA-Z0-9!@#$%^&*()_+{}|:\"<>?[\\];',.\\/\\\\ -]+$/"
+            }
+          }
+        ],
+        "preferences": {
+          "messages": {
+            "string.pattern.base": "Name must contain at least one letter or number."
+          }
+        }
+      },
+      "accountName": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "email": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          ""
+        ]
+      },
+      "countryCode": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "mobile": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "min",
+            "args": {
+              "limit": 10
+            }
+          },
+          {
+            "name": "max",
+            "args": {
+              "limit": 15
+            }
+          }
+        ],
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "score": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "0",
+          "",
+          null
+        ]
+      },
+      "gender": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "male",
+          "female",
+          "",
+          null
+        ]
+      },
+      "dateOfBirth": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "consType": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "trim",
+            "args": {
+              "enabled": true
+            }
+          }
+        ],
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "language": {
+        "type": "alternatives",
+        "matches": [
+          {
+            "schema": {
+              "type": "array",
+              "flags": {
+                "single": true
+              },
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "primarySkills": {
+        "type": "alternatives",
+        "matches": [
+          {
+            "schema": {
+              "type": "array",
+              "flags": {
+                "single": true
+              },
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "otherSkills": {
+        "type": "alternatives",
+        "matches": [
+          {
+            "schema": {
+              "type": "array",
+              "rules": [
+                {
+                  "name": "min",
+                  "args": {
+                    "limit": 0
+                  }
+                }
+              ],
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "otherSkillsDeleted": {
+        "type": "boolean",
+        "flags": {
+          "presence": "optional"
+        }
+      },
+      "expertise": {
+        "type": "alternatives",
+        "matches": [
+          {
+            "schema": {
+              "type": "array",
+              "flags": {
+                "single": true
+              },
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "avgLiveBrier": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "deviceToken": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "fcmToken": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "address": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "city": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "state": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "pincode": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "reasonOfOnboard": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "mainSourceIncome": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "qualification": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "highestQualification": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "learnAstrologyFrom": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "instaLink": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "faceBookLink": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "bio": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "linkedinLink": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "youTubeLink": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "foreignCountryNo": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "workingFullTimeJob": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "greaterChallengeAndConquer": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "isRefer": {
+        "type": "boolean",
+        "flags": {
+          "presence": "optional"
+        }
+      },
+      "experienceYear": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "integer"
+          }
+        ]
+      },
+      "dailyWorkHour": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "hearAboutUs": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "otherOnlinePlatformWork": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "minimumEarningExpectation": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "price": {
+        "type": "number",
+        "flags": {
+          "presence": "optional"
+        },
+        "rules": [
+          {
+            "name": "integer"
+          }
+        ]
+      },
+      "consultantId": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        }
+      },
+      "whenHearAboutUs": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "onlinePlatformWork": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      },
+      "onlinePlatformName": {
+        "type": "string",
+        "flags": {
+          "presence": "optional"
+        },
+        "allow": [
+          "",
+          null
+        ]
+      }
+    }
+  }
+}

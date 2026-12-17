@@ -1,0 +1,227 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "evidence": "Verbatim Node await, success, generic catch and unavailable-consultant response expressions with a controlled synthetic Axios promise; no running Node/provider/native DB. Raw Node error detail is intentionally redacted in Java.",
+  "expressionSha256": "b47729f108a795be17f554f749c9e7478f19d599a4c64879e3e56f9cd7cf81a3",
+  "offlineExpected": {
+    "success": false,
+    "message": "Consultant is not available right now. we will call you as soon as they are online.",
+    "code": 400,
+    "error": "Consultant is not available right now. we will call you as soon as they are online."
+  },
+  "cases": [
+    {
+      "name": "saved message",
+      "status": 200,
+      "body": "{\"success\":true,\"data\":\"000000000000000000000005\"}",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": true,
+        "data": {
+          "_id": "000000000000000000000004",
+          "status": "waiting",
+          "isConsultantJustReadyToConnect": true
+        }
+      },
+      "afterRelease": [
+        "chat-request",
+        "chat-return",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "false body",
+      "status": 200,
+      "body": "{\"success\":false}",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": true,
+        "data": {
+          "_id": "000000000000000000000004",
+          "status": "waiting",
+          "isConsultantJustReadyToConnect": true
+        }
+      },
+      "afterRelease": [
+        "chat-request",
+        "chat-return",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "no ack",
+      "status": 200,
+      "body": "{}",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": true,
+        "data": {
+          "_id": "000000000000000000000004",
+          "status": "waiting",
+          "isConsultantJustReadyToConnect": true
+        }
+      },
+      "afterRelease": [
+        "chat-request",
+        "chat-return",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "null",
+      "status": 200,
+      "body": "null",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": true,
+        "data": {
+          "_id": "000000000000000000000004",
+          "status": "waiting",
+          "isConsultantJustReadyToConnect": true
+        }
+      },
+      "afterRelease": [
+        "chat-request",
+        "chat-return",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "array",
+      "status": 200,
+      "body": "[]",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": true,
+        "data": {
+          "_id": "000000000000000000000004",
+          "status": "waiting",
+          "isConsultantJustReadyToConnect": true
+        }
+      },
+      "afterRelease": [
+        "chat-request",
+        "chat-return",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "malformed",
+      "status": 200,
+      "body": "synthetic not JSON",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": true,
+        "data": {
+          "_id": "000000000000000000000004",
+          "status": "waiting",
+          "isConsultantJustReadyToConnect": true
+        }
+      },
+      "afterRelease": [
+        "chat-request",
+        "chat-return",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "empty",
+      "status": 200,
+      "body": "",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": true,
+        "data": {
+          "_id": "000000000000000000000004",
+          "status": "waiting",
+          "isConsultantJustReadyToConnect": true
+        }
+      },
+      "afterRelease": [
+        "chat-request",
+        "chat-return",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "no content",
+      "status": 204,
+      "body": "",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": true,
+        "data": {
+          "_id": "000000000000000000000004",
+          "status": "waiting",
+          "isConsultantJustReadyToConnect": true
+        }
+      },
+      "afterRelease": [
+        "chat-request",
+        "chat-return",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "server error",
+      "status": 503,
+      "body": "{\"success\":false}",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": false,
+        "message": "Internal server error",
+        "code": 500,
+        "error": "SYNTHETIC_DOWNSTREAM_DETAIL"
+      },
+      "afterRelease": [
+        "chat-request",
+        "booking-response"
+      ]
+    },
+    {
+      "name": "transport unknown",
+      "status": 0,
+      "body": "",
+      "beforeRelease": [
+        "chat-request"
+      ],
+      "respondedBeforeRelease": false,
+      "expected": {
+        "success": false,
+        "message": "Internal server error",
+        "code": 500,
+        "error": "SYNTHETIC_DOWNSTREAM_DETAIL"
+      },
+      "afterRelease": [
+        "chat-request",
+        "booking-response"
+      ]
+    }
+  ]
+}

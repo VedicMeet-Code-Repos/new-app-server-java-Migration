@@ -1,0 +1,128 @@
+[
+  {
+    "name": "cons_session_init",
+    "nodePath": "/api/cons/session/init",
+    "javaPath": "/v2/cons/session/init",
+    "method": "GET",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "write": true,
+    "note": "@MigrationWrite — Node creates/loads the chat thread. Java returns the disabled envelope while SESSION_EXECUTION is OFF, so a Node-golden vs Java diff is EXPECTED until that flag is enabled (that is the point of this fixture).",
+    "ignore": ["data._id", "data.createdAt", "data.updatedAt"]
+  },
+  {
+    "name": "cons_session_active_waitlist",
+    "nodePath": "/api/cons/session/active_waitlist",
+    "javaPath": "/v2/cons/session/active_waitlist",
+    "method": "GET",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "note": "Read.",
+    "ignore": ["data[].createdAt", "data[].updatedAt", "data[].remainingTime"]
+  },
+  {
+    "name": "cons_session_waitlist_history",
+    "nodePath": "/api/cons/session/waitlist_history?type=chat&consultationType=paid",
+    "javaPath": "/v2/cons/session/waitlist_history?type=chat&consultationType=paid",
+    "method": "GET",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "note": "Read. Query params type + consultationType.",
+    "ignore": ["data[].createdAt", "data[].updatedAt"]
+  },
+  {
+    "name": "cons_session_get_live_event",
+    "nodePath": "/api/cons/session/get_live_event",
+    "javaPath": "/v2/cons/session/get_live_event",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "event_id": "${EVENT_ID}" },
+    "note": "Read despite POST — no @MigrationWrite. Body field is event_id.",
+    "ignore": ["data.createdAt", "data.updatedAt", "data.startTime", "data.endTime"]
+  },
+  {
+    "name": "cons_session_block_waitlist",
+    "nodePath": "/api/cons/session/block_waitlist",
+    "javaPath": "/v2/cons/session/block_waitlist",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "waitlistId": "${WAITLIST_ID}", "reason": "parity" },
+    "write": true,
+    "note": "@MigrationWrite — blocks a waitlist request.",
+    "ignore": ["data.updatedAt"]
+  },
+  {
+    "name": "cons_session_refund_waitlist_request",
+    "nodePath": "/api/cons/session/refund_waitlist_request",
+    "javaPath": "/v2/cons/session/refund_waitlist_request",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "waitlistId": "${WAITLIST_ID}" },
+    "write": true,
+    "note": "@MigrationWrite — requests a refund for a waitlist entry.",
+    "ignore": ["data.updatedAt"]
+  },
+  {
+    "name": "cons_session_refund_waitlist_immediate",
+    "nodePath": "/api/cons/session/refund_waitlist_immediate",
+    "javaPath": "/v2/cons/session/refund_waitlist_immediate",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "waitlistId": "${WAITLIST_ID}" },
+    "write": true,
+    "note": "@MigrationWrite + MONEY — immediate refund moves funds. Double-gated; RUN_WRITES=1 + TEST only, never production.",
+    "ignore": ["data.updatedAt", "data.transactionId"]
+  },
+  {
+    "name": "cons_session_notify_user_to_connect",
+    "nodePath": "/api/cons/session/notify_user_to_connect",
+    "javaPath": "/v2/cons/session/notify_user_to_connect",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "waitlistId": "${WAITLIST_ID}" },
+    "write": true,
+    "note": "@MigrationWrite — pushes a connect notification (FCM) to the user.",
+    "ignore": ["data.updatedAt"]
+  },
+  {
+    "name": "cons_session_take_offline_session",
+    "nodePath": "/api/cons/session/take_offline_session",
+    "javaPath": "/v2/cons/session/take_offline_session",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "waitlistId": "${WAITLIST_ID}", "isQuickCallConnect": false },
+    "write": true,
+    "note": "@MigrationWrite — starts an offline session for the waitlist entry.",
+    "ignore": ["data.updatedAt", "data._id"]
+  },
+  {
+    "name": "cons_session_generate_token_1to1",
+    "nodePath": "/api/cons/session/generate_token_1to1",
+    "javaPath": "/v2/cons/session/generate_token_1to1",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "roomId": "${ROOM_ID}" },
+    "write": true,
+    "note": "@MigrationWrite — mints a LiveKit token for the consultant side. Returns LIVEKIT_NOT_CONFIGURED when creds absent.",
+    "ignore": ["data.token", "token"]
+  },
+  {
+    "name": "cons_session_create_live_event",
+    "nodePath": "/api/cons/session/create_live_event",
+    "javaPath": "/v2/cons/session/create_live_event",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "title": "Parity Live", "consultationType": "chat" },
+    "write": true,
+    "note": "@MigrationWrite — creates a live event doc.",
+    "ignore": ["data._id", "data.createdAt", "data.updatedAt", "data.startTime"]
+  },
+  {
+    "name": "cons_session_close_live_event",
+    "nodePath": "/api/cons/session/close_live_event",
+    "javaPath": "/v2/cons/session/close_live_event",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "event_id": "${EVENT_ID}" },
+    "write": true,
+    "note": "@MigrationWrite — closes a live event.",
+    "ignore": ["data.updatedAt", "data.endTime"]
+  }
+]

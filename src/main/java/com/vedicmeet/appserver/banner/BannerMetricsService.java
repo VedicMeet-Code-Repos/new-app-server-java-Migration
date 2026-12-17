@@ -13,6 +13,7 @@ import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
 
 /**
  * Faithful port of the consultant home-banner metric helpers in Node banner.js
@@ -34,11 +35,11 @@ public class BannerMetricsService {
         this.mongo = mongo;
     }
 
-    /** { dayStart: local 00:00:00.000, dayEnd: local 23:59:59.999 }. */
+    /** { dayStart: UTC 00:00:00.000, dayEnd: UTC 23:59:59.999 }. */
     private Date[] dayRange() {
-        Calendar s = Calendar.getInstance();
+        Calendar s = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         s.set(Calendar.HOUR_OF_DAY, 0); s.set(Calendar.MINUTE, 0); s.set(Calendar.SECOND, 0); s.set(Calendar.MILLISECOND, 0);
-        Calendar e = Calendar.getInstance();
+        Calendar e = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         e.set(Calendar.HOUR_OF_DAY, 23); e.set(Calendar.MINUTE, 59); e.set(Calendar.SECOND, 59); e.set(Calendar.MILLISECOND, 999);
         return new Date[]{s.getTime(), e.getTime()};
     }

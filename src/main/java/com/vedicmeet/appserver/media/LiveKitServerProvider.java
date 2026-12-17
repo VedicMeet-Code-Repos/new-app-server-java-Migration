@@ -1,12 +1,19 @@
 package com.vedicmeet.appserver.media;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.livekit.server.AccessToken;
 import io.livekit.server.CanPublish;
 import io.livekit.server.CanSubscribe;
 import io.livekit.server.EgressServiceClient;
+import io.livekit.server.EncodedOutputs;
 import io.livekit.server.RoomJoin;
 import io.livekit.server.RoomName;
 import livekit.LivekitEgress;
+import jakarta.annotation.PreDestroy;
+import okhttp3.OkHttpClient;
+import okhttp3.ResponseBody;
 import org.bson.Document;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -14,7 +21,6 @@ import retrofit2.Response;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +30,11 @@ import java.util.Map;
  * No network client is usable unless the independent provider gate and all credentials are set.
  */
 @Component
-public class LiveKitServerProvider implements LiveKitProvider {
+public class LiveKitServerProvider implements LiveKitProvider, AutoCloseable {
+
+    private static final ObjectMapper ERROR_JSON = new ObjectMapper()
+            .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+    private static final int MAX_ERROR_BYTES = 16 * 1024;
 
     private final boolean enabled;
     private final String serverUrl;
@@ -35,6 +45,9 @@ public class LiveKitServerProvider implements LiveKitProvider {
     private final String s3Secret;
     private final String s3Region;
     private final String s3Bucket;
+    private EgressServiceClient egressClient;
+    private OkHttpClient egressHttpClient;
+    private volatile boolean closed;
 
     public LiveKitServerProvider(
             @Value("${vedicmeet.livekit.enabled:false}") boolean enabled,
@@ -77,19 +90,29 @@ public class LiveKitServerProvider implements LiveKitProvider {
 
     @Override
     public Document startAudioRecording(String roomName) {
+        return startRecording(roomName, null, false);
+    }
+
+    @Override
+    public Document startRecording(String roomName, String sessionId, boolean isVideo) {
         requireReady();
         requireS3();
         required(roomName, "ROOM_NAME_REQUIRED");
         LivekitEgress.S3Upload destination = LivekitEgress.S3Upload.newBuilder()
                 .setAccessKey(s3AccessKey).setSecret(s3Secret).setRegion(s3Region)
                 .setBucket(s3Bucket).build();
-        String path = "recordings/" + safeRoom(roomName) + "-" + System.currentTimeMillis() + ".ogg";
+        String prefix = sessionId == null || sessionId.isEmpty() ? roomName : sessionId;
+        String extension = isVideo ? "mp4" : "ogg";
+        LivekitEgress.EncodedFileType fileType = isVideo
+                ? LivekitEgress.EncodedFileType.MP4 : LivekitEgress.EncodedFileType.OGG;
+        String path = "recordings/" + prefix + "-" + System.currentTimeMillis() + "." + extension;
         LivekitEgress.EncodedFileOutput output = LivekitEgress.EncodedFileOutput.newBuilder()
-                .setFileType(LivekitEgress.EncodedFileType.OGG).setFilepath(path)
+                .setFileType(fileType).setFilepath(path).setDisableManifest(true)
                 .setS3(destination).build();
         try {
             Response<LivekitEgress.EgressInfo> response = egress().startRoomCompositeEgress(
-                    roomName, output, "", null, null, true, false, "").execute();
+                    roomName, new EncodedOutputs(output, null, null, null),
+                    "", null, null, !isVideo, false, "").execute();
             return body(response, "LIVEKIT_START_RECORDING_FAILED");
         } catch (IOException failure) {
             throw new IllegalStateException("LIVEKIT_START_RECORDING_FAILED", failure);
@@ -99,10 +122,13 @@ public class LiveKitServerProvider implements LiveKitProvider {
     @Override
     public Document stopRecording(String egressId) {
         requireReady();
-        required(egressId, "EGRESS_ID_REQUIRED");
+        if (egressId == null || egressId.isEmpty()) return null;
         try {
-            return body(egress().stopEgress(egressId).execute(), "LIVEKIT_STOP_RECORDING_FAILED");
+            Response<LivekitEgress.EgressInfo> response = egress().stopEgress(egressId).execute();
+            if (!response.isSuccessful() && isAlreadyStopped(response)) return completed(egressId);
+            return body(response, "LIVEKIT_STOP_RECORDING_FAILED");
         } catch (IOException failure) {
+            if (completionMessage(failure.getMessage())) return completed(egressId);
             throw new IllegalStateException("LIVEKIT_STOP_RECORDING_FAILED", failure);
         }
     }
@@ -112,7 +138,7 @@ public class LiveKitServerProvider implements LiveKitProvider {
         requireReady();
         try {
             Response<List<LivekitEgress.EgressInfo>> response = egress()
-                    .listEgress(value(roomName), "", true).execute();
+                    .listEgress(roomName == null ? "" : roomName, "", true).execute();
             if (!response.isSuccessful() || response.body() == null) {
                 throw new IllegalStateException("LIVEKIT_LIST_RECORDINGS_FAILED_HTTP_" + response.code());
             }
@@ -124,13 +150,89 @@ public class LiveKitServerProvider implements LiveKitProvider {
 
     @Override
     public boolean isReady() {
-        return enabled && !serverUrl.isBlank() && !apiKey.isBlank() && !apiSecret.isBlank();
+        return !closed && enabled && !serverUrl.isBlank() && !apiKey.isBlank() && !apiSecret.isBlank();
     }
 
-    private EgressServiceClient egress() {
-        String httpUrl = serverUrl.replaceFirst("^wss://", "https://")
-                .replaceFirst("^ws://", "http://");
-        return EgressServiceClient.create(httpUrl, apiKey, apiSecret);
+    synchronized EgressServiceClient egress() {
+        requireReady();
+        if (egressClient == null) {
+            String httpUrl = serverUrl.replaceFirst("^wss://", "https://")
+                    .replaceFirst("^ws://", "http://");
+            egressHttpClient = newEgressHttpClient();
+            try {
+                egressClient = EgressServiceClient.createClient(httpUrl, apiKey, apiSecret,
+                        () -> egressHttpClient);
+            } catch (RuntimeException failure) {
+                egressHttpClient.dispatcher().executorService().shutdown();
+                egressHttpClient.connectionPool().evictAll();
+                egressHttpClient = null;
+                throw failure;
+            }
+        }
+        return egressClient;
+    }
+
+    OkHttpClient newEgressHttpClient() {
+        // Node Twirp uses a 60-second request deadline. Do not retry side-effecting POSTs opaquely.
+        return new OkHttpClient.Builder().callTimeout(Duration.ofSeconds(60))
+                .connectTimeout(Duration.ofSeconds(60)).readTimeout(Duration.ofSeconds(60))
+                .writeTimeout(Duration.ofSeconds(60)).retryOnConnectionFailure(false).build();
+    }
+
+    @Override
+    @PreDestroy
+    public synchronized void close() {
+        closed = true;
+        if (egressHttpClient != null) {
+            egressHttpClient.dispatcher().cancelAll();
+            egressHttpClient.dispatcher().executorService().shutdown();
+            egressHttpClient.connectionPool().evictAll();
+        }
+    }
+
+    private static Document completed(String id) {
+        return new Document("egressId", id).append("status", "EGRESS_COMPLETE");
+    }
+
+    private static boolean completionMessage(String message) {
+        return message != null && (message.contains("EGRESS_COMPLETE")
+                || message.contains("cannot be stopped") || message.contains("no response from servers"));
+    }
+
+    private static boolean isAlreadyStopped(Response<?> response) throws IOException {
+        try (ResponseBody error = response.errorBody()) {
+            if (response.code() == 412) return true;
+            if (error == null) return false;
+            // This is only a parser bound: Retrofit has already buffered the error body.
+            byte[] bytes = error.byteStream().readNBytes(MAX_ERROR_BYTES + 1);
+            if (bytes.length > MAX_ERROR_BYTES) return false;
+            String raw = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
+            if (raw.startsWith("\uFEFF")) raw = raw.substring(1);
+            // The source SDK tests the exact Content-Type string, including absence of charset.
+            if (!"application/json".equals(response.headers().get("Content-Type"))) {
+                return completionMessage(raw);
+            }
+            try {
+                JsonNode parsed = ERROR_JSON.readTree(raw);
+                if (parsed == null || !parsed.isObject()) return false;
+                return (parsed.path("code").isTextual()
+                        && "failed_precondition".equals(parsed.path("code").textValue()))
+                        || (parsed.has("msg") && completionMessage(errorMessageString(parsed.get("msg"))));
+            } catch (com.fasterxml.jackson.core.JsonProcessingException malformed) {
+                return false; // Node keeps its default error message after JSON parse failure.
+            }
+        }
+    }
+
+    private static String errorMessageString(JsonNode message) {
+        if (message == null || message.isNull()) return "null";
+        if (message.isObject()) return "[object Object]";
+        if (message.isArray()) {
+            List<String> items = new java.util.ArrayList<>();
+            message.forEach(item -> items.add(item == null || item.isNull() ? "" : errorMessageString(item)));
+            return String.join(",", items);
+        }
+        return message.asText();
     }
 
     private Document body(Response<LivekitEgress.EgressInfo> response, String error) {
@@ -141,14 +243,7 @@ public class LiveKitServerProvider implements LiveKitProvider {
     }
 
     private Document document(LivekitEgress.EgressInfo info) {
-        List<Document> files = new ArrayList<>();
-        for (LivekitEgress.FileInfo file : info.getFileResultsList()) {
-            files.add(new Document("filename", file.getFilename()).append("location", file.getLocation())
-                    .append("duration", file.getDuration()).append("size", file.getSize()));
-        }
-        return new Document("egressId", info.getEgressId()).append("roomId", info.getRoomId())
-                .append("roomName", info.getRoomName()).append("status", info.getStatus().name())
-                .append("fileResults", files).append("error", info.getError());
+        return LiveKitEgressProjection.document(info);
     }
 
     private void requireReady() {
@@ -165,6 +260,5 @@ public class LiveKitServerProvider implements LiveKitProvider {
         if (input == null || input.isBlank()) throw new IllegalArgumentException(error);
     }
 
-    private String safeRoom(String input) { return input.replaceAll("[^A-Za-z0-9._-]", "_"); }
     private static String value(String input) { return input == null ? "" : input.trim(); }
 }

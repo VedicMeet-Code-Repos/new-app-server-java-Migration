@@ -1,0 +1,2542 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "versions": {
+    "livekit-server-sdk": "2.15.4",
+    "@livekit/protocol": "1.46.6",
+    "@bufbuild/protobuf": "1.10.1"
+  },
+  "packageLockSha256": "18b985e14ed10bbc5a749de99a024e925b683dfd53cde9668d674ec9817c78ba",
+  "descriptorSet": {
+    "file": [
+      {
+        "name": "vedicmeet_livekit_docker_1_46_6.proto",
+        "package": "livekit",
+        "messageType": [
+          {
+            "name": "EgressInfo",
+            "field": [
+              {
+                "name": "egress_id",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "egressId"
+              },
+              {
+                "name": "room_id",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "roomId"
+              },
+              {
+                "name": "room_name",
+                "number": 13,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "roomName"
+              },
+              {
+                "name": "source_type",
+                "number": 26,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EgressSourceType",
+                "jsonName": "sourceType"
+              },
+              {
+                "name": "status",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EgressStatus",
+                "jsonName": "status"
+              },
+              {
+                "name": "started_at",
+                "number": 10,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "startedAt"
+              },
+              {
+                "name": "ended_at",
+                "number": 11,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "endedAt"
+              },
+              {
+                "name": "updated_at",
+                "number": 18,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "updatedAt"
+              },
+              {
+                "name": "egress",
+                "number": 29,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StartEgressRequest",
+                "oneofIndex": 0,
+                "jsonName": "egress"
+              },
+              {
+                "name": "replay",
+                "number": 30,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ExportReplayRequest",
+                "oneofIndex": 0,
+                "jsonName": "replay"
+              },
+              {
+                "name": "room_composite",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.RoomCompositeEgressRequest",
+                "oneofIndex": 0,
+                "jsonName": "roomComposite"
+              },
+              {
+                "name": "web",
+                "number": 14,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebEgressRequest",
+                "oneofIndex": 0,
+                "jsonName": "web"
+              },
+              {
+                "name": "participant",
+                "number": 19,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ParticipantEgressRequest",
+                "oneofIndex": 0,
+                "jsonName": "participant"
+              },
+              {
+                "name": "track_composite",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.TrackCompositeEgressRequest",
+                "oneofIndex": 0,
+                "jsonName": "trackComposite"
+              },
+              {
+                "name": "track",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.TrackEgressRequest",
+                "oneofIndex": 0,
+                "jsonName": "track"
+              },
+              {
+                "name": "stream_results",
+                "number": 15,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamInfo",
+                "jsonName": "streamResults"
+              },
+              {
+                "name": "file_results",
+                "number": 16,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.FileInfo",
+                "jsonName": "fileResults"
+              },
+              {
+                "name": "segment_results",
+                "number": 17,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentsInfo",
+                "jsonName": "segmentResults"
+              },
+              {
+                "name": "image_results",
+                "number": 20,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ImagesInfo",
+                "jsonName": "imageResults"
+              },
+              {
+                "name": "error",
+                "number": 9,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "error"
+              },
+              {
+                "name": "error_code",
+                "number": 22,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "errorCode"
+              },
+              {
+                "name": "details",
+                "number": 21,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "details"
+              },
+              {
+                "name": "manifest_location",
+                "number": 23,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "manifestLocation"
+              },
+              {
+                "name": "backup_storage_used",
+                "number": 25,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "backupStorageUsed"
+              },
+              {
+                "name": "retry_count",
+                "number": 27,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "retryCount"
+              },
+              {
+                "name": "stream",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamInfoList",
+                "oneofIndex": 1,
+                "jsonName": "stream"
+              },
+              {
+                "name": "file",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.FileInfo",
+                "oneofIndex": 1,
+                "jsonName": "file"
+              },
+              {
+                "name": "segments",
+                "number": 12,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentsInfo",
+                "oneofIndex": 1,
+                "jsonName": "segments"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "request"
+              },
+              {
+                "name": "result"
+              }
+            ]
+          },
+          {
+            "name": "StartEgressRequest",
+            "field": [
+              {
+                "name": "room_name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "roomName"
+              },
+              {
+                "name": "template",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.TemplateSource",
+                "oneofIndex": 0,
+                "jsonName": "template"
+              },
+              {
+                "name": "web",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebSource",
+                "oneofIndex": 0,
+                "jsonName": "web"
+              },
+              {
+                "name": "media",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.MediaSource",
+                "oneofIndex": 0,
+                "jsonName": "media"
+              },
+              {
+                "name": "preset",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EncodingOptionsPreset",
+                "oneofIndex": 1,
+                "jsonName": "preset"
+              },
+              {
+                "name": "advanced",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodingOptions",
+                "oneofIndex": 1,
+                "jsonName": "advanced"
+              },
+              {
+                "name": "outputs",
+                "number": 7,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.Output",
+                "jsonName": "outputs"
+              },
+              {
+                "name": "storage",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StorageConfig",
+                "jsonName": "storage"
+              },
+              {
+                "name": "webhooks",
+                "number": 9,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebhookConfig",
+                "jsonName": "webhooks"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "source"
+              },
+              {
+                "name": "encoding"
+              }
+            ]
+          },
+          {
+            "name": "TemplateSource",
+            "field": [
+              {
+                "name": "layout",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "layout"
+              },
+              {
+                "name": "audio_only",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "audioOnly"
+              },
+              {
+                "name": "video_only",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "videoOnly"
+              },
+              {
+                "name": "custom_base_url",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "customBaseUrl"
+              }
+            ]
+          },
+          {
+            "name": "WebSource",
+            "field": [
+              {
+                "name": "url",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "url"
+              },
+              {
+                "name": "audio_only",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "audioOnly"
+              },
+              {
+                "name": "video_only",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "videoOnly"
+              },
+              {
+                "name": "await_start_signal",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "awaitStartSignal"
+              }
+            ]
+          },
+          {
+            "name": "MediaSource",
+            "field": [
+              {
+                "name": "video_track_id",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "oneofIndex": 0,
+                "jsonName": "videoTrackId"
+              },
+              {
+                "name": "participant_video",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ParticipantVideo",
+                "oneofIndex": 0,
+                "jsonName": "participantVideo"
+              },
+              {
+                "name": "audio",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AudioConfig",
+                "jsonName": "audio"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "video"
+              }
+            ]
+          },
+          {
+            "name": "ParticipantVideo",
+            "field": [
+              {
+                "name": "identity",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "identity"
+              },
+              {
+                "name": "prefer_screen_share",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "preferScreenShare"
+              }
+            ]
+          },
+          {
+            "name": "AudioConfig",
+            "field": [
+              {
+                "name": "capture_all",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "captureAll"
+              },
+              {
+                "name": "routes",
+                "number": 2,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AudioRoute",
+                "jsonName": "routes"
+              }
+            ]
+          },
+          {
+            "name": "AudioRoute",
+            "field": [
+              {
+                "name": "track_id",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "oneofIndex": 0,
+                "jsonName": "trackId"
+              },
+              {
+                "name": "participant_identity",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "oneofIndex": 0,
+                "jsonName": "participantIdentity"
+              },
+              {
+                "name": "participant_kind",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.ParticipantInfo.Kind",
+                "oneofIndex": 0,
+                "jsonName": "participantKind"
+              },
+              {
+                "name": "channel",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.AudioChannel",
+                "jsonName": "channel"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "match"
+              }
+            ]
+          },
+          {
+            "name": "EncodingOptions",
+            "field": [
+              {
+                "name": "width",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "width"
+              },
+              {
+                "name": "height",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "height"
+              },
+              {
+                "name": "depth",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "depth"
+              },
+              {
+                "name": "framerate",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "framerate"
+              },
+              {
+                "name": "audio_codec",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.AudioCodec",
+                "jsonName": "audioCodec"
+              },
+              {
+                "name": "audio_bitrate",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "audioBitrate"
+              },
+              {
+                "name": "audio_frequency",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "audioFrequency"
+              },
+              {
+                "name": "video_codec",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.VideoCodec",
+                "jsonName": "videoCodec"
+              },
+              {
+                "name": "video_bitrate",
+                "number": 9,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "videoBitrate"
+              },
+              {
+                "name": "key_frame_interval",
+                "number": 10,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_DOUBLE",
+                "jsonName": "keyFrameInterval"
+              },
+              {
+                "name": "audio_quality",
+                "number": 11,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "audioQuality"
+              },
+              {
+                "name": "video_quality",
+                "number": 12,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "videoQuality"
+              }
+            ]
+          },
+          {
+            "name": "Output",
+            "field": [
+              {
+                "name": "file",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.FileOutput",
+                "oneofIndex": 0,
+                "jsonName": "file"
+              },
+              {
+                "name": "stream",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamOutput",
+                "oneofIndex": 0,
+                "jsonName": "stream"
+              },
+              {
+                "name": "segments",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentedFileOutput",
+                "oneofIndex": 0,
+                "jsonName": "segments"
+              },
+              {
+                "name": "images",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ImageOutput",
+                "oneofIndex": 0,
+                "jsonName": "images"
+              },
+              {
+                "name": "storage",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StorageConfig",
+                "jsonName": "storage"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "config"
+              }
+            ]
+          },
+          {
+            "name": "FileOutput",
+            "field": [
+              {
+                "name": "file_type",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EncodedFileType",
+                "jsonName": "fileType"
+              },
+              {
+                "name": "filepath",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "filepath"
+              },
+              {
+                "name": "disable_manifest",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "disableManifest"
+              }
+            ]
+          },
+          {
+            "name": "StreamOutput",
+            "field": [
+              {
+                "name": "protocol",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.StreamProtocol",
+                "jsonName": "protocol"
+              },
+              {
+                "name": "urls",
+                "number": 2,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_STRING",
+                "jsonName": "urls"
+              }
+            ]
+          },
+          {
+            "name": "SegmentedFileOutput",
+            "field": [
+              {
+                "name": "protocol",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.SegmentedFileProtocol",
+                "jsonName": "protocol"
+              },
+              {
+                "name": "filename_prefix",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "filenamePrefix"
+              },
+              {
+                "name": "playlist_name",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "playlistName"
+              },
+              {
+                "name": "live_playlist_name",
+                "number": 11,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "livePlaylistName"
+              },
+              {
+                "name": "segment_duration",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_UINT32",
+                "jsonName": "segmentDuration"
+              },
+              {
+                "name": "filename_suffix",
+                "number": 10,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.SegmentedFileSuffix",
+                "jsonName": "filenameSuffix"
+              },
+              {
+                "name": "disable_manifest",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "disableManifest"
+              },
+              {
+                "name": "s3",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.S3Upload",
+                "oneofIndex": 0,
+                "jsonName": "s3"
+              },
+              {
+                "name": "gcp",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.GCPUpload",
+                "oneofIndex": 0,
+                "jsonName": "gcp"
+              },
+              {
+                "name": "azure",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AzureBlobUpload",
+                "oneofIndex": 0,
+                "jsonName": "azure"
+              },
+              {
+                "name": "aliOSS",
+                "number": 9,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AliOSSUpload",
+                "oneofIndex": 0,
+                "jsonName": "aliOSS"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "output"
+              }
+            ]
+          },
+          {
+            "name": "S3Upload",
+            "field": [
+              {
+                "name": "access_key",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "accessKey"
+              },
+              {
+                "name": "secret",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "secret"
+              },
+              {
+                "name": "session_token",
+                "number": 11,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "sessionToken"
+              },
+              {
+                "name": "assume_role_arn",
+                "number": 12,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "assumeRoleArn"
+              },
+              {
+                "name": "assume_role_external_id",
+                "number": 13,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "assumeRoleExternalId"
+              },
+              {
+                "name": "region",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "region"
+              },
+              {
+                "name": "endpoint",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "endpoint"
+              },
+              {
+                "name": "bucket",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "bucket"
+              },
+              {
+                "name": "force_path_style",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "forcePathStyle"
+              },
+              {
+                "name": "metadata",
+                "number": 7,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.S3Upload.MetadataEntry",
+                "jsonName": "metadata"
+              },
+              {
+                "name": "tagging",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "tagging"
+              },
+              {
+                "name": "content_disposition",
+                "number": 9,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "contentDisposition"
+              },
+              {
+                "name": "proxy",
+                "number": 10,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ProxyConfig",
+                "jsonName": "proxy"
+              }
+            ],
+            "nestedType": [
+              {
+                "name": "MetadataEntry",
+                "field": [
+                  {
+                    "name": "key",
+                    "number": 1,
+                    "label": "LABEL_OPTIONAL",
+                    "type": "TYPE_STRING"
+                  },
+                  {
+                    "name": "value",
+                    "number": 2,
+                    "label": "LABEL_OPTIONAL",
+                    "type": "TYPE_STRING"
+                  }
+                ],
+                "options": {
+                  "mapEntry": true
+                }
+              }
+            ]
+          },
+          {
+            "name": "ProxyConfig",
+            "field": [
+              {
+                "name": "url",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "url"
+              },
+              {
+                "name": "username",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "username"
+              },
+              {
+                "name": "password",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "password"
+              }
+            ]
+          },
+          {
+            "name": "GCPUpload",
+            "field": [
+              {
+                "name": "credentials",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "credentials"
+              },
+              {
+                "name": "bucket",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "bucket"
+              },
+              {
+                "name": "proxy",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ProxyConfig",
+                "jsonName": "proxy"
+              }
+            ]
+          },
+          {
+            "name": "AzureBlobUpload",
+            "field": [
+              {
+                "name": "account_name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "accountName"
+              },
+              {
+                "name": "account_key",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "accountKey"
+              },
+              {
+                "name": "container_name",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "containerName"
+              }
+            ]
+          },
+          {
+            "name": "AliOSSUpload",
+            "field": [
+              {
+                "name": "access_key",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "accessKey"
+              },
+              {
+                "name": "secret",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "secret"
+              },
+              {
+                "name": "region",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "region"
+              },
+              {
+                "name": "endpoint",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "endpoint"
+              },
+              {
+                "name": "bucket",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "bucket"
+              }
+            ]
+          },
+          {
+            "name": "ImageOutput",
+            "field": [
+              {
+                "name": "capture_interval",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_UINT32",
+                "jsonName": "captureInterval"
+              },
+              {
+                "name": "width",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "width"
+              },
+              {
+                "name": "height",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT32",
+                "jsonName": "height"
+              },
+              {
+                "name": "filename_prefix",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "filenamePrefix"
+              },
+              {
+                "name": "filename_suffix",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.ImageFileSuffix",
+                "jsonName": "filenameSuffix"
+              },
+              {
+                "name": "image_codec",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.ImageCodec",
+                "jsonName": "imageCodec"
+              },
+              {
+                "name": "disable_manifest",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "disableManifest"
+              },
+              {
+                "name": "s3",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.S3Upload",
+                "oneofIndex": 0,
+                "jsonName": "s3"
+              },
+              {
+                "name": "gcp",
+                "number": 9,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.GCPUpload",
+                "oneofIndex": 0,
+                "jsonName": "gcp"
+              },
+              {
+                "name": "azure",
+                "number": 10,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AzureBlobUpload",
+                "oneofIndex": 0,
+                "jsonName": "azure"
+              },
+              {
+                "name": "aliOSS",
+                "number": 11,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AliOSSUpload",
+                "oneofIndex": 0,
+                "jsonName": "aliOSS"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "output"
+              }
+            ]
+          },
+          {
+            "name": "StorageConfig",
+            "field": [
+              {
+                "name": "s3",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.S3Upload",
+                "oneofIndex": 0,
+                "jsonName": "s3"
+              },
+              {
+                "name": "gcp",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.GCPUpload",
+                "oneofIndex": 0,
+                "jsonName": "gcp"
+              },
+              {
+                "name": "azure",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AzureBlobUpload",
+                "oneofIndex": 0,
+                "jsonName": "azure"
+              },
+              {
+                "name": "aliOSS",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AliOSSUpload",
+                "oneofIndex": 0,
+                "jsonName": "aliOSS"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "provider"
+              }
+            ]
+          },
+          {
+            "name": "WebhookConfig",
+            "field": [
+              {
+                "name": "url",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "url"
+              },
+              {
+                "name": "signing_key",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "signingKey"
+              },
+              {
+                "name": "filter_params",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.FilterParams",
+                "jsonName": "filterParams"
+              }
+            ]
+          },
+          {
+            "name": "FilterParams",
+            "field": [
+              {
+                "name": "include_events",
+                "number": 1,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_STRING",
+                "jsonName": "includeEvents"
+              },
+              {
+                "name": "exclude_events",
+                "number": 2,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_STRING",
+                "jsonName": "excludeEvents"
+              }
+            ]
+          },
+          {
+            "name": "ExportReplayRequest",
+            "field": [
+              {
+                "name": "replay_id",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "replayId"
+              },
+              {
+                "name": "start_offset_ms",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "startOffsetMs"
+              },
+              {
+                "name": "end_offset_ms",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "endOffsetMs"
+              },
+              {
+                "name": "template",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.TemplateSource",
+                "oneofIndex": 0,
+                "jsonName": "template"
+              },
+              {
+                "name": "web",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebSource",
+                "oneofIndex": 0,
+                "jsonName": "web"
+              },
+              {
+                "name": "media",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.MediaSource",
+                "oneofIndex": 0,
+                "jsonName": "media"
+              },
+              {
+                "name": "preset",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EncodingOptionsPreset",
+                "oneofIndex": 1,
+                "jsonName": "preset"
+              },
+              {
+                "name": "advanced",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodingOptions",
+                "oneofIndex": 1,
+                "jsonName": "advanced"
+              },
+              {
+                "name": "outputs",
+                "number": 9,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.Output",
+                "jsonName": "outputs"
+              },
+              {
+                "name": "storage",
+                "number": 10,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StorageConfig",
+                "jsonName": "storage"
+              },
+              {
+                "name": "webhooks",
+                "number": 11,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebhookConfig",
+                "jsonName": "webhooks"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "source"
+              },
+              {
+                "name": "encoding"
+              }
+            ]
+          },
+          {
+            "name": "RoomCompositeEgressRequest",
+            "field": [
+              {
+                "name": "room_name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "roomName"
+              },
+              {
+                "name": "layout",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "layout"
+              },
+              {
+                "name": "audio_only",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "audioOnly"
+              },
+              {
+                "name": "audio_mixing",
+                "number": 15,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.AudioMixing",
+                "jsonName": "audioMixing"
+              },
+              {
+                "name": "video_only",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "videoOnly"
+              },
+              {
+                "name": "custom_base_url",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "customBaseUrl"
+              },
+              {
+                "name": "file",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodedFileOutput",
+                "oneofIndex": 0,
+                "jsonName": "file"
+              },
+              {
+                "name": "stream",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamOutput",
+                "oneofIndex": 0,
+                "jsonName": "stream"
+              },
+              {
+                "name": "segments",
+                "number": 10,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentedFileOutput",
+                "oneofIndex": 0,
+                "jsonName": "segments"
+              },
+              {
+                "name": "preset",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EncodingOptionsPreset",
+                "oneofIndex": 1,
+                "jsonName": "preset"
+              },
+              {
+                "name": "advanced",
+                "number": 9,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodingOptions",
+                "oneofIndex": 1,
+                "jsonName": "advanced"
+              },
+              {
+                "name": "file_outputs",
+                "number": 11,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodedFileOutput",
+                "jsonName": "fileOutputs"
+              },
+              {
+                "name": "stream_outputs",
+                "number": 12,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamOutput",
+                "jsonName": "streamOutputs"
+              },
+              {
+                "name": "segment_outputs",
+                "number": 13,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentedFileOutput",
+                "jsonName": "segmentOutputs"
+              },
+              {
+                "name": "image_outputs",
+                "number": 14,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ImageOutput",
+                "jsonName": "imageOutputs"
+              },
+              {
+                "name": "webhooks",
+                "number": 16,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebhookConfig",
+                "jsonName": "webhooks"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "output"
+              },
+              {
+                "name": "options"
+              }
+            ]
+          },
+          {
+            "name": "EncodedFileOutput",
+            "field": [
+              {
+                "name": "file_type",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EncodedFileType",
+                "jsonName": "fileType"
+              },
+              {
+                "name": "filepath",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "filepath"
+              },
+              {
+                "name": "disable_manifest",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "disableManifest"
+              },
+              {
+                "name": "s3",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.S3Upload",
+                "oneofIndex": 0,
+                "jsonName": "s3"
+              },
+              {
+                "name": "gcp",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.GCPUpload",
+                "oneofIndex": 0,
+                "jsonName": "gcp"
+              },
+              {
+                "name": "azure",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AzureBlobUpload",
+                "oneofIndex": 0,
+                "jsonName": "azure"
+              },
+              {
+                "name": "aliOSS",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AliOSSUpload",
+                "oneofIndex": 0,
+                "jsonName": "aliOSS"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "output"
+              }
+            ]
+          },
+          {
+            "name": "WebEgressRequest",
+            "field": [
+              {
+                "name": "url",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "url"
+              },
+              {
+                "name": "audio_only",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "audioOnly"
+              },
+              {
+                "name": "video_only",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "videoOnly"
+              },
+              {
+                "name": "await_start_signal",
+                "number": 12,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "awaitStartSignal"
+              },
+              {
+                "name": "file",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodedFileOutput",
+                "oneofIndex": 0,
+                "jsonName": "file"
+              },
+              {
+                "name": "stream",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamOutput",
+                "oneofIndex": 0,
+                "jsonName": "stream"
+              },
+              {
+                "name": "segments",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentedFileOutput",
+                "oneofIndex": 0,
+                "jsonName": "segments"
+              },
+              {
+                "name": "preset",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EncodingOptionsPreset",
+                "oneofIndex": 1,
+                "jsonName": "preset"
+              },
+              {
+                "name": "advanced",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodingOptions",
+                "oneofIndex": 1,
+                "jsonName": "advanced"
+              },
+              {
+                "name": "file_outputs",
+                "number": 9,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodedFileOutput",
+                "jsonName": "fileOutputs"
+              },
+              {
+                "name": "stream_outputs",
+                "number": 10,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamOutput",
+                "jsonName": "streamOutputs"
+              },
+              {
+                "name": "segment_outputs",
+                "number": 11,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentedFileOutput",
+                "jsonName": "segmentOutputs"
+              },
+              {
+                "name": "image_outputs",
+                "number": 13,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ImageOutput",
+                "jsonName": "imageOutputs"
+              },
+              {
+                "name": "webhooks",
+                "number": 14,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebhookConfig",
+                "jsonName": "webhooks"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "output"
+              },
+              {
+                "name": "options"
+              }
+            ]
+          },
+          {
+            "name": "ParticipantEgressRequest",
+            "field": [
+              {
+                "name": "room_name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "roomName"
+              },
+              {
+                "name": "identity",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "identity"
+              },
+              {
+                "name": "screen_share",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "screenShare"
+              },
+              {
+                "name": "preset",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EncodingOptionsPreset",
+                "oneofIndex": 0,
+                "jsonName": "preset"
+              },
+              {
+                "name": "advanced",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodingOptions",
+                "oneofIndex": 0,
+                "jsonName": "advanced"
+              },
+              {
+                "name": "file_outputs",
+                "number": 6,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodedFileOutput",
+                "jsonName": "fileOutputs"
+              },
+              {
+                "name": "stream_outputs",
+                "number": 7,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamOutput",
+                "jsonName": "streamOutputs"
+              },
+              {
+                "name": "segment_outputs",
+                "number": 8,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentedFileOutput",
+                "jsonName": "segmentOutputs"
+              },
+              {
+                "name": "image_outputs",
+                "number": 9,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ImageOutput",
+                "jsonName": "imageOutputs"
+              },
+              {
+                "name": "webhooks",
+                "number": 10,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebhookConfig",
+                "jsonName": "webhooks"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "options"
+              }
+            ]
+          },
+          {
+            "name": "TrackCompositeEgressRequest",
+            "field": [
+              {
+                "name": "room_name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "roomName"
+              },
+              {
+                "name": "audio_track_id",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "audioTrackId"
+              },
+              {
+                "name": "video_track_id",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "videoTrackId"
+              },
+              {
+                "name": "file",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodedFileOutput",
+                "oneofIndex": 0,
+                "jsonName": "file"
+              },
+              {
+                "name": "stream",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamOutput",
+                "oneofIndex": 0,
+                "jsonName": "stream"
+              },
+              {
+                "name": "segments",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentedFileOutput",
+                "oneofIndex": 0,
+                "jsonName": "segments"
+              },
+              {
+                "name": "preset",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.EncodingOptionsPreset",
+                "oneofIndex": 1,
+                "jsonName": "preset"
+              },
+              {
+                "name": "advanced",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodingOptions",
+                "oneofIndex": 1,
+                "jsonName": "advanced"
+              },
+              {
+                "name": "file_outputs",
+                "number": 11,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.EncodedFileOutput",
+                "jsonName": "fileOutputs"
+              },
+              {
+                "name": "stream_outputs",
+                "number": 12,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamOutput",
+                "jsonName": "streamOutputs"
+              },
+              {
+                "name": "segment_outputs",
+                "number": 13,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.SegmentedFileOutput",
+                "jsonName": "segmentOutputs"
+              },
+              {
+                "name": "image_outputs",
+                "number": 14,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.ImageOutput",
+                "jsonName": "imageOutputs"
+              },
+              {
+                "name": "webhooks",
+                "number": 15,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebhookConfig",
+                "jsonName": "webhooks"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "output"
+              },
+              {
+                "name": "options"
+              }
+            ]
+          },
+          {
+            "name": "TrackEgressRequest",
+            "field": [
+              {
+                "name": "room_name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "roomName"
+              },
+              {
+                "name": "track_id",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "trackId"
+              },
+              {
+                "name": "file",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.DirectFileOutput",
+                "oneofIndex": 0,
+                "jsonName": "file"
+              },
+              {
+                "name": "websocket_url",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "oneofIndex": 0,
+                "jsonName": "websocketUrl"
+              },
+              {
+                "name": "webhooks",
+                "number": 5,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.WebhookConfig",
+                "jsonName": "webhooks"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "output"
+              }
+            ]
+          },
+          {
+            "name": "DirectFileOutput",
+            "field": [
+              {
+                "name": "filepath",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "filepath"
+              },
+              {
+                "name": "disable_manifest",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_BOOL",
+                "jsonName": "disableManifest"
+              },
+              {
+                "name": "s3",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.S3Upload",
+                "oneofIndex": 0,
+                "jsonName": "s3"
+              },
+              {
+                "name": "gcp",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.GCPUpload",
+                "oneofIndex": 0,
+                "jsonName": "gcp"
+              },
+              {
+                "name": "azure",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AzureBlobUpload",
+                "oneofIndex": 0,
+                "jsonName": "azure"
+              },
+              {
+                "name": "aliOSS",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.AliOSSUpload",
+                "oneofIndex": 0,
+                "jsonName": "aliOSS"
+              }
+            ],
+            "oneofDecl": [
+              {
+                "name": "output"
+              }
+            ]
+          },
+          {
+            "name": "StreamInfo",
+            "field": [
+              {
+                "name": "url",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "url"
+              },
+              {
+                "name": "started_at",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "startedAt"
+              },
+              {
+                "name": "ended_at",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "endedAt"
+              },
+              {
+                "name": "duration",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "duration"
+              },
+              {
+                "name": "status",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_ENUM",
+                "typeName": ".livekit.StreamInfo.Status",
+                "jsonName": "status"
+              },
+              {
+                "name": "error",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "error"
+              },
+              {
+                "name": "last_retry_at",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "lastRetryAt"
+              },
+              {
+                "name": "retries",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_UINT32",
+                "jsonName": "retries"
+              }
+            ],
+            "enumType": [
+              {
+                "name": "Status",
+                "value": [
+                  {
+                    "name": "ACTIVE",
+                    "number": 0
+                  },
+                  {
+                    "name": "FINISHED",
+                    "number": 1
+                  },
+                  {
+                    "name": "FAILED",
+                    "number": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "FileInfo",
+            "field": [
+              {
+                "name": "filename",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "filename"
+              },
+              {
+                "name": "started_at",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "startedAt"
+              },
+              {
+                "name": "ended_at",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "endedAt"
+              },
+              {
+                "name": "duration",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "duration"
+              },
+              {
+                "name": "size",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "size"
+              },
+              {
+                "name": "location",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "location"
+              }
+            ]
+          },
+          {
+            "name": "SegmentsInfo",
+            "field": [
+              {
+                "name": "playlist_name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "playlistName"
+              },
+              {
+                "name": "live_playlist_name",
+                "number": 8,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "livePlaylistName"
+              },
+              {
+                "name": "duration",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "duration"
+              },
+              {
+                "name": "size",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "size"
+              },
+              {
+                "name": "playlist_location",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "playlistLocation"
+              },
+              {
+                "name": "live_playlist_location",
+                "number": 9,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "livePlaylistLocation"
+              },
+              {
+                "name": "segment_count",
+                "number": 5,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "segmentCount"
+              },
+              {
+                "name": "started_at",
+                "number": 6,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "startedAt"
+              },
+              {
+                "name": "ended_at",
+                "number": 7,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "endedAt"
+              }
+            ]
+          },
+          {
+            "name": "ImagesInfo",
+            "field": [
+              {
+                "name": "filename_prefix",
+                "number": 4,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "filenamePrefix"
+              },
+              {
+                "name": "image_count",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "imageCount"
+              },
+              {
+                "name": "started_at",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "startedAt"
+              },
+              {
+                "name": "ended_at",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_INT64",
+                "jsonName": "endedAt"
+              }
+            ]
+          },
+          {
+            "name": "StreamInfoList",
+            "field": [
+              {
+                "name": "info",
+                "number": 1,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".livekit.StreamInfo",
+                "jsonName": "info"
+              }
+            ]
+          },
+          {
+            "name": "ParticipantInfo",
+            "enumType": [
+              {
+                "name": "Kind",
+                "value": [
+                  {
+                    "name": "STANDARD",
+                    "number": 0
+                  },
+                  {
+                    "name": "INGRESS",
+                    "number": 1
+                  },
+                  {
+                    "name": "EGRESS",
+                    "number": 2
+                  },
+                  {
+                    "name": "SIP",
+                    "number": 3
+                  },
+                  {
+                    "name": "AGENT",
+                    "number": 4
+                  },
+                  {
+                    "name": "CONNECTOR",
+                    "number": 7
+                  },
+                  {
+                    "name": "BRIDGE",
+                    "number": 8
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "enumType": [
+          {
+            "name": "EgressSourceType",
+            "value": [
+              {
+                "name": "EGRESS_SOURCE_TYPE_WEB",
+                "number": 0
+              },
+              {
+                "name": "EGRESS_SOURCE_TYPE_SDK",
+                "number": 1
+              }
+            ]
+          },
+          {
+            "name": "EgressStatus",
+            "value": [
+              {
+                "name": "EGRESS_STARTING",
+                "number": 0
+              },
+              {
+                "name": "EGRESS_ACTIVE",
+                "number": 1
+              },
+              {
+                "name": "EGRESS_ENDING",
+                "number": 2
+              },
+              {
+                "name": "EGRESS_COMPLETE",
+                "number": 3
+              },
+              {
+                "name": "EGRESS_FAILED",
+                "number": 4
+              },
+              {
+                "name": "EGRESS_ABORTED",
+                "number": 5
+              },
+              {
+                "name": "EGRESS_LIMIT_REACHED",
+                "number": 6
+              }
+            ]
+          },
+          {
+            "name": "AudioChannel",
+            "value": [
+              {
+                "name": "AUDIO_CHANNEL_BOTH",
+                "number": 0
+              },
+              {
+                "name": "AUDIO_CHANNEL_LEFT",
+                "number": 1
+              },
+              {
+                "name": "AUDIO_CHANNEL_RIGHT",
+                "number": 2
+              }
+            ]
+          },
+          {
+            "name": "EncodingOptionsPreset",
+            "value": [
+              {
+                "name": "H264_720P_30",
+                "number": 0
+              },
+              {
+                "name": "H264_720P_60",
+                "number": 1
+              },
+              {
+                "name": "H264_1080P_30",
+                "number": 2
+              },
+              {
+                "name": "H264_1080P_60",
+                "number": 3
+              },
+              {
+                "name": "PORTRAIT_H264_720P_30",
+                "number": 4
+              },
+              {
+                "name": "PORTRAIT_H264_720P_60",
+                "number": 5
+              },
+              {
+                "name": "PORTRAIT_H264_1080P_30",
+                "number": 6
+              },
+              {
+                "name": "PORTRAIT_H264_1080P_60",
+                "number": 7
+              }
+            ]
+          },
+          {
+            "name": "AudioCodec",
+            "value": [
+              {
+                "name": "DEFAULT_AC",
+                "number": 0
+              },
+              {
+                "name": "OPUS",
+                "number": 1
+              },
+              {
+                "name": "AAC",
+                "number": 2
+              },
+              {
+                "name": "AC_MP3",
+                "number": 3
+              }
+            ]
+          },
+          {
+            "name": "VideoCodec",
+            "value": [
+              {
+                "name": "DEFAULT_VC",
+                "number": 0
+              },
+              {
+                "name": "H264_BASELINE",
+                "number": 1
+              },
+              {
+                "name": "H264_MAIN",
+                "number": 2
+              },
+              {
+                "name": "H264_HIGH",
+                "number": 3
+              },
+              {
+                "name": "VP8",
+                "number": 4
+              }
+            ]
+          },
+          {
+            "name": "EncodedFileType",
+            "value": [
+              {
+                "name": "DEFAULT_FILETYPE",
+                "number": 0
+              },
+              {
+                "name": "MP4",
+                "number": 1
+              },
+              {
+                "name": "OGG",
+                "number": 2
+              },
+              {
+                "name": "MP3",
+                "number": 3
+              }
+            ]
+          },
+          {
+            "name": "StreamProtocol",
+            "value": [
+              {
+                "name": "DEFAULT_PROTOCOL",
+                "number": 0
+              },
+              {
+                "name": "RTMP",
+                "number": 1
+              },
+              {
+                "name": "SRT",
+                "number": 2
+              },
+              {
+                "name": "WEBSOCKET",
+                "number": 3
+              }
+            ]
+          },
+          {
+            "name": "SegmentedFileProtocol",
+            "value": [
+              {
+                "name": "DEFAULT_SEGMENTED_FILE_PROTOCOL",
+                "number": 0
+              },
+              {
+                "name": "HLS_PROTOCOL",
+                "number": 1
+              }
+            ]
+          },
+          {
+            "name": "SegmentedFileSuffix",
+            "value": [
+              {
+                "name": "INDEX",
+                "number": 0
+              },
+              {
+                "name": "TIMESTAMP",
+                "number": 1
+              }
+            ]
+          },
+          {
+            "name": "ImageFileSuffix",
+            "value": [
+              {
+                "name": "IMAGE_SUFFIX_INDEX",
+                "number": 0
+              },
+              {
+                "name": "IMAGE_SUFFIX_TIMESTAMP",
+                "number": 1
+              },
+              {
+                "name": "IMAGE_SUFFIX_NONE_OVERWRITE",
+                "number": 2
+              }
+            ]
+          },
+          {
+            "name": "ImageCodec",
+            "value": [
+              {
+                "name": "IC_DEFAULT",
+                "number": 0
+              },
+              {
+                "name": "IC_JPEG",
+                "number": 1
+              }
+            ]
+          },
+          {
+            "name": "AudioMixing",
+            "value": [
+              {
+                "name": "DEFAULT_MIXING",
+                "number": 0
+              },
+              {
+                "name": "DUAL_CHANNEL_AGENT",
+                "number": 1
+              },
+              {
+                "name": "DUAL_CHANNEL_ALTERNATE",
+                "number": 2
+              }
+            ]
+          }
+        ],
+        "syntax": "proto3"
+      }
+    ]
+  }
+}

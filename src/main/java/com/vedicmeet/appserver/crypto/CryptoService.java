@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.Map;
 
 /**
@@ -54,6 +55,42 @@ public class CryptoService {
             return cryptoUtil.encrypt(mapper.writeValueAsString(payload));
         } catch (Exception e) {
             throw new RuntimeException("Failed to encrypt response payload", e);
+        }
+    }
+
+    /**
+     * FAITHFUL port of Node Cryptography.dataEncryption(data, true):
+     *   CryptoJS.AES.encrypt(JSON.stringify(data), KEY).toString()
+     * Always encrypts (cryptoStatus === true). Returns the base64 "Salted__" cipher
+     * string. Node coerces a missing body to {} via the express json parser; we mirror
+     * that by treating null as an empty object so JSON.stringify(data) === "{}".
+     */
+    public Object dataEncryption(Object data) {
+        try {
+            Object payload = (data == null) ? Collections.emptyMap() : data;
+            return cryptoUtil.encrypt(mapper.writeValueAsString(payload));
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
+    }
+
+    /**
+     * FAITHFUL port of Node Cryptography.dataDecryption(data = "", true):
+     *   const originalText = CryptoJS.AES.decrypt(data.replace(/ /g,"+"), KEY).toString(Utf8);
+     *   return originalText ? JSON.parse(originalText) : originalText;
+     * When reqData is undefined, Node's default param makes data === "" so the result
+     * is the empty string "" (not an object). Invalid JSON bubbles up as an exception,
+     * exactly like JSON.parse throwing in Node.
+     */
+    public Object dataDecryption(String reqData) {
+        String originalText = cryptoUtil.decrypt(reqData == null ? "" : reqData);
+        if (originalText == null || originalText.isEmpty()) {
+            return originalText == null ? "" : originalText;
+        }
+        try {
+            return mapper.readValue(originalText, Object.class);
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
         }
     }
 }

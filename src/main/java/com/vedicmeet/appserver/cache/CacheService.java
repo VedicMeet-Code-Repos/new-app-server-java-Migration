@@ -1,6 +1,7 @@
 package com.vedicmeet.appserver.cache;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.core.Cursor;
@@ -42,6 +43,12 @@ public class CacheService {
             String cached = redis.opsForValue().get(key);
             if (cached == null) {
                 return null;
+            }
+            // Jackson's Document.class binding leaves nested values as LinkedHashMap. Node-written
+            // JSON must rehydrate BSON Documents recursively for device/session accessors.
+            if (type == Document.class) return type.cast(Document.parse(cached));
+            if (type == List.class) {
+                return type.cast(Document.parse("{\"items\":" + cached + "}").get("items"));
             }
             return mapper.readValue(cached, type);
         } catch (Exception e) {

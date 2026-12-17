@@ -16,18 +16,20 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /** Ports Node TransactionService.orderInitiate/makePayment without enabling the money routes. */
 @Service
 public class PaymentOrderService {
     private final MongoTemplate mongo;
-    private final RazorpayOrderService razorpay;
+    private final RechargePaymentServiceClient paymentService;
     private final CryptoService crypto;
     private final ObjectMapper mapper;
 
-    public PaymentOrderService(MongoTemplate mongo, RazorpayOrderService razorpay,
+    public PaymentOrderService(MongoTemplate mongo, RechargePaymentServiceClient paymentService,
                                CryptoService crypto, ObjectMapper mapper) {
-        this.mongo = mongo; this.razorpay = razorpay; this.crypto = crypto; this.mapper = mapper;
+        this.mongo = mongo; this.paymentService = paymentService; this.crypto = crypto; this.mapper = mapper;
     }
 
     @Transactional(transactionManager = "mongoTransactionManager")
@@ -38,35 +40,60 @@ public class PaymentOrderService {
                 .find(new Document("for", "userMasterSettings"))
                 .projection(new Document("data", 1)).first();
         Document data = nested(settings, "data");
-        double minimum = number(data == null ? null : data.get("minimumPaymentAmount"), 50);
-        double maximum = number(data == null ? null : data.get("maximumPaymentAmount"), 9999);
+        Object rawMinimum = data == null ? null : data.get("minimumPaymentAmount");
+        Object rawMaximum = data == null ? null : data.get("maximumPaymentAmount");
+        double minimum = number(truthy(rawMinimum) ? rawMinimum : 50, 50);
+        double maximum = number(truthy(rawMaximum) ? rawMaximum : 9999, 9999);
         if (paid < minimum) throw new IllegalArgumentException("Minimum payment amount is " + plain(minimum));
         if (paid > maximum) throw new IllegalArgumentException("Maximum payment amount is " + plain(maximum));
 
         Document master = mongo.getCollection(Collections.MASTERS).find()
                 .projection(new Document("payment", 1).append("_id", 0)).first();
-        Document payment = nested(master, "payment");
-        double gstRate = number(payment == null ? null : payment.get("GST"), 18);
+        Document rawPayment = nested(master, "payment");
+        // Node guards tax metadata with commission, but reads first-recharge bonuses independently.
+        Document payment = rawPayment != null && truthy(rawPayment.get("commission")) ? rawPayment : null;
+        Object rawGst = payment == null ? null : payment.get("GST");
+        double gstRate = number(truthy(rawGst) ? rawGst : 18, 18);
         ObjectId userId = id(user.get("_id"), "userId");
         mongo.getCollection(Collections.SAVE_INITIAL_PAYMENTS)
                 .deleteMany(new Document("userId", userId));
 
-        boolean gstInclusive = data == null || !Boolean.FALSE.equals(data.getBoolean("isGstInclusive"));
+        Object rawInclusive = data == null ? null : data.get("isGstInclusive");
+        boolean gstInclusive = rawInclusive == null || truthy(rawInclusive);
         double recharge = gstInclusive ? paid / (1 + gstRate / 100.0) : paid;
         double finalGst = gstInclusive ? paid - recharge : paid * gstRate / 100.0;
-        Document row = new Document(input);
+        // Mongoose's initial-payment schema is strict and casts these fields before encryption.
+        Document row = new Document("paidAmount", text(input,"paidAmount"))
+                .append("status",true).append("couponCode",input.get("couponCode"))
+                .append("couponId",input.get("couponId")).append("__v",0);
         row.put("_id", new ObjectId()); row.put("userId", userId);
-        row.put("gst", payment == null ? null : payment.get("GST"));
-        row.put("sgst", payment == null ? null : payment.get("SGST"));
-        row.put("igst", payment == null ? null : payment.get("IGST"));
-        row.put("rechargeAmount", money(recharge));
-        row.put("coins", input.get("coins") == null ? input.get("paidAmount") : input.get("coins"));
-        row.put("finalGst", money(finalGst));
-        if (!gstInclusive) row.put("paidAmount", money(paid + finalGst));
+        if(payment!=null) {
+            for(String field:List.of("GST","SGST","IGST")) {
+                if(payment.containsKey(field))row.put(field.toLowerCase(Locale.ROOT),schemaString(payment.get(field)));
+            }
+        }
+        row.put("rechargeAmount", Double.parseDouble(money(recharge)));
+        double coins = number(input.get("coins"), 0);
+        if (coins == 0 || Double.isNaN(coins)) coins = paid;
+        if (truthy(input.get("isFirstRecharge"))) {
+            Object extras = rawPayment == null ? null : rawPayment.get("Extra");
+            if (extras instanceof List<?> list) extras = list.isEmpty() ? null : list.get(0);
+            if (extras instanceof Map<?, ?> values) {
+                Object bonus = values.get(Long.toString(Math.round(paid)));
+                if (!truthy(bonus)) bonus = values.get(String.valueOf(input.get("paidAmount")));
+                double extra = number(bonus, 0);
+                coins += Double.isNaN(extra) ? 0 : extra;
+            }
+        }
+        row.put("coins", plain(coins));
+        // Source subtracts the already-rounded recharge amount (and adds rounded GST when exclusive).
+        finalGst = gstInclusive ? paid - ((Number)row.get("rechargeAmount")).doubleValue() : finalGst;
+        row.put("finalGst", Double.parseDouble(money(finalGst)));
+        if (!gstInclusive) row.put("paidAmount", money(paid + ((Number)row.get("finalGst")).doubleValue()));
         if (row.get("couponId") != null) row.put("couponId", id(row.get("couponId"), "couponId"));
         Date now = new Date(); row.put("createdAt", now); row.put("updatedAt", now);
         mongo.getCollection(Collections.SAVE_INITIAL_PAYMENTS).insertOne(row);
-        return crypto.encrypt(row);
+        return crypto.encrypt(new Document(row).append("id",row.getObjectId("_id").toHexString()));
     }
 
     public String create(Map<String, Object> envelope, Document user) {
@@ -82,14 +109,11 @@ public class PaymentOrderService {
                 || number(initial.get("coins"), 0) > number(input.get("coins"), 0)) {
             throw new IllegalArgumentException("Current data is not matched with payment initiate data");
         }
-        double paidAmount = requiredNumber(input.get("paidAmount"), "paidAmount");
-        String currency = requiredText(input, "currency");
-        // The create route calls payment-helper.js, which does parseInt(paidAmount) before ×100.
-        Map<String, Object> gateway = razorpay.createOrder(Math.floor(paidAmount), currency, userId.toHexString());
+        Map<String, Object> gateway = paymentService.createOrder(
+                input.get("paidAmount"), text(input, "currency"), userId.toHexString());
         String orderId = requiredGatewayText(gateway, "id");
-        Document tx = new Document("_id", new ObjectId())
-                .append("paidAmount", money(number(gateway.get("amount"), 0) / 100.0))
-                .append("baseAmount", input.get("baseAmount"))
+        // Node encrypts orderResponse, not transactionModel.create(orderResponse)'s cast/defaulted result.
+        Document response = new Document("paidAmount", money(number(gateway.get("amount"), 0) / 100.0))
                 .append("currency", gateway.get("currency"))
                 .append("paymentMethod", firstNonBlank(text(input, "paymentMethod"), "razorpay").toLowerCase(Locale.ENGLISH))
                 .append("orderId", orderId).append("userId", userId)
@@ -97,14 +121,31 @@ public class PaymentOrderService {
                 .append("status", "INITIATED")
                 .append("platform", firstNonBlank(text(input, "platform"), "android"))
                 .append("coins", input.get("coins"));
-        if (input.get("couponCode") != null) tx.put("couponCode", input.get("couponCode"));
-        if (input.get("couponId") != null) tx.put("couponId", id(input.get("couponId"), "couponId"));
+        if(input.containsKey("baseAmount"))response.put("baseAmount",input.get("baseAmount"));
+        if (truthy(input.get("couponCode"))) response.put("couponCode", input.get("couponCode"));
+        if (truthy(input.get("couponId"))) response.put("couponId", id(input.get("couponId"), "couponId"));
         List<Document> extra = extraCoins(input.get("extraCoins"));
-        if (!extra.isEmpty()) tx.put("extraCoins", extra);
+        if (!extra.isEmpty()) response.put("extraCoins", extra);
+        Document tx = new Document(response).append("_id",new ObjectId())
+                .append("paidAmount",requiredNumber(response.get("paidAmount"),"paidAmount"))
+                .append("coins",requiredNumber(response.get("coins"),"coins"))
+                .append("metaEventRetryCount",0).append("metaEventFired",false).append("eventQueuedFired",false);
+        if(response.get("baseAmount")!=null)tx.put("baseAmount",requiredNumber(response.get("baseAmount"),"baseAmount"));
+        if(response.get("orderCreatedDate") instanceof Number timestamp) {
+            // FAITHFUL(node-quirk): Mongoose Date casts the provider number as milliseconds, not seconds.
+            tx.put("orderCreatedDate",new Date(timestamp.longValue()));
+        }
+        if(!extra.isEmpty()) {
+            List<Document> castExtra=new ArrayList<>();
+            for(Document coin:extra)castExtra.add(new Document("_id",new ObjectId())
+                    .append("name",schemaString(coin.get("name")))
+                    .append("value",requiredNumber(coin.get("value"),"extraCoins.value")));
+            tx.put("extraCoins",castExtra);
+        }
         Date now = new Date(); tx.put("createdAt", now); tx.put("updatedAt", now);
         mongo.getCollection(Collections.TRANSACTIONS).insertOne(tx);
         mongo.getCollection(Collections.SAVE_INITIAL_PAYMENTS).deleteOne(new Document("_id", initiateId));
-        return crypto.encrypt(tx);
+        return crypto.encrypt(response);
     }
 
     public void assertOrderOwner(String orderId, Object actorId) {
@@ -129,8 +170,8 @@ public class PaymentOrderService {
         List<Document> result = new ArrayList<>();
         for (Object item : values) {
             if (!(item instanceof Map<?, ?> map)) continue;
-            result.add(new Document("name", map.get("name") == null ? "" : String.valueOf(map.get("name")))
-                    .append("value", number(map.get("value"), 0)));
+            result.add(new Document("name", truthy(map.get("name")) ? map.get("name") : "")
+                    .append("value", truthy(map.get("value")) ? map.get("value") : 0));
         }
         return result;
     }
@@ -155,15 +196,15 @@ public class PaymentOrderService {
         try { return value == null ? fallback : Double.parseDouble(String.valueOf(value)); }
         catch (Exception ignored) { return fallback; }
     }
+    private static boolean truthy(Object value) {
+        return value != null && !Boolean.FALSE.equals(value)
+                && !(value instanceof String text && text.isEmpty())
+                && !(value instanceof Number n && (n.doubleValue() == 0 || Double.isNaN(n.doubleValue())));
+    }
     private ObjectId id(Object value, String field) {
         if (value instanceof ObjectId objectId) return objectId;
         if (value != null && ObjectId.isValid(String.valueOf(value))) return new ObjectId(String.valueOf(value));
         throw new IllegalArgumentException(field + " is required");
-    }
-    private String requiredText(Map<String, Object> input, String field) {
-        String value = text(input, field);
-        if (value == null || value.isBlank()) throw new IllegalArgumentException(field + " is required");
-        return value;
     }
     private String requiredGatewayText(Map<String, Object> input, String field) {
         String value = text(input, field);
@@ -176,6 +217,14 @@ public class PaymentOrderService {
     private String firstNonBlank(String... values) {
         for (String value : values) if (value != null && !value.isBlank()) return value; return null;
     }
-    private String money(double value) { return String.format(Locale.ROOT, "%.2f", value); }
+    private String money(double value) {
+        // Number.toFixed(2) rounds the actual binary double, not its shortest decimal spelling.
+        // Example: 50.25 * 18 / 100 is below the decimal 9.045 midpoint and becomes "9.04".
+        if (!Double.isFinite(value)) return Double.isNaN(value) ? "NaN" : value > 0 ? "Infinity" : "-Infinity";
+        if (Math.abs(value) >= 1e21) return Double.toString(value).replace("E", "e+").replace("e+-", "e-").replace(".0e", "e");
+        BigDecimal rounded = new BigDecimal(value).setScale(2, RoundingMode.HALF_UP);
+        return (value < 0 && rounded.signum() == 0 ? "-" : "") + rounded.toPlainString();
+    }
+    private String schemaString(Object value) { return value==null?null:value instanceof Number n?plain(n.doubleValue()):String.valueOf(value); }
     private String plain(double value) { return value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value); }
 }

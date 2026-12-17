@@ -82,10 +82,13 @@ public class AppConstants {
         public static final String COUPONS = "coupons";                    // model 'coupons'
         public static final String COUPON_MASTERS = "coupon_masters";      // model 'coupon_master'
         public static final String CONSULTANT_FORM_REQUESTS = "consultantformrequests"; // model 'consultantformrequests'
+        public static final String CONSULTANCY_QUERIES = "consultancy-queries"; // model 'consultancy-query' (Mongoose pluralized -> 'consultancy-queries', hyphen kept)
         public static final String WAITLISTS = "waitlists";                // model 'waitlists'
         // --- week-3 collections ---
         public static final String NOTIFICATIONS = "notifications";        // VERIFY vs DB: model 'notifications' (a typo'd model 'notificationns' also exists - see NOTIFICATION_RECORDS)
         public static final String SUPPORT_MASTERS = "support_masters";    // model 'support_masters'
+        public static final String SUPPORT_QUERY_MASTERS = "support_query_masters"; // current conversational support catalog
+        public static final String JAVA_SUPPORT_TICKET_CLAIMS = "java_support_ticket_claims";
         public static final String WALLETS = "wallets";                    // model 'wallets'
         // --- consultant-discovery (Phase-2.1) collections ---
         public static final String WALLET_TRANSACTIONS = "wallet_transactions"; // model 'wallet_transactions'
@@ -111,11 +114,14 @@ public class AppConstants {
         public static final String OFFER_RULES = "offer_rules";             // model 'offer_rule'
         public static final String USER_OFFER_STATES = "user_offer_states"; // model 'user_offer_state'
         public static final String V2_COUPONS = "v2_coupons";               // model 'v2_coupons'
+        public static final String V2_COUPON_REDEMPTION_LOGS = "v2_coupon_redemption_logs";
         public static final String INFLUENCERS = "influencers";             // model 'influencers'
         public static final String RECHARGE_TRANSACTION_LOGS = "recharge_transaction_logs";
         public static final String INFLUENCER_LEDGERS = "influencer_ledgers"; // model 'influencer_ledger'
         public static final String INFLUENCER_SETTLEMENTS = "influencer_settlements"; // model 'influencer_settlements'
         public static final String USER_COUPON_STATES = "user_coupon_states"; // model 'user_coupon_state'
+        // Java-only coordination metadata; no TTL/billing semantics or startup DDL.
+        public static final String JAVA_DISCOUNT_WRITE_FENCES = "java_discount_write_fences";
         public static final String FLAG_LOGS = "flag_logs";                 // model 'flag_logs'
         public static final String PLAYSTORE_REVIEW_UPLOADS = "playstore_review_uploads"; // model 'playstore_review_uploads'
         public static final String CONSULTANT_LIVE_EVENTS = "consultant_live_events"; // model 'consultant_live_events'
@@ -140,6 +146,10 @@ public class AppConstants {
 
         // Java-owned operational records. These do not replace Node business collections.
         public static final String JAVA_CALL_TIMERS = "java_call_timers";
+        public static final String JAVA_RECHARGE_EXTENSIONS = "java_recharge_extensions";
+        public static final String JAVA_PAYMENT_RECEIPTS = "java_payment_receipts";
+        public static final String JAVA_PAYMENT_RECEIPT_COUNTERS = "java_payment_receipt_counters";
+        public static final String JAVA_CALL_TERMINALS = "java_call_terminals";
         public static final String JAVA_INTEGRATION_OUTBOX = "java_integration_outbox";
         public static final String JAVA_TASK_REMINDERS = "java_task_reminders";
         public static final String JAVA_BOOKING_CLAIMS = "java_booking_claims";
@@ -152,6 +162,16 @@ public class AppConstants {
         public static final String ADMIN_READ_TRACKINGS = "admin_read_trackings"; // model 'adminReadTracking'
         public static final String SHOPIFY_DISCOUNT_COUPONS = "shopify_discount_coupons";
         public static final String SHOPIFY_ORDERS = "shopify_orders";
+        public static final String CONSULTANT_DAILY_CALLS = "consultant_daily_calls";
+        public static final String CONSULTANT_ONLINE_DAILY = "consultant_online_dailies"; // mongoose model consultant_online_daily
+        public static final String ECOMMERCE_COUPONS = "ecommerce_coupons";
+        public static final String JAVA_DIRECT_CALL_CLAIMS = "java_direct_call_claims";
+        public static final String JAVA_EXOTEL_SUBMISSIONS = "java_exotel_submissions";
+        public static final String JAVA_COUPON_COUNTERS = "java_coupon_counters";
+        public static final String JAVA_CONSULTANT_PROFILE_CLAIMS = "java_consultant_profile_claims";
+        public static final String JAVA_MEDIA_RECONCILIATION = "java_media_reconciliation";
+        public static final String JAVA_PAYOUT_CLAIMS = "java_payout_claims";
+        public static final String JAVA_CONSULTANT_STATISTICS_RUNS = "java_consultant_statistics_runs";
 
         private Collections() {}
     }

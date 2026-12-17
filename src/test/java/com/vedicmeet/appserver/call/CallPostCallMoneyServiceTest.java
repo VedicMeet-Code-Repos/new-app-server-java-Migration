@@ -8,14 +8,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class CallPostCallMoneyServiceTest {
 
     @Test
-    void limitlessSession_returnsFiveCoins() {
-        assertEquals(5, CallPostCallMoneyService.reward(
+    void currentProductionLimitlessRewardUsesCompletedMinutesNotHistoricalFiveCoins() {
+        assertEquals(0, CallPostCallMoneyService.reward(
                 payload("CHAT_AUDIO_LIMITLESS", 1, null)));
     }
 
     @Test
-    void ninetyNineInfiniteSession_returnsTenCoins() {
-        assertEquals(10, CallPostCallMoneyService.reward(
+    void currentProductionNinetyNineBookingDoesNotGrantHistoricalTenCoins() {
+        assertEquals(0, CallPostCallMoneyService.reward(
                 payload("5COINSPERMIN_99AUDIOENDLESS", 30, "99FORINFINITE")));
     }
 
@@ -27,8 +27,8 @@ class CallPostCallMoneyServiceTest {
     }
 
     @Test
-    void unknownSessionType_hasNoReward() {
-        assertEquals(0, CallPostCallMoneyService.reward(payload("FIXED", 600, null)));
+    void currentProductionDoesNotFilterRewardsBySessionType() {
+        assertEquals(10, CallPostCallMoneyService.reward(payload("FIXED", 600, null)));
     }
 
     private Document payload(String type, double seconds, String bookType) {

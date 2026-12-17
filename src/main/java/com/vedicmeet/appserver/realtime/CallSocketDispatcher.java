@@ -1,5 +1,6 @@
 package com.vedicmeet.appserver.realtime;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.bson.Document;
 import org.springframework.stereotype.Component;
 
@@ -17,24 +18,25 @@ import java.util.Map;
  * resolves the actor from the authenticated handshake ({@code socket.userType}/{@code socket.user}),
  * runs the same guard queries, and delegates to {@code CallManager} via {@link CallSocketBackend}.
  *
- * <p>No logic changes (team decision 2026-08-31): actor→null mapping, the cancel_call session branch,
- * and the end_call session-consultant retry-then-force-accept quirk are reproduced exactly. The
+ * <p>Actor→null mapping and scheduled retry/settlement decisions follow the pinned Node handler.
+ * Scheduled force-accept is implemented as a bound terminal reservation, not a blind Redis write. The
  * Socket.IO transport that would invoke these stays disabled ({@code vedicmeet.socket.enabled=false}).</p>
  */
 @Component
 public class CallSocketDispatcher {
 
+    private static final ZoneId UTC = ZoneId.of("UTC");
     public static final String USER = "user";
     public static final String CONSULTANT = "consultant";
 
     public enum CancelResult { SESSION_CONSULTANT_TIMEOUT, SESSION_NOT_FOUND_NOOP, PLAIN_CANCEL, ERROR }
     public enum EndResult { WAITLIST_NOT_FOUND, SESSION_CONSULTANT_RETRY, ENDED, ERROR }
 
-    /** cb payload for end_call ({success,message,data}). */
+    /** Source wire callback is {success,message}; settlement evidence remains server-side. */
     public static final class Ack {
         public final boolean success;
         public final String message;
-        public final Object data;
+        @JsonIgnore public final Object data;
         Ack(boolean success, String message, Object data) { this.success = success; this.message = message; this.data = data; }
     }
 
@@ -63,8 +65,7 @@ public class CallSocketDispatcher {
                 if (w == null) {
                     return CancelResult.SESSION_NOT_FOUND_NOOP;
                 }
-                backend.hsetStatus(roomId, "accepted");
-                backend.handleCallTimeout(roomId, str(w.get("user_id")), str(w.get("consultant_id")), null, "cons");
+                backend.finishScheduledSession(w, actorId, true);
                 return CancelResult.SESSION_CONSULTANT_TIMEOUT;
             }
             String userId = USER.equals(userType) ? actorId : null;
@@ -85,26 +86,28 @@ public class CallSocketDispatcher {
                 return new Ack(false, "Waitlist not found", null);
             }
 
+            boolean forceScheduledEnd = false;
             if ("session".equals(w.getString("used_for")) && CONSULTANT.equals(userType)
                     && (bookedSeconds(w) > elapsedTime)) {
                 boolean consultantCancelled = isConsultantCancelled(w);
                 if (!consultantCancelled) {
-                    backend.initiateSessionCallToConsultant(w);
+                    backend.initiateSessionCallToConsultant(w,actorId);
                     return new Ack(false, "Consultant has cancelled the session", null);
                 }
-                backend.hsetStatus(str(w.get("_id")), "accepted");
+                forceScheduledEnd = true;
             }
 
             if (isExotel(w)) {
-                backend.emit("call_error", callError(waitlistId, "Call cannot be ended!", null));
+                backend.emit("call_error", endCallError(waitlistId, "Call cannot be ended!", null));
                 return new Ack(false, "Call cannot be ended!", null);
             }
 
-            Object callData = backend.handleCallTimeout(
-                    waitlistId, str(w.get("user_id")), str(w.get("consultant_id")), "ended", userType);
+            Object callData = forceScheduledEnd
+                    ? backend.finishScheduledSession(w, actorId, false)
+                    : backend.handleCallTimeout(w,"ended",userType);
             return new Ack(true, "Call ended", callData);
         } catch (RuntimeException e) {
-            backend.emit("call_error", callError(waitlistId, "Failed to end call", e));
+            backend.emit("call_error", endCallError(waitlistId, "Failed to end call", e));
             return new Ack(false, "Failed to end call", null);
         }
     }
@@ -211,7 +214,7 @@ public class CallSocketDispatcher {
         if (waitlist == null) return -2L;
         Date start = nestedDate(waitlist, "timeLap", "startTime");
         Date end = nestedDate(waitlist, "timeLap", "endTime");
-        ZoneId zone = ZoneId.systemDefault();
+        ZoneId zone = UTC;
         ZonedDateTime now = nowInstant.atZone(zone);
 
         if ("query".equals(waitlist.getString("used_for"))) {
@@ -240,6 +243,11 @@ public class CallSocketDispatcher {
         p.put("message", message);
         p.put("error", e == null ? message : e.getMessage());
         return p;
+    }
+
+    private Map<String, Object> endCallError(String waitlistId, String message, RuntimeException e) {
+        Map<String, Object> payload = new LinkedHashMap<>(callError(waitlistId, message, e));
+        payload.remove("roomId");payload.put("waitlistId", waitlistId);return payload;
     }
 
     private String str(Object o) { return o == null ? null : String.valueOf(o); }

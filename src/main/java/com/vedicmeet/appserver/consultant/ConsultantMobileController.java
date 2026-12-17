@@ -7,6 +7,9 @@ import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.util.MultiValueMap;
 import org.bson.Document;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -30,13 +33,23 @@ public class ConsultantMobileController {
     private final ConsultantMobileReadService reads;
     private final ConsultantWalletReadService wallets;
     private final ConsultantMobileWriteService writes;
+    private final ConsultantWalletInput walletInput;
 
+    @Autowired
     public ConsultantMobileController(AuthUserService users, ConsultantMobileReadService reads,
-                                      ConsultantWalletReadService wallets, ConsultantMobileWriteService writes) {
+                                      ConsultantWalletReadService wallets, ConsultantMobileWriteService writes,
+                                      ConsultantWalletInput walletInput) {
         this.users = users;
         this.reads = reads;
         this.wallets = wallets;
         this.writes = writes;
+        this.walletInput = walletInput;
+    }
+
+    /** Compatibility constructor for isolated tests; encrypted validation fails closed without a crypto adapter. */
+    public ConsultantMobileController(AuthUserService users, ConsultantMobileReadService reads,
+                                      ConsultantWalletReadService wallets, ConsultantMobileWriteService writes) {
+        this(users,reads,wallets,writes,new ConsultantWalletInput(null));
     }
 
     @GetMapping("/availability")
@@ -64,8 +77,30 @@ public class ConsultantMobileController {
                 actor(principal), text(input.get("type")), input.get("status")));
     }
 
+    // PUT /phone_update is a Node route that is COMMENTED OUT (disabled) in consultant.js:219, so it is
+    // NOT mapped here. Its faithful port lives in ConsultantLegacyDisabledController, registered only when
+    // vedicmeet.compat.legacy-disabled-routes.enabled=true (default false). See MIGRATION_STATUS.md.
+
     @GetMapping("/wallet")
     @RequireRole(Role.CONSULTANT)
+    public ResponseEntity<?> walletHttp(@CurrentUser AuthPrincipal principal,
+                                        @RequestParam MultiValueMap<String,String> rawQuery,
+                                        @RequestBody(required=false) Object body) {
+        Document actor;
+        try { actor=actor(principal); }
+        catch(RuntimeException failure){return ResponseEntity.ok(fail(failure));}
+        Map<String,Object> query=ConsultantHistoryInput.query(rawQuery);
+        try { walletInput.validate(body,query); }
+        catch(ConsultantWalletInput.Invalid invalid){
+            Map<String,Object> error=new java.util.LinkedHashMap<>();
+            error.put("code",invalid.status);error.put("success",false);error.put("error",invalid.error);
+            error.put("message",invalid.getMessage());error.put("result",java.util.List.of());
+            return ResponseEntity.status(invalid.status).body(error);
+        }
+        return ResponseEntity.ok(read("Wallet data fetched successfully",()->wallets.wallet(actor,query)));
+    }
+
+    /** Unmapped compatibility entry point; HTTP requests use the source validation above. */
     public ApiResponse<?> wallet(@CurrentUser AuthPrincipal principal,
                                  @RequestParam(required = false) String filterBy,
                                  @RequestParam(required = false, defaultValue = "cons") String userType) {
@@ -76,15 +111,22 @@ public class ConsultantMobileController {
     @GetMapping("/payout-history")
     @RequireRole(Role.CONSULTANT)
     public ApiResponse<?> payoutHistory(@CurrentUser AuthPrincipal principal) {
-        return read("Consultant payout history fetched successfully",
+        return historyRead("Consultant payout history fetched successfully",
                 () -> wallets.payoutHistory(actor(principal)));
     }
 
     @GetMapping("/wallet-history")
     @RequireRole(Role.CONSULTANT)
+    public ApiResponse<?> walletHistoryHttp(@CurrentUser AuthPrincipal principal,
+                                            @RequestParam org.springframework.util.MultiValueMap<String,String> query) {
+        return historyRead("Wallet history fetched successfully",
+                () -> wallets.walletHistoryQuery(actor(principal),ConsultantHistoryInput.query(query)));
+    }
+
+    /** Unmapped compatibility helper for callers with an already typed scalar month. */
     public ApiResponse<?> walletHistory(@CurrentUser AuthPrincipal principal,
                                         @RequestParam(required = false) String month) {
-        return read("Wallet history fetched successfully", () -> wallets.walletHistory(actor(principal), month));
+        return historyRead("Wallet history fetched successfully", () -> wallets.walletHistory(actor(principal), month));
     }
 
     @GetMapping("/price_request_list")
@@ -177,7 +219,7 @@ public class ConsultantMobileController {
     }
 
     @GetMapping("/order/history")
-    @RequireRole(Role.CONSULTANT)
+    @RequireRole({Role.USER, Role.CONSULTANT})
     public ApiResponse<?> orderHistory(@CurrentUser AuthPrincipal principal,
                                        @RequestParam(defaultValue = "1") int page,
                                        @RequestParam(defaultValue = "10") int limit,
@@ -248,6 +290,12 @@ public class ConsultantMobileController {
     private ApiResponse<?> read(String message, Work work) {
         try { return ApiResponse.ok(message, work.run()); }
         catch (RuntimeException failure) { return fail(failure); }
+    }
+
+    /** Both Node history catches retain HTTP200 and an empty-object result (not null). */
+    private ApiResponse<?> historyRead(String message,Work work) {
+        try { return ApiResponse.ok(message,work.run()); }
+        catch(RuntimeException failure) { return new ApiResponse<>(false,500,failure.getMessage(),Collections.emptyMap()); }
     }
 
     private ApiResponse<?> fail(RuntimeException failure) {

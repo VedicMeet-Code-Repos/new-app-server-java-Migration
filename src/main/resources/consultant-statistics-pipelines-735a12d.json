@@ -1,0 +1,463 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "sourceFile": "utils/cron/updateConsultantStats.js",
+  "sourceSha256": "41bc64696e53bf5d38b471403a77532a70c87b2069b7a8daebf5b9c8f3d96229",
+  "daily": [
+    {
+      "$match": {
+        "status": "completed",
+        "used_for": {
+          "$in": [
+            "query",
+            "private_call"
+          ]
+        }
+      }
+    },
+    {
+      "$facet": {
+        "customerConversion": [
+          {
+            "$match": {
+              "used_for": "private_call"
+            }
+          },
+          {
+            "$setWindowFields": {
+              "partitionBy": {
+                "user_id": "$user_id",
+                "consultant_id": "$consultant_id"
+              },
+              "sortBy": {
+                "createdAt": 1
+              },
+              "output": {
+                "consultationNumber": {
+                  "$documentNumber": {}
+                }
+              }
+            }
+          },
+          {
+            "$match": {
+              "createdAt": {
+                "$gte": "__WINDOW_START__",
+                "$lt": "__WINDOW_END__"
+              },
+              "consultationNumber": {
+                "$in": [
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          {
+            "$group": {
+              "_id": {
+                "consultant_id": "$consultant_id",
+                "consultationNumber": "$consultationNumber"
+              },
+              "users": {
+                "$addToSet": "$user_id"
+              }
+            }
+          },
+          {
+            "$group": {
+              "_id": "$_id.consultant_id",
+              "New_Customer": {
+                "$sum": {
+                  "$cond": [
+                    {
+                      "$eq": [
+                        "$_id.consultationNumber",
+                        2
+                      ]
+                    },
+                    {
+                      "$size": "$users"
+                    },
+                    0
+                  ]
+                }
+              },
+              "Repeat_Customer": {
+                "$sum": {
+                  "$cond": [
+                    {
+                      "$eq": [
+                        "$_id.consultationNumber",
+                        3
+                      ]
+                    },
+                    {
+                      "$size": "$users"
+                    },
+                    0
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "queryConversion": [
+          {
+            "$match": {
+              "used_for": "query"
+            }
+          },
+          {
+            "$lookup": {
+              "from": "waitlists",
+              "let": {
+                "userId": "$user_id",
+                "consultantId": "$consultant_id",
+                "queryTime": "$createdAt"
+              },
+              "pipeline": [
+                {
+                  "$match": {
+                    "$expr": {
+                      "$and": [
+                        {
+                          "$eq": [
+                            "$user_id",
+                            "$$userId"
+                          ]
+                        },
+                        {
+                          "$eq": [
+                            "$consultant_id",
+                            "$$consultantId"
+                          ]
+                        },
+                        {
+                          "$eq": [
+                            "$used_for",
+                            "private_call"
+                          ]
+                        },
+                        {
+                          "$eq": [
+                            "$status",
+                            "completed"
+                          ]
+                        },
+                        {
+                          "$gt": [
+                            "$createdAt",
+                            "$$queryTime"
+                          ]
+                        },
+                        {
+                          "$lte": [
+                            "$createdAt",
+                            {
+                              "$dateAdd": {
+                                "startDate": "$$queryTime",
+                                "unit": "hour",
+                                "amount": 24
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$sort": {
+                    "createdAt": 1
+                  }
+                },
+                {
+                  "$limit": 1
+                }
+              ],
+              "as": "convertedCall"
+            }
+          },
+          {
+            "$match": {
+              "convertedCall.0": {
+                "$exists": true
+              }
+            }
+          },
+          {
+            "$match": {
+              "convertedCall.0.createdAt": {
+                "$gte": "__WINDOW_START__",
+                "$lt": "__WINDOW_END__"
+              }
+            }
+          },
+          {
+            "$group": {
+              "_id": "$consultant_id",
+              "users": {
+                "$addToSet": "$user_id"
+              }
+            }
+          },
+          {
+            "$project": {
+              "_id": 1,
+              "Query_Conversion": {
+                "$size": "$users"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$project": {
+        "consultants": {
+          "$setUnion": [
+            "$customerConversion",
+            "$queryConversion"
+          ]
+        }
+      }
+    },
+    {
+      "$unwind": "$consultants"
+    },
+    {
+      "$group": {
+        "_id": "$consultants._id",
+        "New_Customer": {
+          "$max": {
+            "$ifNull": [
+              "$consultants.New_Customer",
+              0
+            ]
+          }
+        },
+        "Repeat_Customer": {
+          "$max": {
+            "$ifNull": [
+              "$consultants.Repeat_Customer",
+              0
+            ]
+          }
+        },
+        "Query_Conversion": {
+          "$max": {
+            "$ifNull": [
+              "$consultants.Query_Conversion",
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "consultant_id": "$_id",
+        "New_Customer": 1,
+        "Repeat_Customer": 1,
+        "Query_Conversion": 1
+      }
+    }
+  ],
+  "weeklyWaitlist": [
+    {
+      "$match": {
+        "status": "completed",
+        "used_for": "private_call",
+        "createdAt": {
+          "$gte": "__WINDOW_START__",
+          "$lt": "__WINDOW_END__"
+        }
+      }
+    },
+    {
+      "$facet": {
+        "loyalCustomers": [
+          {
+            "$group": {
+              "_id": {
+                "consultant_id": "$consultant_id",
+                "user_id": "$user_id"
+              },
+              "consultationCount": {
+                "$sum": 1
+              }
+            }
+          },
+          {
+            "$match": {
+              "consultationCount": {
+                "$gt": 4
+              }
+            }
+          },
+          {
+            "$group": {
+              "_id": "$_id.consultant_id",
+              "loyalCustomerCount": {
+                "$sum": 1
+              }
+            }
+          }
+        ],
+        "busyTime": [
+          {
+            "$group": {
+              "_id": "$consultant_id",
+              "totalBusyTimeSeconds": {
+                "$sum": {
+                  "$ifNull": [
+                    "$onCompletion.callDurationInSeconds",
+                    0
+                  ]
+                }
+              },
+              "totalConsultations": {
+                "$sum": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$project": {
+        "consultants": {
+          "$map": {
+            "input": "$busyTime",
+            "as": "busy",
+            "in": {
+              "consultant_id": "$$busy._id",
+              "totalConsultations": "$$busy.totalConsultations",
+              "totalBusyTimeMinutes": {
+                "$divide": [
+                  "$$busy.totalBusyTimeSeconds",
+                  60
+                ]
+              },
+              "loyalCustomerCount": {
+                "$let": {
+                  "vars": {
+                    "loyal": {
+                      "$arrayElemAt": [
+                        {
+                          "$filter": {
+                            "input": "$loyalCustomers",
+                            "as": "loyal",
+                            "cond": {
+                              "$eq": [
+                                "$$loyal._id",
+                                "$$busy._id"
+                              ]
+                            }
+                          }
+                        },
+                        0
+                      ]
+                    }
+                  },
+                  "in": {
+                    "$ifNull": [
+                      "$$loyal.loyalCustomerCount",
+                      0
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$unwind": "$consultants"
+    },
+    {
+      "$replaceRoot": {
+        "newRoot": "$consultants"
+      }
+    }
+  ],
+  "weeklyOnline": [
+    {
+      "$match": {
+        "type": {
+          "$in": [
+            "CHAT",
+            "CALL"
+          ]
+        },
+        "$or": [
+          {
+            "createdAt": {
+              "$gte": "__WINDOW_START__",
+              "$lt": "__WINDOW_END__"
+            }
+          },
+          {
+            "startTime": {
+              "$gte": "__WINDOW_START__",
+              "$lt": "__WINDOW_END__"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "$group": {
+        "_id": "$consultantId",
+        "WeeklyChatOnline": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  {
+                    "$toUpper": "$type"
+                  },
+                  [
+                    "CHAT"
+                  ]
+                ]
+              },
+              {
+                "$ifNull": [
+                  "$durationMinutes",
+                  0
+                ]
+              },
+              0
+            ]
+          }
+        },
+        "WeeklyCallOnline": {
+          "$sum": {
+            "$cond": [
+              {
+                "$in": [
+                  {
+                    "$toUpper": "$type"
+                  },
+                  [
+                    "CALL"
+                  ]
+                ]
+              },
+              {
+                "$ifNull": [
+                  "$durationMinutes",
+                  0
+                ]
+              },
+              0
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

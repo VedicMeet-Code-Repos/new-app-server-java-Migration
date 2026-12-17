@@ -142,11 +142,10 @@ public class ConsultantIntegrationService {
             Document refresh = new Document("waitlistId", waitlistId)
                     .append("acceptedByConsultantId", consultantId)
                     .append("acceptedByConsultantName", consultantName);
+            events.emitToNamespace("app", "pending_quick_queries_refresh", refresh);
             for (Document consultant : mongo.getCollection(Collections.CONSULTANTS).find(
                     new Document("sessionsStatus.isChatLive", true).append("isDeleted", false)
                             .append("status", true).append("_id", new Document("$ne", objectIdOrString(consultantId))))) {
-                String receiver = id(consultant);
-                events.emitToRoom(receiver, "pending_quick_queries_refresh", refresh);
                 for (String token : tokens(consultant)) {
                     push.send("cons", token, "Query Already Accepted",
                             "Accepted by " + consultantName + ".",
@@ -191,10 +190,11 @@ public class ConsultantIntegrationService {
         Document filter = new Document("consultantId", consultantId)
                 .append("isAcceptedByConsultant", false);
         for (Document ring : mongo.getCollection(Collections.CALL_INITIATED).find(filter)) {
+            if(!"java".equals(ring.get("owner")) || !(ring.get("attemptId") instanceof String attempt) || attempt.isBlank())continue;
             String roomId = text(ring.get("roomId"));
             if (roomId.isBlank()) roomId = text(doc(ring.get("consultantPayload")).get("sessionId"));
             if (roomId.isBlank()) roomId = text(doc(ring.get("userPayload")).get("sessionId"));
-            if (!roomId.isBlank()) cancel.cancelCall(roomId, null, consultantId);
+            if (!roomId.isBlank()) cancel.cancelPendingAttempt(roomId, null, consultantId,attempt);
         }
     }
 

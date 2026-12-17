@@ -1,0 +1,2587 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "joi": "17.13.3",
+  "scope": "Actual pinned validateRequest + Joi schemas. Fake decryptor; no full Node server or provider.",
+  "cases": [
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": null,
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": 123,
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": true,
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": [],
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": {},
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": " ",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "unexpected",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": null,
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": 123,
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": true,
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": [],
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": {},
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": " ",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "unexpected",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "title": null
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "title": ""
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" is not allowed to be empty",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "title": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "title": true
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "title": []
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "title": {}
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "title": " "
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "title": "unexpected"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": null
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": ""
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" is not allowed to be empty",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": true
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": []
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": {}
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": " "
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "unexpected"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "age": null
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"age\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "age": ""
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"age\" is not allowed to be empty",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "age": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"age\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "age": true
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"age\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "age": []
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"age\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "age": {}
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"age\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "age": " "
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "age": "unexpected"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "gender": null
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"gender\" must be one of [male, female, others]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "gender": ""
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"gender\" must be one of [male, female, others]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "gender": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"gender\" must be one of [male, female, others]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "gender": true
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"gender\" must be one of [male, female, others]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "gender": []
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"gender\" must be one of [male, female, others]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "gender": {}
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"gender\" must be one of [male, female, others]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "gender": " "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"gender\" must be one of [male, female, others]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "gender": "unexpected"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"gender\" must be one of [male, female, others]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  ",
+        "extra": "not allowed"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"extra\" is not allowed",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "query": {
+        "userType": "invalid"
+      },
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "reqData": "broken"
+      },
+      "query": {},
+      "decoded": {
+        "activeUserType": "all",
+        "userType": "user",
+        "message": "  Body  "
+      },
+      "expected": {
+        "status": 500,
+        "next": false,
+        "body": {
+          "code": 500,
+          "success": false,
+          "error": true,
+          "message": "Internal server error during validation",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": [],
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": null,
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "SendNotificationSchema",
+      "body": {
+        "reqData": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": null,
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" is not allowed to be empty",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": 123,
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": true,
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": [],
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": {},
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"title\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": " ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "unexpected",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": null,
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" is not allowed to be empty",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": 123,
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": true,
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": [],
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": {},
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"message\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": " ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "unexpected",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"scheduledAt\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": null,
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"scheduledAt\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"scheduledAt\" is not allowed to be empty",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": 123,
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"scheduledAt\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": true,
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"scheduledAt\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": [],
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"scheduledAt\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": {},
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"scheduledAt\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": " ",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "unexpected",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": null,
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": 123,
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": true,
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": [],
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": {},
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": " ",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "unexpected",
+        "userType": "all"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"activeUserType\" must be one of [all, active, inactive]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": null
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": ""
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": true
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": []
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": {}
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": " "
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "unexpected"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all",
+        "extra": "not allowed"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"extra\" is not allowed",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "query": {
+        "userType": "invalid"
+      },
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" must be one of [user, cons, all]",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "reqData": "broken"
+      },
+      "query": {},
+      "decoded": {
+        "title": "  News  ",
+        "message": "  Body  ",
+        "scheduledAt": "2026-11-14T09:00:00Z",
+        "activeUserType": "active",
+        "userType": "all"
+      },
+      "expected": {
+        "status": 500,
+        "next": false,
+        "body": {
+          "code": 500,
+          "success": false,
+          "error": true,
+          "message": "Internal server error during validation",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": [],
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": null,
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "AddScheduledNotificationSchema",
+      "body": {
+        "reqData": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {},
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"notificationId\" is required",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": null
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"notificationId\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": ""
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"notificationId\" is not allowed to be empty",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"notificationId\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": true
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"notificationId\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": []
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"notificationId\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": {}
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"notificationId\" must be a string",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": " "
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": "unexpected"
+      },
+      "query": {},
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": "607f1f77bcf86cd799439012",
+        "extra": "not allowed"
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"extra\" is not allowed",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "query": {
+        "userType": "invalid"
+      },
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"userType\" is not allowed",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "status": 200,
+        "next": true
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "reqData": "broken"
+      },
+      "query": {},
+      "decoded": {
+        "notificationId": "607f1f77bcf86cd799439012"
+      },
+      "expected": {
+        "status": 500,
+        "next": false,
+        "body": {
+          "code": 500,
+          "success": false,
+          "error": true,
+          "message": "Internal server error during validation",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": [],
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "reqData": "encrypted"
+      },
+      "query": {},
+      "decoded": null,
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    },
+    {
+      "schema": "CancelScheduledNotificationSchema",
+      "body": {
+        "reqData": 123
+      },
+      "query": {},
+      "expected": {
+        "status": 400,
+        "next": false,
+        "body": {
+          "code": 400,
+          "success": false,
+          "error": false,
+          "message": "\"value\" must be of type object",
+          "result": []
+        }
+      }
+    }
+  ]
+}

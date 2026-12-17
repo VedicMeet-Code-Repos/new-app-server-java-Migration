@@ -1,6 +1,7 @@
 package com.vedicmeet.appserver.call;
 
 import com.vedicmeet.appserver.config.AppConstants.Collections;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.notification.PushNotificationService;
 import org.bson.Document;
 import org.bson.types.ObjectId;
@@ -8,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.Arrays;
@@ -16,9 +18,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Production {@link CallGuardStore}. SHADOW-ONLY (only reached via {@link CallLifecycleService},
- * which is unwired). The DB gates are 1:1 with Node; the pricing and redis/socket effects are honest
- * seams that throw until wired (they belong to the pricing engine + Prompt F real-time layer).
+ * Gated runtime guard. Opening uses the reviewed private preparation/delivery protocol;
+ * tracked booking intake HTTP must finish before initiation effects are allowed.
  */
 @Repository
 public class MongoCallGuardStore implements CallGuardStore {
@@ -30,6 +31,12 @@ public class MongoCallGuardStore implements CallGuardStore {
     private final CallQueueService queue;
     private final PushNotificationService push;
     private final ObjectProvider<CallLifecycleService> lifecycleProvider;
+    private WaitlistEntryTrackingService waitlistTracking;
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
+    }
 
     public MongoCallGuardStore(MongoTemplate mongo, CallOpenService callOpen,
                                CallQueueService queue,
@@ -42,6 +49,11 @@ public class MongoCallGuardStore implements CallGuardStore {
         this.lifecycleProvider = lifecycleProvider;
     }
 
+    @Override
+    public void requireBookingIntake(String roomId,String userId,String consultantId){
+        Document row=mongo.getCollection(Collections.WAITLISTS).find(new Document("_id",new ObjectId(roomId))).first();
+        com.vedicmeet.appserver.session.BookingIntakeOrder.require(mongo,row,roomId,userId,consultantId,false);
+    }
     @Override
     public Document loadUser(String userId) {
         return mongo.getCollection(Collections.USERS)
@@ -132,6 +144,18 @@ public class MongoCallGuardStore implements CallGuardStore {
     }
 
     @Override
+    public void cancelInsufficientBalanceWaitlist(String roomId) {
+        Document filter = new Document("_id", new ObjectId(roomId));
+        Document update = new Document("$set", new Document("status", "canceled"))
+                .append("$push", new Document("logs",
+                        new Document("callStatus", "cancelled due to insufficient balance")
+                                .append("timestamp", System.currentTimeMillis())));
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        Document result = mongo.getCollection(Collections.WAITLISTS).findOneAndUpdate(filter, update);
+        if (result != null && waitlistTracking != null) waitlistTracking.updated(previous, update);
+    }
+
+    @Override
     public void setMissed(String roomId, String logMessage) {
         mongo.getCollection(Collections.WAITLISTS).updateOne(
                 new Document("_id", new ObjectId(roomId)).append("status", "waiting"),
@@ -146,7 +170,7 @@ public class MongoCallGuardStore implements CallGuardStore {
         CallQueueService.NextCaller next = consultant == null ? null : queue.sendCallNotificationToNextUser(consultant);
         CallLifecycleService lifecycle = lifecycleProvider.getIfAvailable();
         if (next != null && lifecycle != null) {
-            lifecycle.initiateCall(next.userId, next.consultantId, next.roomId, next.callMode);
+            lifecycle.initiateCallAs(next.callBy, next.userId, next.consultantId, next.roomId, next.callMode);
         } else {
             log.debug("no next waiting user consultantId={} reason={}", consultantId, reason);
         }
@@ -154,7 +178,12 @@ public class MongoCallGuardStore implements CallGuardStore {
 
     @Override
     public void openCall(String roomId, String userId, String consultantId, String callMode) {
-        callOpen.openCall("user", userId, consultantId, roomId, callMode, true);
+        openCallAs("user", roomId, userId, consultantId, callMode);
+    }
+
+    @Override
+    public void openCallAs(String callBy, String roomId, String userId, String consultantId, String callMode) {
+        callOpen.openCall(callBy, userId, consultantId, roomId, callMode, true);
     }
 
     @Override

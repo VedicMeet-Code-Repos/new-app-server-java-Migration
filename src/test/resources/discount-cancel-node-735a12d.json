@@ -1,0 +1,2077 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "nodeRuntime": "v26.13.1",
+  "joiVersion": "17.13.3",
+  "mongooseVersion": "8.14.1",
+  "actor": "507f1f77bcf86cd799439011",
+  "evidence": "Actual cached cancel/release/controller/Joi and Mongoose update casting/timestamps; synthetic driver methods only. Java deliberately uses an atomic transaction instead of source Promise.all partial writes; no native DB/Redis/provider execution.",
+  "sourceHashes": {
+    "rest-apis/modules/offer/services/offer-consume.service.js": "ec4df1d665f60164b5670b96765cad952b9aab7b6cf56beff01c01cac0b82e26",
+    "rest-apis/modules/offer/controllers/offer.controller.js": "c3ad13dd01c452767a4e2d8018361b256357c6e1d4c4c2e9cddb36549b82e4a6",
+    "rest-apis/modules/offer/validators/offer.validator.js": "5dcff54f6267a3d334b17bb84368dd6a0e40a0fdaecfb1b23e80a764eae1050b",
+    "rest-apis/modules/offer/models/user-offer-state.model.js": "17f24a8d3a68e4a808b049177cd266b10c3a57e63f181e9c78c8c8f66da3515b",
+    "rest-apis/modules/offer/models/user-coupon-state.model.js": "b6ea81ec019b0d82606fb95cd9c6bd4a91d5ea99a99656d482a934d34b106cd5"
+  },
+  "cases": [
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-0-0",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 404,
+        "body": {
+          "success": false,
+          "message": "No active offer or coupon to cancel.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-0-1",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 2,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-0-2",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-1-0",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-1-1",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 2,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-1-2",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 2,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-2-0",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 2,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-2-1",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 2,
+      "coupons": 2,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "counts-2-2",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": "507f1f77bcf86cd799439012"
+      },
+      "name": "options-{\"offerRuleId\":\"507f1f77bcf86cd799439012\"}",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true,
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": "507f1f77bcf86cd799439013"
+      },
+      "name": "options-{\"variantId\":\"507f1f77bcf86cd799439013\"}",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true,
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": "507f1f77bcf86cd799439012",
+        "variantId": "507f1f77bcf86cd799439013"
+      },
+      "name": "options-{\"offerRuleId\":\"507f1f77bcf86cd799439012\",\"variantId\":\"507f1f77bcf86cd799439013\"}",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true,
+            "offerRuleId": {
+              "$oid": "507f1f77bcf86cd799439012"
+            },
+            "variantId": {
+              "$oid": "507f1f77bcf86cd799439013"
+            }
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "device_info": null,
+        "device_id": {
+          "anything": true
+        }
+      },
+      "name": "options-{\"device_info\":null,\"device_id\":{\"anything\":true}}",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "message": "Active offer/coupon cancelled.",
+          "data": null
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": ""
+      },
+      "name": "input-userId-\"\"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"userId\" is not allowed to be empty"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": null
+      },
+      "name": "input-userId-null",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"userId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": 0
+      },
+      "name": "input-userId-0",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"userId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": false
+      },
+      "name": "input-userId-false",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"userId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": []
+      },
+      "name": "input-userId-[]",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"userId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": {}
+      },
+      "name": "input-userId-{}",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"userId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "bad"
+      },
+      "name": "input-userId-\"bad\"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "Cast to ObjectId failed for value \"bad\" (type string) at path \"userId\" for model \"user_offer_state\""
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": " "
+      },
+      "name": "input-userId-\" \"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "Cast to ObjectId failed for value \" \" (type string) at path \"userId\" for model \"user_offer_state\""
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": ""
+      },
+      "name": "input-offerRuleId-\"\"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"offerRuleId\" is not allowed to be empty"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": null
+      },
+      "name": "input-offerRuleId-null",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"offerRuleId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": 0
+      },
+      "name": "input-offerRuleId-0",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"offerRuleId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": false
+      },
+      "name": "input-offerRuleId-false",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"offerRuleId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": []
+      },
+      "name": "input-offerRuleId-[]",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"offerRuleId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": {}
+      },
+      "name": "input-offerRuleId-{}",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"offerRuleId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": "bad"
+      },
+      "name": "input-offerRuleId-\"bad\"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "Cast to ObjectId failed for value \"bad\" (type string) at path \"offerRuleId\" for model \"user_offer_state\""
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": " "
+      },
+      "name": "input-offerRuleId-\" \"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "Cast to ObjectId failed for value \" \" (type string) at path \"offerRuleId\" for model \"user_offer_state\""
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": ""
+      },
+      "name": "input-variantId-\"\"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"variantId\" is not allowed to be empty"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": null
+      },
+      "name": "input-variantId-null",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"variantId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": 0
+      },
+      "name": "input-variantId-0",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"variantId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": false
+      },
+      "name": "input-variantId-false",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"variantId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": []
+      },
+      "name": "input-variantId-[]",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"variantId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": {}
+      },
+      "name": "input-variantId-{}",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"variantId\" must be a string"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": "bad"
+      },
+      "name": "input-variantId-\"bad\"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "Cast to ObjectId failed for value \"bad\" (type string) at path \"variantId\" for model \"user_offer_state\""
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "variantId": " "
+      },
+      "name": "input-variantId-\" \"",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "Cast to ObjectId failed for value \" \" (type string) at path \"variantId\" for model \"user_offer_state\""
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {},
+      "name": "missing-user",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"userId\" is required"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "extra": true
+      },
+      "name": "unknown",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"extra\" is not allowed"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "extra": true
+      },
+      "name": "required-before-unknown",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"userId\" is required"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": "",
+        "extra": true
+      },
+      "name": "optional-before-unknown",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 400,
+        "body": {
+          "success": false,
+          "message": "\"offerRuleId\" is not allowed to be empty"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011",
+        "offerRuleId": "bad-rule",
+        "variantId": "bad-variant"
+      },
+      "name": "two-invalid-cast-priority",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "Cast to ObjectId failed for value \"bad-variant\" (type string) at path \"variantId\" for model \"user_offer_state\""
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "bad-user",
+        "offerRuleId": "bad-rule"
+      },
+      "name": "bad-user-plus-rule",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "Cast to ObjectId failed for value \"bad-rule\" (type string) at path \"offerRuleId\" for model \"user_offer_state\""
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "failure-offers",
+      "fail": "offers",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "synthetic-offers-write"
+        }
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "failure-coupons",
+      "fail": "coupons",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "status": 500,
+        "body": {
+          "success": false,
+          "message": "Internal server error.",
+          "error": "synthetic-coupons-write"
+        }
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "service-0-0",
+      "op": "service",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": false,
+        "message": "No active offer or coupon to cancel.",
+        "code": 404
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "service-0-1",
+      "op": "service",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": true,
+        "message": "Active offer/coupon cancelled.",
+        "code": 200
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "service-1-0",
+      "op": "service",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": true,
+        "message": "Active offer/coupon cancelled.",
+        "code": 200
+      }
+    },
+    {
+      "offers": 1,
+      "coupons": 1,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "service-1-1",
+      "op": "service",
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "user_offer_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        },
+        {
+          "collection": "user_coupon_states",
+          "filter": {
+            "userId": {
+              "$oid": "507f1f77bcf86cd799439011"
+            },
+            "isActive": true
+          },
+          "update": {
+            "$setOnInsert": {
+              "createdAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            },
+            "$set": {
+              "isActive": false,
+              "updatedAt": {
+                "$date": "2026-11-18T08:30:00.000Z"
+              }
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": true,
+        "message": "Active offer/coupon cancelled.",
+        "code": 200
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "release-null",
+      "op": "release",
+      "waitlist": null,
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "waitlists",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": true,
+        "message": "No discount on waitlist — nothing to release.",
+        "code": 200
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "release-{}",
+      "op": "release",
+      "waitlist": {},
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "waitlists",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": true,
+        "message": "No discount on waitlist — nothing to release.",
+        "code": 200
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "release-{\"coupon\":{}}",
+      "op": "release",
+      "waitlist": {
+        "coupon": {}
+      },
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "waitlists",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": true,
+        "message": "Waitlist cancelled. Discount eligibility preserved until call completes.",
+        "code": 200
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "release-{\"coupon\":{\"offerId\":\"507f1f77bcf86cd799439012\",\"variantId\":\"507f1f77bcf86cd799439013\"}}",
+      "op": "release",
+      "waitlist": {
+        "coupon": {
+          "offerId": "507f1f77bcf86cd799439012",
+          "variantId": "507f1f77bcf86cd799439013"
+        }
+      },
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "waitlists",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": true,
+        "message": "Waitlist cancelled. Discount eligibility preserved until call completes.",
+        "code": 200
+      }
+    },
+    {
+      "offers": 0,
+      "coupons": 0,
+      "input": {
+        "userId": "507f1f77bcf86cd799439011"
+      },
+      "name": "release-{\"coupon\":{\"couponId\":\"507f1f77bcf86cd799439013\",\"code\":\"SYNTHETIC\"}}",
+      "op": "release",
+      "waitlist": {
+        "coupon": {
+          "couponId": "507f1f77bcf86cd799439013",
+          "code": "SYNTHETIC"
+        }
+      },
+      "when": "2026-11-18T08:30:00.000Z",
+      "queries": [
+        {
+          "collection": "waitlists",
+          "filter": {
+            "_id": {
+              "$oid": "507f1f77bcf86cd799439011"
+            }
+          }
+        }
+      ],
+      "threw": false,
+      "expected": {
+        "success": true,
+        "message": "Waitlist cancelled. Discount eligibility preserved until call completes.",
+        "code": 200
+      }
+    }
+  ]
+}

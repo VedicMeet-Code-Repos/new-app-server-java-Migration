@@ -7,6 +7,7 @@ import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
+import com.vedicmeet.appserver.web.JoiValidation;
 import com.vedicmeet.appserver.migration.MigrationWrite;
 import org.bson.Document;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,7 +33,8 @@ import java.util.Map;
  * Diff-pending: enable on /v2 only after the contract-harness diff is clean on the TEST server.
  */
 @RestController
-@RequestMapping("/v2/user")
+// Node dual-mounts the full user module on /user and /v1/user (rest-apis/index.js:19-20).
+@RequestMapping({"/v2/user", "/v2/v1/user"})
 public class SocialController {
 
     private final SocialWriteService service;
@@ -65,9 +67,17 @@ public class SocialController {
     @RequireRole(Role.USER)
     public ApiResponse<?> follow(@CurrentUser AuthPrincipal principal,
                                  @RequestBody(required = false) Map<String, Object> body) {
+        Map<String, Object> input;
+        try {
+            input = decode(body);
+        } catch (Exception decryptError) {
+            return new ApiResponse<>(false, 500, "Internal server error during validation",
+                    Collections.emptyMap());
+        }
+        JoiValidation.requireEnum(input, "type", "FOLLOW", "COUNT", "FOLLOWLIST");
         try {
             // Node followCons(req.body) trusts body.userId (does not read req.user).
-            return ApiResponse.ok("Follow consultant fetched successfully", service.followCons(decode(body)));
+            return ApiResponse.ok("Follow consultant fetched successfully", service.followCons(input));
         } catch (Exception error) {
             return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
         }

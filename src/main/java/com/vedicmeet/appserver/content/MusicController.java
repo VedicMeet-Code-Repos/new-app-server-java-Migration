@@ -7,6 +7,7 @@ import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
+import com.vedicmeet.appserver.web.JoiValidation;
 import org.bson.Document;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -49,7 +50,8 @@ public class MusicController {
     @PostMapping("/fav_add")
     @MigrationWrite
     public ApiResponse<?> favorite(@CurrentUser AuthPrincipal principal,
-                                   @RequestBody Map<String, Object> body) {
+                                   @RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireString(body, "musicMediaId");
         return call("Music media favorite added successfully",
                 () -> service.toggleFavorite(actor(principal), text(body, "musicMediaId")));
     }
@@ -65,7 +67,8 @@ public class MusicController {
     @PostMapping("/recent_add")
     @MigrationWrite
     public ApiResponse<?> recent(@CurrentUser AuthPrincipal principal,
-                                 @RequestBody Map<String, Object> body) {
+                                 @RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireString(body, "musicMediaId");
         return call("Music media played successfully", () -> {
             service.markPlayed(actor(principal), text(body, "musicMediaId"));
             return null;
@@ -75,13 +78,15 @@ public class MusicController {
     @PostMapping("/mood_set")
     @MigrationWrite
     public ApiResponse<?> mood(@CurrentUser AuthPrincipal principal,
-                               @RequestBody Map<String, Object> body) {
+                               @RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireNumber(body, "moodAvg");
         return call("Music media mood set successfully",
                 () -> service.setMood(actor(principal), body.get("moodAvg") instanceof Number n ? n : null));
     }
 
     @GetMapping("/mood_list")
     public ApiResponse<?> moods(@CurrentUser AuthPrincipal principal, @RequestParam String type) {
+        JoiValidation.requireEnumParam("type", type, "week", "day");
         return call("Music media mood list fetched successfully",
                 () -> service.moods(actor(principal), type));
     }

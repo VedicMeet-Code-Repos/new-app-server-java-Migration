@@ -21,6 +21,7 @@ import java.util.Map;
 @Service
 public class FreeConsultationContinuationService {
 
+    private static final ZoneId UTC = ZoneId.of("UTC");
     private final MongoTemplate mongo;
     private final CallIntegrationOutboxService outbox;
     private final FreeConsultationMongoService transaction;
@@ -91,7 +92,7 @@ public class FreeConsultationContinuationService {
     }
 
     private boolean rapidCallLimitReached(String userId) {
-        ZoneId zone = ZoneId.systemDefault();
+        ZoneId zone = UTC;
         Date start = Date.from(LocalDate.now(zone).atStartOfDay(zone).toInstant());
         Date end = Date.from(LocalDate.now(zone).plusDays(1).atStartOfDay(zone).minusNanos(1).toInstant());
         List<Document> calls = mongo.getCollection(Collections.WAITLISTS)

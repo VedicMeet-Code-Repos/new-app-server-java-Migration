@@ -36,8 +36,17 @@ class SessionBookingServiceTest {
         assertEquals("9000000001", result.get("request_form", Document.class).get("phoneNumber"));
         assertEquals(List.of("old-2", "old-3", "new-token"), f.store.updatedTokens);
         assertTrue(result.getBoolean("isConsultantJustReadyToConnect"));
-        verify(f.chat).feedFirstMessageForm(anyMap());
+        verify(f.chat,never()).feedFirstMessageForm(anyMap());
+        assertEquals("career",f.store.authority.chatForm().get("question"));
+        assertFalse(f.store.authority.chatForm().containsKey("phoneNumber"));
         assertTrue(f.store.released.size() == 2);
+    }
+
+    @Test
+    void omittedOfferFlagDefaultsToEnabledAsInNode() {
+        Fixture f = fixture("", true);
+        f.service.book(f.store.user, request("chat"));
+        verify(f.pricing).quote(eq("chat"), any(Document.class), any(Document.class), eq(true), eq(""));
     }
 
     @Test
@@ -80,13 +89,14 @@ class SessionBookingServiceTest {
     }
 
     @Test
-    void failedChatFormFeedCreatesDurableRetryWithoutLosingBooking() {
+    void bookingLeavesTheFormAppendToTheTransactionallyStagedConsumer() {
         Fixture f = fixture("", true);
         when(f.chat.feedFirstMessageForm(anyMap())).thenThrow(new RuntimeException("down"));
         Document result = f.service.book(f.store.user, request("chat")).data();
         assertNotNull(result);
-        assertEquals("chat-thread-1", f.store.retryThread);
-        assertNotNull(f.store.retryForm);
+        assertNotNull(f.store.authority);
+        assertEquals("chat-thread-1",result.get("threadId"));
+        verify(f.chat,never()).feedFirstMessageForm(anyMap());
     }
 
     @Test
@@ -95,6 +105,8 @@ class SessionBookingServiceTest {
         Document result = f.service.book(f.store.user, request("audio")).data();
         assertEquals("chat", result.get("session_info", Document.class).getString("mode"));
         assertEquals("audio", result.get("session_info", Document.class).getString("requestedMode"));
+        assertEquals("exotel", result.get("session_info", Document.class).getString("callModeCourier"));
+        assertFalse(result.get("session_info", Document.class).containsKey("courier"));
         assertFalse(result.getBoolean("isConsultantJustReadyToConnect"));
     }
 
@@ -112,7 +124,7 @@ class SessionBookingServiceTest {
         ChatServerClient chat = mock(ChatServerClient.class);
         when(chat.createThread(anyMap())).thenReturn(Map.of("success", true, "data", "chat-thread-1"));
         when(chat.feedFirstMessageForm(anyMap())).thenReturn(Map.of("success", true));
-        return new Fixture(new SessionBookingService(store, pricing, chat, courier), store, pricing, chat);
+        return new Fixture(new SessionBookingService(store, pricing, chat, courier,mock(SessionBookingSafetyGuard.class)), store, pricing, chat);
     }
 
     private Map<String, Object> request(String mode) {
@@ -158,14 +170,13 @@ class SessionBookingServiceTest {
         @Override public void release(Lease lease) { if (lease != null) released.add(lease); }
         @Override public PersistResult persist(Document waitlist, SessionBookingPricingService.Quote quote,
                                                ScheduledCharge charge, boolean modeLive,
-                                               String userName, String consultantName) {
+                                               String userName, String consultantName,BookingCommitAuthority authority) {
+            authority.requireBinding(waitlist);this.authority=authority;
             persisted = waitlist; scheduled = charge;
             Document result = new Document(waitlist).append("isConsultantJustReadyToConnect", charge == null);
             return new PersistResult(result, 0, charge == null);
         }
-        @Override public void enqueueChatFormRetry(String waitlistId, String threadId, Document form) {
-            retryThread = threadId; retryForm = form;
-        }
+        BookingCommitAuthority authority;
     }
 
     private record Fixture(SessionBookingService service, FakeStore store,

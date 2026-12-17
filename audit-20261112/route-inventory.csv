@@ -1,0 +1,786 @@
+method,node_path,node_source,line_hint,node_auth,validators,java_path,java_handler,evidence
+GET,/api/admin/analytics/device/{},rest-apis/modules/admin/analytics.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/analytics/export,rest-apis/modules/admin/analytics.js,736,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/analytics/logs,rest-apis/modules/admin/analytics.js,11,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/analytics/logs/{},rest-apis/modules/admin/analytics.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/analytics/summary,rest-apis/modules/admin/analytics.js,150,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/analytics/unique-devices,rest-apis/modules/admin/analytics.js,338,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/analytics/unique-users,rest-apis/modules/admin/analytics.js,452,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/analytics/user/{},rest-apis/modules/admin/analytics.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/auth/change_password,rest-apis/modules/admin/auth.js,182,[],['AdminValidator.ChangePasswordSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/auth/details,rest-apis/modules/admin/auth.js,162,[],['AdminValidator.DetailsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/auth/forgot_password,rest-apis/modules/admin/auth.js,202,[],['AdminValidator.ForgotPasswordSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/auth/list,rest-apis/modules/admin/auth.js,78,[],['AdminValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/auth/login,rest-apis/modules/admin/auth.js,10,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/auth/reset_password,rest-apis/modules/admin/auth.js,222,[],['AdminValidator.ResetPasswordSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/auth/sign_up,rest-apis/modules/admin/auth.js,99,[],['AdminValidator.SignUpSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/auth/status_update,rest-apis/modules/admin/auth.js,142,[],['AdminValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/auth/update,rest-apis/modules/admin/auth.js,122,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/banner/add,rest-apis/modules/admin/banner.js,7,"['admin', 'sub-admin']",['BannerValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/banner/block_unblock,rest-apis/modules/admin/banner.js,67,"['admin', 'sub-admin']",['BannerValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/banner/edit,rest-apis/modules/admin/banner.js,27,"['admin', 'sub-admin']",['BannerValidator.EditSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/banner/list,rest-apis/modules/admin/banner.js,47,"['admin', 'sub-admin']",['BannerValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/category,rest-apis/modules/admin/category.js,,"['admin', 'sub-admin']",['CategoryValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/category/add,rest-apis/modules/admin/category.js,28,"['admin', 'sub-admin']",['CategoryValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/category/add_media,rest-apis/modules/admin/category.js,89,"['admin', 'sub-admin']",['CategoryValidator.AddMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/category/block_unblock,rest-apis/modules/admin/category.js,69,"['admin', 'sub-admin']",['CategoryValidator.CategoryBlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/category/media_list,rest-apis/modules/admin/category.js,129,"['admin', 'sub-admin']",['CategoryValidator.MedialistSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/category/update,rest-apis/modules/admin/category.js,48,"['admin', 'sub-admin']",['CategoryValidator.UpdateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/category/update_media,rest-apis/modules/admin/category.js,109,"['admin', 'sub-admin']",['CategoryValidator.UpdateMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/cms,rest-apis/modules/admin/cms.js,,"['admin', 'sub-admin']",['CMSValidator.GetCmsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/cms/add_content,rest-apis/modules/admin/cms.js,48,"['admin', 'sub-admin']",['CMSValidator.AddContentSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/cms/add_update,rest-apis/modules/admin/cms.js,28,"['admin', 'sub-admin']",['CMSValidator.AddUpdateCMSSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/cms/block_delete,rest-apis/modules/admin/cms.js,108,"['admin', 'sub-admin']",['CMSValidator.blockAndDeleteContentSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/cms/edit_content,rest-apis/modules/admin/cms.js,68,"['admin', 'sub-admin']",['CMSValidator.EditContentSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/cms/list_content,rest-apis/modules/admin/cms.js,88,"['admin', 'sub-admin']",['CMSValidator.ListContentSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/commonmessage/add-commonmessage,rest-apis/modules/admin/commonmessage.js,5,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/commonmessage/get-commonmessage,rest-apis/modules/admin/commonmessage.js,14,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/community,rest-apis/modules/admin/community.js,,"['admin', 'sub-admin']",['CommunityValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/community/add,rest-apis/modules/admin/community.js,28,"['admin', 'sub-admin']",['CommunityValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PATCH,/api/admin/community/change/user/status,rest-apis/modules/admin/community.js,85,"['admin', 'sub-admin']",['CommunityValidator.communityUserStatus'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/community/member/chat/list,rest-apis/modules/admin/community.js,47,"['admin', 'sub-admin']",['CommunityValidator.memberListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/community/member/list,rest-apis/modules/admin/community.js,47,"['admin', 'sub-admin']",['CommunityValidator.memberListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/concern,rest-apis/modules/admin/concern-remedy.js,,"['admin', 'sub-admin']",['ConcernRemedyValidator.ListConcernSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/concern/add,rest-apis/modules/admin/concern-remedy.js,28,"['admin', 'sub-admin']",['ConcernRemedyValidator.AddConcernSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/concern/block_unblock,rest-apis/modules/admin/concern-remedy.js,67,"['admin', 'sub-admin']",['ConcernRemedyValidator.BlockUnbockConcernSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/concern/remedy,rest-apis/modules/admin/concern-remedy.js,150,"['admin', 'sub-admin']",['ConcernRemedyValidator.ListConcernRemedySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/concern/remedy/add,rest-apis/modules/admin/concern-remedy.js,28,"['admin', 'sub-admin']",['ConcernRemedyValidator.AddRemedySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/concern/remedy/block_unblock,rest-apis/modules/admin/concern-remedy.js,130,"['admin', 'sub-admin']",['ConcernRemedyValidator.BlockUnblockRemedySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/concern/remedy/update,rest-apis/modules/admin/concern-remedy.js,48,"['admin', 'sub-admin']",['ConcernRemedyValidator.UpdateRemedySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/concern/update,rest-apis/modules/admin/concern-remedy.js,48,"['admin', 'sub-admin']",['ConcernRemedyValidator.UpdateConcernSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/cons,rest-apis/modules/admin/cons.js,,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant,rest-apis/modules/admin/consultant.js,,"['admin', 'sub-admin']",['ConsultantValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant-insights/insights,rest-apis/modules/admin/consultant-insights.js,8,"['admin', 'sub-admin']",['ConsultantInsightsValidator.getConsultantInsightsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant-insights/insights/summary,rest-apis/modules/admin/consultant-insights.js,30,"['admin', 'sub-admin']",['ConsultantInsightsValidator.getConsultantInsightsSummarySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/add,rest-apis/modules/admin/consultant.js,70,"['admin', 'sub-admin']",['ConsultantValidator.createSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/approve,rest-apis/modules/admin/consultant.js,128,"['admin', 'sub-admin']",['ConsultantValidator.ConsApproveAndRejectIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/availibility/rate,rest-apis/modules/admin/consultant.js,555,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/avg/rating,rest-apis/modules/admin/consultant.js,481,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/avg/talk/time,rest-apis/modules/admin/consultant.js,506,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/block_unblock,rest-apis/modules/admin/consultant.js,188,"['admin', 'sub-admin']",['ConsultantValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/block_unblock_form16,rest-apis/modules/admin/consultant.js,302,"['admin', 'sub-admin']",['ConsultantValidator.BlockUnblockForms16Schema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/chat/total,rest-apis/modules/admin/consultant.js,531,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/customer/retention,rest-apis/modules/admin/consultant.js,699,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/customer/satisfaction,rest-apis/modules/admin/consultant.js,627,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/delete/list,rest-apis/modules/admin/consultant.js,50,"['admin', 'sub-admin']",['ConsultantValidator.deleteListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/details,rest-apis/modules/admin/consultant.js,148,"['admin', 'sub-admin']",['ConsultantValidator.ConsIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/download,rest-apis/modules/admin/consultant.js,227,"['admin', 'sub-admin']",['ConsultantValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/form16,rest-apis/modules/admin/consultant.js,321,"['admin', 'sub-admin']",['ConsultantValidator.ListForms16Schema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/go_live,rest-apis/modules/admin/consultant.js,836,"['admin', 'sub-admin']",['ConsultantValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/high_priority,rest-apis/modules/admin/consultant.js,855,"['admin', 'sub-admin']",['ConsultantValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/log_out,rest-apis/modules/admin/consultant.js,1037,"['admin', 'sub-admin']",['ConsultantValidator.DetailSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/loyal/customer,rest-apis/modules/admin/consultant.js,579,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/mark_green_tick,rest-apis/modules/admin/consultant.js,817,"['admin', 'sub-admin']",['ConsultantValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/new/customer/conversion,rest-apis/modules/admin/consultant.js,603,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/new/customer/rating,rest-apis/modules/admin/consultant.js,675,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/new/user/conversion,rest-apis/modules/admin/consultant.js,603,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/new/user/serve/properly,rest-apis/modules/admin/consultant.js,651,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/numerical-analytics,rest-apis/modules/admin/consultant.js,168,"['admin', 'sub-admin']",['ConsultantValidator.ConsIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/online_offline,rest-apis/modules/admin/consultant.js,31,"['admin', 'sub-admin']",['ConsultantValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/order_history,rest-apis/modules/admin/consultant.js,340,"['admin', 'sub-admin']",['ConsultantValidator.OrderHistorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/refund/consultation,rest-apis/modules/admin/consultant.js,1057,"['admin', 'sub-admin']",['ConsultantValidator.refundConsultationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/consultant/remove_from_waitlist,rest-apis/modules/admin/consultant.js,378,"['admin', 'sub-admin']",['ConsultantValidator.removeWaitlistSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/send_warning,rest-apis/modules/admin/consultant.js,245,"['admin', 'sub-admin']",['ConsultantValidator.SendWarningSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/set_tags,rest-apis/modules/admin/consultant.js,1157,"['admin', 'sub-admin']",['ConsultantValidator.setConsultantTagsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/shopify/discount_coupon,rest-apis/modules/admin/consultant.js,909,"['admin', 'sub-admin']",['ConsultantValidator.ShopifyDiscountCouponList'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/shopify/discount_coupon/add,rest-apis/modules/admin/consultant.js,70,"['admin', 'sub-admin']",['ConsultantValidator.ShopifyDiscountCouponAdd'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/consultant/shopify/discount_coupon/delete,rest-apis/modules/admin/consultant.js,927,"['admin', 'sub-admin']",['ConsultantValidator.ShopifyDiscountCouponDelete'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/shopify/discount_coupon/status,rest-apis/modules/admin/consultant.js,945,"['admin', 'sub-admin']",['ConsultantValidator.ShopifyDiscountCouponUpdate'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/shopify/discount_coupon/update,rest-apis/modules/admin/consultant.js,90,"['admin', 'sub-admin']",['ConsultantValidator.ShopifyDiscountCouponEdit'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/shopify/order,rest-apis/modules/admin/consultant.js,981,"['admin', 'sub-admin']",['ConsultantValidator.ShopifyOrderList'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/shopify/order/commission,rest-apis/modules/admin/consultant.js,963,"['admin', 'sub-admin']",['ConsultantValidator.ShopifyOrderCommission'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/tags,rest-apis/modules/admin/consultant.js,1117,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/tags,rest-apis/modules/admin/consultant.js,1137,"['admin', 'sub-admin']",['ConsultantValidator.tagSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/tags/update,rest-apis/modules/admin/consultant.js,90,"['admin', 'sub-admin']",['ConsultantValidator.updateTagSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/consultant/tags/{},rest-apis/modules/admin/consultant.js,,"['admin', 'sub-admin']",['ConsultantValidator.deleteTagSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/toggle_fakeness,rest-apis/modules/admin/consultant.js,207,"['admin', 'sub-admin']",['ConsultantValidator.BlockUnblockForFakeReal'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/transactions,rest-apis/modules/admin/consultant.js,1096,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/update,rest-apis/modules/admin/consultant.js,90,"['admin', 'sub-admin']",['ConsultantMobileValidators.updateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/consultant/update_form16,rest-apis/modules/admin/consultant.js,283,"['admin', 'sub-admin']",['ConsultantValidator.UpdateForms16Schema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/upload_form16,rest-apis/modules/admin/consultant.js,264,"['admin', 'sub-admin']",['ConsultantValidator.Forms16Schema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/user/retention,rest-apis/modules/admin/consultant.js,699,"['admin', 'sub-admin']",['ConsultantValidator.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/consultant/waitlist,rest-apis/modules/admin/consultant.js,359,"['admin', 'sub-admin']",['ConsultantValidator.OrderHistorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/wallet,rest-apis/modules/admin/consultant.js,417,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/wallet/addition,rest-apis/modules/admin/consultant.js,458,"['admin', 'sub-admin']",['ConsultantValidator.walletAmountSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/wallet/deduction,rest-apis/modules/admin/consultant.js,397,"['admin', 'sub-admin']",['ConsultantValidator.walletAmountSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/consultant/{}/wallet-details,rest-apis/modules/admin/consultant.js,437,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/count-tracking/dashboard,rest-apis/modules/admin/count-tracking.js,12,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/count-tracking/entries/{},rest-apis/modules/admin/count-tracking.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/count-tracking/entry/{},rest-apis/modules/admin/count-tracking.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/count-tracking/entry/{},rest-apis/modules/admin/count-tracking.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/count-tracking/entry/{}/assign,rest-apis/modules/admin/count-tracking.js,304,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/count-tracking/entry/{}/priority,rest-apis/modules/admin/count-tracking.js,276,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/count-tracking/entry/{}/status,rest-apis/modules/admin/count-tracking.js,248,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/count-tracking/mark-read,rest-apis/modules/admin/count-tracking.js,175,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/count-tracking/stats/overview,rest-apis/modules/admin/count-tracking.js,412,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/count-tracking/track-entry,rest-apis/modules/admin/count-tracking.js,204,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/count-tracking/track-support/{},rest-apis/modules/admin/count-tracking.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/count-tracking/unread-counts,rest-apis/modules/admin/count-tracking.js,37,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/dashboard/date-wise-data-percentage-user-management,rest-apis/modules/admin/dashboard.js,121,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/dashboard/details,rest-apis/modules/admin/dashboard.js,9,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/dashboard/free_trail,rest-apis/modules/admin/dashboard.js,48,"['admin', 'sub-admin']",['DashboardValidator.freeTrailSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/dashboard/graph,rest-apis/modules/admin/dashboard.js,29,"['admin', 'sub-admin']",['DashboardValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/dashboard/last-10-days-data,rest-apis/modules/admin/dashboard.js,99,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/dashboard/quick-stats,rest-apis/modules/admin/dashboard.js,68,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/dashboard/revenue-analytics,rest-apis/modules/admin/dashboard.js,159,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/dashboard/user-analytics,rest-apis/modules/admin/dashboard.js,140,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/discount,rest-apis/modules/admin/membership-discount.js,,"['admin', 'sub-admin']",['MembershipDiscountValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/discount/add,rest-apis/modules/admin/membership-discount.js,28,"['admin', 'sub-admin']",['MembershipDiscountValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/discount/add_master_coupon,rest-apis/modules/admin/membership-discount.js,48,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/discount/block_unblock,rest-apis/modules/admin/membership-discount.js,87,"['admin', 'sub-admin']",['MembershipDiscountValidator.blockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/discount/details,rest-apis/modules/admin/membership-discount.js,106,"['admin', 'sub-admin']",['MembershipDiscountValidator.detailsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/discount/offers,rest-apis/modules/admin/membership-discount.js,126,"['admin', 'sub-admin']",['MembershipDiscountValidator.listOfferSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/discount/offers/add,rest-apis/modules/admin/membership-discount.js,28,"['admin', 'sub-admin']",['MembershipDiscountValidator.addOfferSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/discount/offers/block_unblock,rest-apis/modules/admin/membership-discount.js,184,"['admin', 'sub-admin']",['MembershipDiscountValidator.blockUnblockOfferSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/discount/offers/update,rest-apis/modules/admin/membership-discount.js,68,"['admin', 'sub-admin']",['MembershipDiscountValidator.editOfferSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/discount/update,rest-apis/modules/admin/membership-discount.js,68,"['admin', 'sub-admin']",['MembershipDiscountValidator.UpdateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/banner,rest-apis/modules/admin/ecommerce.js,55,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/ecommerce/banner,rest-apis/modules/admin/ecommerce.js,64,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/category,rest-apis/modules/admin/ecommerce.js,19,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/ecommerce/category,rest-apis/modules/admin/ecommerce.js,28,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/coupon,rest-apis/modules/admin/ecommerce.js,91,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/ecommerce/coupon,rest-apis/modules/admin/ecommerce.js,100,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/ecommerce/list,rest-apis/modules/admin/ecommerce.js,10,"['admin', 'sub-admin']",['EcommerceValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/offer,rest-apis/modules/admin/ecommerce.js,73,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/ecommerce/offer,rest-apis/modules/admin/ecommerce.js,82,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/order/cancel,rest-apis/modules/admin/ecommerce.js,172,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/product,rest-apis/modules/admin/ecommerce.js,37,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/ecommerce/product,rest-apis/modules/admin/ecommerce.js,46,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/review,rest-apis/modules/admin/ecommerce.js,109,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/ecommerce/review,rest-apis/modules/admin/ecommerce.js,118,"['admin', 'sub-admin']",['EcommerceValidator.upsertSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/shiprocket/assign-awb,rest-apis/modules/admin/ecommerce.js,145,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/shiprocket/create,rest-apis/modules/admin/ecommerce.js,136,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/shiprocket/pickup,rest-apis/modules/admin/ecommerce.js,154,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/ecommerce/shiprocket/sync,rest-apis/modules/admin/ecommerce.js,163,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/ecommerce/status,rest-apis/modules/admin/ecommerce.js,127,"['admin', 'sub-admin']",['EcommerceValidator.statusSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/ecommerce/{}/{},rest-apis/modules/admin/ecommerce.js,,"['admin', 'sub-admin']",['EcommerceValidator.idSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/consultant-earnings,rest-apis/modules/admin/enhanced-dashboard.js,129,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/consultant-performance,rest-apis/modules/admin/enhanced-dashboard.js,49,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/realtime-analytics,rest-apis/modules/admin/enhanced-dashboard.js,69,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/revenue-analytics,rest-apis/modules/admin/enhanced-dashboard.js,9,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/service-distribution,rest-apis/modules/admin/enhanced-dashboard.js,89,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/session-analytics,rest-apis/modules/admin/enhanced-dashboard.js,149,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/support-analytics,rest-apis/modules/admin/enhanced-dashboard.js,169,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/user-analytics,rest-apis/modules/admin/enhanced-dashboard.js,29,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/enhanced-dashboard/user-growth-trends,rest-apis/modules/admin/enhanced-dashboard.js,109,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/event,rest-apis/modules/admin/event.js,,"['admin', 'sub-admin']",['EventValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/event/send_message,rest-apis/modules/admin/event.js,29,"['admin', 'sub-admin']",['EventValidator.sendSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/explore,rest-apis/modules/admin/explore.js,,"['admin', 'sub-admin']",['ExploreValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/explore/add,rest-apis/modules/admin/explore.js,27,"['admin', 'sub-admin']",['ExploreValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/explore/add/Consultant_detail,rest-apis/modules/admin/explore.js,50,"['admin', 'sub-admin']",['ExploreValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/explore/block_unblock,rest-apis/modules/admin/explore.js,90,"['admin', 'sub-admin']",['ExploreValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/explore/details,rest-apis/modules/admin/explore.js,110,"['admin', 'sub-admin']",['ExploreValidator.ExploreIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/explore/insights,rest-apis/modules/admin/explore.js,172,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/explore/likes_comments,rest-apis/modules/admin/explore.js,130,"['admin', 'sub-admin']",['ExploreValidator.ExploreIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/explore/publish_scheduled,rest-apis/modules/admin/explore.js,233,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/explore/update,rest-apis/modules/admin/explore.js,70,"['admin', 'sub-admin']",['ExploreValidator.UpdateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/explore/update_visiblity,rest-apis/modules/admin/explore.js,151,"['admin', 'sub-admin']",['ExploreValidator.UpdateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/explore/user_activity_log,rest-apis/modules/admin/explore.js,213,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/explore/user_insights,rest-apis/modules/admin/explore.js,193,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/feedback,rest-apis/modules/admin/feedback.js,,"['admin', 'sub-admin']",['FeedbackValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/feedback/block_unblock,rest-apis/modules/admin/feedback.js,27,"['admin', 'sub-admin']",['FeedbackValidator.blockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/flag,rest-apis/modules/admin/flag.js,,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/flag/get-flags,rest-apis/modules/admin/flag.js,282,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/flag/refund_request,rest-apis/modules/admin/flag.js,195,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/flag/update,rest-apis/modules/admin/flag.js,155,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/gallery,rest-apis/modules/admin/gallery.js,,"['admin', 'sub-admin']",['GalleryValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/gallery/add,rest-apis/modules/admin/gallery.js,87,"['admin', 'sub-admin']",['GalleryValidator.addSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/gallery/approve,rest-apis/modules/admin/gallery.js,48,"['admin', 'sub-admin']",['GalleryValidator.ApproveSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/gallery/delete,rest-apis/modules/admin/gallery.js,68,"['admin', 'sub-admin']",['GalleryValidator.deleteSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/gallery/details,rest-apis/modules/admin/gallery.js,27,"['admin', 'sub-admin']",['GalleryValidator.GalleryListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/gift,rest-apis/modules/admin/gift.js,,"['admin', 'sub-admin']",['GiftValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/gift/add,rest-apis/modules/admin/gift.js,45,"['admin', 'sub-admin']",['GiftValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/gift/block_unblock,rest-apis/modules/admin/gift.js,63,"['admin', 'sub-admin']",['GiftValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/gift/update,rest-apis/modules/admin/gift.js,27,"['admin', 'sub-admin']",['GiftValidator.UpdateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/growth/category_add,rest-apis/modules/admin/growth-training.js,8,"['admin', 'sub-admin']",['GrowthTrainingValidator.AddCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/growth/category_block_unblock,rest-apis/modules/admin/growth-training.js,64,"['admin', 'sub-admin']",['GrowthTrainingValidator.BlockUnblockCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/growth/category_details,rest-apis/modules/admin/growth-training.js,102,"['admin', 'sub-admin']",['GrowthTrainingValidator.detailSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/growth/category_list,rest-apis/modules/admin/growth-training.js,83,"['admin', 'sub-admin']",['GrowthTrainingValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/growth/category_update,rest-apis/modules/admin/growth-training.js,45,"['admin', 'sub-admin']",['GrowthTrainingValidator.UpdateCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/growth/media_add,rest-apis/modules/admin/growth-training.js,121,"['admin', 'sub-admin']",['GrowthTrainingValidator.AddMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/growth/media_block_unblock,rest-apis/modules/admin/growth-training.js,159,"['admin', 'sub-admin']",['GrowthTrainingValidator.BlockUnblockMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/growth/media_details,rest-apis/modules/admin/growth-training.js,178,"['admin', 'sub-admin']",['GrowthTrainingValidator.detailMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/growth/media_list,rest-apis/modules/admin/growth-training.js,197,"['admin', 'sub-admin']",['GrowthTrainingValidator.listMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/growth/media_update,rest-apis/modules/admin/growth-training.js,140,"['admin', 'sub-admin']",['GrowthTrainingValidator.UpdateMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/master,rest-apis/modules/admin/master.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/master/add_edit,rest-apis/modules/admin/master.js,26,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/master/add_vimshotri,rest-apis/modules/admin/master.js,47,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/master/clear,rest-apis/modules/admin/master.js,68,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/master/getCategory,rest-apis/modules/admin/master.js,107,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/meditation/category_add,rest-apis/modules/admin/meditation.js,7,"['admin', 'sub-admin']",['MeditationValidator.AddCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/meditation/category_block_unblock,rest-apis/modules/admin/meditation.js,47,"['admin', 'sub-admin']",['MeditationValidator.BlockUnbockCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/meditation/category_details,rest-apis/modules/admin/meditation.js,86,"['admin', 'sub-admin']",['MeditationValidator.detailSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/meditation/category_list,rest-apis/modules/admin/meditation.js,66,"['admin', 'sub-admin']",['MeditationValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/meditation/category_update,rest-apis/modules/admin/meditation.js,27,"['admin', 'sub-admin']",['MeditationValidator.UpdateCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/meditation/media_add,rest-apis/modules/admin/meditation.js,106,"['admin', 'sub-admin']",['MeditationValidator.AddMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/meditation/media_block_unblock,rest-apis/modules/admin/meditation.js,146,"['admin', 'sub-admin']",['MeditationValidator.BlockUnbockMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/meditation/media_details,rest-apis/modules/admin/meditation.js,166,"['admin', 'sub-admin']",['MeditationValidator.detailMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/meditation/media_list,rest-apis/modules/admin/meditation.js,185,"['admin', 'sub-admin']",['MeditationValidator.listMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/meditation/media_update,rest-apis/modules/admin/meditation.js,126,"['admin', 'sub-admin']",['MeditationValidator.UpdateMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/meditation/meditation_insights,rest-apis/modules/admin/meditation.js,225,"['admin', 'sub-admin']",['MeditationValidator.meditationInsightsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/meditation/user_meditation_history,rest-apis/modules/admin/meditation.js,205,"['admin', 'sub-admin']",['MeditationValidator.userMeditationHistorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/music/add,rest-apis/modules/admin/music.js,7,"['admin', 'sub-admin']",['MusicValidator.AddCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/music/add_media,rest-apis/modules/admin/music.js,84,"['admin', 'sub-admin']",['MusicValidator.AddMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/music/block_unblock,rest-apis/modules/admin/music.js,25,"['admin', 'sub-admin']",['MusicValidator.BlockUnbockCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/music/details,rest-apis/modules/admin/music.js,65,"['admin', 'sub-admin']",['MusicValidator.detailSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/music/details_media,rest-apis/modules/admin/music.js,124,"['admin', 'sub-admin']",['MusicValidator.detailMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/music/edit_media,rest-apis/modules/admin/music.js,104,"['admin', 'sub-admin']",['MusicValidator.EditMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/music/list,rest-apis/modules/admin/music.js,45,"['admin', 'sub-admin']",['MusicValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/music/media_block_unblock,rest-apis/modules/admin/music.js,144,"['admin', 'sub-admin']",['MusicValidator.BlockUnbockMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/music/media_list,rest-apis/modules/admin/music.js,164,"['admin', 'sub-admin']",['MusicValidator.listMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notification,rest-apis/modules/admin/notification.js,,"['admin', 'sub-admin']",['NotificationValidator.ListNotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notification/admin-notification,rest-apis/modules/admin/notification.js,86,"['admin', 'sub-admin']",['NotificationValidator.ListNotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notification/count,rest-apis/modules/admin/notification.js,126,"['admin', 'sub-admin']",['NotificationValidator.NotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/notification/delete,rest-apis/modules/admin/notification.js,66,"['admin', 'sub-admin']",['NotificationValidator.DeleteSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notification/read-notification,rest-apis/modules/admin/notification.js,106,"['admin', 'sub-admin']",['NotificationValidator.NotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/notification/schedule,rest-apis/modules/admin/notification.js,185,"['admin', 'sub-admin']",['NotificationValidator.AddScheduledNotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notification/scheduled,rest-apis/modules/admin/notification.js,165,"['admin', 'sub-admin']",['NotificationValidator.ScheduledNotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/notification/scheduled/cancel,rest-apis/modules/admin/notification.js,205,"['admin', 'sub-admin']",['NotificationValidator.CancelScheduledNotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/notification/send,rest-apis/modules/admin/notification.js,27,"['admin', 'sub-admin']",['NotificationValidator.SendNotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notifications-messages,rest-apis/modules/admin/notification-message.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/notifications-messages,rest-apis/modules/admin/notification-message.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/notifications-messages/bulk,rest-apis/modules/admin/notification-message.js,322,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notifications-messages/categories,rest-apis/modules/admin/notification-message.js,490,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notifications-messages/export,rest-apis/modules/admin/notification-message.js,743,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/notifications-messages/import,rest-apis/modules/admin/notification-message.js,663,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notifications-messages/languages,rest-apis/modules/admin/notification-message.js,518,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/notifications-messages/reset-usage,rest-apis/modules/admin/notification-message.js,467,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notifications-messages/stats/overview,rest-apis/modules/admin/notification-message.js,397,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notifications-messages/target-audiences,rest-apis/modules/admin/notification-message.js,549,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/notifications-messages/{},rest-apis/modules/admin/notification-message.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/notifications-messages/{},rest-apis/modules/admin/notification-message.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/notifications-messages/{},rest-apis/modules/admin/notification-message.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/notifications-messages/{}/test,rest-apis/modules/admin/notification-message.js,575,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/payout,rest-apis/modules/admin/payout.js,,[],['PayoutValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/payout/export,rest-apis/modules/admin/payout.js,9,[],['PayoutValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/payout/export-with-period,rest-apis/modules/admin/payout.js,29,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/payout/specific-month,rest-apis/modules/admin/payout.js,89,[],['PayoutValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/payout/upload-with-settlement,rest-apis/modules/admin/payout.js,49,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/refer,rest-apis/modules/admin/refer.js,,"['admin', 'sub-admin']",['ReferValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/refer/approve,rest-apis/modules/admin/refer.js,27,"['admin', 'sub-admin']",['ReferValidator.referIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/request,rest-apis/modules/admin/request.js,,"['admin', 'sub-admin']",['RequestValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/request/accept_reject,rest-apis/modules/admin/request.js,48,"['admin', 'sub-admin']",['RequestValidator.acceptAndRejectSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/request/add,rest-apis/modules/admin/request.js,67,"['admin', 'sub-admin']",['RequestValidator.addSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/request/details,rest-apis/modules/admin/request.js,28,"['admin', 'sub-admin']",['RequestValidator.detailSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/request/get-by-consultant-id/{},rest-apis/modules/admin/request.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/request/update,rest-apis/modules/admin/request.js,86,"['admin', 'sub-admin']",['RequestValidator.updateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/support,rest-apis/modules/admin/support.js,,"['admin', 'sub-admin']",['SupportValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/support/add,rest-apis/modules/admin/support.js,29,"['admin', 'sub-admin']",['SupportValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/support/chat,rest-apis/modules/admin/support.js,149,"['admin', 'sub-admin']",['SupportValidator.QueryChatListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/support/chat_send,rest-apis/modules/admin/support.js,129,"['admin', 'sub-admin']",['SupportValidator.ChatInitSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/support/delete,rest-apis/modules/admin/support.js,253,"['admin', 'sub-admin']",['SupportValidator.DeleteSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/support/get_chat_history,rest-apis/modules/admin/support.js,292,"['admin', 'sub-admin']",['SupportMobileValidator.QueryListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/support/initiate_query,rest-apis/modules/admin/support.js,273,"['admin', 'sub-admin']",['SupportMobileValidator.AdminInitiateQuerySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/support/query,rest-apis/modules/admin/support.js,69,"['admin', 'sub-admin']",['SupportValidator.QueryListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/support/query_details,rest-apis/modules/admin/support.js,169,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PATCH,/api/admin/support/query_status,rest-apis/modules/admin/support.js,190,"['admin', 'sub-admin']",['SupportValidator.QueryStatusUpdateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/support/refund/amount,rest-apis/modules/admin/support.js,215,"['admin', 'sub-admin']",['SupportValidator.refundAmountValidation'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/support/support-insights,rest-apis/modules/admin/support.js,89,"['admin', 'sub-admin']",['SupportValidator.QueryListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/support/update,rest-apis/modules/admin/support.js,49,"['admin', 'sub-admin']",['SupportValidator.UpdateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/support/update-is-admin-reply,rest-apis/modules/admin/support.js,109,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/system/availability,rest-apis/modules/admin/system.js,125,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/system/coupon/create,rest-apis/modules/admin/system.js,10,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/system/coupon/list,rest-apis/modules/admin/system.js,39,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/system/master/get,rest-apis/modules/admin/system.js,140,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/system/master/update,rest-apis/modules/admin/system.js,156,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/system/notification,rest-apis/modules/admin/system.js,98,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/transaction,rest-apis/modules/admin/transaction.js,,"['admin', 'sub-admin']",['TransactionValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/transaction/payout/list,rest-apis/modules/admin/transaction.js,43,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/transaction/payout/upload/file,rest-apis/modules/admin/transaction.js,25,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/transaction/recharge-history,rest-apis/modules/admin/transaction.js,63,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/transaction/recharge-history/export,rest-apis/modules/admin/transaction.js,103,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/transaction/spending-history,rest-apis/modules/admin/transaction.js,83,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/transaction/spending-history/export,rest-apis/modules/admin/transaction.js,103,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/transaction/update-support-status/{},rest-apis/modules/admin/transaction.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user,rest-apis/modules/admin/user.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user-insights/insights,rest-apis/modules/admin/user-insights.js,8,"['admin', 'sub-admin']",['UserInsightsValidator.getUserInsightsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user-insights/insights/summary,rest-apis/modules/admin/user-insights.js,30,"['admin', 'sub-admin']",['UserInsightsValidator.getUserInsightsSummarySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user-insights/users/one-consultation,rest-apis/modules/admin/user-insights.js,50,"['admin', 'sub-admin']",['UserInsightsValidator.getUsersWithOneConsultationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/user/block_unblock,rest-apis/modules/admin/user.js,349,"['admin', 'sub-admin']",['UserValidator.BlockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/user/cancel-waitlist,rest-apis/modules/admin/user.js,131,"['admin', 'sub-admin']",['UserValidator.CancelWaitlistSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/counts,rest-apis/modules/admin/user.js,569,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/counts-debug,rest-apis/modules/admin/user.js,636,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/delete/list,rest-apis/modules/admin/user.js,329,"['admin', 'sub-admin']",['UserValidator.deleteListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/deletedDownload,rest-apis/modules/admin/user.js,429,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/details,rest-apis/modules/admin/user.js,389,"['admin', 'sub-admin']",['UserValidator.DetailSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/download,rest-apis/modules/admin/user.js,409,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/download/completed,rest-apis/modules/admin/user.js,211,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/download/failed,rest-apis/modules/admin/user.js,251,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/download/missed,rest-apis/modules/admin/user.js,231,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/download/waitlist,rest-apis/modules/admin/user.js,271,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/history,rest-apis/modules/admin/user.js,449,"['admin', 'sub-admin']",['UserValidator.OrderRemedyHistoryListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/list,rest-apis/modules/admin/user.js,69,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/list/booked-waitlist,rest-apis/modules/admin/user.js,310,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/list/completed,rest-apis/modules/admin/user.js,191,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/list/failed,rest-apis/modules/admin/user.js,151,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/list/missed,rest-apis/modules/admin/user.js,172,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/list/progress,rest-apis/modules/admin/user.js,291,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/list/waitlist,rest-apis/modules/admin/user.js,111,"['admin', 'sub-admin']",['UserValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/list_marketing,rest-apis/modules/admin/user.js,90,"['admin', 'sub-admin']",['UserValidator.ListSchemamarketing'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/log_out,rest-apis/modules/admin/user.js,469,"['admin', 'sub-admin']",['UserValidator.DetailSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/mark-all-as-read,rest-apis/modules/admin/user.js,920,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/mark-all-as-unread,rest-apis/modules/admin/user.js,705,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/mark-as-read,rest-apis/modules/admin/user.js,856,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/numerical-analytics,rest-apis/modules/admin/user.js,529,"['admin', 'sub-admin']",['UserValidator.NumericalAnalyticSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/remedy,rest-apis/modules/admin/user.js,490,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/user/remedy/add,rest-apis/modules/admin/user.js,510,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/user/transactions,rest-apis/modules/admin/user.js,549,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/user/update_wallet,rest-apis/modules/admin/user.js,369,"['admin', 'sub-admin']",['UserValidator.UpdateWalletSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/coupons-v2,rest-apis/modules/admin/coupons-v2.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/v1/coupons-v2,rest-apis/modules/admin/coupons-v2.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/v1/coupons-v2/validate,rest-apis/modules/admin/coupons-v2.js,201,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/v1/coupons-v2/{},rest-apis/modules/admin/coupons-v2.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/coupons-v2/{},rest-apis/modules/admin/coupons-v2.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/v1/coupons-v2/{},rest-apis/modules/admin/coupons-v2.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/influencers,rest-apis/modules/admin/influencers.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/v1/influencers,rest-apis/modules/admin/influencers.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/v1/influencers/{},rest-apis/modules/admin/influencers.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/influencers/{},rest-apis/modules/admin/influencers.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/v1/influencers/{},rest-apis/modules/admin/influencers.js,,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/influencers/{}/ledger,rest-apis/modules/admin/influencers.js,124,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/influencers/{}/metrics,rest-apis/modules/admin/influencers.js,113,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/v1/influencers/{}/settle,rest-apis/modules/admin/influencers.js,164,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/influencers/{}/settlement-preview,rest-apis/modules/admin/influencers.js,150,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/influencers/{}/settlements,rest-apis/modules/admin/influencers.js,139,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/session/analytics/consultant-coupon,rest-apis/modules/admin/session-breakdown.js,237,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/session/analytics/coupon-offer,rest-apis/modules/admin/session-breakdown.js,165,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/v1/session/{}/breakdown,rest-apis/modules/admin/session-breakdown.js,108,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/vastu,rest-apis/modules/admin/vastu-compass.js,,"['admin', 'sub-admin']",['VastuValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/vastu/add,rest-apis/modules/admin/vastu-compass.js,29,"['admin', 'sub-admin']",['VastuValidator.AddCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/vastu/block_unblock,rest-apis/modules/admin/vastu-compass.js,69,"['admin', 'sub-admin']",['VastuValidator.blockUnblockSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/vastu/update,rest-apis/modules/admin/vastu-compass.js,49,"['admin', 'sub-admin']",['VastuValidator.UpdateCategorySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/vastu/zone,rest-apis/modules/admin/vastu-compass.js,89,"['admin', 'sub-admin']",['VastuValidator.AddEditZoneSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/vastu/zone/details,rest-apis/modules/admin/vastu-compass.js,109,"['admin', 'sub-admin']",['VastuValidator.DetailsZoneSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/waitlist,rest-apis/modules/admin/waitlist.js,,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/waitlist/end-waitlist,rest-apis/modules/admin/waitlist.js,67,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/zodiac-message/bulk-update,rest-apis/modules/admin/zodiac-message.js,132,"['admin', 'sub-admin']",['ZodiacMessageValidator.bulkUpdateZodiacMessagesSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/zodiac-message/create,rest-apis/modules/admin/zodiac-message.js,12,"['admin', 'sub-admin']",['ZodiacMessageValidator.createZodiacMessageSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/admin/zodiac-message/delete,rest-apis/modules/admin/zodiac-message.js,108,"['admin', 'sub-admin']",['ZodiacMessageValidator.deleteZodiacMessageSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/zodiac-message/get,rest-apis/modules/admin/zodiac-message.js,60,"['admin', 'sub-admin']",['ZodiacMessageValidator.getZodiacMessageSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/zodiac-message/list,rest-apis/modules/admin/zodiac-message.js,84,"['admin', 'sub-admin']",['ZodiacMessageValidator.listZodiacMessagesSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/zodiac-message/personalized,rest-apis/modules/admin/zodiac-message.js,156,"['admin', 'sub-admin']",['ZodiacMessageValidator.getPersonalizedMessageSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/admin/zodiac-message/seed,rest-apis/modules/admin/zodiac-message.js,214,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/zodiac-message/stats,rest-apis/modules/admin/zodiac-message.js,264,"['admin', 'sub-admin']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/admin/zodiac-message/update,rest-apis/modules/admin/zodiac-message.js,36,"['admin', 'sub-admin']",['ZodiacMessageValidator.updateZodiacMessageSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/admin/zodiac-message/user-personalized,rest-apis/modules/admin/zodiac-message.js,180,"['admin', 'sub-admin']",['ZodiacMessageValidator.getUserPersonalizedMessageSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/analytics/heartbeat,rest-apis/modules/analytics.js,765,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/analytics/log-event,rest-apis/modules/analytics.js,39,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/analytics/log-events-batch,rest-apis/modules/analytics.js,536,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/analytics/log-login,rest-apis/modules/analytics.js,408,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/analytics/log-registration,rest-apis/modules/analytics.js,305,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/analytics/summary,rest-apis/modules/analytics.js,495,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/api/wallet/check-paytm-status,rest-apis/modules/payment-internal.js,69,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/api/wallet/check-phonepe-status,rest-apis/modules/payment-internal.js,29,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/api/wallet/confirm-payment,rest-apis/modules/payment-internal.js,109,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/auth/check-consultation-status-with-this-device,rest-apis/modules/auths.js,122,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/auth/cons/verify-otp,rest-apis/modules/auths.js,176,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/auth/create-consultant,rest-apis/modules/auths.js,24,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/auth/delete,rest-apis/modules/auths.js,703,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/auth/details,rest-apis/modules/auths.js,675,"['consultant', 'user']",['userValidators.GetDetailsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/auth/log_out,rest-apis/modules/auths.js,714,"['consultant', 'user']",['userValidators.logOutSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/auth/login,rest-apis/modules/auths.js,684,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/auth/resend_otp,rest-apis/modules/auths.js,158,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/auth/send-otp,rest-apis/modules/auths.js,140,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/auth/social-login,rest-apis/modules/auths.js,693,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/auth/user/register,rest-apis/modules/auths.js,312,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/auth/user/verify-otp,rest-apis/modules/auths.js,176,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/auth/verify,rest-apis/modules/auths.js,587,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/auth/version,rest-apis/modules/auths.js,725,[],['userValidators.versionSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/check-all-payments,rest-apis/index.js,794,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/clear-redis-unused-keys,rest-apis/index.js,712,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/analytics/coupon-offer,rest-apis/modules/consultant/analytics.js,207,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/analytics/performance-report,rest-apis/modules/consultant/analytics.js,17,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/cons/availability/boost-status,rest-apis/modules/consultant/availability.js,380,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/availability/online-time,rest-apis/modules/consultant/availability.js,361,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/cons/availability/sessions-status,rest-apis/modules/consultant/availability.js,17,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/cons/availability/time-slots,rest-apis/modules/consultant/availability.js,413,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/feedback/all,rest-apis/modules/consultant/feedback.js,7,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/feedback/submit-flag,rest-apis/modules/consultant/feedback.js,60,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/feedback/submit-reply,rest-apis/modules/consultant/feedback.js,151,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/cons/seed/device,rest-apis/modules/consultant/seed.js,7,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/seed/get-seed-data,rest-apis/modules/consultant/seed.js,169,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/seed/home-screen,rest-apis/modules/consultant/seed.js,86,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/accept-fixed-session-request,rest-apis/modules/consultant/session.js,463,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/accept-query,rest-apis/modules/consultant/session.js,1430,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/accept_incoming_session_request,rest-apis/modules/consultant/session.js,409,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/session/active_waitlist,rest-apis/modules/consultant/session.js,774,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/block_waitlist,rest-apis/modules/consultant/session.js,848,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/call_status,rest-apis/modules/consultant/session.js,208,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/call_user_now,rest-apis/modules/consultant/session.js,1081,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/close_live_event,rest-apis/modules/consultant/session.js,392,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/create_live_event,rest-apis/modules/consultant/session.js,346,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/generate_and_share_ecommerce_coupon,rest-apis/modules/consultant/session.js,1207,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/generate_token_1to1,rest-apis/modules/consultant/session.js,324,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/get_live_event,rest-apis/modules/consultant/session.js,370,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/session/init,rest-apis/modules/consultant/session.js,95,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/notify_user_to_connect,rest-apis/modules/consultant/session.js,1327,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/refund_waitlist_immediate,rest-apis/modules/consultant/session.js,946,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/refund_waitlist_request,rest-apis/modules/consultant/session.js,900,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/start-recording,rest-apis/modules/consultant/session.js,1757,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/stop-recording,rest-apis/modules/consultant/session.js,1837,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/session/take_offline_session,rest-apis/modules/consultant/session.js,1367,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/session/waitlist_history,rest-apis/modules/consultant/session.js,514,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/support/consultant_leave_a_message,rest-apis/modules/consultant/support.js,11,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/cons/support/consultant_quick_notes,rest-apis/modules/consultant/support.js,122,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/cons/support/consultant_quick_notes,rest-apis/modules/consultant/support.js,145,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/cons/support/consultant_quick_notes/{},rest-apis/modules/consultant/support.js,,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/cons/support/consultant_quick_notes/{},rest-apis/modules/consultant/support.js,,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/consultant-accepting-query,rest-apis/index.js,377,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/consultant-availability-status-reset,rest-apis/index.js,746,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/consultant-replied-query,rest-apis/index.js,529,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/get-call-detail,rest-apis/index.js,902,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/get-users,rest-apis/index.js,68,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/health,rest-apis/index.js,160,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/ip-address,rest-apis/index.js,57,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/listening-for-silent-notification,rest-apis/index.js,665,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/master,rest-apis/modules/master.js,,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/master/add_edit,rest-apis/modules/master.js,26,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/master/add_vimshotri,rest-apis/modules/master.js,47,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/master/clear,rest-apis/modules/master.js,68,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/master/getCategory,rest-apis/modules/master.js,107,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/notification-open-routes/consultant-accepting-query,rest-apis/modules/notification-open-routes.js,63,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/notification-open-routes/consultant-replied-query,rest-apis/modules/notification-open-routes.js,509,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/notification-open-routes/consultation-follow-up-message,rest-apis/modules/notification-open-routes.js,692,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/notification-open-routes/remove-chat-group,rest-apis/modules/notification-open-routes.js,645,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/notification-open-routes/send-chat-notification,rest-apis/modules/notification-open-routes.js,397,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/notification-open-routes/send-chat-notification-reply,rest-apis/modules/notification-open-routes.js,461,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/notification-open-routes/send-test-notification,rest-apis/modules/notification-open-routes.js,20,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/payment/internal/check-paytm-status,rest-apis/modules/payment-internal.js,69,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/payment/internal/check-phonepe-status,rest-apis/modules/payment-internal.js,29,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/payment/internal/confirm-payment,rest-apis/modules/payment-internal.js,109,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/remove-chat-group,rest-apis/index.js,584,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/send-chat-notification,rest-apis/index.js,417,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/send-chat-notification-reply,rest-apis/index.js,481,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/send-notification-test,rest-apis/index.js,634,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/send-test-notification,rest-apis/index.js,331,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/track/install,rest-apis/modules/tracking.js,11,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/track/install-urls,rest-apis/modules/tracking.js,107,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/track/install-visit,rest-apis/modules/tracking.js,315,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/track/referrer,rest-apis/modules/tracking.js,376,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/track/status/{},rest-apis/modules/tracking.js,,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/checksum/{},rest-apis/modules/app-updates.js,,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/updates/clear,rest-apis/modules/app-updates.js,388,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/updates/generate-manifest,rest-apis/modules/app-updates.js,89,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/health,rest-apis/modules/app-updates.js,472,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/index.android.bundle,rest-apis/modules/app-updates.js,266,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/index.ios.bundle,rest-apis/modules/app-updates.js,292,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/manifest.json,rest-apis/modules/app-updates.js,51,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/status,rest-apis/modules/app-updates.js,318,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/theme/manifest.json,rest-apis/modules/app-updates.js,51,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/theme/status,rest-apis/modules/app-updates.js,318,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/updates/theme/theme.json,rest-apis/modules/app-updates.js,553,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/updates/theme/upload,rest-apis/modules/app-updates.js,592,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/updates/upload-android-bundle,rest-apis/modules/app-updates.js,152,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/updates/upload-ios-bundle,rest-apis/modules/app-updates.js,209,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/add-review,rest-apis/modules/user/index.js,271,['user'],['UserValidators.ratingAndReviewSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/applied_coupon,rest-apis/modules/user/index.js,233,['user'],['UserValidators.appliedCouponSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/available_balance,rest-apis/modules/user/index.js,175,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/checkNumber,rest-apis/modules/user/index.js,354,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/community_member,rest-apis/modules/user/index.js,373,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/cons/available-coupon,rest-apis/modules/user/cons.js,232,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/cons/consultant_leave_a_message,rest-apis/modules/user/cons.js,769,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/cons/consultant_list,rest-apis/modules/user/cons.js,745,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/cons/feedback,rest-apis/modules/user/cons.js,299,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/cons/get-list,rest-apis/modules/user/cons.js,19,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/cons/get-single,rest-apis/modules/user/cons.js,125,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/cons/popular,rest-apis/modules/user/cons.js,336,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/cons/relation-action,rest-apis/modules/user/cons.js,250,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/consultant_details,rest-apis/modules/user/index.js,78,['user'],['UserValidators.consultantDetailsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/consultant_list,rest-apis/modules/user/index.js,58,['user'],['UserValidators.consultantListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/coupon,rest-apis/modules/user/index.js,214,['user'],['UserValidators.couponListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/decline_call,rest-apis/modules/user/index.js,393,['user'],['UserValidators.consultantRequestSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/follow,rest-apis/modules/user/index.js,117,['user'],['UserValidators.followSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/guide_me,rest-apis/modules/user/index.js,136,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/live_like,rest-apis/modules/user/index.js,98,['user'],['UserValidators.liveLikeSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/membership,rest-apis/modules/user/index.js,194,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/new_community/accept,rest-apis/modules/new-community.js,44,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/new_community/add_member_details,rest-apis/modules/new-community.js,34,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/new_community/get-all-requests,rest-apis/modules/new-community.js,54,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/new_community/get-list,rest-apis/modules/new-community.js,16,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/new_community/horoscope_personal,rest-apis/modules/new-community.js,6,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/new_community/request,rest-apis/modules/new-community.js,26,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/review,rest-apis/modules/user/index.js,290,['user'],['UserValidators.ratingListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/save/community/message,rest-apis/modules/user/index.js,330,['user'],['UserValidators.communityMessageSaveSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/save_amount_membership,rest-apis/modules/user/index.js,310,['user'],['UserValidators.saveAmountSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/seed/device,rest-apis/modules/user/seed.js,6,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/seed/get-seed-data,rest-apis/modules/user/seed.js,134,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/seed/messages,rest-apis/modules/user/seed.js,113,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/send-user-notification,rest-apis/modules/user/index.js,412,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/accept_incoming_session_request,rest-apis/modules/user/session.js,2151,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/block-chats-to-consultant,rest-apis/modules/user/session.js,1634,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/book,rest-apis/modules/user/session.js,332,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/book-fixed-session,rest-apis/modules/user/session.js,1164,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/call_status,rest-apis/modules/user/session.js,1758,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/session/consultant-follow-up-messages,rest-apis/modules/user/session.js,1490,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/coupon-status,rest-apis/modules/user/session.js,176,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/create-query,rest-apis/modules/user/session.js,1954,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/generate_token_1to1,rest-apis/modules/user/session.js,2208,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/get-progress-call,rest-apis/modules/user/session.js,1902,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/session/get_live_events,rest-apis/modules/user/session.js,1619,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/recharge-status,rest-apis/modules/user/session.js,1671,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/session/request-forms,rest-apis/modules/user/session.js,272,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/session/today-quick-query,rest-apis/modules/user/session.js,2067,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/session/upload-playstore-screenshot,rest-apis/modules/user/session.js,1845,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/session/waitlist-count,rest-apis/modules/user/session.js,318,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/session/waitlist-history,rest-apis/modules/user/session.js,1549,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/session/waitlist-status,rest-apis/modules/user/session.js,1365,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/strings_per_service,rest-apis/modules/user/index.js,155,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/test/update-subscription,rest-apis/modules/user/test.js,41,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/test/update-wallet,rest-apis/modules/user/test.js,6,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/top_consultant_list,rest-apis/modules/user/index.js,38,['user'],['UserValidators.consultantListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/update,rest-apis/modules/user/index.js,19,['user'],['UserValidators.updateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/upload_media,rest-apis/modules/user/index.js,253,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/user/user/update,rest-apis/modules/user/user.js,10,['user'],['UserValidator.updateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/wallet/create-order,rest-apis/modules/user/wallet.js,10,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/user/wallet/pending-purchase,rest-apis/modules/user/wallet.js,140,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/wallet/playstore-review-added,rest-apis/modules/user/wallet.js,76,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/user/wallet/test-verify-payment,rest-apis/modules/user/wallet.js,25,['user'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/banner,rest-apis/modules/banner.js,,"['consultant', 'user']",['BannerValidator.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/category,rest-apis/modules/category.js,,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cms/details,rest-apis/modules/cms.js,7,[],['cmsValidators.DetaisSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PATCH,/api/v1/cons/active/offer/{},rest-apis/modules/consultant/consultant.js,,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/availability,rest-apis/modules/consultant/consultant.js,573,"['consultant', 'user']",['ConsultantValidators.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/availability/dashboard,rest-apis/modules/consultant/consultant.js,1717,['consultant'],['ConsultantValidators.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/bank_request_history,rest-apis/modules/consultant/consultant.js,407,['consultant'],['ConsultantValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/boost,rest-apis/modules/consultant/consultant.js,672,['consultant'],['ConsultantValidators.boostSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/broadcast_admin_message,rest-apis/modules/consultant/consultant.js,714,['consultant'],['ConsultantValidators.BroadcastMessageListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/check_consultant_fixed_session,rest-apis/modules/consultant/consultant.js,992,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/cons/check_mobile_email,rest-apis/modules/consultant/consultant.js,224,[],['ConsultantValidators.CheckEmailMobileSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/complete_event,rest-apis/modules/consultant/consultant.js,509,['consultant'],['ConsultantValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/consultant/waitlist,rest-apis/modules/consultant/consultant.js,1014,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/consultationIntekeForm,rest-apis/modules/consultant/consultant.js,871,['consultant'],['ConsultantValidators.consultationIntekeFormValidation'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/dashboard/other/performance,rest-apis/modules/consultant/consultant.js,1692,['consultant'],['ConsultantValidators.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/dashboard/performance/first,rest-apis/modules/consultant/consultant.js,1615,['consultant'],['ConsultantValidators.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/dashboard/performance/second,rest-apis/modules/consultant/consultant.js,1654,['consultant'],['ConsultantValidators.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/dashboard/performance/tag,rest-apis/modules/consultant/consultant.js,1743,['consultant'],['ConsultantValidators.avgRatingSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/cons/education,rest-apis/modules/consultant/consultant.js,201,['consultant'],['ConsultantValidators.educationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/event_add,rest-apis/modules/consultant/consultant.js,468,['consultant'],['ConsultantValidators.eventSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/event_list,rest-apis/modules/consultant/consultant.js,488,['consultant'],['ConsultantValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/explore/add,rest-apis/modules/consultant/consultant.js,31,['consultant'],['ExploreValidator.AddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/v1/cons/explore/delete/{},rest-apis/modules/consultant/consultant.js,,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/explore/list,rest-apis/modules/consultant/consultant.js,55,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PATCH,/api/v1/cons/explore/status,rest-apis/modules/consultant/consultant.js,88,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/flag_count,rest-apis/modules/consultant/consultant.js,817,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/cons/flag_pin,rest-apis/modules/consultant/consultant.js,796,['consultant'],['ConsultantValidators.flagPinSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/form16,rest-apis/modules/consultant/consultant.js,693,['consultant'],['ConsultantValidators.ListForms16Schema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/kundali-id-from-request-form,rest-apis/modules/consultant/consultant.js,1047,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/notice_board,rest-apis/modules/consultant/consultant.js,244,['consultant'],['ConsultantValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/notice_board/details,rest-apis/modules/consultant/consultant.js,264,['consultant'],['ConsultantValidators.noticeBoardDetailsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/offers/history,rest-apis/modules/consultant/consultant.js,1129,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/order/follow_ups,rest-apis/modules/consultant/consultant.js,1155,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/order/history,rest-apis/modules/consultant/consultant.js,1129,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/order/live/history,rest-apis/modules/consultant/consultant.js,1129,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/order/messsage_history,rest-apis/modules/consultant/consultant.js,1290,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/pan_bank_details,rest-apis/modules/consultant/consultant.js,366,['consultant'],['ConsultantValidators.bankAndPanSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/pan_request_history,rest-apis/modules/consultant/consultant.js,426,['consultant'],['ConsultantValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/pay_slip,rest-apis/modules/consultant/consultant.js,837,['consultant'],['ConsultantValidators.payslipSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/payout-history,rest-apis/modules/consultant/consultant.js,613,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/price_request_list,rest-apis/modules/consultant/consultant.js,447,['consultant'],['ConsultantValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/ranking,rest-apis/modules/consultant/consultant.js,1366,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/ranking_user_review_number,rest-apis/modules/consultant/consultant.js,1336,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/request,rest-apis/modules/consultant/consultant.js,386,['consultant'],['ConsultantValidators.requestSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/review,rest-apis/modules/consultant/consultant.js,735,['consultant'],['ConsultantValidators.ratingListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/review/average,rest-apis/modules/consultant/consultant.js,756,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/review/reply,rest-apis/modules/consultant/consultant.js,777,['consultant'],['ConsultantValidators.reviewReplySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/set_availability,rest-apis/modules/consultant/consultant.js,533,['consultant'],['ConsultantValidators.availableSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/cons/set_availability_status,rest-apis/modules/consultant/consultant.js,553,['consultant'],['ConsultantValidators.availableStatus'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/signUp,rest-apis/modules/consultant/consultant.js,143,[],['ConsultantValidators.signUpSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/toggle,rest-apis/modules/consultant/consultant.js,284,['consultant'],['ConsultantValidators.toggleSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/cons/update,rest-apis/modules/consultant/consultant.js,163,['consultant'],['ConsultantValidators.updateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/user/waitlist,rest-apis/modules/consultant/consultant.js,1014,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/verify/wallet/balance,rest-apis/modules/consultant/consultant.js,1767,['consultant'],['ConsultantValidators.verifyWalletBalance'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/wallet,rest-apis/modules/consultant/consultant.js,593,['consultant'],['ConsultantValidators.walletSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/wallet-history,rest-apis/modules/consultant/consultant.js,651,['consultant'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/cons/warning_acknowledge,rest-apis/modules/consultant/consultant.js,346,['consultant'],['ConsultantValidators.warningIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/warning_details,rest-apis/modules/consultant/consultant.js,325,['consultant'],['ConsultantValidators.warningIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/cons/warning_list,rest-apis/modules/consultant/consultant.js,304,['consultant'],['ConsultantValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/cons/website_top_consultant_list,rest-apis/modules/consultant/consultant.js,181,[],['UserValidators.consultantListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/crypto/decrypt,rest-apis/modules/crypto.js,27,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/crypto/encrypt,rest-apis/modules/crypto.js,9,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/ecommerce/cart,rest-apis/modules/ecommerce.js,48,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/cart/add,rest-apis/modules/ecommerce.js,57,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/cart/remove,rest-apis/modules/ecommerce.js,75,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/cart/update,rest-apis/modules/ecommerce.js,66,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/coupon/validate,rest-apis/modules/ecommerce.js,39,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/ecommerce/orders,rest-apis/modules/ecommerce.js,84,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/orders,rest-apis/modules/ecommerce.js,102,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/ecommerce/orders/{},rest-apis/modules/ecommerce.js,,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/payment/confirm,rest-apis/modules/ecommerce.js,143,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/payment/fail,rest-apis/modules/ecommerce.js,152,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/payment/initiate,rest-apis/modules/ecommerce.js,134,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/payment/wallet,rest-apis/modules/ecommerce.js,119,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/ecommerce/product/{},rest-apis/modules/ecommerce.js,,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/ecommerce/storefront,rest-apis/modules/ecommerce.js,8,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/ecommerce/track,rest-apis/modules/ecommerce.js,161,['optional'],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/explore,rest-apis/modules/explore.js,,"['consultant', 'user']",['ExploreValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/explore/action,rest-apis/modules/explore.js,29,"['consultant', 'user']",['ExploreValidator.actionSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/explore/bookmark_list,rest-apis/modules/explore.js,70,"['consultant', 'user']",['ExploreValidator.bookmarkListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/explore/comments,rest-apis/modules/explore.js,50,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/explore/counts,rest-apis/modules/explore.js,89,"['consultant', 'user']",['ExploreValidator.countSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/feedback/add,rest-apis/modules/feedback.js,8,"['consultant', 'user']",['feedbackValidators.actionSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/gallery,rest-apis/modules/gallery.js,,[],['galleryValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/gallery/add,rest-apis/modules/gallery.js,33,"['consultant', 'user']",['galleryValidators.addSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/growth/category,rest-apis/modules/growth-training.js,9,"['consultant', 'user']",['growthTrainingValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/growth/check,rest-apis/modules/growth-training.js,65,"['consultant', 'user']",['growthTrainingValidators.checkConsTrainingCompleteSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/growth/media,rest-apis/modules/growth-training.js,29,"['consultant', 'user']",['growthTrainingValidators.listMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/growth/video_play,rest-apis/modules/growth-training.js,47,"['consultant', 'user']",['growthTrainingValidators.AddRecentSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/horoscope,rest-apis/modules/horoscope.js,,"['consultant', 'user']",['horoscopeValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/horoscope/details,rest-apis/modules/horoscope.js,29,"['consultant', 'user']",['horoscopeValidators.detailsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/intake,rest-apis/modules/intake.js,,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/intake/add_update,rest-apis/modules/intake.js,25,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/kundali,rest-apis/modules/kundali.js,,"['consultant', 'user']",['kundaliValidators.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/kundali/add,rest-apis/modules/kundali.js,28,"['consultant', 'user']",['kundaliValidators.AddKundaliSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/kundali/details,rest-apis/modules/kundali.js,68,"['consultant', 'user']",['kundaliValidators.KundaliIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/kundali/match_making,rest-apis/modules/kundali.js,111,"['consultant', 'user']",['kundaliValidators.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/kundali/match_making_add,rest-apis/modules/kundali.js,89,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/kundali/update,rest-apis/modules/kundali.js,48,"['consultant', 'user']",['kundaliValidators.UpdateKundaliSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/kundali/yogas,rest-apis/modules/kundali.js,131,"['consultant', 'user']",['kundaliValidators.ListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/meditation,rest-apis/modules/meditation.js,,"['consultant', 'user']",['meditationValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/meditation/dashboard,rest-apis/modules/meditation.js,47,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/meditation/play_stop,rest-apis/modules/meditation.js,28,"['consultant', 'user']",['meditationValidators.AddRecentSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/membership-discount,rest-apis/modules/membership-discount.js,,"['consultant', 'user']",['membershipDiscountValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/membership-discount/details,rest-apis/modules/membership-discount.js,28,"['consultant', 'user']",['membershipDiscountValidators.detailsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/meta/purchase-event,rest-apis/index.js,173,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/migrations/shift-consultant-details,rest-apis/modules/migrations.js,157,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/music,rest-apis/modules/music.js,,"['consultant', 'user']",['musicValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/music/fav_add,rest-apis/modules/music.js,45,"['consultant', 'user']",['musicValidators.AddFavSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/music/fav_list,rest-apis/modules/music.js,64,"['consultant', 'user']",['musicValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/music/media,rest-apis/modules/music.js,26,"['consultant', 'user']",['musicValidators.listMediaSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/music/mood_list,rest-apis/modules/music.js,121,"['consultant', 'user']",['musicValidators.MoodListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/music/mood_set,rest-apis/modules/music.js,102,"['consultant', 'user']",['musicValidators.MoodSetSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/music/recent_add,rest-apis/modules/music.js,83,"['consultant', 'user']",['musicValidators.AddFavSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/notification,rest-apis/modules/notification.js,,"['consultant', 'user']",['notificationValidators.ListNotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/notification/count,rest-apis/modules/notification.js,29,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/notification/mark_all_read,rest-apis/modules/notification.js,66,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/notification/mark_read,rest-apis/modules/notification.js,47,"['consultant', 'user']",['notificationValidators.NotificationSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/offers/active,rest-apis/modules/offer/routes/offer.routes.js,16,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/offers/analytics/consultant-coupon,rest-apis/modules/offer/routes/offer.routes.js,22,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/offers/analytics/coupon-offer,rest-apis/modules/offer/routes/offer.routes.js,17,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/offers/consultant/coupons,rest-apis/modules/offer/routes/offer.routes.js,18,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/offers/consume,rest-apis/modules/offer/routes/offer.routes.js,7,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/offers/eligible,rest-apis/modules/offer/routes/offer.routes.js,6,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/offers/remove,rest-apis/modules/offer/routes/offer.routes.js,9,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/offers/shown,rest-apis/modules/offer/routes/offer.routes.js,8,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/offers/v2/apply-coupon,rest-apis/modules/offer/routes/offer.routes.js,13,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/offers/v2/validate-coupon,rest-apis/modules/offer/routes/offer.routes.js,12,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/payment/Guide_purchase,rest-apis/modules/transaction.js,446,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/payment/active-gateways,rest-apis/modules/transaction.js,32,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/confirm,rest-apis/modules/transaction.js,91,"['consultant', 'user']",['TransactionValidators.orderConfirmSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/confirm/webhook,rest-apis/modules/transaction.js,170,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/create,rest-apis/modules/transaction.js,71,"['consultant', 'user']",['TransactionValidators.orderCreateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/init,rest-apis/modules/transaction.js,51,"['consultant', 'user']",['TransactionValidators.orderInitiateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/membership_purchase,rest-apis/modules/transaction.js,131,"['consultant', 'user']",['TransactionValidators.membershipSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/paytm-initiate,rest-apis/modules/transaction.js,327,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/phonepe-callback,rest-apis/modules/transaction.js,272,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/phonepe-initiate,rest-apis/modules/transaction.js,204,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/payment/transaction_list,rest-apis/modules/transaction.js,151,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/payment/via_wallet,rest-apis/modules/transaction.js,111,"['consultant', 'user']",['TransactionValidators.walletDeductSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support,rest-apis/modules/support.js,,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/admin_query,rest-apis/modules/support.js,461,"['consultant', 'user']",['supportValidators.QueryListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/bot/categories,rest-apis/modules/support.js,91,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/bot/queries,rest-apis/modules/support.js,142,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/support/bot/raise-ticket,rest-apis/modules/support.js,277,"['consultant', 'user']",['supportValidators.RaiseBotTicketSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/bot/recent-consultations,rest-apis/modules/support.js,172,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/bot/recent-payments,rest-apis/modules/support.js,193,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/bot/subcategories,rest-apis/modules/support.js,112,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/catalog,rest-apis/modules/support.js,217,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/chat,rest-apis/modules/support.js,316,"['consultant', 'user']",['supportValidators.QueryChatListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/support/chat_send,rest-apis/modules/support.js,296,"['consultant', 'user']",['supportValidators.ChatInitSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/consultant/read_list,rest-apis/modules/support.js,376,"['consultant', 'user']",['supportValidators.UserCustomerQuerySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/consultant/support_queries,rest-apis/modules/support.js,415,"['consultant', 'user']",['supportValidators.UserCustomerQuerySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/costomer_message_count,rest-apis/modules/support.js,396,"['consultant', 'user']",['supportValidators.UserCustomerQuerySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/costomer_query,rest-apis/modules/support.js,336,"['consultant', 'user']",['supportValidators.UserCustomerQuerySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/support/costomer_query_init,rest-apis/modules/support.js,356,"['consultant', 'user']",['supportValidators.CustomerQuerySendSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/i18n,rest-apis/modules/support.js,480,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/support/initiate_query,rest-apis/modules/support.js,32,"['consultant', 'user']",['supportValidators.InitiateQuerySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/support/queries/{}/check,rest-apis/modules/support.js,247,"['consultant', 'user']",['supportValidators.QueryCheckSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/query,rest-apis/modules/support.js,52,"['consultant', 'user']",['supportValidators.QueryListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/support/refund/amount,rest-apis/modules/support.js,436,"['consultant', 'user']",['supportValidators.refundAmountValidation'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/support/support-number,rest-apis/modules/support.js,71,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/task/add,rest-apis/modules/task-remedy.js,8,"['consultant', 'user']",['TaskRemedyValidator.addTaskSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/task/add_order_task_remedy,rest-apis/modules/task-remedy.js,212,"['consultant', 'user']",['TaskRemedyValidator.orderRemedyNotesAddSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/task/area_of_concern,rest-apis/modules/task-remedy.js,248,"['consultant', 'user']",['TaskRemedyValidator.areaOfRemedySchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/task/check_uncheck,rest-apis/modules/task-remedy.js,63,"['consultant', 'user']",['TaskRemedyValidator.checkUncheckRemedyIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/task/cons_add,rest-apis/modules/task-remedy.js,120,"['consultant', 'user']",['TaskRemedyValidator.consAddTaskSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/v1/task/cons_delete,rest-apis/modules/task-remedy.js,157,"['consultant', 'user']",['TaskRemedyValidator.consTaskIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/task/cons_details,rest-apis/modules/task-remedy.js,175,"['consultant', 'user']",['TaskRemedyValidator.consTaskIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/task/cons_list,rest-apis/modules/task-remedy.js,193,"['consultant', 'user']",['TaskRemedyValidator.conslistSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/task/cons_update,rest-apis/modules/task-remedy.js,139,"['consultant', 'user']",['TaskRemedyValidator.consEditTaskSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+DELETE,/api/v1/task/delete,rest-apis/modules/task-remedy.js,82,"['consultant', 'user']",['TaskRemedyValidator.taskRemedyIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/task/details,rest-apis/modules/task-remedy.js,45,"['consultant', 'user']",['TaskRemedyValidator.taskRemedyIdSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/task/list,rest-apis/modules/task-remedy.js,101,"['consultant', 'user']",['TaskRemedyValidator.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/task/order_task_remedy,rest-apis/modules/task-remedy.js,230,"['consultant', 'user']",['TaskRemedyValidator.orderRemedyNotesListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/task/update,rest-apis/modules/task-remedy.js,27,"['consultant', 'user']",['TaskRemedyValidator.editTaskSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/add-review,rest-apis/modules/user/index.js,271,"['consultant', 'user']",['UserValidators.ratingAndReviewSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/applied_coupon,rest-apis/modules/user/index.js,233,"['consultant', 'user']",['UserValidators.appliedCouponSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/available_balance,rest-apis/modules/user/index.js,175,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/checkNumber,rest-apis/modules/user/index.js,354,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/community_member,rest-apis/modules/user/index.js,373,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/cons/available-coupon,rest-apis/modules/user/cons.js,232,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/cons/consultant_leave_a_message,rest-apis/modules/user/cons.js,769,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/cons/consultant_list,rest-apis/modules/user/cons.js,745,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/cons/feedback,rest-apis/modules/user/cons.js,299,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/cons/get-list,rest-apis/modules/user/cons.js,19,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/cons/get-single,rest-apis/modules/user/cons.js,125,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/cons/popular,rest-apis/modules/user/cons.js,336,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/cons/relation-action,rest-apis/modules/user/cons.js,250,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/consultant_details,rest-apis/modules/user/index.js,78,"['consultant', 'user']",['UserValidators.consultantDetailsSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/consultant_list,rest-apis/modules/user/index.js,58,"['consultant', 'user']",['UserValidators.consultantListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/coupon,rest-apis/modules/user/index.js,214,"['consultant', 'user']",['UserValidators.couponListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/decline_call,rest-apis/modules/user/index.js,393,"['consultant', 'user']",['UserValidators.consultantRequestSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/follow,rest-apis/modules/user/index.js,117,"['consultant', 'user']",['UserValidators.followSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/guide_me,rest-apis/modules/user/index.js,136,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/live_like,rest-apis/modules/user/index.js,98,"['consultant', 'user']",['UserValidators.liveLikeSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/membership,rest-apis/modules/user/index.js,194,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/new_community/accept,rest-apis/modules/new-community.js,44,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/new_community/add_member_details,rest-apis/modules/new-community.js,34,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/new_community/get-all-requests,rest-apis/modules/new-community.js,54,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/new_community/get-list,rest-apis/modules/new-community.js,16,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/new_community/horoscope_personal,rest-apis/modules/new-community.js,6,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/new_community/request,rest-apis/modules/new-community.js,26,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/review,rest-apis/modules/user/index.js,290,"['consultant', 'user']",['UserValidators.ratingListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/save/community/message,rest-apis/modules/user/index.js,330,"['consultant', 'user']",['UserValidators.communityMessageSaveSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/save_amount_membership,rest-apis/modules/user/index.js,310,"['consultant', 'user']",['UserValidators.saveAmountSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/seed/device,rest-apis/modules/user/seed.js,6,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/seed/get-seed-data,rest-apis/modules/user/seed.js,134,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/seed/messages,rest-apis/modules/user/seed.js,113,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/send-user-notification,rest-apis/modules/user/index.js,412,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/accept_incoming_session_request,rest-apis/modules/user/session.js,2151,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/block-chats-to-consultant,rest-apis/modules/user/session.js,1634,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/book,rest-apis/modules/user/session.js,332,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/book-fixed-session,rest-apis/modules/user/session.js,1164,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/call_status,rest-apis/modules/user/session.js,1758,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/session/consultant-follow-up-messages,rest-apis/modules/user/session.js,1490,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/coupon-status,rest-apis/modules/user/session.js,176,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/create-query,rest-apis/modules/user/session.js,1954,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/generate_token_1to1,rest-apis/modules/user/session.js,2208,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/get-progress-call,rest-apis/modules/user/session.js,1902,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/session/get_live_events,rest-apis/modules/user/session.js,1619,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/recharge-status,rest-apis/modules/user/session.js,1671,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/session/request-forms,rest-apis/modules/user/session.js,272,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/session/today-quick-query,rest-apis/modules/user/session.js,2067,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/session/upload-playstore-screenshot,rest-apis/modules/user/session.js,1845,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/session/waitlist-count,rest-apis/modules/user/session.js,318,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/session/waitlist-history,rest-apis/modules/user/session.js,1549,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/session/waitlist-status,rest-apis/modules/user/session.js,1365,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/strings_per_service,rest-apis/modules/user/index.js,155,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/test/update-subscription,rest-apis/modules/user/test.js,41,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/test/update-wallet,rest-apis/modules/user/test.js,6,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/top_consultant_list,rest-apis/modules/user/index.js,38,"['consultant', 'user']",['UserValidators.consultantListSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/update,rest-apis/modules/user/index.js,19,"['consultant', 'user']",['UserValidators.updateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/upload_media,rest-apis/modules/user/index.js,253,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/user/user/update,rest-apis/modules/user/user.js,10,"['consultant', 'user']",['UserValidator.updateSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/wallet/create-order,rest-apis/modules/user/wallet.js,10,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/user/wallet/pending-purchase,rest-apis/modules/user/wallet.js,140,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/wallet/playstore-review-added,rest-apis/modules/user/wallet.js,76,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/v1/user/wallet/test-verify-payment,rest-apis/modules/user/wallet.js,25,"['consultant', 'user']",[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/vastu-compass,rest-apis/modules/vastu-compass.js,,"['consultant', 'user']",['vastuValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+PUT,/api/v1/vastu-compass/bookmark,rest-apis/modules/vastu-compass.js,51,"['consultant', 'user']",['vastuValidators.BokmarkSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/vastu-compass/report,rest-apis/modules/vastu-compass.js,31,"['consultant', 'user']",['vastuValidators.getReport'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/v1/vastu-compass/report_list,rest-apis/modules/vastu-compass.js,71,"['consultant', 'user']",['vastuValidators.listSchema'],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/waitlist/add,rest-apis/modules/waitlist.js,8,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/waitlist/consultant-list,rest-apis/modules/waitlist.js,30,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+GET,/api/waitlist/user-list,rest-apis/modules/waitlist.js,47,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/webhook/razorpay/confirm,rest-apis/modules/webhook.js,99,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/webhook/shiprocket,rest-apis/modules/webhook.js,141,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED
+POST,/api/website/website_consultant_list,rest-apis/modules/website/consultant.js,12,[],[],,,STATIC_ONLY_NOT_CONTRACT_VERIFIED

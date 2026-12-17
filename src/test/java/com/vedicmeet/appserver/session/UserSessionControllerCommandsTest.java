@@ -62,7 +62,7 @@ class UserSessionControllerCommandsTest {
     private UserSessionController controller(boolean commandsGate, boolean fixedGate,
                                              boolean call, boolean timer, boolean outbox) {
         return new UserSessionController(mock(UserSessionReadService.class), users,
-                mock(SessionBookingService.class), coupons, fixed, commands,
+                mock(SessionBookingService.class), mock(BookingHttpResponseService.class), mock(BookingResponsePublication.class), coupons, fixed, commands,
                 false, commandsGate, fixedGate, call, false, timer, outbox);
     }
 }

@@ -3,6 +3,7 @@ package com.vedicmeet.appserver.payment;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
+import com.vedicmeet.appserver.offer.MongoDiscountWriteFence;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -73,6 +74,7 @@ public interface RechargeCouponRewardStore {
         @Override
         @Transactional(transactionManager = "mongoTransactionManager")
         public void record(Reward r) {
+            MongoDiscountWriteFence.touch(mongo,r.userId());
             if (rewardAlreadyRecorded(r.transactionId())) return;
 
             Date now = new Date();

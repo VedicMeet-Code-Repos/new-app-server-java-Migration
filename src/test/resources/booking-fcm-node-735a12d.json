@@ -1,0 +1,350 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "evidence": "Verbatim immutable Node booking normalization block over synthetic row/write seams. No real token,DB,provider,HTTP or transaction evidence.",
+  "cases": [
+    {
+      "name": "ordinary new token",
+      "stored": [
+        "qa-old-1",
+        "qa-old-2"
+      ],
+      "incoming": "qa-new",
+      "expectedTokens": [
+        "qa-old-1",
+        "qa-old-2",
+        "qa-new"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "all invalid stored values",
+      "stored": [
+        null,
+        0,
+        false,
+        {},
+        [],
+        42
+      ],
+      "incoming": "qa-new",
+      "expectedTokens": [
+        "qa-new"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "mixed duplicates",
+      "stored": [
+        "qa-a",
+        "",
+        null,
+        "qa-b",
+        "qa-a",
+        true,
+        10
+      ],
+      "incoming": "qa-new",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b",
+        "qa-new"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "latest three only",
+      "stored": [
+        "qa-a",
+        "qa-b",
+        "qa-c",
+        "qa-d"
+      ],
+      "incoming": "qa-new",
+      "expectedTokens": [
+        "qa-c",
+        "qa-d",
+        "qa-new"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "move existing occurrence to end",
+      "stored": [
+        "qa-a",
+        "qa-b",
+        "qa-c"
+      ],
+      "incoming": "qa-a",
+      "expectedTokens": [
+        "qa-b",
+        "qa-c",
+        "qa-a"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "already last",
+      "stored": [
+        "qa-a",
+        "qa-b",
+        "qa-c"
+      ],
+      "incoming": "qa-c",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b",
+        "qa-c"
+      ],
+      "sourceWriteCount": 0
+    },
+    {
+      "name": "stored not array",
+      "stored": "qa-old",
+      "incoming": "qa-new",
+      "expectedTokens": [
+        "qa-new"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space null",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": null,
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space 0",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": 0,
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space false",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": false,
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space 42",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": 42,
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space {}",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": {},
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space []",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": [],
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space [\"qa-token\"]",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": [
+        "qa-token"
+      ],
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \"\"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": "",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \" \"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": " ",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \"\\t\\n\"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": "\t\n",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \" \"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": " ",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \"﻿\"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": "﻿",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \" \"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": " ",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \" \"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": " ",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \"​\"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": "​",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b",
+        "​"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "incoming type/space \"\\u001c\"",
+      "stored": [
+        "qa-a",
+        "qa-b"
+      ],
+      "incoming": "\u001c",
+      "expectedTokens": [
+        "qa-a",
+        "qa-b",
+        "\u001c"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "dirty stored blank variants",
+      "stored": [
+        "qa-a",
+        " ",
+        "﻿",
+        " ",
+        "qa-b"
+      ],
+      "incoming": null,
+      "expectedTokens": [
+        "qa-a",
+        "qa-b"
+      ],
+      "sourceWriteCount": 1
+    },
+    {
+      "name": "valid tokens keep surrounding spaces",
+      "stored": [
+        " qa-a "
+      ],
+      "incoming": " qa-new ",
+      "expectedTokens": [
+        " qa-a ",
+        " qa-new "
+      ],
+      "sourceWriteCount": 1
+    }
+  ]
+}

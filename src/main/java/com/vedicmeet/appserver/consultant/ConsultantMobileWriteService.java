@@ -229,6 +229,36 @@ public class ConsultantMobileWriteService {
                 .append("createdAt", now).append("updatedAt", now);
     }
 
+    /**
+     * phone_update — faithful port of consultant-service.js:806 {@code updateSecondaryPhoneNumber(input, user)}.
+     *
+     * <p>NOTE: the Node route {@code PUT /v1/cons/phone_update} (consultant.js:219) is COMMENTED OUT and
+     * has no active equivalent; it is ported here as an active, {@code @MigrationWrite}-gated route per the
+     * migration request. Behaviour is preserved exactly, including the Node field-name typo
+     * {@code secondaryuMobileVerify} and the NUMBER_IS_PRIMARY guard ("Try other than primary number").</p>
+     */
+    @Transactional(transactionManager = "mongoTransactionManager")
+    public Document updateSecondaryPhoneNumber(Document actor, String mobile, String countryCode) {
+        ObjectId consultantId = id(actor.get("_id"), "CONSULTANT_ID_REQUIRED");
+        if (blank(mobile)) throw new IllegalArgumentException("mobile is required");
+
+        // numberIsPrimary = ConsultantModel.findOne({ _id: user._id, mobile: input.mobile })
+        Document numberIsPrimary = mongo.getCollection(Collections.CONSULTANTS)
+                .find(new Document("_id", consultantId).append("mobile", mobile)).first();
+        if (numberIsPrimary != null) throw new IllegalStateException("Try other than primary number"); // MESSAGE.NUMBER_IS_PRIMARY
+
+        // Node $set lists secondaryMobile, secondaryMobileCountryCode, secondaryuMobileVerify. Mongoose
+        // strips `undefined`, so the optional countryCode is only written when actually provided.
+        Document set = new Document("secondaryMobile", mobile);
+        if (countryCode != null) set.append("secondaryMobileCountryCode", countryCode);
+        set.append("secondaryuMobileVerify", true);
+
+        return mongo.getCollection(Collections.CONSULTANTS).findOneAndUpdate(
+                new Document("_id", consultantId),
+                new Document("$set", set),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+    }
+
     private Date utcDay(Object value) {
         try {
             LocalDate day;

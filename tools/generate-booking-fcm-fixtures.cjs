@@ -1,0 +1,13 @@
+'use strict';
+// Executes the pinned /book token-normalization block verbatim. Synthetic rows/no dependencies.
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const ref='735a12d3fe1001453d4e97cc58448fa77a7cd2f1',repo=path.resolve(process.argv[2]||'../Repos/new-app-server');
+const source=execFileSync('git',['--no-optional-locks','-C',repo,'show',ref+':rest-apis/modules/user/session.js'],{encoding:'utf8'});
+const book=source.indexOf("router.post('/book'"),user=source.indexOf('let userObj = await models.user.findOne',book),start=source.indexOf('if (userObj) {',user),end=source.indexOf('const activeOfferData = await getActiveOffer',start);
+if(book<0||user<0||start<0||end<0)throw Error('Pinned booking normalization markers changed');const block=source.slice(start,end);if(!block.includes('filterValid')||!block.includes('latestThreeTokens'))throw Error('Unexpected block');
+const cases=[];const add=(name,stored,incoming)=>cases.push({name,stored,incoming});
+add('ordinary new token',['qa-old-1','qa-old-2'],'qa-new');add('all invalid stored values',[null,0,false,{},[],42],'qa-new');add('mixed duplicates',['qa-a','',null,'qa-b','qa-a',true,10],'qa-new');add('latest three only',['qa-a','qa-b','qa-c','qa-d'],'qa-new');add('move existing occurrence to end',['qa-a','qa-b','qa-c'],'qa-a');add('already last',['qa-a','qa-b','qa-c'],'qa-c');add('stored not array','qa-old','qa-new');
+for(const incoming of [null,0,false,42,{},[],['qa-token'],'',' ','\t\n','\u00a0','\ufeff','\u2003','\u2028','\u200b','\u001c'])add('incoming type/space '+JSON.stringify(incoming),['qa-a','qa-b'],incoming);
+add('dirty stored blank variants',['qa-a','\u00a0','\ufeff','\u2003','qa-b'],null);add('valid tokens keep surrounding spaces',[' qa-a '],' qa-new ');
+(async()=>{for(const c of cases){let stored=structuredClone(c.stored);const writes=[];await vm.runInNewContext('(async()=>{'+block+'})()',{req:{user:{_id:'synthetic-user'}},userObj:{_id:'synthetic-user',device:{fcmToken:structuredClone(c.stored)}},fcmToken:c.incoming,models:{user:{updateOne:async(q,u)=>{writes.push(structuredClone(u));stored=structuredClone(u.$set['device.fcmToken']);}}}},{timeout:1500});c.expectedTokens=stored;c.sourceWriteCount=writes.length;}
+fs.writeFileSync('src/test/resources/booking-fcm-node-735a12d.json',JSON.stringify({sourceCommit:ref,evidence:'Verbatim immutable Node booking normalization block over synthetic row/write seams. No real token,DB,provider,HTTP or transaction evidence.',cases},null,2)+'\n');console.log('Generated '+cases.length+' pinned Node booking FCM cases.');})().catch(e=>{console.error('Booking normalization generation failed: '+e.name+': '+e.message);process.exitCode=1;});

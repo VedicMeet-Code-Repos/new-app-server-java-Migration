@@ -7,7 +7,8 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * ⚠ SHADOW-ONLY / MONEY. FAITHFUL port of Node {@code TransactionService.confirmPayment}
  * (node-production-bf308ee utils/classes/transaction.js L519-606) — the shared payment-confirm the
- * PhonePe/Paytm callbacks and the app {@code /confirm} route all funnel through.
+ * PhonePe/Paytm callbacks and the app {@code /confirm} route all funnel through. Production
+ * adapters now use the provider-verified overloads; the old entry remains for source comparisons.
  *
  * <p>The atomicity the review flagged is exactly reproduced: (1) the order must exist; (2) if already
  * {@code COMPLETED}/{@code paid} → success with NO re-credit; (3) an ATOMIC
@@ -31,9 +32,30 @@ public class PaymentConfirmService {
 
     @Transactional(transactionManager = "mongoTransactionManager")
     public GatewayStore.ConfirmResult confirmPayment(String orderId, String paymentId, boolean eventQueuedFired) {
+        return confirm(orderId, paymentId, eventQueuedFired, null);
+    }
+
+    /** Provider HTTP is finished before this proxied transaction begins. */
+    @Transactional(transactionManager = "mongoTransactionManager")
+    public GatewayStore.ConfirmResult confirmVerifiedPayment(PaymentConfirmationSnapshot authority, String paymentId) {
+        return confirm(authority.orderId(), paymentId, false, authority);
+    }
+
+    /** Mobile's analytics flag is preserved; it never substitutes for provider proof. */
+    @Transactional(transactionManager = "mongoTransactionManager")
+    public GatewayStore.ConfirmResult confirmVerifiedPayment(PaymentConfirmationSnapshot authority, String paymentId,
+                                                             boolean eventQueuedFired) {
+        return confirm(authority.orderId(), paymentId, eventQueuedFired, authority);
+    }
+
+    private GatewayStore.ConfirmResult confirm(String orderId, String paymentId, boolean eventQueuedFired,
+                                               PaymentConfirmationSnapshot authority) {
         Document tx = store.findTransactionByOrderId(orderId);
         if (tx == null) {
             throw new IllegalStateException("Order is not present or this order id and user");
+        }
+        if (authority != null && !authority.matches(tx)) {
+            throw new IllegalStateException("Stored payment changed; retry status verification");
         }
 
         String status = tx.getString("status");
@@ -48,8 +70,14 @@ public class PaymentConfirmService {
         }
 
         // Atomic INITIATED -> COMPLETED: only the winner proceeds to credit.
-        Document updated = store.atomicComplete(orderId, paymentId, metaEventFired, eventQueuedFired);
+        Document updated = authority == null
+                ? store.atomicComplete(orderId, paymentId, metaEventFired, eventQueuedFired)
+                : store.atomicCompleteVerified(authority, paymentId, metaEventFired, eventQueuedFired);
         if (updated == null) {
+            // A competing confirmer may have won. A changed financial row must not be called verified.
+            if (authority != null && !authority.matches(store.findTransactionByOrderId(orderId))) {
+                throw new IllegalStateException("Stored payment changed; retry status verification");
+            }
             return new GatewayStore.ConfirmResult(true, "Payment confirmed successfully");
         }
 

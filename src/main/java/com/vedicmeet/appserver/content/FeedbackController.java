@@ -3,6 +3,7 @@ package com.vedicmeet.appserver.content;
 import com.vedicmeet.appserver.migration.MigrationWrite;
 import com.vedicmeet.appserver.security.*;
 import com.vedicmeet.appserver.web.ApiResponse;
+import com.vedicmeet.appserver.web.JoiValidation;
 import org.bson.Document;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,6 +24,8 @@ public class FeedbackController {
     @MigrationWrite
     public ApiResponse<?> add(@CurrentUser AuthPrincipal principal,
                               @RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireInteger(body, "rating");
+        JoiValidation.requireString(body, "review");
         try {
             Document actor = users.load(principal);
             if (actor == null) throw new IllegalStateException("ACCOUNT_NOT_FOUND");

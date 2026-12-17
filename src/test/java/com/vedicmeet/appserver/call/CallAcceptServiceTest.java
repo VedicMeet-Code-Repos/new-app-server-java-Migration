@@ -104,11 +104,12 @@ class CallAcceptServiceTest {
         s.hash.put("status", "accepted");
         s.hash.put("userId", "U");
         s.hash.put("consultantId", "C");
-        s.waitlist = new Document("_id", "R").append("threadId", "t1")
+        s.waitlist = new Document("_id", "R").append("threadId", "t1").append("status","progress")
+                .append("user_id","U").append("consultant_id","C")
                 .append("session_info", new Document("mode", "chat"));
         CallAcceptService.AcceptOutcome out = new CallAcceptService(s).acceptCall("R", "U", null, null);
         assertEquals(CallAcceptService.AcceptOutcome.ALREADY_ACCEPTED, out);
-        assertEquals(1, s.joinEmits.size());
+        assertEquals(2, s.joinEmits.size(),"Current Node rejoin emits to both participants");
     }
 
     static class FakeStore implements CallAcceptStore {
@@ -156,10 +157,10 @@ class CallAcceptServiceTest {
             if ("accepted".equals(status)) return new AcceptanceClaim(ClaimType.ALREADY_ACCEPTED, hash);
             return new AcceptanceClaim(ClaimType.INVALID_STATE, hash);
         }
-        @Override public void markAccepted(String userId, String consultantId) { }
+        @Override public void markAccepted(String roomId,String userId,String consultantId,Map<String,String> originalClaim) { }
         @Override public void emit(String room, String event, Object payload) { emits.add(new Object[]{room, event, payload}); }
         @Override public void pushWaitlistLog(String roomId, String actionBy, String callStatus) { lastLogStatus = callStatus; }
-        @Override public void cancelMissedTimer(String roomId) { missedTimerCanceled = true; }
+        @Override public void cancelMissedTimer(String roomId,String attempt) { missedTimerCanceled = true; }
         @Override public Document progressWaitlist(String roomId) { progressed = true; return progressEntry; }
         @Override public void startDurationTimer(String roomId, long durationSeconds) { durationTimerSeconds = durationSeconds; }
         @Override public Document findWaitlist(String roomId) { return waitlist; }

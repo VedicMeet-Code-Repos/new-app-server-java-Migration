@@ -1,0 +1,2670 @@
+{
+  "sourceCommit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "scope": "Actual missed dispatcher and user-missed helper; synthetic Mongo/Redis/notification/flag effects; financial settlement is dispatch-only, not executed.",
+  "cases": [
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "initiated",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": true,
+        "userMissedHelper": true,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "missed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [
+          "system"
+        ],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [
+          "system"
+        ],
+        "interakt": 1
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [
+          "system"
+        ],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [
+          "system"
+        ],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [
+          "system"
+        ],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "status": "canceled",
+        "flagConsultant": false,
+        "userMissedHelper": true,
+        "nextUser": true,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [
+          "system"
+        ],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "accepted",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "progress",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "progress",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "missed",
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "missed",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "missed",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 1,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": false,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": null,
+      "first": null,
+      "callType": "call",
+      "priorMisses": 2,
+      "available": true,
+      "oldFirst": true,
+      "row": {
+        "status": "initiated",
+        "used_for": "private_call",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A",
+          "firstMissedAt": "2026-11-11T10:00:00.000Z"
+        },
+        "logs": [
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          },
+          {
+            "actionBy": "U",
+            "callStatus": "missed"
+          }
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "status": "initiated",
+        "flagConsultant": false,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": false,
+        "consultantHelperHasUser": false,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "session",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "session",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "completed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": true,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "U",
+      "callType": "session",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "session",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "completed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": true,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "session",
+      "priorMisses": 0,
+      "available": false,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "session",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "completed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": true,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    },
+    {
+      "phase": "partially_accepted",
+      "first": "C",
+      "callType": "session",
+      "priorMisses": 0,
+      "available": true,
+      "oldFirst": false,
+      "row": {
+        "status": "progress",
+        "used_for": "session",
+        "user_id": "U",
+        "consultant_id": "C",
+        "session_info": {
+          "callOwner": "java",
+          "callAttemptId": "A"
+        },
+        "logs": []
+      },
+      "expected": {
+        "valid": true,
+        "status": "completed",
+        "flagConsultant": true,
+        "userMissedHelper": false,
+        "nextUser": false,
+        "sessionSettlement": true,
+        "consultantHelperHasUser": true,
+        "initiatedAs": [],
+        "interakt": 0
+      }
+    }
+  ]
+}

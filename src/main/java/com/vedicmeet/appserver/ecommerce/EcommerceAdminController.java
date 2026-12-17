@@ -1,0 +1,33 @@
+package com.vedicmeet.appserver.ecommerce;
+import com.vedicmeet.appserver.migration.MigrationWrite;
+import com.vedicmeet.appserver.security.*;
+import jakarta.servlet.http.HttpServletRequest;
+import org.bson.Document;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.*;
+import java.util.*;
+import java.util.function.Supplier;
+import static com.vedicmeet.appserver.ecommerce.EcommerceValues.*;
+
+@RestController @RequestMapping("/v2/admin/ecommerce") @RequireRole({Role.ADMIN,Role.SUB_ADMIN}) @MigrationWrite
+public class EcommerceAdminController {
+    private final EcommerceAdminService service;private final EcommerceAdminValidation validation;private final AuthUserService auth;private final TokenRevocationService revoked;
+    public EcommerceAdminController(EcommerceAdminService service,EcommerceAdminValidation validation,AuthUserService auth,TokenRevocationService revoked){this.service=service;this.validation=validation;this.auth=auth;this.revoked=revoked;}
+    private EcommerceCancelPlan.Admin admin(AuthPrincipal p){if(p==null||!(Role.ADMIN.equals(p.getRole())||Role.SUB_ADMIN.equals(p.getRole()))||revoked.isRevoked(p))throw new Rejected("ADMIN_NOT_FOUND");Document d=auth.loadForHttp(p);if(d==null||id(d.get("_id"))==null||p.getTokenVersion()!=null&&!auth.tokenVersionValid(p,d))throw new Rejected("ADMIN_NOT_FOUND");return new EcommerceCancelPlan.Admin(id(d.get("_id")),p.getRole(),p.getTokenVersion());}
+    @GetMapping("/list") public ResponseEntity<Map<String,Object>> listRequest(@CurrentUser AuthPrincipal p,@RequestParam Map<String,String> query,@RequestBody(required=false)Map<String,Object> body){return respond("Ecommerce list fetched successfully",()->{var a=admin(p);Map<String,Object> merged=new LinkedHashMap<>(body==null?Map.of():body);merged.putAll(query);validation.validate("list",merged);return service.adminList(new LinkedHashMap<>(query),a);});}
+    public ResponseEntity<Map<String,Object>> list(AuthPrincipal p,Map<String,String> query){return listRequest(p,query,Map.of());}
+    @PostMapping(value={"/category","/product","/banner","/offer","/coupon","/review"},consumes=MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String,Object>> create(@CurrentUser AuthPrincipal p,@RequestBody(required=false)Map<String,Object> body,HttpServletRequest r){return write(p,body,Map.of(),r,true);}
+    @PutMapping(value={"/category","/product","/banner","/offer","/coupon","/review"},consumes=MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String,Object>> update(@CurrentUser AuthPrincipal p,@RequestBody(required=false)Map<String,Object> body,HttpServletRequest r){return write(p,body,Map.of(),r,false);}
+    @RequestMapping(value={"/category","/product","/banner","/offer","/coupon","/review"},method={RequestMethod.POST,RequestMethod.PUT},consumes={MediaType.MULTIPART_FORM_DATA_VALUE,MediaType.APPLICATION_FORM_URLENCODED_VALUE})
+    public ResponseEntity<Map<String,Object>> form(@CurrentUser AuthPrincipal p,HttpServletRequest r){Map<String,Object> body=new LinkedHashMap<>();r.getParameterMap().forEach((k,v)->body.put(k,v.length==1?v[0]:List.of(v)));Map<String,List<MultipartFile>> files=r instanceof MultipartHttpServletRequest m?m.getMultiFileMap():Map.of();return write(p,body,files,r,"POST".equals(r.getMethod()));}
+    private ResponseEntity<Map<String,Object>> write(AuthPrincipal p,Map<String,Object> body,Map<String,List<MultipartFile>> files,HttpServletRequest r,boolean create){String path=r.getRequestURI();String type=path.substring(path.lastIndexOf('/')+1);String label=switch(type){case "banner"->"Store banner";case "category"->"Category";case "product"->"Product";case "offer"->"Offer";case "coupon"->"Coupon";default->"Review";};return respond(label+(create?" added successfully":" updated successfully"),()->{var actor=admin(p);Map<String,Object> input=body==null?Map.of():body,merged=new LinkedHashMap<>(input);r.getParameterMap().forEach((k,v)->merged.put(k,v.length==1?v[0]:List.of(v)));validation.validate("upsert",merged);return service.upsert(type,create,input,files,actor);});}
+    @PutMapping(value="/status",consumes=MediaType.APPLICATION_JSON_VALUE) public ResponseEntity<Map<String,Object>> statusJson(@CurrentUser AuthPrincipal p,@RequestBody(required=false)Map<String,Object> body,@RequestParam Map<String,String> query){return statusWork(p,body,query);}
+    @PutMapping(value="/status",consumes={MediaType.MULTIPART_FORM_DATA_VALUE,MediaType.APPLICATION_FORM_URLENCODED_VALUE}) public ResponseEntity<Map<String,Object>> statusForm(@CurrentUser AuthPrincipal p,HttpServletRequest r){Map<String,Object> body=new LinkedHashMap<>();r.getParameterMap().forEach((k,v)->body.put(k,v.length==1?v[0]:List.of(v)));return statusWork(p,body,Map.of());}
+    public ResponseEntity<Map<String,Object>> status(AuthPrincipal p,Map<String,Object> body){return statusWork(p,body,Map.of());}
+    private ResponseEntity<Map<String,Object>> statusWork(AuthPrincipal p,Map<String,Object> body,Map<String,String> query){return respond("Status updated successfully",()->{var a=admin(p);Map<String,Object> b=body==null?Map.of():body,merged=new LinkedHashMap<>(b);merged.putAll(query);validation.validate("status",merged);return service.status(string(b.get("type")),b,false,a);});}
+    @DeleteMapping("/{type}/{id}") public ResponseEntity<Map<String,Object>> remove(@CurrentUser AuthPrincipal p,@PathVariable String type,@PathVariable String id,@RequestParam Map<String,String> query){return respond("Deleted successfully",()->{var a=admin(p);Map<String,Object> b=new LinkedHashMap<>(query);b.put("type",type);b.put("id",id);validation.validate("id",b);return service.status(type,b,true,a);});}
+    private ResponseEntity<Map<String,Object>> respond(String message,Supplier<Object> work){try{Object result=work.get();Map<String,Object> out=new LinkedHashMap<>();out.put("code",200);out.put("success",true);out.put("message",message);out.put("result",result);return ResponseEntity.ok(out);}catch(EcommerceAdminValidation.Invalid invalid){return ResponseEntity.badRequest().body(Map.of("code",400,"success",false,"error",false,"message",invalid.getMessage(),"result",List.of()));}catch(EcommerceAdminValidation.Envelope invalid){return ResponseEntity.status(500).body(Map.of("code",500,"success",false,"error",true,"message",invalid.getMessage(),"result",List.of()));}catch(RuntimeException failed){String text=failed instanceof Rejected?failed.getMessage():"Unable to manage store content";return ResponseEntity.ok(Map.of("code",500,"success",false,"message",text,"result",Map.of()));}}
+}

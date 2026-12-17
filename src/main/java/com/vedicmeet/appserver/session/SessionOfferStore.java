@@ -4,7 +4,8 @@ import org.bson.Document;
 
 /**
  * Read/consume seam for the consultation offers used by Node's session booking flow.
- * Selection is side-effect free; consumption happens inside the booking Mongo transaction.
+ * Selection is side-effect free. Current Node defers usage finalization until call completion,
+ * not booking, so canceled/missed waitlists do not consume eligibility.
  */
 public interface SessionOfferStore {
 

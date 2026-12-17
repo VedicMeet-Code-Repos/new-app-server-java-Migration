@@ -4,6 +4,7 @@ import com.mongodb.MongoWriteException;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.mongodb.client.model.ReturnDocument;
+import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
@@ -11,6 +12,7 @@ import com.vedicmeet.appserver.discovery.TimerReadService;
 import com.vedicmeet.appserver.security.Role;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +29,7 @@ import java.util.Map;
 @Repository
 public class MongoAppSocketSessionStore implements AppSocketSessionStore {
 
+    private static final ZoneId UTC = ZoneId.of("UTC");
     private static final List<String> ACTIVE_USER_WAITLIST =
             List.of("waiting", "blocked", "missed", "initiated");
 
@@ -34,6 +37,7 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
     private final TimerReadService timers;
     private final AppConstants constants;
     private final CallIntegrationOutboxService outbox;
+    private WaitlistEntryTrackingService waitlistTracking;
 
     public MongoAppSocketSessionStore(MongoTemplate mongo, TimerReadService timers,
                                       AppConstants constants, CallIntegrationOutboxService outbox) {
@@ -41,6 +45,11 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
         this.timers = timers;
         this.constants = constants;
         this.outbox = outbox;
+    }
+
+    @Autowired
+    public void setWaitlistTracking(WaitlistEntryTrackingService waitlistTracking) {
+        this.waitlistTracking = waitlistTracking;
     }
 
     @Override
@@ -190,26 +199,28 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
         if (Role.USER.equals(role)) filter.append("user_id", actorId);
         else if (Role.CONSULTANT.equals(role)) filter.append("consultant_id", actorId);
         else return false;
-        return col(Collections.WAITLISTS).updateOne(filter,
+        return updateWaitlist(filter,
                 new Document("$push", new Document("logs", new Document("callStatus",
-                        "Session switched to " + channel).append("timestamp", new Date())))).getModifiedCount() == 1;
+                        "Session switched to " + channel).append("timestamp", new Date())))) == 1;
     }
 
     @Override
     @Transactional(transactionManager = "mongoTransactionManager")
     public Document cancelWaitlist(String waitlistId, String userId, String reason) {
+        requireCancellationTransaction();
         Date now = new Date();
-        Document entry = col(Collections.WAITLISTS).findOneAndUpdate(idFilter(waitlistId)
-                        .append("user_id", userId)
-                        .append("status", new Document("$in", List.of("waiting", "missed"))),
-                new Document("$set", new Document("status", "canceled").append("updatedAt", now))
-                        .append("$push", new Document("logs", new Document("callStatus",
-                                blank(reason) ? "cancelled : user cancelled" : reason)
-                                .append("cancelledBy", "user").append("timestamp", now))),
+        Document filter = idFilter(waitlistId).append("user_id", userId)
+                .append("status", new Document("$in", List.of("waiting", "missed")));
+        Document update = new Document("$set", new Document("status", "canceled").append("updatedAt", now))
+                .append("$push", new Document("logs", new Document("callStatus",
+                        blank(reason) ? "cancelled : user cancelled" : reason)
+                        .append("cancelledBy", "user").append("timestamp", now)));
+        Document entry = findOneAndUpdateWaitlist(filter, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
         if (entry == null) return null;
 
-        restoreSystemOffer(entry);
+        // Current Node cancelOfferFromWaitlist intentionally preserves all usage counters.
+        // Booking did not consume this discount; cancellation must not undo a past completed call.
         refundScheduledWaitlist(entry, userId);
 
         String consultantId = text(entry.get("consultant_id"));
@@ -234,6 +245,7 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
     @Override
     @Transactional(transactionManager = "mongoTransactionManager")
     public Document cancelFixedSession(String waitlistId, String userId, String reason) {
+        requireCancellationTransaction();
         Date now = new Date();
         Document entry = col(Collections.FIXED_SESSION_WAITLISTS).findOneAndUpdate(idFilter(waitlistId)
                         .append("user_id", id(userId)).append("status", "waiting"),
@@ -255,11 +267,12 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
         Document active = col(Collections.WAITLISTS).find(new Document(participant)
                 .append("status", new Document("$in", List.of("waiting", "progress")))).first();
         if (active != null) return active;
-        return col(Collections.WAITLISTS).findOneAndUpdate(new Document(participant)
-                        .append("status", new Document("$in", List.of("missed", "canceled", "blocked"))),
-                new Document("$set", new Document("status", "waiting").append("updatedAt", new Date()))
-                        .append("$push", new Document("logs", new Document("callStatus", "user_joined_waitlist")
-                                .append("timestamp", new Date()))),
+        Document filter = new Document(participant)
+                .append("status", new Document("$in", List.of("missed", "canceled", "blocked")));
+        Document update = new Document("$set", new Document("status", "waiting").append("updatedAt", new Date()))
+                .append("$push", new Document("logs", new Document("callStatus", "user_joined_waitlist")
+                        .append("timestamp", new Date())));
+        return findOneAndUpdateWaitlist(filter, update,
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
     }
 
@@ -351,7 +364,7 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
     }
 
     private void updateDailyPresence(String role, String actorId, double seconds, Date now) {
-        LocalDate today = LocalDate.now(ZoneId.systemDefault());
+        LocalDate today = LocalDate.now(UTC);
         String day = today.getDayOfMonth() + "-" + today.getMonthValue() + "-" + today.getYear();
         Document key = new Document("userType", Role.CONSULTANT.equals(role) ? "cons" : "user")
                 .append("userID", id(actorId)).append("for", "app_online").append("day", day);
@@ -404,19 +417,11 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
         return result;
     }
 
-    private void restoreSystemOffer(Document waitlist) {
-        Document coupon = doc(waitlist.get("coupon"));
-        Object offerId = coupon.get("offerId");
-        if (offerId == null) return;
-        Document filter = new Document("userId", id(waitlist.get("user_id")))
-                .append("offerRuleId", id(offerId));
-        if (coupon.get("variantId") != null) filter.append("variantId", id(coupon.get("variantId")));
-        Document state = col(Collections.USER_OFFER_STATES).find(filter).first();
-        if (state == null) return;
-        int times = Math.max(0, (int) whole(state.get("timesUsed")) - 1);
-        col(Collections.USER_OFFER_STATES).updateOne(new Document("_id", state.get("_id")),
-                new Document("$set", new Document("timesUsed", times).append("isActive", true)
-                        .append("isExhausted", false).append("updatedAt", new Date())));
+    private void requireCancellationTransaction() {
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()
+                || !org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(mongo.getMongoDatabaseFactory())) {
+            throw new IllegalStateException("SESSION_CANCELLATION_TRANSACTION_REQUIRED");
+        }
     }
 
     private void refundScheduledWaitlist(Document entry, String userId) {
@@ -462,6 +467,21 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
     }
 
     private MongoCollection<Document> col(String name) { return mongo.getCollection(name); }
+    private Document findOneAndUpdateWaitlist(Document filter, Document update,
+                                              FindOneAndUpdateOptions options) {
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        Document changed = col(Collections.WAITLISTS).findOneAndUpdate(filter, update, options);
+        if (changed != null && waitlistTracking != null) waitlistTracking.updated(previous, update);
+        return changed;
+    }
+
+    private long updateWaitlist(Document filter, Document update) {
+        Document previous = waitlistTracking == null ? null : waitlistTracking.beforeUpdate(filter);
+        long modified = col(Collections.WAITLISTS).updateOne(filter, update).getModifiedCount();
+        if (modified > 0 && waitlistTracking != null) waitlistTracking.updated(previous, update);
+        return modified;
+    }
+
     private Document idFilter(String value) { return new Document("_id", id(value)); }
     private Object id(Object value) {
         if (value instanceof ObjectId) return value;

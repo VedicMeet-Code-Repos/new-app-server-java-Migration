@@ -151,19 +151,7 @@ public class WaitlistStatusService {
         long remainingTime = timers.getRemainingTime(roomId);
         if (!isActive) return null;
 
-        List<String> accessbilities = new ArrayList<>();
-        accessbilities.add("chat");
-        String couponId = couponIdOf(waitlist);
-        String mode = sessionMode(waitlist);
-        String usedFor = waitlist.getString("used_for");
-        if ("67d195c835f0c73d7a488f7d".equals(couponId)) {
-            // no-op branch (Node intentionally empty)
-        } else if ("session".equals(usedFor) || "video".equals(mode)) {
-            accessbilities.add("audio");
-            accessbilities.add("video");
-        } else if ("audio".equals(mode) || "680218a0e65f3c49bcc45cc2".equals(couponId) || "chat".equals(mode)) {
-            accessbilities.add("audio");
-        }
+        List<String> accessbilities = com.vedicmeet.appserver.call.SessionAccessibilities.resolve(waitlist);
 
         Document enriched = new Document(waitlist);
         enriched.append("accessbilities", accessbilities);

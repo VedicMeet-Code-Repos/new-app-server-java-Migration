@@ -9,6 +9,7 @@ import java.util.Map;
 public interface LiveKitProvider {
     Map<String, Object> participantToken(String roomName, String identity, boolean canPublish);
     Document startAudioRecording(String roomName);
+    Document startRecording(String roomName, String sessionId, boolean isVideo);
     Document stopRecording(String egressId);
     List<Document> activeRecordings(String roomName);
     boolean isReady();

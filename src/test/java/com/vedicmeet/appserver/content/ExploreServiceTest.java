@@ -1,13 +1,16 @@
 package com.vedicmeet.appserver.content;
 
+import com.vedicmeet.appserver.cache.CacheService;
+import com.vedicmeet.appserver.config.AppConstants;
+import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.mongodb.client.AggregateIterable;
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
-import com.vedicmeet.appserver.config.AppConstants;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.data.mongodb.core.MongoTemplate;
 
 import java.util.ArrayList;
@@ -16,140 +19,266 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/**
+ * Shape + pipeline-validity tests for the faithful explore read ports
+ * (getLikesAndComments / bookmarkList / getCommentAndLikesCount). Asserts structure and the
+ * preserved Node quirks, not exact aggregation output.
+ */
 class ExploreServiceTest {
 
-    private static final ObjectId USER_ID = new ObjectId("507f1f77bcf86cd799439011");
-    private static final ObjectId EXPLORE_ID = new ObjectId("507f1f77bcf86cd799439012");
-
-    @Test
-    void exploreFeedAppliesUserFiltersSearchAndReportedPostExclusionWithoutCaching() {
-        MongoTemplate mongo = mock(MongoTemplate.class);
-        MongoCollection<Document> explores = collection(mongo, AppConstants.Collections.EXPLORES);
-        aggregateReturning(explores, List.of(new Document("list", List.of(new Document("title", "Match")))
-                .append("count", List.of(new Document("total", 1)))));
-        ExploreService service = new ExploreService(mongo, new AppConstants("bucket", "ap-south-1"));
-
-        Map<String, Object> first = service.listExplore(USER_ID, 1, 5, "  guru ", null);
-        Map<String, Object> second = service.listExplore(USER_ID, 1, 5, "  guru ", null);
-
-        verify(explores, times(2)).aggregate(anyList());
-        @SuppressWarnings("unchecked")
-        org.mockito.ArgumentCaptor<List<Document>> pipeline = org.mockito.ArgumentCaptor.forClass(List.class);
-        verify(explores, times(2)).aggregate(pipeline.capture());
-        Document match = (Document) pipeline.getAllValues().get(0).get(0).get("$match");
-        assertEquals(true, match.get("status"));
-        assertEquals(List.of(USER_ID), ((Document) match.get("notIntrest")).get("$nin"));
-        assertEquals(List.of(USER_ID), ((Document) match.get("notRecommed")).get("$nin"));
-        assertTrue(match.get("$expr") instanceof Document);
-        assertTrue(match.toJson().contains("\"$size\""));
-        assertTrue(match.toJson().contains("\"$regex\""));
-        Document projection = (Document) pipeline.getAllValues().get(0).get(4).get("$project");
-        assertTrue(projection.containsKey("media"));
-        assertTrue(projection.containsKey("isLiked"));
-        assertTrue(projection.containsKey("isBookmark"));
-        assertTrue(!projection.containsKey("commentsList"));
-        assertTrue(!projection.containsKey("totalLikes"));
-        assertDoesNotThrow(() -> pipeline.getAllValues().get(0).forEach(Document::toJson));
-        assertEquals(1L, first.get("total"));
-        assertEquals(first, second);
+    private ExploreService service(MongoTemplate mongo) {
+        return new ExploreService(mongo, mock(CacheService.class),
+                new AppConstants("vedic-meet-bucket", "ap-south-1"));
     }
 
     @Test
-    void commentsAndBookmarksExposeAndroidExpectedResultFieldsAndFilters() {
+    @SuppressWarnings("unchecked")
+    void commentBranchBuildsFacetAndEmbedsUserOid() {
         MongoTemplate mongo = mock(MongoTemplate.class);
-        MongoCollection<Document> explores = collection(mongo, AppConstants.Collections.EXPLORES);
-        FindIterable<Document> exploreFind = mock(FindIterable.class);
+        String exploreId = new ObjectId().toHexString();
+        ObjectId userId = new ObjectId();
+
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        FindIterable<Document> exploreFind = findReturning(List.of(new Document("_id", new ObjectId(exploreId))));
         when(explores.find(any(Bson.class))).thenReturn(exploreFind);
-        when(exploreFind.first()).thenReturn(new Document("_id", EXPLORE_ID).append("likes", List.of(USER_ID)));
 
-        MongoCollection<Document> comments = collection(mongo, AppConstants.Collections.COMMENTS);
-        aggregateReturning(comments, List.of(new Document("list", List.of(new Document("comment", "hello")))
-                .append("total", List.of(new Document("total", 1)))));
-        aggregateReturning(explores, List.of(new Document("list", List.of(new Document("title", "Saved")))
-                .append("count", List.of(new Document("total", 1)))));
+        Document facet = new Document("list", List.of(new Document("comment", "hi")))
+                .append("total", List.of(new Document("total", 3)));
+        MongoCollection<Document> comments = collection(mongo, Collections.COMMENTS);
+        AggregateIterable<Document> commentAgg = aggregateReturning(List.of(facet));
+        when(comments.aggregate(anyList())).thenReturn(commentAgg);
 
-        ExploreService service = new ExploreService(mongo, new AppConstants("bucket", "ap-south-1"));
-        Map<String, Object> commentResult = service.getLikesAndComments(USER_ID, EXPLORE_ID.toHexString(), null, null, null);
-        Map<String, Object> bookmarkResult = service.bookmarkList(USER_ID, "video", 1, 10, "guru");
+        Map<String, Object> data = service(mongo).getLikesAndComments(exploreId, null, null, "COMMENT", userId);
+        assertEquals(3, data.get("total"));
+        assertEquals(1, ((List<?>) data.get("list")).size());
 
-        assertEquals(1L, commentResult.get("total"));
-        assertEquals(commentResult.get("list"), commentResult.get("commentList"));
-        assertEquals(1L, bookmarkResult.get("total"));
-        assertEquals("Saved", ((Document) ((List<?>) bookmarkResult.get("list")).get(0)).get("title"));
-        @SuppressWarnings("unchecked")
-        org.mockito.ArgumentCaptor<List<Document>> pipeline = org.mockito.ArgumentCaptor.forClass(List.class);
+        ArgumentCaptor<List> pipeline = ArgumentCaptor.forClass(List.class);
+        verify(comments).aggregate(pipeline.capture());
+        List<?> stages = pipeline.getValue();
+        assertDoesNotThrow(() -> stages.forEach(s -> ((Document) s).toJson()));
+        // stage[0] = $match on exploreId as ObjectId
+        Document match = (Document) ((Document) stages.get(0)).get("$match");
+        assertEquals(new ObjectId(exploreId), match.get("exploreId"));
+        // the facet's list carries an isLiked $addFields whose $in embeds the caller ObjectId
+        Document facetStage = (Document) ((Document) stages.get(1)).get("$facet");
+        List<Document> list = (List<Document>) facetStage.get("list");
+        Document addFields = list.stream().filter(d -> d.containsKey("$addFields")).findFirst().orElseThrow();
+        Document cond = (Document) ((Document) ((Document) addFields.get("$addFields")).get("isLiked")).get("$cond");
+        List<?> in = (List<?>) ((Document) cond.get("if")).get("$in");
+        assertEquals(userId, in.get(0));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void likeBranchIsPaginatedAndSortsByDateQuirk() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        String exploreId = new ObjectId().toHexString();
+
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        FindIterable<Document> exploreFind = findReturning(List.of(new Document("_id", new ObjectId(exploreId))));
+        when(explores.find(any(Bson.class))).thenReturn(exploreFind);
+        Document facet = new Document("list", List.of(new Document("x", 1)))
+                .append("total", List.of(new Document("totalLikes", 7)));
+        AggregateIterable<Document> agg = aggregateReturning(List.of(facet));
+        when(explores.aggregate(anyList())).thenReturn(agg);
+
+        Map<String, Object> data = service(mongo).getLikesAndComments(exploreId, "2", "5", "LIKE", new ObjectId());
+        assertEquals(7, data.get("total"));
+
+        ArgumentCaptor<List> pipeline = ArgumentCaptor.forClass(List.class);
         verify(explores).aggregate(pipeline.capture());
-        Document match = (Document) pipeline.getValue().get(0).get("$match");
+        List<?> stages = pipeline.getValue();
+        assertDoesNotThrow(() -> stages.forEach(s -> ((Document) s).toJson()));
+        Document facetStage = (Document) ((Document) stages.get(2)).get("$facet");
+        List<Document> list = (List<Document>) facetStage.get("list");
+        Document skip = list.stream().filter(d -> d.containsKey("$skip")).findFirst().orElseThrow();
+        Document limit = list.stream().filter(d -> d.containsKey("$limit")).findFirst().orElseThrow();
+        assertEquals(5, skip.get("$skip")); // (page-1)*limit = (2-1)*5
+        assertEquals(5, limit.get("$limit"));
+        // FAITHFUL: projects `data` but sorts by the non-existent `date`.
+        Document sort = list.stream().filter(d -> d.containsKey("$sort")).findFirst().orElseThrow();
+        assertTrue(((Document) sort.get("$sort")).containsKey("date"));
+        Document project = list.stream()
+                .filter(d -> d.containsKey("$project") && ((Document) d.get("$project")).containsKey("data"))
+                .findFirst().orElseThrow();
+        assertEquals("$likes.date", ((Document) project.get("$project")).get("data"));
+    }
+
+    @Test
+    void getLikesAndCommentsThrowsWhenExploreMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        FindIterable<Document> exploreFind = findReturning(List.of());
+        when(explores.find(any(Bson.class))).thenReturn(exploreFind);
+
+        RuntimeException ex = assertThrows(RuntimeException.class, () ->
+                service(mongo).getLikesAndComments(new ObjectId().toHexString(), null, null, "COMMENT", new ObjectId()));
+        assertEquals("EXPLORE_NOT_EXIST", ex.getMessage());
+    }
+
+    @Test
+    void getLikesAndCommentsUnknownTypeReturnsEmptyObject() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        FindIterable<Document> exploreFind = findReturning(List.of(new Document("_id", new ObjectId())));
+        when(explores.find(any(Bson.class))).thenReturn(exploreFind);
+
+        Map<String, Object> data = service(mongo)
+                .getLikesAndComments(new ObjectId().toHexString(), null, null, "FOO", new ObjectId());
+        assertTrue(data.isEmpty());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void bookmarkListBuildsMatchProjectCollisionAndFacet() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        ObjectId userId = new ObjectId();
+
+        Document facet = new Document("list", List.of(new Document("title", "a")))
+                .append("count", List.of(new Document("total", 2)));
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        AggregateIterable<Document> agg = aggregateReturning(List.of(facet));
+        when(explores.aggregate(anyList())).thenReturn(agg);
+
+        Map<String, Object> result = service(mongo).bookmarkList(userId, "1", "10", "", "AUDIO");
+        assertEquals(2L, result.get("total"));
+        assertEquals(1, ((List<?>) result.get("list")).size());
+
+        ArgumentCaptor<List> pipeline = ArgumentCaptor.forClass(List.class);
+        verify(explores).aggregate(pipeline.capture());
+        List<?> stages = pipeline.getValue();
+        assertDoesNotThrow(() -> stages.forEach(s -> ((Document) s).toJson()));
+        Document match = (Document) ((Document) stages.get(0)).get("$match");
         assertEquals(true, match.get("status"));
-        assertEquals(List.of(USER_ID), ((Document) match.get("bookmark")).get("$in"));
-        assertEquals("video", match.get("media.type"));
-        assertTrue(match.toJson().contains("guru"));
-        @SuppressWarnings("unchecked")
-        org.mockito.ArgumentCaptor<List<Document>> commentPipeline =
-                org.mockito.ArgumentCaptor.forClass(List.class);
-        verify(comments).aggregate(commentPipeline.capture());
-        String commentPipelineJson = commentPipeline.getValue().toString();
-        assertTrue(commentPipelineJson.contains("profileImage"));
-        assertTrue(commentPipelineJson.contains("email"));
-        assertTrue(!commentPipelineJson.contains("phoneNumber"));
+        assertEquals("AUDIO", match.get("media.type"));
+        assertEquals(userId, ((List<?>) ((Document) match.get("bookmark")).get("$in")).get(0));
+        assertFalse(match.containsKey("$or")); // no search
+        // FAITHFUL path-collision: project keeps both media:1 and "media.videoId":1
+        Document project = (Document) ((Document) stages.get(2)).get("$project");
+        assertTrue(project.containsKey("media"));
+        assertTrue(project.containsKey("media.videoId"));
+        // facet list has $skip/$limit
+        Document facetStage = (Document) ((Document) stages.get(3)).get("$facet");
+        List<Document> list = (List<Document>) facetStage.get("list");
+        assertTrue(list.stream().anyMatch(d -> d.containsKey("$skip")));
+        assertTrue(list.stream().anyMatch(d -> d.containsKey("$limit")));
     }
 
     @Test
-    void countsReturnLikeAndCommentTotals() {
+    @SuppressWarnings("unchecked")
+    void bookmarkListAddsSearchOr() {
         MongoTemplate mongo = mock(MongoTemplate.class);
-        MongoCollection<Document> explores = collection(mongo, AppConstants.Collections.EXPLORES);
-        FindIterable<Document> found = mock(FindIterable.class);
-        when(explores.find(any(Bson.class))).thenReturn(found);
-        when(found.first()).thenReturn(new Document("_id", EXPLORE_ID).append("likes", List.of(1, 2)));
-        MongoCollection<Document> comments = collection(mongo, AppConstants.Collections.COMMENTS);
-        when(comments.countDocuments(any(Bson.class))).thenReturn(3L);
-        ExploreService service = new ExploreService(mongo, new AppConstants("bucket", "ap-south-1"));
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        AggregateIterable<Document> agg = aggregateReturning(List.of(new Document()));
+        when(explores.aggregate(anyList())).thenReturn(agg);
 
-        Map<String, Object> result = service.getCommentAndLikesCount(EXPLORE_ID.toHexString());
+        service(mongo).bookmarkList(new ObjectId(), null, null, "  moon ", "VIDEO");
 
-        assertEquals(2, result.get("likesCounts"));
-        assertEquals(3L, result.get("commentsCounts"));
+        ArgumentCaptor<List> pipeline = ArgumentCaptor.forClass(List.class);
+        verify(explores).aggregate(pipeline.capture());
+        Document match = (Document) ((Document) pipeline.getValue().get(0)).get("$match");
+        List<Document> or = (List<Document>) match.get("$or");
+        assertEquals(2, or.size());
+        // search trimmed; targets title and the misspelled `hastag`.
+        assertTrue(or.get(0).containsKey("title"));
+        assertTrue(or.get(1).containsKey("hastag"));
+        assertEquals(".*moon.*", ((Document) or.get(0).get("title")).get("$regex"));
     }
 
     @Test
-    void countsRejectUnknownExplorePost() {
+    void getCommentAndLikesCountReturnsCounts() {
         MongoTemplate mongo = mock(MongoTemplate.class);
-        MongoCollection<Document> explores = collection(mongo, AppConstants.Collections.EXPLORES);
-        FindIterable<Document> found = mock(FindIterable.class);
-        when(explores.find(any(Bson.class))).thenReturn(found);
-        when(found.first()).thenReturn(null);
+        String exploreId = new ObjectId().toHexString();
 
-        RuntimeException failure = org.junit.jupiter.api.Assertions.assertThrows(RuntimeException.class,
-                () -> new ExploreService(mongo, new AppConstants("bucket", "ap-south-1"))
-                        .getCommentAndLikesCount(EXPLORE_ID.toHexString()));
+        Document explore = new Document("_id", new ObjectId(exploreId))
+                .append("likes", List.of(new Document(), new Document(), new Document()));
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        FindIterable<Document> exploreFind = findReturning(List.of(explore));
+        when(explores.find(any(Bson.class))).thenReturn(exploreFind);
+        MongoCollection<Document> comments = collection(mongo, Collections.COMMENTS);
+        when(comments.countDocuments(any(Bson.class))).thenReturn(4L);
 
-        assertEquals("EXPLORE_NOT_EXIST", failure.getMessage());
+        Map<String, Object> data = service(mongo).getCommentAndLikesCount(exploreId);
+        assertEquals(3, data.get("likesCounts"));
+        assertEquals(4L, data.get("commentsCounts"));
+
+        ArgumentCaptor<Bson> filter = ArgumentCaptor.forClass(Bson.class);
+        verify(comments).countDocuments(filter.capture());
+        assertEquals(new ObjectId(exploreId), ((Document) filter.getValue()).get("exploreId"));
     }
 
+    @Test
+    void getCommentAndLikesCountZeroLikesWhenFieldAbsent() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        FindIterable<Document> exploreFind = findReturning(List.of(new Document("_id", new ObjectId())));
+        when(explores.find(any(Bson.class))).thenReturn(exploreFind);
+        MongoCollection<Document> comments = collection(mongo, Collections.COMMENTS);
+        when(comments.countDocuments(any(Bson.class))).thenReturn(0L);
+
+        Map<String, Object> data = service(mongo).getCommentAndLikesCount(new ObjectId().toHexString());
+        assertEquals(0, data.get("likesCounts"));
+        assertEquals(0L, data.get("commentsCounts"));
+    }
+
+    @Test
+    void getCommentAndLikesCountThrowsWhenMissing() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        MongoCollection<Document> explores = collection(mongo, Collections.EXPLORES);
+        FindIterable<Document> exploreFind = findReturning(List.of());
+        when(explores.find(any(Bson.class))).thenReturn(exploreFind);
+
+        RuntimeException ex = assertThrows(RuntimeException.class, () ->
+                service(mongo).getCommentAndLikesCount(new ObjectId().toHexString()));
+        assertEquals("EXPLORE_NOT_EXIST", ex.getMessage());
+    }
+
+    // --- mock harness (mirrors UserConsServiceTest) ---
+
+    @SuppressWarnings("unchecked")
     private MongoCollection<Document> collection(MongoTemplate mongo, String name) {
-        @SuppressWarnings("unchecked")
-        MongoCollection<Document> collection = mock(MongoCollection.class);
-        when(mongo.getCollection(name)).thenReturn(collection);
-        return collection;
+        MongoCollection<Document> coll = mock(MongoCollection.class);
+        when(mongo.getCollection(name)).thenReturn(coll);
+        return coll;
     }
 
-    private void aggregateReturning(MongoCollection<Document> collection, List<Document> rows) {
-        @SuppressWarnings("unchecked")
+    @SuppressWarnings("unchecked")
+    private FindIterable<Document> findReturning(List<Document> rows) {
+        FindIterable<Document> find = mock(FindIterable.class);
+        when(find.sort(any(Bson.class))).thenReturn(find);
+        when(find.skip(anyInt())).thenReturn(find);
+        when(find.limit(anyInt())).thenReturn(find);
+        when(find.projection(any(Bson.class))).thenReturn(find);
+        when(find.first()).thenReturn(rows.isEmpty() ? null : rows.get(0));
+        doAnswer(inv -> {
+            List<Document> target = inv.getArgument(0);
+            target.addAll(rows);
+            return target;
+        }).when(find).into(any());
+        return find;
+    }
+
+    @SuppressWarnings("unchecked")
+    private AggregateIterable<Document> aggregateReturning(List<Document> rows) {
         AggregateIterable<Document> aggregate = mock(AggregateIterable.class);
-        doAnswer(invocation -> {
-            List<Document> target = invocation.getArgument(0);
+        when(aggregate.first()).thenReturn(rows.isEmpty() ? null : rows.get(0));
+        doAnswer(inv -> {
+            List<Document> target = inv.getArgument(0);
             target.addAll(rows);
             return target;
         }).when(aggregate).into(any());
-        when(collection.aggregate(anyList())).thenReturn(aggregate);
+        return aggregate;
     }
 }

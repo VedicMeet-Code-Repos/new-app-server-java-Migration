@@ -10,6 +10,11 @@ public interface CallOpenStore {
     /** Consultant-scoped single-call ownership lock; idempotent for the same room. */
     default boolean claimConsultantCall(String consultantId, String roomId, long ttlSeconds) { return true; }
 
+    /** An opener may NOT reuse its own room's lock and overwrite an in-flight accepted hash. */
+    default boolean claimConsultantCallForOpen(String consultantId, String roomId, long ttlSeconds) {
+        return claimConsultantCall(consultantId, roomId, ttlSeconds);
+    }
+
     /** Token-checked release of the consultant-scoped ownership lock. */
     default void releaseConsultantCall(String consultantId, String roomId) { }
 
@@ -34,16 +39,30 @@ public interface CallOpenStore {
 
     /** {@code callInitated.create({... isAcceptedBy*:false})}. */
     void createCallInitated(String userId, String consultantId,
-                            Map<String, Object> userPayload, Map<String, Object> consultantPayload);
+                            Map<String, Object> userPayload, Map<String, Object> consultantPayload,String attemptId);
 
     /** {@code notification.send({token,title,body,userType,data})} — per token. */
     void sendFcm(String token, String title, String body, String userType, Map<String, Object> data);
+
+    default void sendPstnAlert(String token, String title, String body, Map<String,Object> data) {
+        sendFcm(token, title, body, "user", data);
+    }
 
     /** {@code notification.sendVOIPNotificationCall({...})}. */
     void sendVoip(String voipToken, String userType, String title, String body, String name, Map<String, Object> payload);
 
     /** waitlist push {@code {callBy, callStatus:'initiated'}}. */
     void pushInitiatedLog(String roomId, String callBy);
+
+    /** Atomically bind the parties and durable Java ownership before sending any call push. */
+    default boolean claimOpenWaitlist(String roomId, String userId, String consultantId, String callBy) {
+        pushInitiatedLog(roomId, callBy);
+        return true;
+    }
+
+    default boolean claimOpenWaitlist(String roomId, String userId, String consultantId, String callBy, String attemptId) {
+        return claimOpenWaitlist(roomId, userId, consultantId, callBy);
+    }
 
     /** {@code registerTimerWithCallback(`timer:${roomId}`, seconds, handleMissedCall)}. */
     void registerMissedTimer(String roomId, long seconds);

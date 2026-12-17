@@ -1,5 +1,6 @@
 package com.vedicmeet.appserver.config;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
@@ -29,6 +30,13 @@ public class JacksonConfig {
     @Bean
     public Jackson2ObjectMapperBuilderCustomizer mongoJsonCustomizer() {
         SimpleModule module = new SimpleModule();
+        module.addSerializer(org.bson.Document.class,new JsonSerializer<org.bson.Document>() {
+            @Override @SuppressWarnings("unchecked")
+            public void serialize(org.bson.Document value,JsonGenerator gen,SerializerProvider provider)throws IOException {
+                Object safe=com.vedicmeet.appserver.call.CallOpeningPublicProjection.clean(value);
+                provider.defaultSerializeValue(new java.util.LinkedHashMap<>((java.util.Map<String,Object>)safe),gen);
+            }
+        });
         module.addSerializer(ObjectId.class, new JsonSerializer<ObjectId>() {
             @Override
             public void serialize(ObjectId value, JsonGenerator gen, SerializerProvider s) throws IOException {
@@ -37,6 +45,9 @@ public class JacksonConfig {
         });
         return builder -> {
             builder.modules(module);
+            // Omit unset POJO envelope fields, but retain explicit BSON/Map null values.
+            builder.postConfigurer(mapper -> mapper.setDefaultPropertyInclusion(
+                    JsonInclude.Value.construct(JsonInclude.Include.NON_NULL, JsonInclude.Include.ALWAYS)));
             builder.featuresToDisable(
                     com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
             // Match Node's Date.toISOString() exactly (e.g. 2024-01-02T03:04:05.678Z),

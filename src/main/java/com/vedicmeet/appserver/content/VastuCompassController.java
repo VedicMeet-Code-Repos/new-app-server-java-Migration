@@ -7,6 +7,7 @@ import com.vedicmeet.appserver.security.CurrentUser;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.web.ApiResponse;
+import com.vedicmeet.appserver.web.JoiValidation;
 import org.bson.Document;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -41,13 +42,21 @@ public class VastuCompassController {
     @MigrationWrite
     public ApiResponse<?> report(@CurrentUser AuthPrincipal principal,
                                  @RequestParam Map<String, Object> query) {
+        String type = JoiValidation.requireEnum(query, "type", "capture", "report");
+        if ("report".equals(type)) {
+            JoiValidation.requireString(query, "titleId");
+        }
+        JoiValidation.requireString(query, "direction");
+        JoiValidation.requireString(query, "vastuTitle");
         return call("Vastu compass report fetched successfully",
                 () -> service.report(query, actor(principal)));
     }
 
     @PutMapping("/bookmark")
     @MigrationWrite
-    public ApiResponse<?> bookmark(@RequestBody Map<String, Object> body) {
+    public ApiResponse<?> bookmark(@RequestBody(required = false) Map<String, Object> body) {
+        JoiValidation.requireString(body, "vastuRecordId");
+        JoiValidation.requireBoolean(body, "status");
         return call("Vastu compass bookmark added successfully", () -> {
             service.bookmark(text(body, "vastuRecordId"), body.get("status") instanceof Boolean b ? b : null);
             return null;

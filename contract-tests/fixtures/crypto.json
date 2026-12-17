@@ -1,0 +1,32 @@
+[
+  {
+    "name": "crypto_encrypt_sample",
+    "nodePath": "/api/v1/crypto/encrypt",
+    "javaPath": "/v2/v1/crypto/encrypt",
+    "method": "POST",
+    "headers": { "Content-Type": "application/json" },
+    "body": { "hello": "world", "num": 123 },
+    "ignore": ["result"],
+    "_note": "PUBLIC route. Ciphertext is non-deterministic (random salt) so result cannot byte-match; assert envelope (success/code/message) only. Round-trip is covered by CryptoControllerTest."
+  },
+  {
+    "name": "crypto_decrypt_missing_reqData",
+    "nodePath": "/api/v1/crypto/decrypt",
+    "javaPath": "/v2/v1/crypto/decrypt",
+    "method": "POST",
+    "headers": { "Content-Type": "application/json" },
+    "body": {},
+    "ignore": [],
+    "_note": "FAITHFUL: missing reqData -> result \"\" (deterministic)."
+  },
+  {
+    "name": "crypto_decrypt_nonstring_reqData",
+    "nodePath": "/api/v1/crypto/decrypt",
+    "javaPath": "/v2/v1/crypto/decrypt",
+    "method": "POST",
+    "headers": { "Content-Type": "application/json" },
+    "body": { "reqData": 42 },
+    "ignore": [],
+    "_note": "FAITHFUL: non-string reqData -> result \"\" (deterministic)."
+  }
+]

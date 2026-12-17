@@ -1,0 +1,85 @@
+﻿commit 879a63f184b24ff68a465e7d3e47fc576e24330b
+Author: vedicmeet-migration <migration@local>
+Date:   Wed Sep 9 20:41:05 2026 +0530
+
+    WIP: Java migration progress (admin services, tests, phase-0 fixes) — local snapshot, do not push
+    
+    Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
+
+ MIGRATION_AUDIT.md                                 | 180 +++++++++
+ .../appserver/admin/AdminAnalyticsController.java  |  76 ++++
+ .../appserver/admin/AdminAnalyticsService.java     |  51 +++
+ .../appserver/admin/AdminCategoryController.java   |  69 ++++
+ .../appserver/admin/AdminCategoryService.java      |  62 +++
+ .../appserver/admin/AdminCmsController.java        |  63 +++
+ .../vedicmeet/appserver/admin/AdminCmsService.java |  58 +++
+ .../appserver/admin/AdminCommunityController.java  |  57 +++
+ .../appserver/admin/AdminCommunityService.java     |  52 +++
+ .../admin/AdminConcernRemedyController.java        |  83 ++++
+ .../appserver/admin/AdminConcernRemedyService.java |  64 +++
+ .../appserver/admin/AdminConsController.java       |  28 ++
+ .../appserver/admin/AdminConsService.java          |  31 ++
+ .../appserver/admin/AdminConsultantController.java | 319 +++++++++++++++
+ .../admin/AdminConsultantInsightsController.java   |  37 ++
+ .../admin/AdminConsultantInsightsService.java      | 279 +++++++++++++
+ .../appserver/admin/AdminConsultantService.java    | 139 +++++++
+ .../admin/AdminCountTrackingController.java        | 101 +++++
+ .../appserver/admin/AdminCountTrackingService.java |  59 +++
+ .../appserver/admin/AdminCouponsV2Controller.java  |  71 ++++
+ .../appserver/admin/AdminCouponsV2Service.java     | 376 ++++++++++++++++++
+ .../appserver/admin/AdminDashboardController.java  |  73 ++++
+ .../appserver/admin/AdminDashboardService.java     | 272 +++++++++++++
+ .../admin/AdminEnhancedDashboardController.java    |  78 ++++
+ .../admin/AdminEnhancedDashboardService.java       | 386 ++++++++++++++++++
+ .../appserver/admin/AdminEventController.java      |  39 ++
+ .../appserver/admin/AdminEventService.java         |  40 ++
+ .../appserver/admin/AdminExploreController.java    |  95 +++++
+ .../appserver/admin/AdminExploreService.java       |  81 ++++
+ .../appserver/admin/AdminFlagController.java       |  49 +++
+ .../appserver/admin/AdminFlagService.java          | 264 +++++++++++++
+ .../appserver/admin/AdminGalleryController.java    |  69 ++++
+ .../appserver/admin/AdminGalleryService.java       | 285 ++++++++++++++
+ .../admin/AdminGrowthTrainingController.java       |  85 ++++
+ .../admin/AdminGrowthTrainingService.java          |  73 ++++
+ .../admin/AdminInfluencerPortalController.java     |  12 +
+ .../admin/AdminInfluencerPortalService.java        |  13 +
+ .../admin/AdminInfluencersController.java          |  97 +++++
+ .../appserver/admin/AdminInfluencersService.java   | 384 ++++++++++++++++++
+ .../appserver/admin/AdminMasterController.java     |  63 +++
+ .../appserver/admin/AdminMasterService.java        |  53 +++
+ .../appserver/admin/AdminMeditationController.java |  96 +++++
+ .../appserver/admin/AdminMeditationService.java    |  81 ++++
+ .../admin/AdminMembershipDiscountController.java   |  86 ++++
+ .../admin/AdminMembershipDiscountService.java      |  72 ++++
+ .../appserver/admin/AdminMusicController.java      |  79 ++++
+ .../appserver/admin/AdminMusicService.java         |  69 ++++
+ .../admin/AdminNotificationController.java         |  81 ++++
+ .../admin/AdminNotificationMessageController.java  | 137 +++++++
+ .../admin/AdminNotificationMessageService.java     |  63 +++
+ .../appserver/admin/AdminNotificationService.java  |  68 ++++
+ .../appserver/admin/AdminPayoutController.java     |  65 +++
+ .../appserver/admin/AdminPayoutService.java        |  46 +++
+ .../appserver/admin/AdminRequestController.java    |  64 +++
+ .../appserver/admin/AdminRequestService.java       |  56 +++
+ .../vedicmeet/appserver/admin/AdminResponses.java  |  26 ++
+ .../admin/AdminSessionBreakdownController.java     |  41 ++
+ .../admin/AdminSessionBreakdownService.java        |  44 +++
+ .../appserver/admin/AdminSystemController.java     |  59 +++
+ .../appserver/admin/AdminSystemService.java        |  57 +++
+ .../admin/AdminUserInsightsController.java         |  45 +++
+ .../appserver/admin/AdminUserInsightsService.java  | 435 +++++++++++++++++++++
+ .../admin/AdminVastuCompassController.java         |  63 +++
+ .../appserver/admin/AdminVastuCompassService.java  |  58 +++
+ .../admin/AdminZodiacMessageController.java        |  92 +++++
+ .../appserver/admin/AdminZodiacMessageService.java |  73 ++++
+ .../vedicmeet/appserver/config/AppConstants.java   |  21 +-
+ .../appserver/updates/UpdatesService.java          |  88 ++++-
+ .../admin/AdminConsultantInsightsServiceTest.java  | 129 ++++++
+ .../appserver/admin/AdminCouponsV2ServiceTest.java | 127 ++++++
+ .../appserver/admin/AdminDashboardServiceTest.java |  65 +++
+ .../admin/AdminEnhancedDashboardServiceTest.java   |  95 +++++
+ .../appserver/admin/AdminFlagServiceTest.java      |  70 ++++
+ .../appserver/admin/AdminGalleryServiceTest.java   | 127 ++++++
+ .../admin/AdminInfluencersServiceTest.java         | 167 ++++++++
+ .../admin/AdminUserInsightsServiceTest.java        |  80 ++++
+ 76 files changed, 7773 insertions(+), 18 deletions(-)

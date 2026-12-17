@@ -20,6 +20,7 @@ import java.util.Map;
 
 @Service
 public class AdminEnhancedDashboardService {
+    private static final ZoneId KOLKATA = ZoneId.of("Asia/Kolkata");
 
     private final MongoTemplate mongo;
     @SuppressWarnings("unused")
@@ -37,7 +38,7 @@ public class AdminEnhancedDashboardService {
         List<Document> revenueByService = aggregate(Collections.WALLET_TRANSACTIONS, revenueByServicePipeline(start, end));
         List<Document> dailyRevenue = aggregate(Collections.WALLET_TRANSACTIONS, dailyRevenuePipeline(start, end));
 
-        ZonedDateTime currentMonth = ZonedDateTime.now(ZoneId.systemDefault());
+        ZonedDateTime currentMonth = ZonedDateTime.now(KOLKATA);
         ZonedDateTime lastMonth = currentMonth.minusMonths(1).withDayOfMonth(1);
         Map<String, Object> monthlyComparison = new LinkedHashMap<>();
         monthlyComparison.put("current", getMonthlyRevenue(currentMonth.getYear(), currentMonth.getMonthValue() - 1));
@@ -318,7 +319,7 @@ public class AdminEnhancedDashboardService {
 
     private long getConsultantAvailability() {
         // FAITHFUL(node-quirk): utils/classes/enhanced-dashboard.js:572-573 consultant availability uses local midnight, unlike revenue date bounds.
-        Date today = Date.from(LocalDate.now(ZoneId.systemDefault()).atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date today = Date.from(LocalDate.now(KOLKATA).atStartOfDay(KOLKATA).toInstant());
         return mongo.getCollection(Collections.CONSULTANTS).countDocuments(Document.parse("{ \"status\": 1, \"lastSeen\": { \"$gte\": " + dateJson(today) + " } }"));
     }
 
@@ -351,7 +352,7 @@ public class AdminEnhancedDashboardService {
 
     private Date jsLocalDate(int year, int zeroBasedMonth, int dayOfMonth) {
         LocalDate date = LocalDate.of(year, 1, 1).plusMonths(zeroBasedMonth).plusDays(dayOfMonth - 1L);
-        return Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        return Date.from(date.atStartOfDay(KOLKATA).toInstant());
     }
 
     private Date utcEndOfDay(Date date) {

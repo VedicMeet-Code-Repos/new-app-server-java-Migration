@@ -60,7 +60,7 @@ public class RegistrationIntegrationService {
     public void consultantRegistered(Document consultant, String fcmToken) {
         if (fcmToken == null || fcmToken.isBlank()) return;
         safely("FCM", () -> notifications.sendNotificationAndCons(
-                "cons", fcmToken, "Registration completed. Approval is pending.",
+                "cons", fcmToken, "Your profile has been created successfully. Our team will review it shortly and contact you soon. Thank you for joining us!",
                 Map.of(), "Vedic Meet", "cons"));
     }
 

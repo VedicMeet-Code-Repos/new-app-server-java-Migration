@@ -1,6 +1,7 @@
 package com.vedicmeet.appserver.admin;
 
 import com.vedicmeet.appserver.migration.MigrationWrite;
+import com.vedicmeet.appserver.notification.NotificationRequestValidation;
 import com.vedicmeet.appserver.security.RequireRole;
 import com.vedicmeet.appserver.security.Role;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
+import java.util.function.Supplier;
 
 import static com.vedicmeet.appserver.admin.AdminResponses.execute;
 
@@ -22,9 +24,11 @@ import static com.vedicmeet.appserver.admin.AdminResponses.execute;
 public class AdminNotificationController {
 
     private final AdminNotificationService service;
+    private final NotificationRequestValidation validation;
 
-    public AdminNotificationController(AdminNotificationService service) {
+    public AdminNotificationController(AdminNotificationService service, NotificationRequestValidation validation) {
         this.service = service;
+        this.validation = validation;
     }
 
     @GetMapping
@@ -34,8 +38,9 @@ public class AdminNotificationController {
 
     @PostMapping("/send")
     @MigrationWrite
-    public ResponseEntity<Map<String, Object>> send(@RequestBody(required = false) Map<String, Object> body) {
-        return execute("Notification sent successfully", () -> service.send(body));
+    public ResponseEntity<Map<String, Object>> send(@RequestBody(required = false) Map<String, Object> body,
+            @RequestParam Map<String,String> query) {
+        return validated("SendNotificationSchema", body, query, "Notification sent successfully", () -> service.send(body));
     }
 
     @DeleteMapping("/delete")
@@ -69,13 +74,21 @@ public class AdminNotificationController {
 
     @PostMapping("/schedule")
     @MigrationWrite
-    public ResponseEntity<Map<String, Object>> schedule(@RequestBody(required = false) Map<String, Object> body) {
-        return execute("Scheduled notification added successfully", () -> service.schedule(body));
+    public ResponseEntity<Map<String, Object>> schedule(@RequestBody(required = false) Map<String, Object> body,
+            @RequestParam Map<String,String> query) {
+        return validated("AddScheduledNotificationSchema",body,query,"Scheduled notification added successfully",()->service.schedule(body));
     }
 
     @DeleteMapping("/scheduled/cancel")
     @MigrationWrite
-    public ResponseEntity<Map<String, Object>> cancelScheduled(@RequestParam Map<String, String> query) {
-        return execute("Scheduled notification cancelled successfully", () -> service.cancelScheduled(query));
+    public ResponseEntity<Map<String, Object>> cancelScheduled(@RequestParam Map<String, String> query,
+            @RequestBody(required = false) Map<String,Object> body) {
+        return validated("CancelScheduledNotificationSchema",body,query,"Scheduled notification cancelled successfully",()->service.cancelScheduled(query));
+    }
+
+    private ResponseEntity<Map<String,Object>> validated(String schema, Map<String,?> body, Map<String,?> query,
+            String message,Supplier<?> action) {
+        var failure=validation.check(schema,body,query);
+        return failure==null ? execute(message,action) : ResponseEntity.status(failure.status()).body(failure.body());
     }
 }

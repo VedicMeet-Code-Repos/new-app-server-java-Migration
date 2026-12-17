@@ -16,6 +16,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -57,7 +58,7 @@ public class DivineHoroscopeProvider implements HoroscopeProvider {
             if (url == null || url.isBlank() || apiKey.isBlank()) return null;
             Map<String, String> fields = new LinkedHashMap<>();
             switch (type) {
-                case "TODAY" -> fields.put("date", LocalDate.now().toString());
+                case "TODAY" -> fields.put("date", LocalDate.now(ZoneId.of("UTC")).toString());
                 case "WEEKLY" -> fields.put("week", "current");
                 case "MONTHLY" -> fields.put("month", "current");
                 case "YEARLY" -> fields.put("year", "current");

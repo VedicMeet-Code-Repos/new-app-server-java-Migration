@@ -1,0 +1,654 @@
+{
+  "OverallFunctionalParity": "NOT_CERTIFIED",
+  "ProductionRelease": "NO_GO",
+  "PreparedAt": "2026-11-19T15:31:00.8837224+05:30",
+  "Round": "r4",
+  "FrozenInputs": {
+    "Count": 1221,
+    "Digest": "AF2C118D2CE2F5E4F2D2E1A6FDCD31C3654A9A8FCA9016C2CEABE1E890698177",
+    "Delta": [
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstance.java",
+      "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstanceTest.java",
+      "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceCodService.java",
+      "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlinePlan.java",
+      "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineService.java",
+      "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineStore.java",
+      "src/test/java/com/vedicmeet/appserver/ecommerce/EcommerceCodServiceTest.java",
+      "src/test/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineSafetyTest.java",
+      "tools/run-owned-mongo-qa.ps1"
+    ],
+    "PostTestIdentical": true
+  },
+  "NodeSource": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "UserAppSource": "a70b65fdb6ed8dd92293e4b95bc3da6326443c9b",
+  "FreshFetchOrDeployedShaClaim": false,
+  "Native": {
+    "WrittenBusinessMethods": 391,
+    "FullHttpSocketMobileE2e": false,
+    "NoApplicationParityPercentageClaim": true,
+    "NewDistinct": 189,
+    "GuardsSeparate": 23,
+    "PreviouslyExecuted": 135,
+    "RedisOrActualProvidersExecuted": false,
+    "Reports": [
+      {
+        "Label": "guards",
+        "Tests": 23,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-guards-r4.xml",
+        "Seconds": 0.587
+      },
+      {
+        "Label": "focus",
+        "Tests": 17,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-focus-r4.xml",
+        "Seconds": 46.041
+      },
+      {
+        "Label": "all-1",
+        "Tests": 324,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-all-1-r4.xml",
+        "Seconds": 564.803
+      },
+      {
+        "Label": "all-2",
+        "Tests": 324,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-all-2-r4.xml",
+        "Seconds": 561.287
+      }
+    ],
+    "Attempts": [
+      {
+        "Status": "FAILED",
+        "DeclaredSelectionCount": 17,
+        "FinishedAt": "2026-11-19T14:30:44.6894503+05:30",
+        "Pid": 30000,
+        "Port": 52984,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-expanded-proof-20261119\\native-mongo-63dea2fec2e64204b8389cccb5e7a415",
+        "NoPassingCoverageClaim": true
+      },
+      {
+        "Status": "PASSED",
+        "DeclaredSelectionCount": 324,
+        "FinishedAt": "2026-11-19T15:24:48.3950217+05:30",
+        "Pid": 32664,
+        "Port": 52299,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-expanded-proof-20261119\\native-mongo-78504e027e2e497e83b5fedc17f7fb17",
+        "NoPassingCoverageClaim": false
+      },
+      {
+        "Status": "PASSED",
+        "DeclaredSelectionCount": 324,
+        "FinishedAt": "2026-11-19T15:14:38.6662779+05:30",
+        "Pid": 36168,
+        "Port": 59539,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-expanded-proof-20261119\\native-mongo-96e6bfcd526d40318625d34162712745",
+        "NoPassingCoverageClaim": false
+      },
+      {
+        "Status": "PASSED",
+        "DeclaredSelectionCount": 17,
+        "FinishedAt": "2026-11-19T15:00:44.3672718+05:30",
+        "Pid": 27532,
+        "Port": 65431,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-expanded-proof-20261119\\native-mongo-bf238f3fba0549e6963092d4ba89faeb",
+        "NoPassingCoverageClaim": false
+      },
+      {
+        "Status": "FAILED",
+        "DeclaredSelectionCount": 17,
+        "FinishedAt": "2026-11-19T14:08:06.6911948+05:30",
+        "Pid": 38384,
+        "Port": 52702,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-expanded-proof-20261119\\native-mongo-c7324ecb0e5946d9a95b15f739fd4288",
+        "NoPassingCoverageClaim": true
+      },
+      {
+        "Status": "FAILED",
+        "DeclaredSelectionCount": 191,
+        "FinishedAt": "2026-11-19T13:46:43.6597141+05:30",
+        "Pid": 29144,
+        "Port": 59398,
+        "Stopped": true,
+        "Folder": "C:\\Users\\tiwaris5\\vedicmeet-build\\runs\\qa-native-expanded-proof-20261119\\native-mongo-fc9cd3c3a380452eb2911dcec78ca970",
+        "NoPassingCoverageClaim": true
+      }
+    ],
+    "DistinctMethodsVerified": 324,
+    "MethodsWithoutValidRequiredEnvironmentProof": 67,
+    "CountDefinition": "324 distinct methods passed with valid reviewed prerequisites;67 lack full required-environment proof. The two invalid-Redis R1 attempts remain recorded but are not verified coverage.",
+    "InvalidDependencyAttemptsExcludedFromVerifiedCoverage": [
+      "expiredTimerWithOldWorkerTokenCannotDebitWallet",
+      "timerExecutionWriteRollsBackTogetherWithMoneyWhenLedgerFails"
+    ]
+  },
+  "BaselineR1": {
+    "Phase": "new",
+    "Result": {
+      "Guards": {
+        "Status": "PASSED",
+        "Tests": 23,
+        "Failures": 0,
+        "Errors": 0,
+        "Skipped": 0,
+        "Seconds": 0.869,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-guards-r1.xml"
+      },
+      "new": {
+        "Status": "FAILED",
+        "Failures": 3,
+        "Errors": 4,
+        "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-new-r1-failed.xml",
+        "Skipped": 0,
+        "Tests": 191
+      },
+      "FailureClass": "RuntimeException",
+      "FailureMessage": "QA failed (Maven exit 1). Check the test reports; missing Docker is not a successful run."
+    },
+    "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-new-r1-failed.xml",
+    "BusinessAssertionsOriginallyUnchanged": true,
+    "Status": "FAILED",
+    "ReportSha256": "959A6E808C2BF2E699DAD4C93B1A49036D2214D3D6663001E847C1EE5D0FE908"
+  },
+  "OldCodeBindingRed": {
+    "Status": "EXPECTED_RED_REPRODUCED",
+    "StartedAt": "2026-11-19T13:54:23.5143692+05:30",
+    "FinishedAt": "2026-11-19T13:55:32.8979703+05:30",
+    "Tests": 6,
+    "Failures": 2,
+    "Errors": 0,
+    "Skipped": 0,
+    "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-online-red-20261119.xml",
+    "NoApplicationEdit": true,
+    "DockerStarted": false,
+    "PowerPolicyChanged": false,
+    "IdleRequestUsed": false
+  },
+  "RetainedR2": {
+    "Tests": 17,
+    "Reason": "Online known-abort retry budget exhausted with WriteConflict",
+    "Failures": 0,
+    "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-focus-r2-failed.xml",
+    "ReportSha256": "BCB639BEA6DC808ECC5F9BF7D6E3B05BAAD20D6E6F822C84A5FA755FE31B2C95",
+    "Status": "FAILED",
+    "Errors": 1
+  },
+  "FocusedUnit": {
+    "Tests": 44,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "Stale": 0
+  },
+  "RetainedR3Infrastructure": {
+    "Status": "FAILED",
+    "SameSourceDigestAsFinal": true,
+    "NotCountedAsPassing": true,
+    "ReportSha256": "C9A7B3BB152A9DC8C9CCC9ED374E5FA80ADCA09B4B200A128BC59C0E275E7331",
+    "Report": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/native-expanded-focus-r3-failed.xml",
+    "Phase": "BeforeAll; no business method ran",
+    "HostTiming": {
+      "ObservedAt": "2026-11-19T14:56:14.7490969+05:30",
+      "PowerEvents": [
+        {
+          "Time": "2026-11-19T14:30:27.5658274+05:30",
+          "Provider": "Microsoft-Windows-Power-Troubleshooter",
+          "Id": 1,
+          "Data": {
+            "SleepTime": "2026-11-19T08:58:30.0021905Z",
+            "WakeTime": "2026-11-19T09:00:20.8627962Z",
+            "TargetState": "5"
+          }
+        },
+        {
+          "Time": "2026-11-19T14:30:21.1128419+05:30",
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Id": 507,
+          "Data": {
+            "Reason": "25"
+          }
+        },
+        {
+          "Time": "2026-11-19T14:30:20.8540453+05:30",
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Id": 506,
+          "Data": {
+            "Reason": "20"
+          }
+        },
+        {
+          "Time": "2026-11-19T14:28:51.8922757+05:30",
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Id": 107,
+          "Data": {
+            "TargetState": "5"
+          }
+        },
+        {
+          "Time": "2026-11-19T14:28:44.2405728+05:30",
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Id": 42,
+          "Data": {
+            "Reason": "13",
+            "TargetState": "5"
+          }
+        },
+        {
+          "Time": "2026-11-19T14:28:30.0036287+05:30",
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Id": 507,
+          "Data": {
+            "Reason": "20"
+          }
+        },
+        {
+          "Time": "2026-11-19T14:14:32.7657766+05:30",
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Id": 506,
+          "Data": {
+            "Reason": "55"
+          }
+        },
+        {
+          "Time": "2026-11-19T14:14:32.763818+05:30",
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Id": 507,
+          "Data": {
+            "Reason": "55"
+          }
+        },
+        {
+          "Time": "2026-11-19T14:13:24.2434465+05:30",
+          "Provider": "Microsoft-Windows-Kernel-Power",
+          "Id": 506,
+          "Data": {
+            "Reason": "11"
+          }
+        }
+      ],
+      "NativeFailure": "BeforeAll OwnedMongoTestInstance.assertDatabase; no business method ran",
+      "NoApplicationOrTimeoutChange": true,
+      "PowerPolicyPreserved": true
+    },
+    "NoApplicationOrTimeoutChange": true
+  },
+  "FullDefault": {
+    "Suites": 451,
+    "Tests": 14520,
+    "Failures": 0,
+    "Errors": 0,
+    "Skipped": 0,
+    "Stale": 0,
+    "StartedAt": "2026-11-19T15:24:56.5128865+05:30",
+    "FinishedAt": "2026-11-19T15:29:46.6660411+05:30"
+  },
+  "Package": {
+    "Status": "PASSED",
+    "Jar": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-expanded-proof-20261119/new-app-server-java-0.0.1-SNAPSHOT.jar",
+    "Sha256": "43EFDB798BD70A8508B2BD0508EA7247BA9ED6A97B291A72934BBB6837D3ABE6",
+    "ApplicationEntries": 914,
+    "Unchanged": 910,
+    "Changed": [
+      "BOOT-INF/classes/com/vedicmeet/appserver/ecommerce/EcommerceCodService.class",
+      "BOOT-INF/classes/com/vedicmeet/appserver/ecommerce/EcommerceOnlinePlan.class",
+      "BOOT-INF/classes/com/vedicmeet/appserver/ecommerce/EcommerceOnlineService.class",
+      "BOOT-INF/classes/com/vedicmeet/appserver/ecommerce/EcommerceOnlineStore.class"
+    ],
+    "Added": [],
+    "Removed": [],
+    "Reference": "C:/Users/tiwaris5/vedicmeet-build/runs/qa-native-booking-entry-proof-20261118/new-app-server-java-0.0.1-SNAPSHOT.jar",
+    "TestHelpersAndActualLocalProdYamlAbsent": true
+  },
+  "TemporaryQaIdleRequests": [
+    {
+      "Status": "PASSED",
+      "Stage": "unit",
+      "StartedAt": "2026-11-19T14:56:51.6360419+05:30",
+      "FinishedAt": "2026-11-19T14:58:26.1439531+05:30",
+      "AcRequired": true,
+      "IdleRequestUsed": true,
+      "NormalHostPowerPolicyRetained": false,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "MaximumMinutes": 35,
+      "PowerPlanEdited": false,
+      "DisplayOrAwayModeRequested": false
+    },
+    {
+      "Status": "PASSED",
+      "Stage": "guards",
+      "StartedAt": "2026-11-19T14:58:36.1263444+05:30",
+      "FinishedAt": "2026-11-19T14:59:22.5626502+05:30",
+      "AcRequired": true,
+      "IdleRequestUsed": true,
+      "NormalHostPowerPolicyRetained": false,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "MaximumMinutes": 35,
+      "PowerPlanEdited": false,
+      "DisplayOrAwayModeRequested": false
+    },
+    {
+      "Status": "PASSED",
+      "Stage": "focus",
+      "StartedAt": "2026-11-19T14:59:30.2129396+05:30",
+      "FinishedAt": "2026-11-19T15:00:44.4648716+05:30",
+      "AcRequired": true,
+      "IdleRequestUsed": true,
+      "NormalHostPowerPolicyRetained": false,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "MaximumMinutes": 35,
+      "PowerPlanEdited": false,
+      "DisplayOrAwayModeRequested": false
+    },
+    {
+      "Status": "PASSED",
+      "Stage": "all-1",
+      "StartedAt": "2026-11-19T15:04:37.3089673+05:30",
+      "FinishedAt": "2026-11-19T15:14:38.8288683+05:30",
+      "AcRequired": true,
+      "IdleRequestUsed": true,
+      "NormalHostPowerPolicyRetained": false,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "MaximumMinutes": 35,
+      "PowerPlanEdited": false,
+      "DisplayOrAwayModeRequested": false
+    },
+    {
+      "Status": "PASSED",
+      "Stage": "all-2",
+      "StartedAt": "2026-11-19T15:14:47.0843214+05:30",
+      "FinishedAt": "2026-11-19T15:24:48.457186+05:30",
+      "AcRequired": true,
+      "IdleRequestUsed": true,
+      "NormalHostPowerPolicyRetained": false,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "MaximumMinutes": 35,
+      "PowerPlanEdited": false,
+      "DisplayOrAwayModeRequested": false
+    },
+    {
+      "Status": "PASSED",
+      "Stage": "default",
+      "StartedAt": "2026-11-19T15:24:56.5128865+05:30",
+      "FinishedAt": "2026-11-19T15:29:46.6878833+05:30",
+      "AcRequired": true,
+      "IdleRequestUsed": true,
+      "NormalHostPowerPolicyRetained": false,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "MaximumMinutes": 35,
+      "PowerPlanEdited": false,
+      "DisplayOrAwayModeRequested": false
+    },
+    {
+      "Status": "PASSED",
+      "Stage": "package",
+      "StartedAt": "2026-11-19T15:29:53.3949435+05:30",
+      "FinishedAt": "2026-11-19T15:30:24.332804+05:30",
+      "AcRequired": true,
+      "IdleRequestUsed": true,
+      "NormalHostPowerPolicyRetained": false,
+      "Acquired": true,
+      "Released": true,
+      "ExitReason": "QA operation ended",
+      "MaximumMinutes": 35,
+      "PowerPlanEdited": false,
+      "DisplayOrAwayModeRequested": false
+    }
+  ],
+  "RuntimeBehaviorChanged": true,
+  "DockerStarted": false,
+  "SharedServiceUsed": false,
+  "LegacyOrGitChanged": false,
+  "ProductionActivated": false,
+  "FinancialOwnershipTransferred": false,
+  "HumanReleaseSignoff": false,
+  "DependencyTriage": {
+    "Flagged": 87,
+    "ExactPartition": true,
+    "ParseOnlyNotSemanticProof": true,
+    "AdditionalReviewedNullRedisPaths": [
+      "postCallRewardMarkerWalletAndLedgerCommitTogetherExactlyOnce",
+      "failedPostCallRewardLedgerRollsBackOnlyRewardMoneyAndItsClaim",
+      "stalePostCallWorkerCannotUseANewerRunningLeaseToCreditCoins",
+      "simultaneousPostCallRewardExecutionCannotDoubleCredit",
+      "postCallNoticeKeepsOneObjectIdHistoryRowAndSupportsExistingInboxMarkRead"
+    ],
+    "PreviouslyExercisedFlagged": 15,
+    "OriginalPlanRetained": true,
+    "CorrectedAfterActualRedisRead": [
+      "expiredTimerWithOldWorkerTokenCannotDebitWallet",
+      "timerExecutionWriteRollsBackTogetherWithMoneyWhenLedgerFails"
+    ]
+  },
+  "AssertionReview": {
+    "OriginalValidatorHelperUnchanged": true,
+    "NativeTestsWritten": 391,
+    "NoRedisMockInserted": true,
+    "FocusedNative": 17,
+    "ValidatorOriginChecksAdded": 11,
+    "BusinessTestMethodsDeleted": 0,
+    "NewDefaultCases": 10,
+    "FixtureCorrections": 3
+  },
+  "PrivateCompletedOrderBindingAdded": true,
+  "UnknownCommitsNeverRetried": true,
+  "CodAttemptCeiling": 5,
+  "Remaining": [
+    "67 Redis-dependent native methods",
+    "Real Redis clocks/workers",
+    "Complete Node/Java HTTP/socket/mobile/security contracts",
+    "Actual TEST providers/media",
+    "Authority/privacy/financial/admin/mixed Node review",
+    "Shared namespace/index/counter preflight",
+    "Deployed-version reconciliation",
+    "Atlas HA/unknown commits",
+    "100-user load/soak",
+    "Backup restore",
+    "Canary/cutover and human financial/release sign-off"
+  ],
+  "Delivery": {
+    "Status": "DELIVERED_TESTED_INCREMENT_NOT_RELEASE",
+    "DeliveredAt": "2026-11-19T15:32:00.3148426+05:30",
+    "Paths": [
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java",
+        "Sha256": "E6E3EFC6522389958303F07DFBE59C0E33EBEADA4697EC77BC7A936C26A50AF6"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstance.java",
+        "Sha256": "185C1FB8C947BFF050C95D446AE322B620207DA0ACC3F456FB57776D1C5729A8"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstanceTest.java",
+        "Sha256": "FD53BD4AC890461DF75E6958CACE2B2FC1C2E7A00DF36D27ECAC642D6559ADA9"
+      },
+      {
+        "Path": "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceCodService.java",
+        "Sha256": "50ACD6E3096B3828658727FF0008C42BCAC2040746CD189622CD5D4FA8F97948"
+      },
+      {
+        "Path": "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlinePlan.java",
+        "Sha256": "3AFC200DAD7E99273F747EE84F96BE0411B417DC962022B96DED60E00CE2B318"
+      },
+      {
+        "Path": "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineService.java",
+        "Sha256": "4551FC581E612F5C18E2C49EF9D6F04543D39CF888AE3A82953C6CCDC352306E"
+      },
+      {
+        "Path": "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineStore.java",
+        "Sha256": "6277ECAE67729D577E62A81FE4936B6D275D4A1842B2541D3DDF7CA98F623B53"
+      },
+      {
+        "Path": "src/test/java/com/vedicmeet/appserver/ecommerce/EcommerceCodServiceTest.java",
+        "Sha256": "6E34B5DC1FDE24E3903FB807EA15C1AB7173C1706F3073DFC9AEF76332013573"
+      },
+      {
+        "Path": "src/test/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineSafetyTest.java",
+        "Sha256": "ECD329A5941FD5B03AF04E1B2C3DE7CA38DCD47883697CAB0473308CADBBCE34"
+      },
+      {
+        "Path": "tools/run-owned-mongo-qa.ps1",
+        "Sha256": "6E590FB282CAB2EDC12511B36B4BCC458D0018837E329FE56E3FDFBEBC39C68B"
+      },
+      {
+        "Path": "OWNED_MONGO_QA.md",
+        "Sha256": "1DBC386E7024BDFE97E9EB6476686B7B81BE291469F5D33778B0696FA0D04E91"
+      }
+    ],
+    "BackupFolder": "C:/Users/tiwaris5/vedicmeet-build/delivery-backups/native-expanded-20261119-eb1c0eb48d",
+    "BackupFiles": [
+      {
+        "Path": "AUDIT_REPORT.md",
+        "Sha256": "9C0788080A2FEE3EF54D2213C5B85E222737A3D7DE165DD0DF408519E6142ED4"
+      },
+      {
+        "Path": "MIGRATION_SPEC.md",
+        "Sha256": "397D138360ABCAC46A985F4A7D3096635DE15672EA9324B922A92DF007AD7286"
+      },
+      {
+        "Path": "MIGRATION_STATUS.md",
+        "Sha256": "6EA58D255E4DE2228E846732FF5B7157504599A883C799129203952D5C5C2891"
+      },
+      {
+        "Path": "OWNED_MONGO_QA.md",
+        "Sha256": "A6AA31625C1BB9DF3E5A3583B727CA05EFFFF5E6579EEAD998402AF89A9F3F43"
+      },
+      {
+        "Path": "OWNERSHIP_AND_FLAGS.md",
+        "Sha256": "C3105ABFB8B659B6AA853DA38D3AA47064B733AEDEB014900EA40FF3F98DCF9E"
+      },
+      {
+        "Path": "PARITY_SIGNOFF.md",
+        "Sha256": "A7B71D0E77F1889E6A78C1D3E2BE4252DBF0D4688BF36CC7FA8E371F3A551546"
+      },
+      {
+        "Path": "REMAINING.md",
+        "Sha256": "F553141EEE2C40EE337E97915CC8914C0AE6FA4CEA2300491C46D10676DB6F1C"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/ConsultationDatastoreTest.java",
+        "Sha256": "5625DB6F6CCEC49DFFD80DE0FEA70E2C2691A19F6F5F34DD9E854D552B18907B"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstance.java",
+        "Sha256": "B089ED89746224716D5CABC41FA31020F31A4067C1A25A4D7A37E8104A3A1FD3"
+      },
+      {
+        "Path": "src/datastore-test/java/com/vedicmeet/appserver/consultation/OwnedMongoTestInstanceTest.java",
+        "Sha256": "C0A99E0EF6E5C24F67AFB49B13CC02745DD0230BF268AA19BF805B2C738796F0"
+      },
+      {
+        "Path": "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceCodService.java",
+        "Sha256": "B03F79407BB08236D975768C75E6C76965FB8FE4A5F5A164D25A391C82AD7E8A"
+      },
+      {
+        "Path": "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlinePlan.java",
+        "Sha256": "AF8B53954E56980755CB3597C4805090661907BB91228BC715977CC2A94156E2"
+      },
+      {
+        "Path": "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineService.java",
+        "Sha256": "59BC83D1EF7BF03CE922990E1B16A6068892708F4B248571EAB7E8EABAC88C96"
+      },
+      {
+        "Path": "src/main/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineStore.java",
+        "Sha256": "F0D5C208575401B8C7C48346BD650D36CCBF400E495EB76BB7A1797D69156062"
+      },
+      {
+        "Path": "src/test/java/com/vedicmeet/appserver/ecommerce/EcommerceCodServiceTest.java",
+        "Sha256": "61684092967E17FDEA67F79DEFA10827A103EA4B4A06E9B96E40F9BBCF80CF3D"
+      },
+      {
+        "Path": "src/test/java/com/vedicmeet/appserver/ecommerce/EcommerceOnlineSafetyTest.java",
+        "Sha256": "F2E2BCF7DBE0780676DBB2A5AF305C373E812E9607E98A48FA6B953939985BFC"
+      },
+      {
+        "Path": "tools/run-owned-mongo-qa.ps1",
+        "Sha256": "0B9738C4C3B874DE9B2E8C48C829CD9B36362F2E751659079CE8E0A33DD27F81"
+      }
+    ],
+    "AllBackupHashesMatched": true,
+    "WholeScopedManifestIdentical": true,
+    "InputCount": 1221,
+    "Digest": "AF2C118D2CE2F5E4F2D2E1A6FDCD31C3654A9A8FCA9016C2CEABE1E890698177",
+    "TrackingDocumentsStillToUpdate": false,
+    "NoProductionActivation": true,
+    "TrackingDocumentsUpdated": true,
+    "TrackingDocumentHashes": [
+      {
+        "Path": "MIGRATION_SPEC.md",
+        "Sha256": "43D24DB4B7F9604305620B2DB621A52204AEFCF8BA1573F387AE52C72348CEF8"
+      },
+      {
+        "Path": "AUDIT_REPORT.md",
+        "Sha256": "C4280AF3E6B8CE985034A9D6177DB7B3BCD1BA8561AA2AD27A90DC27969E3D11"
+      },
+      {
+        "Path": "MIGRATION_STATUS.md",
+        "Sha256": "6301C94F7385572FCD2568BEEBAC05DB4610373511799CF754CEC4A38D0347E7"
+      },
+      {
+        "Path": "PARITY_SIGNOFF.md",
+        "Sha256": "D634D4D2D502C4DBD3A37CD0E60D25AA29E21F019B4667B9341011887B1A5BA5"
+      },
+      {
+        "Path": "OWNERSHIP_AND_FLAGS.md",
+        "Sha256": "442C637173724E8BBE203FDD8F621A9C68C4689620A0FE6C604B284E6900FEE5"
+      },
+      {
+        "Path": "REMAINING.md",
+        "Sha256": "2DBBD57EC94A4C499A042252EA7DEFF917A41303DB95F82DABB7072156FBAF0A"
+      }
+    ],
+    "FinalSharedManifestIdentical": true,
+    "FinalVerifiedAt": "2026-11-19T17:36:18.7076264+05:30"
+  },
+  "Detail": {
+    "Sha256": "DC5B6B3B14BAEE7FF88B3FE1B8DA4E8EE2F017BA2D67B99A1E00EA42A724DD7A",
+    "Path": "audit-20261112/native-expanded-parity-20261119.md"
+  },
+  "DocumentationReader": {
+    "Scope": "DRAFT_COMPREHENSION_ONLY_NOT_IMPLEMENTATION_OR_RELEASE_SIGNOFF",
+    "ReaderEvidenceSha256": "A137511DE49740783F8109835D3DED62977F0089B95D37F0A5E23B197710ADB2",
+    "CurrentCountsFromTerminalReceipts": true,
+    "ReaderEvidence": "C:/Users/tiwaris5/vedicmeet-build/runs/native-expanded-reader-review-20261119.json",
+    "FinalResultsIndependentlyReaderReviewed": false,
+    "FeedbackAddressed": [
+      "Exact partition names and triage limitations",
+      "Cached source versus deployed code",
+      "Local default versus complete Redis suite",
+      "Real versus synthetic collaborators",
+      "Tracking document names and rerun prerequisites",
+      "Focused R4 results versus pending larger run",
+      "Exact package and one-time baseline-pinned audit helpers"
+    ]
+  },
+  "FinalizedAt": "2026-11-19T17:36:18.7511354+05:30"
+}

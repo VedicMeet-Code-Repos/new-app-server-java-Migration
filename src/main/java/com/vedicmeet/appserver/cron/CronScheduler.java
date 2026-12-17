@@ -1,10 +1,8 @@
 package com.vedicmeet.appserver.cron;
 
-import com.vedicmeet.appserver.payment.PaymentReconciliationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -33,35 +31,21 @@ public class CronScheduler {
 
     private final RechargeOfferService rechargeOffers;
     private final RedisLockService redisLock;
-    private final PaymentReconciliationService reconciliation;
-    private final boolean paymentReconciliationEnabled;
-
-    public CronScheduler(RechargeOfferService rechargeOffers, RedisLockService redisLock,
-                         PaymentReconciliationService reconciliation,
-                         @Value("${vedicmeet.cron.payment-reconcile-enabled:false}")
-                         boolean paymentReconciliationEnabled) {
+    public CronScheduler(RechargeOfferService rechargeOffers, RedisLockService redisLock) {
         this.rechargeOffers = rechargeOffers;
         this.redisLock = redisLock;
-        this.reconciliation = reconciliation;
-        this.paymentReconciliationEnabled = paymentReconciliationEnabled;
     }
 
-    /** Node "0 0 * * *" daily → disable expired recharge offers, single-runner via the cron lock. */
+    /** Node "0 0 * * *" daily → disable expired recharge offers, single-runner via the cron lock.
+     *  The lock name MUST equal the Node job name so both runtimes contend on the SAME Redis key
+     *  ("cron:lock:disable-expired-recharge-offers"). Node registers it as "disable-expired-recharge-offers"
+     *  (utils/functions/jobs.js); a camelCase name here would be a different key and let the job double-run. */
     @Scheduled(cron = "${vedicmeet.cron.recharge-offer:0 */5 * * * *}", zone = "Asia/Kolkata")
     public void disableExpiredRechargeOffers() {
-        redisLock.withCronLock("disableExpiredRechargeOffers",
+        redisLock.withCronLock("disable-expired-recharge-offers",
                 () -> rechargeOffers.disableExpiredRechargeOffers(new Date()), 300);
-        log.debug("[CRON] disableExpiredRechargeOffers tick handled");
+        log.debug("[CRON] disable-expired-recharge-offers tick handled");
     }
 
-    /** Node every-5-min cron → reconcile pending PhonePe/Paytm payments (poll gateway then confirm on success). */
-    @Scheduled(cron = "${vedicmeet.cron.payment-reconcile:0 */5 * * * *}", zone = "Asia/Kolkata")
-    public void reconcilePendingPayments() {
-        if (!paymentReconciliationEnabled) {
-            log.debug("[CRON] payment reconciliation remains disabled");
-            return;
-        }
-        redisLock.withCronLock("reconcilePendingPayments",
-                () -> { int n = reconciliation.runReconciliation(); log.debug("[CRON] reconciled {} payments", n); }, 240);
-    }
+    // Payment polling lives ONLY in PaymentReconciliationWorker's owned scheduler/lease.
 }

@@ -18,10 +18,26 @@
     <description>Java/Spring Boot rewrite of the VedicMeet new-app-server (strangler migration, shared MongoDB)</description>
 
     <properties>
+        <!-- Keep default Maven layout; QA can isolate outputs from OneDrive/parallel tool locks. -->
+        <vedicmeet.build.directory>${project.basedir}/target</vedicmeet.build.directory>
         <java.version>17</java.version>
+        <test.source.directory>${project.basedir}/src/test/java</test.source.directory>
+        <test.output.directory>${project.build.directory}/test-classes</test.output.directory>
     </properties>
 
     <dependencies>
+        <!-- Native payout XLSX transport; no macros, formula execution or external-link fetching. -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>5.5.1</version>
+        </dependency>
+        <!-- Pure Java WebP decoder for Node sharp's legacy image-to-JPEG upload behavior. -->
+        <dependency>
+            <groupId>com.twelvemonkeys.imageio</groupId>
+            <artifactId>imageio-webp</artifactId>
+            <version>3.15.0</version>
+        </dependency>
         <!-- Web / REST -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -131,13 +147,18 @@
     </dependencies>
 
     <build>
-        <!-- Local profile files may contain developer credentials. They must never be packaged
-             in the deployable jar; activate local settings explicitly from an external file. -->
+        <directory>${vedicmeet.build.directory}</directory>
+        <testSourceDirectory>${test.source.directory}</testSourceDirectory>
+        <testOutputDirectory>${test.output.directory}</testOutputDirectory>
+        <!-- Local and prod profile files may hold environment-specific credentials. They must
+             never be packaged in the deployable jar; supply real values at runtime from the
+             environment or AWS Secrets Manager. The *.example templates DO ship (placeholders only). -->
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
                 <excludes>
                     <exclude>application-local.yml</exclude>
+                    <exclude>application-prod.yml</exclude>
                 </excludes>
             </resource>
         </resources>
@@ -148,4 +169,36 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Real Mongo replica-set/Redis verification is explicit and never silently skipped.
+             mvn -Pdatastore-it test needs a working local Docker engine, never production URIs. -->
+        <profile>
+            <id>datastore-it</id>
+            <properties>
+                <test.source.directory>${project.basedir}/src/datastore-test/java</test.source.directory>
+                <test.output.directory>${project.build.directory}/datastore-test-classes</test.output.directory>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>org.testcontainers</groupId>
+                    <artifactId>mongodb</artifactId>
+                    <version>1.19.8</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <includes><include>**/ConsultationDatastoreTest.java</include></includes>
+                            <reportsDirectory>${project.build.directory}/datastore-reports</reportsDirectory>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

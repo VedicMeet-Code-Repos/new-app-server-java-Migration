@@ -1,0 +1,33 @@
+[
+  {
+    "name": "cons_feedback_all",
+    "nodePath": "/api/cons/feedback/all",
+    "javaPath": "/v2/cons/feedback/all",
+    "method": "GET",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "note": "Read — all feedback for the consultant.",
+    "ignore": ["data[].createdAt", "data[].updatedAt"]
+  },
+  {
+    "name": "cons_feedback_submit_flag",
+    "nodePath": "/api/cons/feedback/submit-flag",
+    "javaPath": "/v2/cons/feedback/submit-flag",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "feedbackId": "${FEEDBACK_ID}", "reason": "parity" },
+    "write": true,
+    "note": "@MigrationWrite — flags a feedback entry.",
+    "ignore": ["data.updatedAt"]
+  },
+  {
+    "name": "cons_feedback_submit_reply",
+    "nodePath": "/api/cons/feedback/submit-reply",
+    "javaPath": "/v2/cons/feedback/submit-reply",
+    "method": "POST",
+    "headers": { "authorization": "${CONS_JWT}" },
+    "body": { "feedbackId": "${FEEDBACK_ID}", "reply": "thank you" },
+    "write": true,
+    "note": "@MigrationWrite — replies to a feedback entry.",
+    "ignore": ["data.updatedAt"]
+  }
+]

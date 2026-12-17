@@ -2,6 +2,7 @@ package com.vedicmeet.appserver.admin;
 
 import com.mongodb.client.MongoCollection;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
+import com.vedicmeet.appserver.notification.AdminNotificationClient;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -22,10 +23,12 @@ public class AdminNotificationService {
     private static final Pattern LEADING_INT = Pattern.compile("^[+-]?\\d+");
     private final MongoTemplate mongo;
     private final AdminMongoSupport support;
+    private final AdminNotificationClient notifications;
 
-    public AdminNotificationService(MongoTemplate mongo, AdminMongoSupport support) {
+    public AdminNotificationService(MongoTemplate mongo, AdminMongoSupport support, AdminNotificationClient notifications) {
         this.mongo = mongo;
         this.support = support;
+        this.notifications = notifications;
     }
 
     public Map<String, Object> list(Map<String, Object> body) {
@@ -46,22 +49,27 @@ public class AdminNotificationService {
     }
 
     public Map<String, Object> send(Map<String, Object> body) {
+        notifications.requireReady();
         Map<String, Object> input = objectBody(body);
         // FAITHFUL(node-quirk): rest-apis/modules/admin/notification.js:27-63 registers POST /send twice; Express uses the first handler.
         // FAITHFUL(node-quirk): utils/classes/notification.js:584 sets activeUserType='all' and notificationType='instant' before create().
         Document payload = new Document();
-        putIfNotNull(payload, "title", trimOrNull(input.get("title")));
-        putIfNotNull(payload, "message", trimOrNull(input.get("message")));
-        putIfNotNull(payload, "userType", input.get("userType"));
+        putIfPresent(payload, input, "title");
+        putIfPresent(payload, input, "message");
+        putIfPresent(payload, input, "userType");
         payload.put("activeUserType", input.getOrDefault("activeUserType", "all"));
         payload.put("notificationType", input.getOrDefault("notificationType", "instant"));
 
+        validateCampaignEnums(payload);
         Document saved = scheduledNotificationCreate(payload);
         scheduledCollection().insertOne(saved);
 
         // FAITHFUL(node-quirk): utils/classes/notification.js:597-602 posts to MICRO_SERVICE_URL /notification/instant-send.
-        // Transport is intentionally a no-op in this port; the database create above is the local side effect.
-        return transportNoop("instant-send", saved.get("_id"), payload);
+        // Node sends the ORIGINAL payload (not the schema-trimmed stored copy) plus the saved id.
+        Map<String,Object> request = new LinkedHashMap<>();
+        request.put("notificationId", saved.getObjectId("_id").toHexString());
+        request.putAll(payload);
+        return notifications.instant(request);
     }
 
     public Map<String, Object> delete(Map<String, Object> body) {
@@ -127,23 +135,17 @@ public class AdminNotificationService {
     public Map<String, Object> schedule(Map<String, Object> body) {
         Map<String, Object> input = objectBody(body);
         Document payload = new Document();
-        putIfNotNull(payload, "title", trimOrNull(input.get("title")));
-        putIfNotNull(payload, "message", trimOrNull(input.get("message")));
-        putIfNotNull(payload, "scheduledAt", input.get("scheduledAt"));
-        putIfNotNull(payload, "activeUserType", input.get("activeUserType"));
-        putIfNotNull(payload, "userType", input.get("userType"));
+        for(String key:List.of("title","message","scheduledAt","activeUserType","userType"))putIfPresent(payload,input,key);
 
         // FAITHFUL(node-quirk): utils/classes/notification.js:550-558 delegates all persistence to MICRO_SERVICE_URL /notification/schedule.
-        // Transport is intentionally a no-op in this port, so no local Mongo write is made here.
-        return transportNoop("schedule", null, payload);
+        return notifications.schedule(payload);
     }
 
     public Map<String, Object> cancelScheduled(Map<String, String> query) {
         Map<String, Object> payload = new LinkedHashMap<>();
         if (query != null && query.containsKey("notificationId")) payload.put("notificationId", query.get("notificationId"));
         // FAITHFUL(node-quirk): utils/classes/notification.js:572-575 delegates cancellation to MICRO_SERVICE_URL /notification/scheduled/cancel.
-        // Transport is intentionally a no-op in this port, so no local Mongo write is made here.
-        return transportNoop("scheduled-cancel", query == null ? null : query.get("notificationId"), payload);
+        return notifications.cancel(payload);
     }
 
     List<Document> adminNotificationPipeline(int skipIndex, int limit) {
@@ -177,27 +179,40 @@ public class AdminNotificationService {
     private Document scheduledNotificationCreate(Document input) {
         Date now = new Date();
         Document doc = new Document("_id", new ObjectId());
-        putIfNotNull(doc, "title", trimOrNull(input.get("title")));
-        putIfNotNull(doc, "message", trimOrNull(input.get("message")));
+        if(input.containsKey("title"))doc.put("title",trimOrNull(input.get("title")));
+        if(input.containsKey("message"))doc.put("message",trimOrNull(input.get("message")));
         putIfNotNull(doc, "scheduledAt", dateOrOriginal(input.get("scheduledAt")));
-        putIfNotNull(doc, "notificationType", input.getOrDefault("notificationType", "scheduled"));
-        putIfNotNull(doc, "activeUserType", input.getOrDefault("activeUserType", "all"));
+        doc.put("notificationType", input.getOrDefault("notificationType", "scheduled"));
+        doc.put("activeUserType", input.getOrDefault("activeUserType", "all"));
         putIfNotNull(doc, "userType", input.get("userType"));
         doc.put("status", input.getOrDefault("status", "scheduled"));
         putIfNotNull(doc, "createdBy", idOrOriginal(input.get("createdBy")));
         doc.put("createdAt", now);
         doc.put("updatedAt", now);
+        doc.put("__v", 0); // Mongoose document version on create(), not a transport field.
         return doc;
     }
 
-    private Map<String, Object> transportNoop(String operation, Object notificationId, Map<String, Object> payload) {
-        Map<String, Object> result = new LinkedHashMap<>();
-        result.put("success", true);
-        if (notificationId != null) result.put("notificationId", str(notificationId));
-        result.put("operation", operation);
-        result.put("transport", "noop");
-        result.put("payload", new Document(payload));
-        return result;
+    private void validateCampaignEnums(Document payload) {
+        // The Node middleware validates a copy, but Mongoose still validates the RAW create payload.
+        // Do not turn query/decrypted overrides into permission to insert/send a malformed campaign.
+        List<String> errors=new ArrayList<>();Object userType=payload.get("userType");
+        boolean missing=userType==null || "".equals(userType);
+        if(missing)errors.add("userType: Path `userType` is required.");
+        enumError(errors,payload,"notificationType",List.of("instant","scheduled"));
+        enumError(errors,payload,"activeUserType",List.of("active","inactive","all"));
+        if(!missing)enumError(errors,payload,"userType",List.of("all","user","cons"));
+        if(!errors.isEmpty())throw new IllegalStateException("shedulednotifications validation failed: "+String.join(", ",errors));
+    }
+
+    private void enumError(List<String> errors,Document payload,String key,List<String> allowed) {
+        Object value=payload.get(key);
+        if(value!=null && !allowed.contains(String.valueOf(value)))
+            errors.add(key+": `"+value+"` is not a valid enum value for path `"+key+"`.");
+    }
+
+    private static void putIfPresent(Document output,Map<String,Object> input,String key) {
+        if(input.containsKey(key))output.put(key,input.get(key));
     }
 
     private Map<String, Object> listResult(List<?> list, long total) {

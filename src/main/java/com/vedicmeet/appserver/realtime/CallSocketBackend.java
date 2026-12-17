@@ -23,14 +23,16 @@ public interface CallSocketBackend {
     /** end_call guard: progress waitlist scoped to the acting user/consultant. */
     Document findProgressWaitlistForActor(String roomId, String userType, String actorId);
 
-    /** {@code redis.hset(roomId, 'status', <status>)}. */
-    void hsetStatus(String roomId, String status);
+    /** Scheduled consultant terminal, bound to the original authenticated guard snapshot.
+     * No raw Redis force-accept or ordinary (unversioned) completion is permitted here.
+     */
+    Object finishScheduledSession(Document waitlist, String authenticatedConsultant, boolean cancelOrigin);
 
     /** {@code CallManager.handleCallTimeout({...})}; returns the settlement result payload (may be null). */
-    Object handleCallTimeout(String roomId, String userId, String consultantId, String callStatus, String callEndedBy);
+    Object handleCallTimeout(Document originalWaitlist,String callStatus,String callEndedBy);
 
     /** {@code CallManager.initiateSessionCallToConsultant({...})} — the consultant-retry path. */
-    void initiateSessionCallToConsultant(Document waitlist);
+    void initiateSessionCallToConsultant(Document waitlist,String authenticatedConsultant);
 
     /** {@code redis.hgetall(roomId)} / {@code CallManager.getCallStatus(roomId)}. */
     Map<String, String> getCallData(String roomId);

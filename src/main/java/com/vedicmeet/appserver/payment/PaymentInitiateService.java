@@ -1,6 +1,8 @@
 package com.vedicmeet.appserver.payment;
 
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -8,13 +10,12 @@ import java.util.UUID;
 import java.util.regex.Pattern;
 
 /**
- * ⚠ SHADOW-ONLY / MONEY. FAITHFUL port of the payment-initiate flows from CURRENT production
- * (node-production-bf308ee): {@code phonePeInitiatePayment} (razorpay.js L53) and
+ * Payment-initiate flows from pinned production Node 735a12d:
+ * {@code phonePeInitiatePayment} (razorpay.js) and
  * {@code paytmInitiatePayment} (transaction.js L2781).
  *
- * <p><b>PhonePe is DISABLED in production</b> — Node throws immediately at the top of the method
- * ("Phonepe is not working…"), making the rest dead code; reproduced faithfully. Paytm-initiate is
- * functional: it validates a 10-digit mobile or an email (with the {@code user<mobile>@vedicmeet.com}
+ * <p>PhonePe delegates to payment-service; Java's provider execution switches remain off.
+ * Paytm validates a 10-digit mobile or an email (with the {@code user<mobile>@vedicmeet.com}
  * fallback), builds the payment payload, and delegates the gateway order-create to
  * {@link PaymentInitiateStore#initiatePaytmTransaction} (which needs Paytm merchant creds — a seam).</p>
  */
@@ -25,14 +26,31 @@ public class PaymentInitiateService {
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     private final PaymentInitiateStore store;
+    private final RechargePaymentServiceClient paymentService;
+    private final boolean phonePeEnabled;
 
     public PaymentInitiateService(PaymentInitiateStore store) {
-        this.store = store;
+        this(store, null, false);
     }
 
-    /** Node phonePeInitiatePayment: disabled — always throws (the rest of the method is dead code). */
+    @Autowired
+    public PaymentInitiateService(PaymentInitiateStore store, RechargePaymentServiceClient paymentService,
+            @Value("${vedicmeet.payment.phonepe.enabled:false}") boolean phonePeEnabled) {
+        this.store = store;
+        this.paymentService = paymentService;
+        this.phonePeEnabled = phonePeEnabled;
+    }
+
+    /** Current Node delegates to payment-service; both provider execution gates remain off by default. */
     public Map<String, Object> phonePeInitiatePayment(Map<String, Object> input) {
-        throw new IllegalStateException("Phonepe is not working.Please Try Some another Payment Method");
+        if (!phonePeEnabled) throw new IllegalStateException(
+                "Phonepe is not working.Please Try Some another Payment Method");
+        try {
+            return Map.of("success", true, "data", paymentService.createPhonePeOrder(input));
+        } catch (RuntimeException failure) {
+            // Node's phonepay adapter catches provider failures before this generic business error.
+            throw new IllegalStateException("Phonepe is not working.Please Try Some another Payment Method");
+        }
     }
 
     /** Node paytmInitiatePayment: validate mobile/email, build payload, delegate the gateway call. */

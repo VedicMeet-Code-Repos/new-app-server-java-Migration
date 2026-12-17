@@ -6,8 +6,11 @@ import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.Instant;
+import java.time.Clock;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -22,10 +25,16 @@ public class ConsultantSessionReadService {
 
     private final MongoTemplate mongo;
     private final ChatServerClient chat;
+    private final Clock clock;
 
+    @Autowired
     public ConsultantSessionReadService(MongoTemplate mongo, ChatServerClient chat) {
+        this(mongo, chat, Clock.systemUTC());
+    }
+    ConsultantSessionReadService(MongoTemplate mongo, ChatServerClient chat, Clock clock) {
         this.mongo = mongo;
         this.chat = chat;
+        this.clock = clock;
     }
 
     /** Node GET /cons/session/init creates/reuses an admin chat thread and returns seed settings. */
@@ -63,10 +72,11 @@ public class ConsultantSessionReadService {
 
     public List<Document> waitlistHistory(Document actor, String rawType, String rawConsultationType) {
         String consultantId = text(actor.get("_id"));
-        String consultationType = List.of("private_call", "session", "query").contains(rawConsultationType)
+        String consultationType = rawConsultationType != null && List.of("private_call", "session", "query", "follow_up").contains(rawConsultationType)
                 ? rawConsultationType : "private_call";
+        if ("follow_up".equals(consultationType)) return followUpHistory(actor);
         String type = blank(rawType) ? "all" : rawType;
-        Instant since = Instant.now().minus("query".equals(consultationType) ? 24 : 7 * 24, ChronoUnit.HOURS);
+        Instant since = clock.instant().minus("query".equals(consultationType) ? 24 : 7 * 24, ChronoUnit.HOURS);
         Document match = new Document("createdAt", new Document("$gte", Date.from(since)));
         if ("boost".equals(type)) match.put("session_info.isBoosted", true);
         else if ("consultation".equals(type)) match.put("session_info.isBoosted", new Document("$ne", true));
@@ -74,7 +84,9 @@ public class ConsultantSessionReadService {
         String collection = Collections.WAITLISTS;
         switch (consultationType) {
             case "query" -> match.append("used_for", "query")
-                    .append("consultant_id", new Document("$in", Arrays.asList(null, consultantId)))
+                    .append("$or", List.of(new Document("consultant_id", consultantId),
+                            new Document("$or", List.of(new Document("consultant_id", null), new Document("consultant_id", "")))
+                                    .append("createdAt", new Document("$gte", Date.from(clock.instant().minusSeconds(10))))))
                     .append("status", "completed");
             case "session" -> {
                 collection = Collections.FIXED_SESSION_WAITLISTS;
@@ -85,7 +97,7 @@ public class ConsultantSessionReadService {
             default -> match.append("used_for", "private_call").append("consultant_id", consultantId)
                     .append("status", new Document("$in", List.of("completed", "canceled", "blocked")));
         }
-        return mongo.getCollection(collection).aggregate(List.of(
+        List<Document> rows = mongo.getCollection(collection).aggregate(List.of(
                 new Document("$match", match),
                 lookupUser(), lookupRelation(),
                 new Document("$addFields", new Document("isUserDeleted", firstOr("$userDetails.isDeleted", false))
@@ -93,7 +105,83 @@ public class ConsultantSessionReadService {
                 new Document("$project", new Document("userConsRel", 0).append("userDetails", 0)),
                 new Document("$sort", new Document("createdAt", -1))
         )).into(new ArrayList<>());
+        if ("private_call".equals(consultationType)) applyDirectCallAvailability(actor, rows);
+        for (Document row : rows) {
+            Document session = row.get("session_info", Document.class);
+            if (session != null && "exotel".equalsIgnoreCase(text(session.get("callModeCourier")).trim())
+                    && "chat".equals(session.get("mode"))) session.put("mode", "call");
+        }
+        return rows;
     }
+
+    private void applyDirectCallAvailability(Document actor, List<Document> rows) {
+        Document master = mongo.getCollection(Collections.MASTERS).find().projection(new Document("consultantDailyCallProps", 1)).first();
+        Document limits = master == null ? new Document() : doc(master.get("consultantDailyCallProps"));
+        double maximum = numberOr(limits.get("maximumCallsPerDay"), 5), perUser = numberOr(limits.get("callPerUser"), 1);
+        String day = clock.instant().atZone(ZoneOffset.UTC).toLocalDate().toString();
+        List<Document> calls = mongo.getCollection(Collections.CONSULTANT_DAILY_CALLS).find(new Document("consultantId", actor.get("_id"))
+                .append("dayKey", day).append("status", new Document("$in", List.of("completed", "initiated")))).into(new ArrayList<>());
+        boolean dailyBlocked = calls.stream().filter(call -> "completed".equals(call.get("status"))).count() >= maximum;
+        Map<String, Long> counts = new java.util.HashMap<>();
+        for (Document call : calls) {
+            Date created = call.getDate("createdAt");
+            boolean recent = "initiated".equals(call.get("status")) && created != null && clock.millis() - created.getTime() < 180000;
+            if (("completed".equals(call.get("status")) || recent) && call.get("userId") != null) counts.merge(text(call.get("userId")), 1L, Long::sum);
+        }
+        for (Document row : rows) {
+            boolean userBlocked = counts.getOrDefault(text(row.get("user_id")), 0L) >= perUser;
+            boolean deleted = Boolean.TRUE.equals(row.get("isUserDeleted"));
+            row.put("isCallNowBlocked", dailyBlocked || userBlocked || deleted);
+            row.put("callNowBlockReason", dailyBlocked ? "Daily call limit reached" : userBlocked ? "Already called today" : deleted ? "User unavailable" : null);
+        }
+    }
+
+    private List<Document> followUpHistory(Document actor) {
+        List<Document> calls = mongo.getCollection(Collections.CONSULTANT_DAILY_CALLS).aggregate(List.of(
+                new Document("$match", new Document("consultantId", actor.get("_id"))),
+                new Document("$sort", new Document("createdAt", -1)), new Document("$limit", 100),
+                new Document("$lookup", new Document("from", Collections.USERS).append("localField", "userId")
+                        .append("foreignField", "_id").append("pipeline", List.of(new Document("$project", new Document("name", 1)
+                                .append("image", 1).append("details.phone", 1).append("isDeleted", 1)))).append("as", "_followUser")),
+                new Document("$lookup", new Document("from", Collections.WAITLISTS).append("localField", "waitlistId")
+                        .append("foreignField", "_id").append("pipeline", List.of(new Document("$project", new Document("orderId", 1)
+                                .append("request_form", 1).append("session_info", 1)))).append("as", "_followWaitlist"))
+        )).into(new ArrayList<>());
+        List<Document> result = new ArrayList<>();
+        for (Document call : calls) {
+            Document user = firstDoc(call.get("_followUser")), waitlist = firstDoc(call.get("_followWaitlist"));
+            double seconds = numberOr(call.get("duration"), 0);
+            String name = text(user.get("name")); String[] names = name.split(" ", -1);
+            Document form = waitlist.get("request_form") instanceof Document value ? value
+                    : new Document("firstName", name.isEmpty() || names[0].isEmpty() ? "Customer" : names[0])
+                            .append("lastName", names.length <= 1 ? "" : String.join(" ", java.util.Arrays.copyOfRange(names, 1, names.length)))
+                            .append("phoneNumber", text(doc(user.get("details")).get("phone")));
+            String callId = text(call.get("_id")), recording = text(call.get("recordingUrl"));
+            String status = blank(text(call.get("status"))) ? "completed" : text(call.get("status"));
+            String durationText = seconds <= 0 ? "0 sec" : seconds >= 60 ? numeric(Math.floor(seconds / 60)) + " min " + numeric(seconds % 60) + " sec" : numeric(seconds) + " sec";
+            result.add(new Document("_id", call.get("_id")).append("consultant_id", call.get("consultantId"))
+                    .append("user_id", user.get("_id")).append("waitlistId", waitlist.get("_id"))
+                    .append("orderId", blank(text(waitlist.get("orderId"))) ? (callId.isEmpty() ? "FOLLOWUP" : callId.substring(Math.max(0, callId.length() - 8)).toUpperCase(java.util.Locale.ROOT)) : waitlist.get("orderId"))
+                    .append("callSid", call.get("callSid")).append("status", status).append("dayKey", call.get("dayKey"))
+                    .append("duration", seconds).append("durationFormatted", durationText).append("totalUserUsedCallMinutes", Math.max(1, Math.floor(seconds / 60 + .5)))
+                    .append("recordingUrl", recording.isEmpty() ? null : recording).append("recordingUrls", recording.isEmpty() ? List.of() : List.of(recording))
+                    .append("recordings", recording.isEmpty() ? List.of() : List.of(new Document("url", recording)))
+                    .append("createdAt", call.get("createdAt")).append("updatedAt", call.get("updatedAt"))
+                    .append("typeOfConsult", "audio").append("consultationType", "Follow Up Call").append("isConsultantCompleted", status)
+                    .append("request_form", form).append("session_info", waitlist.get("session_info") instanceof Document value ? value : new Document("mode", "call").append("price", 0))
+                    .append("isUserDeleted", Boolean.TRUE.equals(user.get("isDeleted")))
+                    .append("onCompletion", new Document("consultantAmount", 0).append("isAmountRefunded", false)).append("userDetails", List.of(user)));
+        }
+        return result;
+    }
+
+    private static Document doc(Object value) { return value instanceof Document document ? document : new Document(); }
+    private static Document firstDoc(Object value) { return value instanceof List<?> list && !list.isEmpty() ? doc(list.get(0)) : new Document(); }
+    private static double numberOr(Object value, double fallback) {
+        try { double number = value == null ? 0 : Double.parseDouble(value.toString()); return Double.isFinite(number) && number != 0 ? number : fallback; }
+        catch (NumberFormatException invalid) { return fallback; }
+    }
+    private static String numeric(double value) { return value == (long) value ? Long.toString((long) value) : Double.toString(value); }
 
     public List<Document> activeWaitlist(Document actor) {
         String consultantId = text(actor.get("_id"));

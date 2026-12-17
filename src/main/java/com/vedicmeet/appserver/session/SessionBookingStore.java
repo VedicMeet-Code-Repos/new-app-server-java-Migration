@@ -32,12 +32,11 @@ public interface SessionBookingStore {
     void release(Lease lease);
 
     /**
-     * Re-checks all mutable guards, consumes any offer, and commits waitlist/slot/wallet/ledger/
-     * outbox records as one transaction.
+     * Fences both original leases and re-checks mutable party/queue guards,then commits waitlist/
+     * slot/wallet/ledger/outbox in one transaction. Offer usage is NOT consumed at booking.
      */
     PersistResult persist(Document waitlist, SessionBookingPricingService.Quote quote,
                           ScheduledCharge scheduledCharge, boolean modeLive,
-                          String userName, String consultantName);
+                          String userName, String consultantName, BookingCommitAuthority authority);
 
-    void enqueueChatFormRetry(String waitlistId, String threadId, Document form);
 }

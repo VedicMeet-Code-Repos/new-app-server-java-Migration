@@ -30,10 +30,28 @@ public class AuthPrincipal {
         this.jti = claims.get("jti") == null ? null : String.valueOf(claims.get("jti"));
     }
 
+    private AuthPrincipal(AuthPrincipal verified, String accountId) {
+        this.claims = verified.claims;
+        this.phone = verified.phone;
+        this.phonePrefix = verified.phonePrefix;
+        this.role = verified.role;
+        this.email = verified.email;
+        this.id = accountId;
+        this.jti = verified.jti;
+    }
+
+    /** HTTP-only effective identity from the account already validated by RoleInterceptor.
+     * Signed claims remain untouched; socket/raw-token principals keep their existing semantics.
+     */
+    AuthPrincipal withAccountId(String accountId) {
+        return new AuthPrincipal(this, accountId);
+    }
+
     public String getPhone() { return phone; }
     public String getPhonePrefix() { return phonePrefix; }
     public String getRole() { return role; }
     public String getEmail() { return email; }
+    /** Canonical account ID for resolved HTTP callers; otherwise the original JWT _id claim. */
     public String getId() { return id; }
     public String getJti() { return jti; }
     public Map<String, Object> getClaims() { return claims; }

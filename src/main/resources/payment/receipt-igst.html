@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Document</title>
+
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .page {
+        width: 21cm;
+        background: white;
+        margin: 1cm auto;
+        padding: 20px 15px;
+      }
+      .page_content {
+        border: 1px solid #000;
+      }
+      .page_content .invoice_title {
+        justify-content: space-between;
+        border-bottom: 1px solid;
+        padding: 0 5px;
+      }
+
+      .page_content .invoice_title h2 {
+        margin: 10px 0;
+        width: 100%;
+        /* max-width: 50%; */
+        font-size: 20px;
+      }
+
+      .page_content ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .page_content {
+        /* padding: 10px; */
+      }
+
+      /* .titleInvoice_content .left_content ul {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0;
+      } */
+
+      .titleInvoice_content .left_content ul li {
+        width: 100%;
+        padding: 6px 0px;
+        border-bottom: 1px solid #000;
+        /* border-right: 1px solid #000; */
+      }
+
+      .titleInvoice_content .left_content ul li b {
+        width: 100px;
+        display: inline-block;
+      }
+
+      .page_content b {
+        display: inline-block;
+      }
+      .invoice_price_description {
+        display: flex;
+        justify-content: space-between;
+        margin: 15px 0;
+        border: 1px solid #000;
+        border-left: 0;
+        border-right: 0;
+      }
+
+      .invoice_price_description .content_left {
+        width: 100%;
+        max-width: 48%;
+        border-right: 1px solid #000;
+      }
+
+      .invoice_price_description .content_right {
+        width: 100%;
+        max-width: 52%;
+      }
+
+      .invoice_price_description .content_left ul li {
+        border-bottom: 1px solid #000;
+        margin: 10px 0;
+        font-weight: bold;
+      }
+
+      .invoice_price_description .content_left ul li b {
+        border-right: 1px solid;
+        margin-right: 5px;
+      }
+
+      .invoice_price_description .content_right ul li {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #000;
+        margin: 10px 0;
+        font-weight: bold;
+      }
+
+      .invoice_price_description .content_right ul li span {
+        width: 50%;
+        text-align: center;
+      }
+
+      .invoice_price_description .content_right ul.bill_description li {
+        font-weight: normal;
+        text-align: left;
+        margin: 0;
+      }
+
+      .invoice_price_description .content_right ul.bill_description li span,
+      .invoice_price_description .content_right ul.bill_description li b {
+        text-align: left;
+        width: 50%;
+        border-right: 1px solid #000;
+      }
+
+      .invoice_price_description
+        .content_right
+        ul.bill_description
+        li
+        span:last-child,
+      .invoice_price_description
+        .content_right
+        ul.bill_description
+        li
+        b:last-child {
+        text-align: right;
+        border-right: 0;
+      }
+      .titleInvoice_content {
+        padding: 0 5px;
+      }
+
+      .invoice_price_description .content_right ul {
+        padding: 0 5px;
+      }
+      .invoice_price_description .content_right ul.bill_description {
+        margin: 0;
+      }
+
+      .table_wrap {
+        padding: 0;
+      }
+
+      .table_wrap table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .table_wrap table thead {
+        background: #aaaaaa7a;
+      }
+
+      .table_wrap table th,
+      .table_wrap table td {
+        padding: 5px;
+        text-align: left;
+        border: 1px solid #000;
+      }
+
+      .table_wrap table th:first-child,
+      .table_wrap table td:first-child {
+        border-left: 0;
+      }
+
+      .table_wrap table th:last-child,
+      .table_wrap table td:last-child {
+        border-right: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" size="A4">
+      <div class="page_content">
+        <div class="invoice_title">
+          <!-- <h2 style="width: 40%;text-transform: uppercase;">Ripenapps Technologies</h2> -->
+          <h2 style="text-align: center">RECIEPT</h2>
+        </div>
+        <div
+          class="titleInvoice_content"
+          style="
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #000;
+          "
+        >
+          <div
+            class="right_content"
+            style="width: 40%; border-right: 1px solid #000; margin-right: 5px"
+          >
+            <ul style="border-bottom: 1px solid #000; padding-bottom: 10px">
+              <li style="margin-bottom: 5px;">VEDIC MEET PRIVATE LIMITED</li>
+              <li style="margin-bottom: 5px;">08/20, Upper Ground Floor, South Patel </li>
+              <li style="margin-bottom: 5px;">Nagar, Metro Station Parking, </li>
+              <li style="margin-bottom: 5px;">New Delhi - 110008</li>
+              <li style="margin-bottom: 5px;">GSTN : 07AAICV5441R1ZL</li>
+              <li style="margin-bottom: 5px;">PAN : AAICV5441R1</li>
+              <li>+91 9355522249</li>
+              <li style="margin-bottom: 5px;">payments@vedicmeet.com</li>
+            </ul>
+            <ul>
+              <li style="margin-bottom: 5px; font-size: 1rem">
+                <b>Bill To :</b>
+              </li>
+              <li style="margin-bottom: 5px;"><b>Name : </b>@@NAME@@</li>
+              <li style="margin-bottom: 5px;">
+                <b>Address - </b>@@ADDRESS@@ 
+              </li>
+              <li style="margin-bottom: 5px;"><b>State : </b>@@STATE@@</li>
+              <li style="margin-bottom: 5px;"><b>Email : </b>@@EMAIL@@</li>
+              <li style="margin-bottom: 5px;"><b>Mobile : </b>@@MOBILE@@</li>
+            </ul>
+          </div>
+          <div class="left_content" style="width: 60%">
+            <ul>
+              <li><b>Invoice No :</b>@@INVOICE@@</li>
+              <li><b>Invoice Date :</b>@@PAYMENT_DATE@@</li>
+              <li><b>Payment Type: </b>@@PAYMENT_TYPE@@</li>
+            </ul>
+          </div>
+        </div>
+        <!-- <div>
+          <p style="padding: 0 5px"><b>Subscription Plan : </b> Gold</p>
+        </div> -->
+
+        <div class="table_wrap">
+          <table class="table">
+            <thead>
+             <tr>
+          <th>Description of Service</th>
+         <th>Recharge Price (INR)</th>
+            <th>Amount (INR)</th>
+          <th>IGST 18%</th>
+          <th>Total (INR)</th>
+           </tr>
+
+            </thead>
+            <tbody>
+           <tr>
+          <td>Recharge wallet</td>
+         <td>@@PAID_AMOUNT@@</td>
+          <td>@@COINS@@</td>
+          <td>@@IGST@@</td>
+          <td>@@PAID_AMOUNT@@</td>
+          </tr>
+
+            </tbody>
+          </table>
+          <p style="margin: 0; padding: 5px">
+            Amount in Words :  <strong>@@PAID_AMOUNT_IN_WORD@@</strong>
+          </p>
+          <!-- <p style="margin: 0; padding: 5px; border-bottom: 1px solid #000">
+            <b>Total Due Amountm</b> <span>INR 97,350.00</span>
+          </p> -->
+        </div>
+        <ul style="margin-top: 20px; padding: 5px; padding-left: 20px">
+          <li><b style="font-size: 1rem; margin-bottom: 15px;">Notes</b></li>
+          <li style="margin-bottom: 10px;padding-left: 15px;">
+            • The base monthly subscription fee is fixed and independent of the
+            number of employees.
+          </li>
+          <li style="margin-bottom: 10px;padding-left: 15px;">
+            • The rate per employee is applied to the number of employees
+            present at the start of the month, and adjustments are made for
+            additions and deductions.
+          </li>
+          <li style="margin-bottom: 10px;padding-left: 15px;">
+            • GST is calculated as per the prevailing rate of @@GST@@%.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

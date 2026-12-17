@@ -1,0 +1,112 @@
+[
+  {
+    "name": "support_list",
+    "nodePath": "/api/v1/support?supportType=ALL&page=0&limit=10",
+    "javaPath": "/v2/v1/support?supportType=ALL&page=0&limit=10",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": ["result"],
+    "_note": "supportQueryList (classes/support.js). query params unused in Node; userType user/cons derived from req.role. FAITHFUL(dead-lookup): the customerSuportChat $lookup is built but never projected. $sort:{createdAt:-1}. result rows carry timestamps/_ids -> diff envelope only."
+  },
+  {
+    "name": "support_i18n",
+    "nodePath": "/api/v1/support/i18n?type=HELP&language=en",
+    "javaPath": "/v2/v1/support/i18n?type=HELP&language=en",
+    "method": "GET",
+    "headers": { "Content-Type": "application/json" },
+    "ignore": [],
+    "_note": "PUBLIC (no @RequireRole). Returns the bundled i18n resource for type+language. Deterministic ONCE the locale resources are bundled identically to Node; if the Java resource bundle differs the diff will flag it (intended)."
+  },
+  {
+    "name": "support_query",
+    "nodePath": "/api/v1/support/query",
+    "javaPath": "/v2/v1/support/query",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": ["result"],
+    "_note": "supportQueryList(req.query, req.user, req.role) — second mount; params unused. Same dead-lookup quirk as support_list. result volatile -> diff envelope only."
+  },
+  {
+    "name": "support_number",
+    "nodePath": "/api/v1/support/support-number",
+    "javaPath": "/v2/v1/support/support-number",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": [],
+    "_note": "getSupportNumber -> masterData?.supportNumber || \"\" (falsy/missing master -> empty string). Deterministic; full envelope+result should byte-match."
+  },
+  {
+    "name": "support_chat",
+    "nodePath": "/api/v1/support/chat?customerQueryId=${SUPPORT_QUERY_ID}",
+    "javaPath": "/v2/v1/support/chat?customerQueryId=${SUPPORT_QUERY_ID}",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": ["result"],
+    "_note": "supportChatList — throws 'Query does not exist' when the query id is absent/unknown. Needs a real ${SUPPORT_QUERY_ID} owned by the token's user. user/cons branch sorts desc + paginates; returns query title/description/language. result volatile -> diff envelope only."
+  },
+  {
+    "name": "support_costomer_message_count",
+    "nodePath": "/api/v1/support/costomer_message_count?consultantId=${CONSULTANT_ID}",
+    "javaPath": "/v2/v1/support/costomer_message_count?consultantId=${CONSULTANT_ID}",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": ["result"],
+    "_note": "customerMessageCount -> countDocuments shape. Count depends on seeded data -> diff envelope only (or pin a fixed seed to byte-match the number)."
+  },
+  {
+    "name": "support_consultant_support_queries",
+    "nodePath": "/api/v1/support/consultant/support_queries?consultantId=${CONSULTANT_ID}&page=0&limit=10",
+    "javaPath": "/v2/v1/support/consultant/support_queries?consultantId=${CONSULTANT_ID}&page=0&limit=10",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": ["result"],
+    "_note": "getConsultantSupportQueries. FAITHFUL(raw-match): consultant_id stays a String (no ObjectId cast) in the $match; status:'completed'; totalPages=Math.ceil(total/limit); page/limit raw passthrough. result volatile -> diff envelope only."
+  },
+  {
+    "name": "support_costomer_query_dead",
+    "nodePath": "/api/v1/support/costomer_query",
+    "javaPath": "/v2/v1/support/costomer_query",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": [],
+    "_note": "DEAD ROUTE — FAITHFUL(node-bug): the handler is undefined in Node so it throws and returns HTTP-200 {code:500,success:false,message:'... is not a function'}. Deterministic; the full envelope should byte-match (auth middleware runs before the throw)."
+  },
+  {
+    "name": "support_admin_query_dead",
+    "nodePath": "/api/v1/support/admin_query",
+    "javaPath": "/v2/v1/support/admin_query",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": [],
+    "_note": "DEAD ROUTE — FAITHFUL(node-bug): handler undefined -> HTTP-200 {code:500,success:false,message:'... is not a function'}. Deterministic; full envelope should byte-match."
+  },
+  {
+    "name": "support_consultant_read_list",
+    "nodePath": "/api/v1/support/consultant/read_list",
+    "javaPath": "/v2/v1/support/consultant/read_list",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": ["result"],
+    "_note": "WRITE-CHECK. Mutating read — marks the consultant's support chat read. Gated behind @MigrationWrite (MIGRATION_WRITES_ENABLED, default false) so while OFF Java returns the soft {success:false} write-disabled envelope and CANNOT diff. Enable the switch on TEST, then diff AND assert the read-state flip."
+  },
+  {
+    "name": "support_costomer_query_init",
+    "nodePath": "/api/v1/support/costomer_query_init",
+    "javaPath": "/v2/v1/support/costomer_query_init",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}", "Content-Type": "application/json" },
+    "body": { "reqData": "${ENCRYPTED_COSTOMER_QUERY_INIT_REQ}" },
+    "ignore": ["result"],
+    "_note": "consultQuerysupportChatInit(body,'user',files=undefined,user). WRITE, gated @MigrationWrite (default false) -> while OFF Java returns the write-disabled envelope and cannot diff. 5-queries/day limit (bypassed when isCallIsActive==consultantId); casts userId/consultantId->ObjectId; DEAD media branch (not a multer route); FAITHFUL(model-name bug) literal 'You got a new query from user model.'; NOTIFICATION_RECORDS insert + FCM to counterparty. Encrypted reqData body. Generated _id/timestamps volatile -> ignore result; unit-tested in SupportReadsServiceTest."
+  },
+  {
+    "name": "support_refund_amount",
+    "nodePath": "/api/v1/support/refund/amount",
+    "javaPath": "/v2/v1/support/refund/amount",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}", "Content-Type": "application/json" },
+    "body": { "reqData": "${ENCRYPTED_REFUND_AMOUNT_REQ}" },
+    "ignore": ["result"],
+    "_note": "refundAmountToUser(body). MONEY — DOUBLE-GATED @MigrationWrite AND vedicmeet.support.refund.execution-enabled (SUPPORT_REFUND_EXECUTION_ENABLED, default false). While EITHER switch is OFF Java returns the kill-switch envelope (503 'Refund execution disabled pending human review') and NO fund movement occurs, so it cannot diff. Credits the user the full refund + debits the consultant-share on the ENCRYPTED wallet, writes two wallet_transactions refund rows, flips isAmountRefunded. FAITHFUL(non-atomic): no transaction. FAITHFUL: requestFrom user/other -> INVALID_ORDER_HISTORY_ID. MONEY: do NOT enable to pass a test — both switches ON + a human reviewer sign-off required. Unit-tested (SupportReadsServiceTest, 4 cases)."
+  }
+]

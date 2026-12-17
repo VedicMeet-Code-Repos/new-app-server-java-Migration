@@ -43,32 +43,24 @@ class CronSchedulerTest {
     }
 
     @Test
-    void paymentReconciliationDoesNothingWhenItsDedicatedGateIsOff() {
-        RechargeOfferService offers = mock(RechargeOfferService.class);
-        RedisLockService lock = mock(RedisLockService.class);
-        PaymentReconciliationService reconciliation = mock(PaymentReconciliationService.class);
-        CronScheduler scheduler = new CronScheduler(offers, lock, reconciliation, false);
-
-        scheduler.reconcilePendingPayments();
-
-        verify(lock, never()).withCronLock(eq("reconcilePendingPayments"), any(Runnable.class), eq(240L));
-        verify(reconciliation, never()).runReconciliation();
+    void sharedSchedulerHasNoPaymentServiceOrPaymentTrigger() {
+        for(var field:CronScheduler.class.getDeclaredFields())org.junit.jupiter.api.Assertions.assertNotEquals(PaymentReconciliationService.class,field.getType());
+        for(var method:CronScheduler.class.getDeclaredMethods()){
+            var scheduled=method.getAnnotation(org.springframework.scheduling.annotation.Scheduled.class);
+            if(scheduled!=null)org.junit.jupiter.api.Assertions.assertFalse(scheduled.cron().contains("payment"));
+        }
     }
 
     @Test
-    void paymentReconciliationRunsUnderTheDistributedLockWhenGateIsOn() {
+    void removingPaymentPollingDoesNotChangeRechargeOfferLock() {
         RechargeOfferService offers = mock(RechargeOfferService.class);
         RedisLockService lock = mock(RedisLockService.class);
-        PaymentReconciliationService reconciliation = mock(PaymentReconciliationService.class);
         doAnswer(invocation -> {
             ((Runnable) invocation.getArgument(1)).run();
             return null;
-        }).when(lock).withCronLock(eq("reconcilePendingPayments"), any(Runnable.class), eq(240L));
-        CronScheduler scheduler = new CronScheduler(offers, lock, reconciliation, true);
-
-        scheduler.reconcilePendingPayments();
-
-        verify(lock).withCronLock(eq("reconcilePendingPayments"), any(Runnable.class), eq(240L));
-        verify(reconciliation).runReconciliation();
+        }).when(lock).withCronLock(eq("disable-expired-recharge-offers"), any(Runnable.class), eq(300L));
+        new CronScheduler(offers,lock).disableExpiredRechargeOffers();
+        verify(lock).withCronLock(eq("disable-expired-recharge-offers"), any(Runnable.class), eq(300L));
+        verify(offers).disableExpiredRechargeOffers(any(java.util.Date.class));
     }
 }

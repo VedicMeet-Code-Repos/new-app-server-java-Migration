@@ -1,0 +1,30 @@
+{
+  "overall_functional_parity": "NOT_CERTIFIED",
+  "default_suite": {
+    "tests": 4854,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 185,
+    "status": "PASSED"
+  },
+  "datastore_suite": {
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 0,
+    "status": "NOT_RUN"
+  },
+  "node_vs_java_http_socket_e2e": "NOT_RUN",
+  "provider_sandbox_delivery": "NOT_RUN",
+  "production_like_load_soak": "NOT_RUN",
+  "source_commit": "735a12d3fe1001453d4e97cc58448fa77a7cd2f1",
+  "static_discovery": {
+    "node_routes": 785,
+    "java_mappings": 690,
+    "consultation_routes": 69,
+    "consultation_mapped": 69,
+    "note": "Static presence is not verified functional behavior."
+  }
+}

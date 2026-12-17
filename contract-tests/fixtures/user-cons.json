@@ -1,0 +1,46 @@
+[
+  {
+    "name": "user_cons_get_single",
+    "nodePath": "/api/user/cons/get-single?id=${CONSULTANT_ID}",
+    "javaPath": "/v2/user/cons/get-single?id=${CONSULTANT_ID}",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "RAW {success,data} envelope. data.waitlistStatus is derived from the Redis billing clock (busy/remaining time) and is volatile; diff must ignore it.",
+    "ignore": ["data.waitlistStatus"]
+  },
+  {
+    "name": "user_cons_get_single_alias_v1",
+    "nodePath": "/api/v1/user/cons/get-single?id=${CONSULTANT_ID}",
+    "javaPath": "/v2/v1/user/cons/get-single?id=${CONSULTANT_ID}",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": ["data.waitlistStatus"]
+  },
+  {
+    "name": "user_cons_available_coupon",
+    "nodePath": "/api/user/cons/available-coupon",
+    "javaPath": "/v2/user/cons/available-coupon",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "note": "RAW {success,data:{coupon}}. coupon read from the coupon_master model (coupon_masters) by completed-consultancy count on the last device uuid token.",
+    "ignore": []
+  },
+  {
+    "name": "user_cons_available_coupon_alias_v1",
+    "nodePath": "/api/v1/user/cons/available-coupon",
+    "javaPath": "/v2/v1/user/cons/available-coupon",
+    "method": "GET",
+    "headers": { "vm-user-auth": "${USER_JWT}" },
+    "ignore": []
+  },
+  {
+    "name": "user_cons_consultant_list",
+    "nodePath": "/api/user/cons/consultant_list",
+    "javaPath": "/v2/user/cons/consultant_list",
+    "method": "POST",
+    "headers": { "vm-user-auth": "${USER_JWT}", "Content-Type": "application/json", "app-device-language": "en" },
+    "body": { "page": 1, "limit": 10 },
+    "note": "Second mount of UserService.consultantList (same as discovery /consultant_list) but faithful to cons.js: raw req.body (NO reqData decryption) + app-device-language header, user=req.user (no checkUserHaveMembership). _consultantWaitlistStatus is timer-derived and volatile.",
+    "ignore": ["result._consultantWaitlistStatus", "result.list[]._consultantWaitlistStatus"]
+  }
+]
