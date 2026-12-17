@@ -2,7 +2,7 @@
   "name": "vedicmeet-socket-parity",
   "version": "1.0.0",
   "private": true,
-  "description": "Replay the SOCKET_PARITY.md /app event sequence against Node and Java and diff received events.",
+  "description": "Replay the /app event sequence against Node and Java and diff received events.",
   "scripts": {
     "parity": "node app-parity.js"
   },

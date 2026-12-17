@@ -43,7 +43,7 @@ public class ExploreService {
         this.constants = constants;
     }
 
-    // ---- Prompt C write (utils/classes/explore.js action L1630). Diff-pending. ----
+    // ---- Write (utils/classes/explore.js action L1630). ----
 
     /**
      * action(input, user) — the explore engagement multiplexer. Each branch is an idempotent
@@ -258,7 +258,7 @@ public class ExploreService {
     }
 
     // -------------------------------------------------------------------------
-    // Prompt-1 reads: GET /comments, /bookmark_list, /counts
+    // Reads: GET /comments, /bookmark_list, /counts
     // Faithful ports of ExploreService.getLikesAndComments / bookmarkList /
     // getCommentAndLikesCount (utils/classes/explore.js). All three return the Node
     // plain result object inside the standard {code,success,message,result} envelope.
@@ -548,7 +548,7 @@ public class ExploreService {
         } }
         """;
 
-    // ----- Prompt-1 read pipelines (getLikesAndComments / bookmarkList), verbatim Node Mongo JSON -----
+    // ----- Read pipelines (getLikesAndComments / bookmarkList), verbatim Node Mongo JSON -----
 
     // LIKE branch $facet. __SKIP__/__LIMIT__ templated as ints. The list projects `data` but sorts by
     // `date` (Node bug) — preserved. profileImage uses the simple ""-guarded concat.

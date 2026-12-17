@@ -1,9 +1,9 @@
 'use strict';
 
 /**
- * Socket.IO /app namespace parity harness (PROMPT 11).
+ * Socket.IO /app namespace parity harness.
  *
- * Replays the SAME event sequence from SOCKET_PARITY.md against the Node and the
+ * Replays the SAME event sequence against the Node and the
  * Java `/app` namespaces, captures every received event with `onAny`, normalizes
  * ids / timestamps / tokens, and deep-diffs the two event streams. Any behavioural
  * difference exits non-zero so this can gate enabling SOCKET_ENABLED on Java.
@@ -50,7 +50,7 @@ const RUN_WRITES = process.env.RUN_WRITES === '1';
 const env = (name, fallback) => process.env[name] || fallback;
 
 /**
- * The parity sequence, mirrored from SOCKET_PARITY.md. `write:true` steps run the
+ * The parity sequence. `write:true` steps run the
  * call engine / settlement and only fire under RUN_WRITES=1. `actor` picks which
  * authenticated socket emits. `ack:true` captures the acknowledgement payload too.
  */
@@ -61,7 +61,7 @@ function buildSequence() {
   return [
     // Non-mutating warm-up probe — always safe to run.
     { name: 'test_event', actor: 'user', payload: { ping: 'parity' }, ack: true, write: false },
-    // The gate sequence (SOCKET_PARITY.md "user join, consultant accept, call end").
+    // The gate sequence: user join, consultant accept, call end.
     { name: 'user_join_waitlist', actor: 'user', payload: { consultantId, roomId }, ack: true, write: true },
     { name: 'accept_call', actor: 'cons', payload: { roomId, type: 'chat' }, ack: false, write: true },
     { name: 'end_call', actor: 'user', payload: { waitlistId, elapsedTime: 60 }, ack: true, write: true },

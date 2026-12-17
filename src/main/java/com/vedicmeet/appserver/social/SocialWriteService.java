@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Prompt C writes from the Node /user module (utils/classes/user.js):
+ * Writes from the Node /user module (utils/classes/user.js):
  *   - likeLiveEvent (L4512) → PUT /v2/user/live_like
  *   - followCons    (L4556) → POST /v2/user/follow
  *

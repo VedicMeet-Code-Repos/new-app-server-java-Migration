@@ -28,8 +28,7 @@ import java.util.Map;
  *
  * Currently: GET /user/available_balance. The consultant-discovery reads
  * (consultant_list, consultant_details, cons/get-list, cons/popular) are large,
- * membership-gated, encrypted, pricing/ranking-sensitive endpoints scoped separately —
- * see WEEK3_DISCOVERY_SPEC.md.
+ * membership-gated, encrypted, pricing/ranking-sensitive endpoints handled separately.
  */
 @RestController
 @RequestMapping({"/v2/user", "/v2/v1/user"})
@@ -62,7 +61,7 @@ public class UserController {
     }
 
     /**
-     * PUT /update — Prompt C write (diff-pending). Node modules/user/index.js L19 is a multer
+     * PUT /update — write. Node modules/user/index.js L19 is a multer
      * (multipart/form-data) route: a `reqData` text field (encrypted) plus an optional
      * `profileImage` file. We decrypt reqData via CryptoService and resolve the file via
      * MediaUploadService (a seam until the S3 client is wired). Returns the updated user in the

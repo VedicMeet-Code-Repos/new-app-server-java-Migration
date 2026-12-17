@@ -2,8 +2,8 @@ package com.vedicmeet.appserver.realtime;
 
 /**
  * The Socket.IO event catalog for the {@code /app} namespace, transcribed byte-for-byte from the Node
- * source (sockets/namespaces/app.js + the emits in utils/classes/call.js). COPILOT_HANDOFF.md Prompt F
- * requires the event names/payloads stay identical, so these constants are the single source of truth
+ * source (sockets/namespaces/app.js + the emits in utils/classes/call.js). The event
+ * names/payloads must stay identical, so these constants are the single source of truth
  * the Java {@code SocketIoConfig} registers handlers/emitters against.
  *
  * Do not rename these — they are the wire contract with the mobile apps.

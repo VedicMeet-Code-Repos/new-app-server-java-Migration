@@ -1,2 +1,0 @@
-﻿879a63f WIP: Java migration progress (admin services, tests, phase-0 fixes) — local snapshot, do not push
-dc745b6 chore: initialize git repo for new-app-server-java migration

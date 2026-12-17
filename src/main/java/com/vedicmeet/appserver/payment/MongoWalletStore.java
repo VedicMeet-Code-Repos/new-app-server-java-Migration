@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 /**
  * Production {@link WalletStore} over MongoTemplate — a thin 1:1 mapping of the Node driver calls
  * inside {@code creditAndDebitOnWallet}. SHADOW-ONLY (only exercised via {@link WalletService},
- * which is unwired). See PROMPT_D_STATUS.md.
+ * which is unwired).
  */
 @Repository
 public class MongoWalletStore implements WalletStore {

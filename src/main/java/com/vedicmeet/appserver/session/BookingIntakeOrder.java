@@ -82,7 +82,7 @@ public final class BookingIntakeOrder {
             boolean returned=Boolean.TRUE.equals(marker.get("httpReturned"));
             if(marker.containsKey("httpReturned")&&!returned)throw review("BOOKING_INTAKE_RECEIPT_INVALID");
             if(returned){if(!(marker.get("httpReturnedAt") instanceof Date at)||at.before(sent)||at.getTime()>now.getTime()+1000)throw review("BOOKING_INTAKE_TIME_INVALID");return new Receipt(form.getString("_id"),p,marker);}
-            // A spec58 exact saved-message ACK also necessarily followed successful HTTP.
+            // An exact saved-message ACK also necessarily followed successful HTTP.
             if("ACKED".equals(marker.get("state"))&&marker.get("messageId") instanceof String id&&ObjectId.isValid(id)
                     &&marker.get("acknowledgedAt") instanceof Date at&&!at.before(sent)&&at.getTime()<=now.getTime()+1000)return new Receipt(form.getString("_id"),p,marker);
             if(!"DISPATCHING".equals(marker.get("state")))throw review("BOOKING_INTAKE_DELIVERY_REVIEW_REQUIRED");

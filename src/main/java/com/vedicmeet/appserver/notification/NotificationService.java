@@ -55,7 +55,7 @@ public class NotificationService {
         this.zone = zone;
     }
 
-    // ---- Prompt C writes (modules/notification.js mark_read + mark_all_read). Diff-pending. ----
+    // ---- Writes (modules/notification.js mark_read + mark_all_read). ----
 
     /**
      * markRead (utils/classes/notification.js L543) — findOne by _id; if it exists, $push the

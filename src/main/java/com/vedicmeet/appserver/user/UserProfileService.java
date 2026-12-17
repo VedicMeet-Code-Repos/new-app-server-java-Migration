@@ -38,7 +38,7 @@ public class UserProfileService {
         this.cryptoUtil = cryptoUtil;
     }
 
-    // ---- Prompt C write: PUT /v2/user/update (utils/classes/user.js updateUser L4161). Diff-pending. ----
+    // ---- Write: PUT /v2/user/update (utils/classes/user.js updateUser L4161). ----
 
     /**
      * updateUser(input, userObj, files) — profile field-merge → {@code findOneAndUpdate({new:true})}.

@@ -35,7 +35,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Faithful-port shape/quirk tests for the PROMPT 5 Cluster B support reads
+ * Faithful-port shape/quirk tests for the support reads
  * (utils/classes/support.js). The Mongo driver is mocked so the aggregation pipelines
  * are asserted structurally (valid BSON JSON + the exact Node quirks) without a live DB.
  */

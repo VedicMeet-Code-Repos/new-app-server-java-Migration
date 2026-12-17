@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * PROMPT 15 — verifies the single place that turns a thrown {@link ValidationException} into the
+ * Verifies the single place that turns a thrown {@link ValidationException} into the
  * Node-shaped error envelope the mobile apps parse: {@code {success:false, code, message, result}}.
  *
  * <p>Node's {@code validateRequest} answers HTTP 400 with {@code result:[]}; a token failure is 401;

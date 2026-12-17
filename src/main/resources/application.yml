@@ -84,7 +84,7 @@ vedicmeet:
   waitlist-tracking:
     enabled: ${WAITLIST_TRACKING_ENABLED:false}
   ownership:
-    # Double-run guard (config/OwnershipGuard, see OWNERSHIP_AND_FLAGS.md). Java shares Node's Mongo
+    # Double-run guard (config/OwnershipGuard). Java shares Node's Mongo
     # and Redis, so a background-execution flag turned on here while Node still owns that concern would
     # make BOTH runtimes sweep/settle the same data. Each value must be set to "java" BEFORE enabling the
     # matching worker/cron flag below; otherwise the app refuses to start. Empty default => with every
@@ -159,7 +159,7 @@ vedicmeet:
     # Routes that Node has intentionally COMMENTED OUT (disabled) in source. Java must not expose a route
     # Node has disabled, so their controllers are @ConditionalOnProperty-gated on this flag. Default false
     # => the gated bean is never created and the route 404s, exactly like Node. Turn on ONLY to deliberately
-    # restore a Node-disabled route (e.g. PUT /v1/cons/phone_update). See MIGRATION_STATUS.md.
+    # restore a Node-disabled route (e.g. PUT /v1/cons/phone_update).
     legacy-disabled-routes:
       enabled: ${LEGACY_DISABLED_ROUTES_ENABLED:false}
   auth:
@@ -191,7 +191,7 @@ vedicmeet:
   socket:
     join-ack-ownership-approved: ${JAVA_JOIN_ACK_OWNERSHIP_APPROVED:false}
     online-time-reconcile-enabled: ${ONLINE_TIME_RECONCILE_ENABLED:false}
-    # Prompt F Socket.IO server (realtime/SocketIoConfig). OFF by default — enable only after
+    # Socket.IO server (realtime/SocketIoConfig). OFF by default — enable only after
     # protocol parity has been verified against a live Node peer and reviewed.
     enabled: ${SOCKET_ENABLED:false}
     port: ${SOCKET_PORT:8082}

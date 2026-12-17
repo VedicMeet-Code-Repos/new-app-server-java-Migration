@@ -20,7 +20,7 @@ import java.util.Collections;
 import java.util.Map;
 
 /**
- * Prompt C social writes from Node modules/user/index.js:
+ * Social writes from Node modules/user/index.js:
  *   - PUT  /v2/user/live_like → UserService.likeLiveEvent
  *   - POST /v2/user/follow    → UserService.followCons
  *
@@ -29,7 +29,7 @@ import java.util.Map;
  * envelope as Node.
  *
  * NOTE: this is a third controller mapped at /v2/user (with UserController + UserDiscoveryController).
- * No path collision — consider consolidating the /v2/user controllers later (see MIGRATION_STATUS.md).
+ * No path collision — consider consolidating the /v2/user controllers later.
  * Diff-pending: enable on /v2 only after the contract-harness diff is clean on the TEST server.
  */
 @RestController

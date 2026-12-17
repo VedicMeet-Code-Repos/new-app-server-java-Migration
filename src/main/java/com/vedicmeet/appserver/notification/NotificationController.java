@@ -65,7 +65,7 @@ public class NotificationController {
         }
     }
 
-    // ---- Prompt C writes (diff-pending; enable on /v2 only after harness diff is clean) ----
+    // ---- Writes (enable on /v2 only after the harness diff is clean) ----
 
     /**
      * GET /mark_read — Node validateRequest(NotificationSchema) decrypts reqData; we accept either

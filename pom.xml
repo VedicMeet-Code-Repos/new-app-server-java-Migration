@@ -87,7 +87,7 @@
             <artifactId>commons-pool2</artifactId>
         </dependency>
 
-        <!-- Socket.IO server (Prompt F). Provides the /app namespace + handshake auth + event
+        <!-- Socket.IO server. Provides the /app namespace + handshake auth + event
              handlers that match the Node socket.io protocol byte-for-byte. Version pinned; runs
              on Netty independently of the Tomcat HTTP port. -->
         <dependency>
@@ -96,7 +96,7 @@
             <version>2.0.9</version>
         </dependency>
 
-        <!-- Razorpay Java SDK (Prompt D): order create + payment fetch. Real calls need TEST
+        <!-- Razorpay Java SDK: order create + payment fetch. Real calls need TEST
              credentials at runtime; the order logic is unit-tested behind RazorpayGateway. -->
         <dependency>
             <groupId>com.razorpay</groupId>

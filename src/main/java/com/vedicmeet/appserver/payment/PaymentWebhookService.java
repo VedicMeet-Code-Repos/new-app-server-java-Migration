@@ -15,8 +15,8 @@ import java.util.Map;
  *
  * Faithful port of Node {@code TransactionService.confirmPaymentWithWebhook} + the credit half of
  * {@code creditAndDebitOnWallet} (utils/classes/transaction.js) — the Razorpay
- * {@code POST /confirm/webhook} money path. Its route exists but execution defaults OFF. Per
- * COPILOT_HANDOFF.md Prompt D it must run in shadow and be reconciled against Node before it can
+ * {@code POST /confirm/webhook} money path. Its route exists but execution defaults OFF. It
+ * must run in shadow and be reconciled against Node before it can
  * become a source of truth. Do NOT cut over.
  *
  * Idempotency contract (mirrored from tests-integration/payment/payment-webhook.test.js):

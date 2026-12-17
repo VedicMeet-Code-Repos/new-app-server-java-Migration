@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Distributed-lock contract for {@link RedisLockService} (Node withRedisLock/withCronLock). A fake
  * {@link RedisLock} emulates SET NX EX + compare-and-delete so "only the winner runs", "holders skip",
  * "always release your own token", and "release even on exception" are pinned without Redis.
- * Shadow-only infra for Prompt F.
+ * Shadow-only infra.
  */
 class RedisLockServiceTest {
 

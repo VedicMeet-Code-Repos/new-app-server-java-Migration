@@ -6,7 +6,7 @@ import java.security.SecureRandom;
 import java.util.function.Supplier;
 
 /**
- * ⚠ SHADOW-ONLY infra for Prompt F. Faithful port of Node {@code withRedisLock}/{@code withCronLock}
+ * ⚠ SHADOW-ONLY infra. Faithful port of Node {@code withRedisLock}/{@code withCronLock}
  * (utils/classes/redis-lock.js): run a task only if THIS process wins the Redis lock; other processes
  * skip. This is the safety primitive that stops a scheduled job double-running across instances.
  *
@@ -16,7 +16,7 @@ import java.util.function.Supplier;
  *   - withCronLock(jobName) locks key "cron:lock:<jobName>".
  *
  * The @Scheduled triggers + the cron task bodies (Interakt/CleverTap re-engagement) and BullMQ/Socket.IO
- * remain external (kept on Node per COPILOT_HANDOFF.md Prompt F); this is the reusable lock they need.
+ * remain external (kept on Node); this is the reusable lock they need.
  */
 @Service
 public class RedisLockService {

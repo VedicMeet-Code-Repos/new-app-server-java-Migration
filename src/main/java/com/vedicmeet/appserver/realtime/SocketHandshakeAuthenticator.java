@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 /**
- * ⚠ SHADOW-ONLY infra for Prompt F (Socket.IO). Verifies the JWT that the client sends in the
- * Socket.IO handshake (`handshake.auth.token`, per COPILOT_HANDOFF.md Prompt F) and resolves it to an
+ * ⚠ SHADOW-ONLY infra for Socket.IO. Verifies the JWT that the client sends in the
+ * Socket.IO handshake (`handshake.auth.token`) and resolves it to an
  * {@link AuthPrincipal} — reusing the same HS256 {@link JwtService} the REST layer uses, so socket
  * auth and HTTP auth accept exactly the same tokens.
  *
@@ -18,7 +18,7 @@ import java.util.Map;
  * (namespace `/app`, a `ConnectListener` that reads the handshake token and calls this, then the
  * event catalog) is a thin wiring layer over whichever Java Socket.IO server library is chosen
  * (e.g. netty-socketio) — kept out of the compiled tree until that dependency + a Node peer to verify
- * protocol parity are available (see PROMPT_F_STATUS.md).
+ * protocol parity are available.
  */
 @Component
 public class SocketHandshakeAuthenticator {

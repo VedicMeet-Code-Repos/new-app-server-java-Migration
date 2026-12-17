@@ -2,7 +2,7 @@
 # -----------------------------------------------------------------------------
 # Single-route rollback list. Each non-comment line is an /api path that
 # gen_allowlist.py drops from the nginx allow-list even if it is ticked in
-# PARITY_SIGNOFF.md, forcing that one route back to Node on the next regen:
+# gateway/routes.md, forcing that one route back to Node on the next regen:
 #
 #     echo '/v1/user/available_balance' >> tools/allowlist_disabled.txt
 #     python tools/gen_allowlist.py --in-place    # then re-render + nginx reload
