@@ -108,6 +108,17 @@ vedicmeet:
     ecommerce-events: ${VEDICMEET_OWNERSHIP_ECOMMERCE_EVENTS:}
     ecommerce-shipping: ${VEDICMEET_OWNERSHIP_ECOMMERCE_SHIPPING:}
     ecommerce-shipping-webhook: ${VEDICMEET_OWNERSHIP_ECOMMERCE_SHIPPING_WEBHOOK:}
+  # Remedy Studio (Node 554e0d9 remedy-studio.js). Catalog/order/wallet code is plain Mongo and active like Node;
+  # writes still sit behind vedicmeet.migration.writes-enabled. Everything outbound is OFF by default.
+  remedy:
+    # Chat-server REST (thread create, system messages, shared-remedy cards), FCM push, in-app notification rows and
+    # socket events. Off: threads/messages fall back to direct Mongo writes exactly as Node does without a chat URL.
+    outbound-enabled: ${REMEDY_OUTBOUND_ENABLED:false}
+    # Proxy to the separate payment-service (/api/payment/remedy/create|confirm|fail). Payments stay in that service.
+    online-payment-enabled: ${REMEDY_ONLINE_PAYMENT_ENABLED:false}
+    payment-service-url: ${REMEDY_PAYMENT_SERVICE_URL:}
+    # POST /v1/remedy-studio/internal/order-sync. Blank = route disabled (Node's hard-coded fallback key is NOT copied).
+    internal-api-key: ${INTERNAL_API_KEY:}
   ecommerce:
     shipping-enabled: ${ECOMMERCE_SHIPPING_ENABLED:false}
     shipping-admission-enabled: ${ECOMMERCE_SHIPPING_ADMISSION_ENABLED:false}
