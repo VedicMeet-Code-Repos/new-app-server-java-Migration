@@ -47,6 +47,7 @@ public class CallAcceptService {
     }
 
     public AcceptOutcome acceptCall(String roomId, String userId, String consultantId, String type) {
+        if (consultantId != null) store.clearConsultantRinging(consultantId);
         String currentAcceptor = acceptor(userId, consultantId);
         CallAcceptStore.AcceptanceClaim claim = store.claimAcceptance(
                 roomId, currentAcceptor, "session_connect_again".equals(type), System.currentTimeMillis());

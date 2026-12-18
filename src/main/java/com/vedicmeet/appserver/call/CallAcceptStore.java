@@ -30,6 +30,9 @@ public interface CallAcceptStore {
      */
     AcceptanceClaim claimAcceptance(String roomId, String acceptorId, boolean reconnect, long acceptedAtMillis);
 
+    /** Node acceptCall start: redis.del(consultant_ringing_call:<consultantId>). Best effort, never throws. */
+    default void clearConsultantRinging(String consultantId) {}
+
     /** callInitated.findOneAndUpdate — mark isAcceptedByUser / isAcceptedByConsultant. */
     void markAccepted(String roomId,String userId,String consultantId,Map<String,String> originalClaim);
 

@@ -230,6 +230,8 @@ vedicmeet:
     # lighter history/screenshot/query commands.
     commands-enabled: ${USER_SESSION_COMMANDS_ENABLED:false}
     fixed-booking-enabled: ${USER_FIXED_SESSION_BOOKING_ENABLED:false}
+    # Node 4820311: the courier now comes from masters.systemAudioUsage (default "exotel"), read per booking/call.
+    # This env is only the fallback when the master field is blank; leave it empty to get the Node default.
     audio-courier: ${SYSTEM_AUDIO_USAGE:}
   live-event:
     # /live_event writes, private-call settlement and replay loops remain independently disabled
@@ -264,6 +266,7 @@ vedicmeet:
     caller-id: ${EXOTEL_CALLER_ID:}
     record: ${EXOTEL_RECORD_CALL:true}
     call-type: ${EXOTEL_CALL_TYPE:trans}
+    # Exotel ring timeout. The missed-call timer for an Exotel leg is this + 15 s grace (45 s by default), as in Node 599ff96.
     timeout-seconds: ${EXOTEL_TIMEOUT_SECONDS:30}
     status-callback-url: ${EXOTEL_STATUS_CALLBACK_URL:}
     direct-webhook-enabled: ${EXOTEL_DIRECT_WEBHOOK_ENABLED:false}
