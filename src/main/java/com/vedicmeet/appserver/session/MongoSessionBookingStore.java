@@ -86,8 +86,23 @@ public class MongoSessionBookingStore implements SessionBookingStore {
 
     @Override
     public boolean hasActiveWaitlist(String userId) {
+        // Node: remedy rows only block the user once they are initiated or in progress.
         return mongo.getCollection(Collections.WAITLISTS).find(new Document("user_id", userId)
-                .append("status", new Document("$in", ACTIVE_USER_STATUSES))).first() != null;
+                .append("$or", List.of(
+                        new Document("used_for", new Document("$ne", "remedy_session"))
+                                .append("status", new Document("$in", ACTIVE_USER_STATUSES)),
+                        new Document("used_for", "remedy_session")
+                                .append("status", new Document("$in", List.of("progress", "initiated")))))).first() != null;
+    }
+
+    @Override
+    public boolean isConsultantOnRemedyCall(String consultantId) {
+        Date fourHoursAgo = new Date(clock.millis() - 4L * 60 * 60 * 1000);
+        return mongo.getCollection(Collections.WAITLISTS).find(new Document("consultant_id", consultantId)
+                .append("used_for", "remedy_session")
+                .append("session_info.mode", new Document("$in", List.of("audio", "video")))
+                .append("status", new Document("$in", List.of("initiated", "progress")))
+                .append("createdAt", new Document("$gte", fourHoursAgo))).first() != null;
     }
 
     @Override

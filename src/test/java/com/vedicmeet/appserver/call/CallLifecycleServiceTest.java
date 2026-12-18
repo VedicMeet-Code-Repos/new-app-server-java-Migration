@@ -151,6 +151,77 @@ class CallLifecycleServiceTest {
         }
     }
 
+    private Document exotelChatRow() {
+        return new Document("used_for", "private_call")
+                .append("session_info", new Document("mode", "chat").append("callModeCourier", "exotel"));
+    }
+
+    @Test
+    void exotelChatRow_isCheckedAgainstVoiceToggle_notChat() {
+        FakeCallGuardStore s = new FakeCallGuardStore();
+        s.user = new Document("_id", "U");
+        s.consultant = consultant(true, false, false); // chat on, voice off
+        s.waitlistStatus = "waiting";
+        s.waitlist = exotelChatRow();
+
+        assertEquals(CallLifecycleService.InitiateOutcome.CANCELED_MODE_UNAVAILABLE,
+                new CallLifecycleService(s).initiateCall("U", "C", "R", "chat"));
+        assertEquals("cancelled - consultant no longer available for this mode", s.cancelLog);
+        assertEquals(1, s.callToNextCount);
+        assertFalse(s.openCalled);
+    }
+
+    @Test
+    void exotelChatRow_opensAsAudio_whenVoiceLive() {
+        FakeCallGuardStore s = new FakeCallGuardStore();
+        s.user = new Document("_id", "U");
+        s.consultant = consultant(false, true, false); // chat off, voice on
+        s.waitlistStatus = "missed";
+        s.waitlist = exotelChatRow();
+
+        assertEquals(CallLifecycleService.InitiateOutcome.INITIATED,
+                new CallLifecycleService(s).initiateCall("U", "C", "R", "chat"));
+        assertEquals("audio", s.openedMode);
+    }
+
+    @Test
+    void remedyChatRowOnExotel_staysChat() {
+        assertEquals("chat", CallLifecycleService.resolveEffectiveCallMode("chat",
+                new Document("used_for", "remedy_session")
+                        .append("session_info", new Document("callModeCourier", "exotel"))));
+        assertEquals("audio", CallLifecycleService.resolveEffectiveCallMode("call", null));
+        assertEquals("chat", CallLifecycleService.resolveEffectiveCallMode(null, null));
+    }
+
+    @Test
+    void sessionAndRemedyAlwaysCountAsLive() {
+        Document offline = consultant(false, false, false);
+        assertTrue(CallLifecycleService.isModeLive(offline, "session"));
+        assertTrue(CallLifecycleService.isModeLive(offline, "remedy_session"));
+        assertFalse(CallLifecycleService.isModeLive(offline, "video"));
+    }
+
+    @Test
+    void offlineSessionByConsultant_bypassesLiveCheck_butUserInitiatedDoesNot() {
+        Document wl = new Document("used_for", "private_call")
+                .append("session_info", new Document("mode", "video").append("isOfflineSession", true));
+        FakeCallGuardStore byCons = new FakeCallGuardStore();
+        byCons.user = new Document("_id", "U");
+        byCons.consultant = consultant(false, false, false);
+        byCons.waitlistStatus = "waiting";
+        byCons.waitlist = wl;
+        assertEquals(CallLifecycleService.InitiateOutcome.INITIATED,
+                new CallLifecycleService(byCons).initiateCallAs("cons", "U", "C", "R", "video"));
+
+        FakeCallGuardStore byUser = new FakeCallGuardStore();
+        byUser.user = new Document("_id", "U");
+        byUser.consultant = consultant(false, false, false);
+        byUser.waitlistStatus = "waiting";
+        byUser.waitlist = wl;
+        assertEquals(CallLifecycleService.InitiateOutcome.CANCELED_MODE_UNAVAILABLE,
+                new CallLifecycleService(byUser).initiateCall("U", "C", "R", "video"));
+    }
+
     static class FakeCallGuardStore implements CallGuardStore {
         Document user;
         Document consultant;
@@ -161,6 +232,8 @@ class CallLifecycleServiceTest {
 
         String cancelLog;
         String missedLog;
+        Document waitlist;
+        String openedMode;
         boolean openCalled = false;
         int callToNextCount = 0;
         final List<String> log = new CopyOnWriteArrayList<>();
@@ -168,6 +241,7 @@ class CallLifecycleServiceTest {
         @Override public Document loadUser(String userId) { return user; }
         @Override public Document loadConsultant(String consultantId) { return consultant; }
         @Override public String loadWaitlistStatus(String roomId) { return waitlistStatus; }
+        @Override public Document loadWaitlist(String roomId) { return waitlist; }
         @Override public boolean hasMinimumBalance(Document u, Document c, String m, String r) { return minBalance; }
         @Override public String busyParty(String userId, String consultantId) { return busy; }
         @Override public String validateUserReachability(Document u, Document c, String userId,
@@ -177,6 +251,6 @@ class CallLifecycleServiceTest {
         @Override public void cancelWaitlist(String roomId, String logMessage) { cancelLog = logMessage; }
         @Override public void setMissed(String roomId, String logMessage) { missedLog = logMessage; }
         @Override public void callToNextUser(String consultantId, String reason) { callToNextCount++; }
-        @Override public void openCall(String roomId, String userId, String consultantId, String callMode) { openCalled = true; }
+        @Override public void openCall(String roomId, String userId, String consultantId, String callMode) { openCalled = true; openedMode = callMode; }
     }
 }

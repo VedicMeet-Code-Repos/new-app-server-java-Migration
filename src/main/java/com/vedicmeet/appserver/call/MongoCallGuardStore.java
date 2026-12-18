@@ -135,6 +135,22 @@ public class MongoCallGuardStore implements CallGuardStore {
     }
 
     @Override
+    public Document loadWaitlist(String roomId) {
+        return mongo.getCollection(Collections.WAITLISTS).find(new Document("_id", new ObjectId(roomId))).first();
+    }
+
+    @Override
+    public void cancelUnavailableWaitlist(String roomId) {
+        mongo.getCollection(Collections.WAITLISTS).updateOne(
+                new Document("_id", new ObjectId(roomId))
+                        .append("status", new Document("$in", Arrays.asList("waiting", "missed"))),
+                new Document("$set", new Document("status", "canceled"))
+                        .append("$push", new Document("logs", new Document("callStatus",
+                                "cancelled - consultant no longer available for this mode")
+                                .append("timestamp", new Date().getTime()))));
+    }
+
+    @Override
     public void cancelWaitlist(String roomId, String logMessage) {
         mongo.getCollection(Collections.WAITLISTS).updateOne(
                 new Document("_id", new ObjectId(roomId)),
@@ -169,7 +185,9 @@ public class MongoCallGuardStore implements CallGuardStore {
         Document consultant = loadConsultant(consultantId);
         CallQueueService.NextCaller next = consultant == null ? null : queue.sendCallNotificationToNextUser(consultant);
         CallLifecycleService lifecycle = lifecycleProvider.getIfAvailable();
-        if (next != null && lifecycle != null) {
+        // Node callToNextUser: the next caller is checked against its own mode before initiating.
+        boolean live = next != null && CallLifecycleService.isModeLive(consultant, next.callMode);
+        if (next != null && live && lifecycle != null) {
             lifecycle.initiateCallAs(next.callBy, next.userId, next.consultantId, next.roomId, next.callMode);
         } else {
             log.debug("no next waiting user consultantId={} reason={}", consultantId, reason);

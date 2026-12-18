@@ -29,6 +29,11 @@ public class SessionBookingService {
         public ConsultantUnavailableException(String message) { super(message); }
     }
 
+    /** Node CONSULTANT_BUSY (code 409): consultant is on a remedy audio/video call. */
+    public static class ConsultantBusyException extends RuntimeException {
+        public ConsultantBusyException(String message) { super(message); }
+    }
+
     private static final Set<String> MODES = Set.of("chat", "audio", "call", "video", "session-book");
     private static final Set<String> RESERVED_BODY_FIELDS = Set.of(
             "sessionMeta", "fcmToken", "isOfferApply", "couponCode", "trafficSource");
@@ -88,6 +93,8 @@ public class SessionBookingService {
                 throw new IllegalStateException("Consultant is blocked for you!");
             }
             if (store.hasActiveWaitlist(userId)) throw new IllegalStateException("You are already in waitlist!");
+            if (store.isConsultantOnRemedyCall(consultantId)) throw new ConsultantBusyException(
+                    "Consultant is busy on another session. Please be patient or connect with another consultant.");
 
             normalizeFcm(user, input.get("fcmToken"));
             boolean scheduled = "session-book".equals(requestedMode);
