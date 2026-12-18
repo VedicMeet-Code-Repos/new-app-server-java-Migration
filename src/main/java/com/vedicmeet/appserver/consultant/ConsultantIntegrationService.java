@@ -143,18 +143,8 @@ public class ConsultantIntegrationService {
                     .append("acceptedByConsultantId", consultantId)
                     .append("acceptedByConsultantName", consultantName);
             events.emitToNamespace("app", "pending_quick_queries_refresh", refresh);
-            for (Document consultant : mongo.getCollection(Collections.CONSULTANTS).find(
-                    new Document("sessionsStatus.isChatLive", true).append("isDeleted", false)
-                            .append("status", true).append("_id", new Document("$ne", objectIdOrString(consultantId))))) {
-                for (String token : tokens(consultant)) {
-                    push.send("cons", token, "Query Already Accepted",
-                            "Accepted by " + consultantName + ".",
-                            Map.of("type", "query_dismiss", "queryId", waitlistId,
-                                    "acceptedByConsultantId", consultantId,
-                                    "acceptedByConsultantName", consultantName),
-                            null, false, Map.of());
-                }
-            }
+            // Node 554e0d9 removed the broadcast query_dismiss: only the shared pool refreshes; the
+            // per-consultant window ends through the 20 s shift or the accept path itself.
         });
         step(job, "user-accepted", () -> events.emitToRoom(userId, "quick_query_accepted",
                 new Document("waitlistId", waitlistId)

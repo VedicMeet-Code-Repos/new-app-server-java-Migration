@@ -204,7 +204,8 @@ public class ConsultantSessionController {
         try {
             return ResponseEntity.ok(assignment(assignments.acceptQuery(actor(principal), waitlistId)));
         } catch (RuntimeException failure) {
-            return ResponseEntity.status(500).body(failure(message(failure)));
+            // Node 554e0d9: accept-query errors are HTTP 200 {success:false}; the apps read the body.
+            return ResponseEntity.ok(failure(message(failure)));
         }
     }
 
