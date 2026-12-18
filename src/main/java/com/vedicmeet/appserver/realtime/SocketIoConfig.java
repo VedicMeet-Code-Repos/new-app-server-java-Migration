@@ -169,7 +169,8 @@ public class SocketIoConfig {
                             text(data, "roomId"), bool(data, "isCallSessionType"))));
             app.addEventListener(SocketEvents.END_CALL, Map.class, (client, data, ack) ->
                     withClient(client, () -> ack.sendAckData(dispatcher.endCall(clientRole(client),
-                            clientId(client), text(data, "waitlistId"), decimal(data, "elapsedTime")))));
+                            clientId(client), text(data, "waitlistId"), decimal(data, "elapsedTime"),
+                            text(data, "endReason"), decimal(data, "noResponseSeconds")))));
             app.addEventListener(SocketEvents.EXTEND_CALL, Map.class, (client, data, ack) ->
                     withClient(client, () -> dispatcher.extendCall(text(data, "roomId"),
                             whole(data, "additionalSeconds"))));
@@ -257,6 +258,25 @@ public class SocketIoConfig {
                 (client, data, ack) -> appAck(ack, () -> successData(
                         appSessions.sessionDetails(clientRole(client), clientId(client),
                                 text(data, "waitlistId"))), "Failed to get session details"));
+
+        // Node 5c7e44d: consultant inactivity (35 s no-response) relays to the user's room. They only forward
+        // a notice and move no money; the refund itself happens in end_call.
+        namespace.addEventListener(SocketEvents.CONSULTANT_INACTIVITY_WARNING, Map.class,
+                (client, data, ack) -> appFire(client, () -> {
+                    AppSocketSessionService.Dispatch dispatch = appSessions.inactivityWarning(
+                            clientRole(client), clientId(client), text(data, "waitlistId"),
+                            data != null && data.get("remainingSeconds") != null ? decimal(data, "remainingSeconds") : 5);
+                    if (dispatch != null) dispatch.targets().forEach(target -> events.emitToRoom(target,
+                            SocketEvents.CONSULTANT_INACTIVITY_USER_NOTICE, dispatch.payload()));
+                }));
+
+        namespace.addEventListener(SocketEvents.CONSULTANT_INACTIVITY_CANCELLED, Map.class,
+                (client, data, ack) -> appFire(client, () -> {
+                    AppSocketSessionService.Dispatch dispatch = appSessions.inactivityCancelled(
+                            clientRole(client), clientId(client), text(data, "waitlistId"));
+                    if (dispatch != null) dispatch.targets().forEach(target -> events.emitToRoom(target,
+                            SocketEvents.CONSULTANT_INACTIVITY_USER_NOTICE, dispatch.payload()));
+                }));
 
         namespace.addEventListener(SocketEvents.GET_BLOCKED_CHATS_RANGES, Map.class,
                 (client, data, ack) -> appAck(ack, () -> successData(

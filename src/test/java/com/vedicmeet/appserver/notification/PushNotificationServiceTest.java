@@ -86,6 +86,27 @@ class PushNotificationServiceTest {
     }
 
     @Test
+    void consultantNoResponseNoticeShowsAnIosBannerWithItsActionCategory() {
+        var m = msg(svc.buildDirectFcmMessage("tok", "Consultant Unavailable", "Apologies",
+                Map.of("type", "consultant_no_response", "notificationActions", "consultant_now"),
+                null, false, Map.of()));
+        var aps = sub(sub(sub(m, "apns"), "payload"), "aps");
+        assertEquals("consultant_no_response_category", aps.get("category"));
+        assertEquals(1, aps.get("content-available"));
+        assertEquals("Consultant Unavailable", sub(aps, "alert").get("title"));
+        assertFalse(m.containsKey("notification"), "Android stays data-only");
+    }
+
+    @Test
+    void ordinaryDataOnlyPushesGetNoCategoryOrAlert() {
+        var aps = sub(sub(sub(msg(svc.buildDirectFcmMessage("tok", "t", "b", Map.of("type", "session_ended"),
+                null, false, Map.of())), "apns"), "payload"), "aps");
+        assertFalse(aps.containsKey("category"));
+        assertFalse(aps.containsKey("content-available"));
+        assertFalse(aps.containsKey("alert"));
+    }
+
+    @Test
     void directTtlMessageSetsAndroidAndApnsExpiration() {
         var m = msg(svc.buildDirectFcmMessageWithTtl("tok", "title", "body",
                 Map.of("type", "styled_test"), null, false, 60));

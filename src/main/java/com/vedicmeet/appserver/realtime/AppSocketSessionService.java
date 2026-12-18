@@ -1,7 +1,10 @@
 package com.vedicmeet.appserver.realtime;
 
+import com.vedicmeet.appserver.call.CallCompletionService;
+import com.vedicmeet.appserver.call.ConsultantChatControl;
 import com.vedicmeet.appserver.security.Role;
 import org.bson.Document;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.LinkedHashMap;
@@ -18,9 +21,16 @@ public class AppSocketSessionService {
     public record Dispatch(List<String> targets, Map<String, Object> payload) {}
 
     private final AppSocketSessionStore store;
+    private final CallCompletionService settlement;
 
     public AppSocketSessionService(AppSocketSessionStore store) {
+        this(store, null);
+    }
+
+    @Autowired
+    public AppSocketSessionService(AppSocketSessionStore store, CallCompletionService settlement) {
         this.store = store;
+        this.settlement = settlement;
     }
 
     public Dispatch sessionSwitchPermission(String role, String actorId, String waitlistId,
@@ -51,9 +61,64 @@ public class AppSocketSessionService {
         Document user = store.sessionUser(p.userId());
         Document consultant = store.sessionConsultant(p.consultantId());
         if (user == null || consultant == null) throw new IllegalStateException("Failed to get session details");
+        // Node 5c7e44d: private sessions report the user's completed private count and the evaluated
+        // consultant no-response (35 s) control so the consultant app can arm its inactivity timer.
+        Document waitlist = p.waitlist();
+        long completed = "private_call".equals(waitlist.get("used_for")) ? store.completedPrivateCount(p.userId()) : 0;
+        var control = ConsultantChatControl.evaluate(store.masterChatControl(), waitlist, completed, null,
+                false, System.currentTimeMillis());
+        Document sessionDetails = new Document(waitlist)
+                .append("userTotalLifeTimeMinutesOfConsultation", 0)
+                .append("completedPrivateConsultationsCount", completed);
         return map("userDetails", user, "consultantDetails", consultant,
-                "sessionDetails", p.waitlist());
+                "sessionDetails", sessionDetails,
+                "consultantOnGoingSessionControlChatProps", control.toMap());
     }
+
+    /**
+     * Node app.js:596 consultant_inactivity_warning. Only the session's consultant on a progressing eligible
+     * private_call; returns the user-room notice (or null when nothing must be relayed).
+     */
+    public Dispatch inactivityWarning(String role, String actorId, String waitlistId, double remainingSeconds) {
+        Document waitlist = progressingPrivateOfConsultant(role, actorId, waitlistId);
+        if (waitlist == null) return null;
+        String userId = text(waitlist.get("user_id"));
+        long completed = store.completedPrivateCount(userId);
+        var control = ConsultantChatControl.evaluate(store.masterChatControl(), waitlist, completed, null,
+                false, System.currentTimeMillis());
+        if (!control.isEligible()) return null;
+
+        double noResponseSeconds = control.config().maximumTime() + control.config().graceSeconds();
+        double requested = remainingSeconds != 0 && !Double.isNaN(remainingSeconds) ? remainingSeconds : 5;
+        double projected = Math.max(noResponseSeconds, control.sessionElapsedSeconds() + Math.max(0, requested));
+        Document consultant = store.sessionConsultant(text(waitlist.get("consultant_id")));
+        double credit = settlement == null ? 0 : settlement.previewNoResponseCredit(waitlist, consultant,
+                text(waitlist.get("consultant_id")), projected, noResponseSeconds);
+        Object name = consultant == null ? null : consultant.get("accountName");
+        return new Dispatch(List.of(userId), map("waitlistId", text(waitlist.get("_id")), "type", "warning",
+                "remainingSeconds", Math.max(1, requested), "refundCoins", credit,
+                "sameOfferApplies", waitlist.get("coupon") != null,
+                "consultantName", name == null || String.valueOf(name).isEmpty() ? "Consultant" : name));
+    }
+
+    /** Node app.js:651 consultant_inactivity_cancelled: tell the user the consultant is active again. */
+    public Dispatch inactivityCancelled(String role, String actorId, String waitlistId) {
+        Document waitlist = progressingPrivateOfConsultant(role, actorId, waitlistId);
+        if (waitlist == null || waitlist.get("user_id") == null) return null;
+        return new Dispatch(List.of(text(waitlist.get("user_id"))),
+                map("waitlistId", text(waitlist.get("_id")), "type", "cancelled"));
+    }
+
+    private Document progressingPrivateOfConsultant(String role, String actorId, String waitlistId) {
+        if (!Role.CONSULTANT.equals(role) || waitlistId == null || waitlistId.isBlank()) return null;
+        AppSocketSessionStore.Participants p = store.participants(waitlistId, role, actorId);
+        if (p == null) return null;
+        Document waitlist = p.waitlist();
+        return "progress".equals(waitlist.get("status")) && "private_call".equals(waitlist.get("used_for"))
+                ? waitlist : null;
+    }
+
+    private static String text(Object value) { return value == null ? null : String.valueOf(value); }
 
     public List<Document> blockedChatRanges(String role, String actorId, String waitlistId) {
         AppSocketSessionStore.Participants p = requireParticipants(waitlistId, role, actorId);

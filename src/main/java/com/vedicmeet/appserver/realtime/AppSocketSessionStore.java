@@ -45,5 +45,11 @@ public interface AppSocketSessionStore {
 
     MessageClaim claimLeaveMessage(String consultantId, String userId, String role, String actorId);
 
+    /** masters.consultantOnGoingSessionControlChatProps projection (Node 5c7e44d); null when no master row. */
+    default Document masterChatControl() { return null; }
+
+    /** Completed private_call count for a user (consultant inactivity eligibility). */
+    default long completedPrivateCount(String userId) { return 0; }
+
     void updatePresence(String role, String actorId, String status, double connectionSeconds);
 }

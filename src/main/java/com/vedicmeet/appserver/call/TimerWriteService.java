@@ -38,6 +38,7 @@ public class TimerWriteService {
 
     /** Extend an ACTIVE timer by additionalSeconds. No-op (false) if the timer already expired. */
     public boolean extendTimer(String key, long additionalSeconds) {
+        if (additionalSeconds <= 0) return false; // Node 87622a7: reject <= 0
         long ttl = clock.getTtl(key);
         if (ttl <= 0) return false;
         clock.expire(key, ttl + additionalSeconds);

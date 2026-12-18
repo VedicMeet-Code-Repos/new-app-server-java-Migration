@@ -12,9 +12,24 @@ public interface CallCompletionStore {
         public StaleQuote() { super("CALL_SETTLEMENT_QUOTE_CHANGED_RETRY"); }
     }
 
+    /**
+     * Node consultant_no_response_35s settlement evidence (call.js computeNoResponseSettlement). When present the
+     * amounts in {@link Amounts} are already the EFFECTIVE (served-time-only) settlement, so the user is simply
+     * charged less; {@code creditCoins} is the informational refund shown to the user, not a wallet credit.
+     */
+    record NoResponse(String endReason, double noResponseSeconds, double creditCoins,
+                      double effectiveDurationSeconds) {}
+
     record Amounts(double baseAmount, double platformAmount, double consultantAmount,
                    double userAmount, double extraDuration, double extraDurationAmount,
-                   String sessionType, double callDurationSeconds) {}
+                   String sessionType, double callDurationSeconds, NoResponse noResponse) {
+        public Amounts(double baseAmount, double platformAmount, double consultantAmount,
+                       double userAmount, double extraDuration, double extraDurationAmount,
+                       String sessionType, double callDurationSeconds) {
+            this(baseAmount, platformAmount, consultantAmount, userAmount, extraDuration,
+                    extraDurationAmount, sessionType, callDurationSeconds, null);
+        }
+    }
 
     record ApplyResult(boolean claimed, double actualUserDeduction, Document completedWaitlist, String rejection) {
         public ApplyResult(boolean claimed,double actualUserDeduction,Document completedWaitlist) {
@@ -84,6 +99,9 @@ public interface CallCompletionStore {
     Document findOfferVariant(Object variantId);
 
     Document findV2Coupon(Object couponId);
+
+    /** masters document projection used by the consultant no-response (35 s) control; null when absent. */
+    default Document findMaster() { return null; }
 
     /** Node first-purchase conversion and first-consultation replay rules. */
     default CompletionPolicy evaluateCompletionPolicy(String consultantId, String callEndedBy,

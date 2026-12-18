@@ -15,6 +15,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -155,6 +156,60 @@ class AdminCouponsV2ServiceTest {
         assertEquals(10, result.get("discountPercent"));
         assertEquals(new Document("code", "SAVE10").append("isActive", true), filter.getValue());
         verify(coupons).find(any(Bson.class));
+    }
+
+    @SuppressWarnings("unchecked")
+    private void rechargeCoupon(Document coupon, Document influencer) {
+        MongoCollection<Document> coupons = mock(MongoCollection.class);
+        FindIterable<Document> couponQuery = mock(FindIterable.class);
+        when(mongo.getCollection(Collections.V2_COUPONS)).thenReturn(coupons);
+        when(coupons.find(any(Bson.class))).thenReturn(couponQuery);
+        when(couponQuery.first()).thenReturn(coupon);
+        if (influencer != null) {
+            MongoCollection<Document> influencers = mock(MongoCollection.class);
+            FindIterable<Document> influencerQuery = mock(FindIterable.class);
+            when(mongo.getCollection(Collections.INFLUENCERS)).thenReturn(influencers);
+            when(influencers.find(any(Bson.class))).thenReturn(influencerQuery);
+            when(influencerQuery.first()).thenReturn(influencer);
+        }
+    }
+
+    private Document influencerCoupon() {
+        return new Document("code", "WELCOME").append("type", "INFLUENCER").append("appliesOn", "RECHARGE")
+                .append("discountPercent", 10).append("influencerId", "I1");
+    }
+
+    @Test
+    void rechargeCouponEnforcesMinimumAndMaximumAmountWithNodeMessages() {
+        rechargeCoupon(influencerCoupon().append("minAmount", 200).append("maxAmount", 1000.5), null);
+        IllegalStateException low = assertThrows(IllegalStateException.class,
+                () -> service.validateCouponForRecharge("WELCOME", 199, 0, null));
+        assertEquals("Minimum recharge amount of \u20b9200 is required to use this coupon.", low.getMessage());
+        IllegalStateException high = assertThrows(IllegalStateException.class,
+                () -> service.validateCouponForRecharge("WELCOME", 1001, 0, null));
+        assertEquals("Maximum recharge amount for this coupon is \u20b91000.5.", high.getMessage());
+    }
+
+    @Test
+    void rechargeCouponCapsExtraCoinsAtMaxDiscountAmountAndReportsTheLimits() {
+        rechargeCoupon(influencerCoupon().append("minAmount", 100).append("maxAmount", 5000)
+                .append("maxDiscountAmount", 30), new Document("_id", "I1").append("sharePercent", 20));
+        Map<String, Object> result = service.validateCouponForRecharge("WELCOME", 1000, 180, null);
+        assertEquals(30.0, result.get("extraCoins"), "10% of 1000 = 100 is capped at maxDiscountAmount 30");
+        assertEquals(1180.0, result.get("finalAmountPaid"));
+        assertEquals(100, result.get("minAmount"));
+        assertEquals(5000, result.get("maxAmount"));
+        assertEquals(30, result.get("maxDiscountAmount"));
+    }
+
+    @Test
+    void rechargeCouponWithoutLimitsKeepsDefaultsAndUncappedExtraCoins() {
+        rechargeCoupon(influencerCoupon(), new Document("_id", "I1").append("sharePercent", 20));
+        Map<String, Object> result = service.validateCouponForRecharge("WELCOME", 1000, 0, null);
+        assertEquals(100.0, result.get("extraCoins"));
+        assertEquals(0, result.get("minAmount"));
+        assertNull(result.get("maxAmount"));
+        assertNull(result.get("maxDiscountAmount"));
     }
 
     @Test

@@ -37,6 +37,19 @@ public class CallCompletionEffectsService {
             boolean live="live_event".equals(row.get("used_for"));String endedBy=job.payload().getString("callEndedBy");
             Map<String,Object> leave=new LinkedHashMap<>();leave.put("roomId",row.get("threadId"));leave.put("waitlistId",proof.roomId());leave.put("callEndedBy",endedBy);
             leave.put("isNeedToShowAgainFirstConsultation",Boolean.TRUE.equals(job.payload().get("showFirstConsultationAgain")));
+            // Node 5c7e44d: consultant no-response (35 s) end. onCompletion carries the committed evidence.
+            Document completion=CallCompletionDeliveryStore.doc(row.get("onCompletion"));
+            boolean noResponse=!live&&ConsultantChatControl.END_REASON.equals(completion.get("endReason"));
+            double refundCoins=completion.get("noResponseCreditAmount") instanceof Number n?n.doubleValue():0;
+            boolean sameOffer=row.get("coupon")!=null;
+            String consultantName="Consultant";
+            if(noResponse){
+                Document namedConsultant=store.find(Collections.CONSULTANTS,proof.consultantId());
+                consultantName=text(namedConsultant==null?null:namedConsultant.get("accountName"),"Consultant");
+                leave.put("consultantId",proof.consultantId());
+                leave.put("endReason",ConsultantChatControl.END_REASON);leave.put("refundCoins",refundCoins);
+                leave.put("sameOfferApplies",sameOffer);leave.put("consultantName",consultantName);
+            }
             if(live){
                 Document publicRow=new Document(row);Document info=new Document(CallCompletionDeliveryStore.doc(row.get("session_info")));info.remove("completionId");info.remove("completionEffectsPending");info.remove("completionEffectsRevision");info.remove("completionBusyId");info.remove("postCallId");info.remove("postCallPending");info.remove("postCallRevision");publicRow.put("session_info",info);
                 Map<String,Object> user=new LinkedHashMap<>();user.put("waitlist",publicRow);user.put("roomId",row.get("threadId"));user.put("callEndedBy",endedBy);
@@ -49,14 +62,34 @@ public class CallCompletionEffectsService {
             }
             Document user=store.find(Collections.USERS,proof.userId()),cons=store.find(Collections.CONSULTANTS,proof.consultantId());
             if(user==null||cons==null)throw new IllegalStateException("COMPLETION_NOTIFICATION_PARTY_MISSING");
+            if(noResponse)noResponseNotice(job,proof,user,refundCoins,sameOffer);
             if(List.of("audio","video").contains(String.valueOf(CallCompletionDeliveryStore.doc(row.get("session_info")).get("mode")))){
                 endedPush(job,"cons",proof.consultantId(),cons,text(user.get("name"),"User"),proof.roomId());
-                endedPush(job,"user",proof.userId(),user,text(cons.get("accountName"),"Consultant"),proof.roomId());
+                // Node: the ordinary "Call Ended" push to the user is suppressed on a no-response end.
+                if(!noResponse)endedPush(job,"user",proof.userId(),user,text(cons.get("accountName"),"Consultant"),proof.roomId());
             }
             if(!live)continueCalls(job,row,cons,endedBy);
             step(job,"busy-accounting",()->store.recordBusy(job));
             store.committed(job);store.finish(job);
         }catch(CallCompletionDeliveryStore.Superseded old){outbox.requireClaim(job);outbox.updateWork(job,"retiredReason","ORIGINAL_COMPLETION_SUPERSEDED");}
+    }
+    /** Inbox row + data-only push "Consultant Unavailable" (Node handleCallTimeout, data.type consultant_no_response). */
+    private void noResponseNotice(CallIntegrationOutboxService.ClaimedJob job,CallCompletionEvidence proof,Document user,double refundCoins,boolean sameOffer){
+        String formatted=refundCoins==Math.rint(refundCoins)?String.valueOf((long)refundCoins):String.format(java.util.Locale.US,"%.2f",refundCoins);
+        String title="Consultant Unavailable";
+        String body="Apologies, but it seems the consultant is currently unavailable. We don\u2019t want you to have a poor experience, so you may connect with another consultant - the same offer will still apply. Also, the "
+                +formatted+" coins that were deducted have been credited back to your wallet.";
+        Map<String,Object> data=new LinkedHashMap<>();
+        data.put("sentAt",System.currentTimeMillis());data.put("type","consultant_no_response");data.put("endReason",ConsultantChatControl.END_REASON);
+        data.put("notificationId","consultant_no_response_"+proof.roomId());data.put("title",title);data.put("body",body);data.put("notificationActions","consultant_now");
+        data.put("screen","ConsultantDetailPage");data.put("id",proof.consultantId());data.put("consultantId",proof.consultantId());
+        data.put("params",Map.of("id",proof.consultantId()));data.put("waitlistId",proof.roomId());data.put("refundCoins",formatted);
+        data.put("sameOfferApplies",String.valueOf(sameOffer));
+        step(job,"no-response-notice",()->store.saveNoResponseNotice(proof,title,body,data));
+        for(String token:CallTerminalNotificationStore.tokens(user))step(job,"push-no-response-"+fingerprint(token),()->{
+            // Node: .catch(() => {}) - a failed unavailable-push never blocks completion delivery.
+            push.send("user",token,title,body,data,null,false,Map.of());
+        });
     }
     private void endedPush(CallIntegrationOutboxService.ClaimedJob job,String role,String actor,Document row,String caller,String room){
         for(String token:CallTerminalNotificationStore.tokens(row))step(job,"push-"+role+"-"+fingerprint(token),()->{
