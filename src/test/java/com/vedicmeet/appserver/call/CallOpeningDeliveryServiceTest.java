@@ -104,16 +104,25 @@ class CallOpeningDeliveryServiceTest {
         verify(push,never()).sendVoip(any(),eq("user"),any());
         assertEquals(2,work.getList("completedSteps",String.class).stream().filter(s->s.endsWith(":REVOKED")).count());
     }
-    @Test void consultantWithoutFcmDoesNotReceiveVoipButUserDoes(){
+    @Test void consultantWithoutFcmStillReceivesVoipBecauseVoipIsAlwaysSent(){
+        // Node 599ff96: VoIP no longer requires FCM tokens.
         cons.get("device",Document.class).put("fcmToken",List.of());
-        service.process(job);verify(push,never()).sendVoip(any(),eq("cons"),any());verify(push).sendVoip(any(),eq("user"),any());
+        plan.get("consultantAudience",Document.class).put("fcm",List.of());
+        service.process(job);verify(push).sendVoip(any(),eq("cons"),any());verify(push).sendVoip(any(),eq("user"),any());
+        verify(push,never()).sendCallOpening(eq("cons"),any(),any(),any(),any(),anyLong(),anyBoolean());
     }
-    @Test void newlyRegisteredConsultantFcmCannotGrantVoipEligibilityToAnOldAttempt(){
+    @Test void consultantVoipIsSentEvenWhenTheOriginalAdmissionHadNoFcmAndALaterOneAppeared(){
         plan.get("consultantAudience",Document.class).put("fcm",List.of());
         cons.get("device",Document.class).put("fcmToken",List.of("later-device"));
-        service.process(job);verify(push,never()).sendVoip(any(),eq("cons"),any());
+        service.process(job);verify(push).sendVoip(any(),eq("cons"),any());
+        // the later device is not part of the admitted audience, so no FCM goes to it
         verify(push,never()).sendCallOpening(eq("cons"),any(),any(),any(),any(),anyLong(),anyBoolean());
         verify(push).sendVoip(any(),eq("user"),any());
+    }
+    @Test void consultantRingingMarkerIsSetForTheConsultantOnly(){
+        var marker=mock(ConsultantRingingMarker.class);service.setRingingMarker(marker);
+        service.process(job);
+        verify(marker).mark(proof.consultantId(),proof.roomId());verifyNoMoreInteractions(marker);
     }
     @Test void terminalParentStopsAllFurtherEffects(){
         when(push.sendCallOpening(eq("user"),any(),any(),any(),any(),anyLong(),anyBoolean())).thenAnswer(i->{alive=false;return true;});

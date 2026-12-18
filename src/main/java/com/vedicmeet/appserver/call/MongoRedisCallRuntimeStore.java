@@ -196,6 +196,14 @@ public class MongoRedisCallRuntimeStore implements CallOpenStore, CallAcceptStor
 
     @Override public Map<String, String> readCallHash(String roomId) { return getCallHash(roomId); }
 
+
+    @Override
+    public void clearConsultantRinging(String consultantId) {
+        if (consultantId == null || consultantId.isBlank()) return;
+        try { redis.delete(ConsultantRingingMarker.ringingKey(consultantId)); }
+        catch (RuntimeException unavailable) { /* fire-and-forget, as in Node */ }
+    }
+
     // ---- acceptance ----
 
     @Override

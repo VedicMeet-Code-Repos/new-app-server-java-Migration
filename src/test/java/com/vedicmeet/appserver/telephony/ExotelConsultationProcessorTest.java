@@ -44,12 +44,12 @@ class ExotelConsultationProcessorTest {
     @Test void consultantAnswerUsesFirstAcceptAndOriginalReceiptDeadline(){
         ready("initiated");when(accept.acceptCall(R,null,"C",null)).thenReturn(CallAcceptService.AcceptOutcome.PARTIALLY_ACCEPTED);
         processor().process(job("consultant_answered",0));
-        verify(accept).acceptCall(R,null,"C",null);verify(timers).scheduleMissedUntil(eq(R),eq("U"),eq("C"),eq(new Date(31_000)));
+        verify(accept).acceptCall(R,null,"C",null);verify(timers).scheduleMissedUntil(eq(R),eq("U"),eq("C"),eq(new Date(46_000)));
         verifyNoInteractions(complete,missed,cancel);
     }
-    @Test void retryAfterFirstAcceptCanRepairDeadlineButNeverAddsThirtySecondsFromNow(){
+    @Test void retryAfterFirstAcceptCanRepairDeadlineButNeverAddsFortyFiveSecondsFromNow(){
         ready("partially_accepted");when(accept.acceptCall(R,null,"C",null)).thenReturn(CallAcceptService.AcceptOutcome.NOOP_SAME_ACCEPTOR);
-        processor().process(job("consultant_answered",0));verify(timers).scheduleMissedUntil(R,"U","C",new Date(31_000));
+        processor().process(job("consultant_answered",0));verify(timers).scheduleMissedUntil(R,"U","C",new Date(46_000));
     }
     @Test void userAnswerCanSupplyMissingConsultantAnswerInCorrectOrder(){
         ready("initiated");when(accept.acceptCall(R,"U",null,null)).thenReturn(CallAcceptService.AcceptOutcome.PROGRESS_STARTED);

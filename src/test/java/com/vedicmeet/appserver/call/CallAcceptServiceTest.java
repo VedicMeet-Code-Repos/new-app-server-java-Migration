@@ -111,9 +111,26 @@ class CallAcceptServiceTest {
         assertEquals(CallAcceptService.AcceptOutcome.ALREADY_ACCEPTED, out);
         assertEquals(2, s.joinEmits.size(),"Current Node rejoin emits to both participants");
     }
+    @Test
+    void consultantAcceptDropsTheRingingMarkerEvenOnAGhostCall() {
+        // Node acceptCall start: redis.del(consultant_ringing_call:<consultantId>) before anything else.
+        FakeStore s = new FakeStore();
+        new CallAcceptService(s).acceptCall("R", null, "C", null);
+        assertEquals(List.of("C"), s.clearedRinging);
+    }
+
+    @Test
+    void userAcceptDoesNotTouchTheConsultantRingingMarker() {
+        FakeStore s = new FakeStore();
+        new CallAcceptService(s).acceptCall("R", "U", null, null);
+        assertTrue(s.clearedRinging.isEmpty());
+    }
+
 
     static class FakeStore implements CallAcceptStore {
         final Map<String, String> hash = new LinkedHashMap<>();
+        final List<String> clearedRinging = new java.util.ArrayList<>();
+        @Override public void clearConsultantRinging(String consultantId) { clearedRinging.add(consultantId); }
         final List<Map<String, Object>> hashWrites = new CopyOnWriteArrayList<>();
         final List<Object[]> emits = new CopyOnWriteArrayList<>();
         final List<Object[]> joinEmits = new CopyOnWriteArrayList<>();

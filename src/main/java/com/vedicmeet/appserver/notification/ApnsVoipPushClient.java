@@ -71,12 +71,18 @@ public class ApnsVoipPushClient {
             String topic = isConsultant(userType) ? consultantBundleId : userBundleId;
             long now = clock.instant().getEpochSecond();
             Map<String, Object> body = new LinkedHashMap<>();
+            // Node 9711863: expiration = payload.ttl || 30 s; data carries type (default incoming_call) and ttl ('45').
+            long expirationSeconds = positiveSeconds(value(payload, "ttl"), 30);
             body.put("aps", Map.of("content-available", 1));
+            Object payloadType = value(payload, "type");
+            body.put("type", payloadType == null || payloadType.toString().isBlank() ? "incoming_call" : payloadType);
             body.put("callId", value(payload, "callId"));
             body.put("callerName", value(payload, "callerName"));
             body.put("callerImage", value(payload, "callerImage"));
             body.put("sessionId", value(payload, "sessionId"));
             body.put("callMode", value(payload, "callMode"));
+            Object payloadTtl = value(payload, "ttl");
+            body.put("ttl", payloadTtl == null || payloadTtl.toString().isBlank() || "0".equals(payloadTtl.toString()) ? "45" : payloadTtl.toString());
             body.put("callData", payload == null ? Map.of() : payload);
 
             Map<String, String> headers = new LinkedHashMap<>();
@@ -84,7 +90,7 @@ public class ApnsVoipPushClient {
             headers.put("apns-topic", topic);
             headers.put("apns-push-type", "voip");
             headers.put("apns-priority", "10");
-            headers.put("apns-expiration", String.valueOf(now + 30));
+            headers.put("apns-expiration", String.valueOf(now + expirationSeconds));
 
             NotificationHttpTransport.Response response = http.exchange("POST",
                     host + "/3/device/" + voipToken, headers, "application/json",
@@ -135,6 +141,16 @@ public class ApnsVoipPushClient {
                 .replace("-----END PRIVATE KEY-----", "")
                 .replaceAll("\\s", ""));
         return KeyFactory.getInstance("EC").generatePrivate(new PKCS8EncodedKeySpec(der));
+    }
+
+    private static long positiveSeconds(Object raw, long fallback) {
+        if (raw == null) return fallback;
+        try {
+            double parsed = raw instanceof Number n ? n.doubleValue() : Double.parseDouble(raw.toString().trim());
+            return Double.isFinite(parsed) && parsed > 0 ? (long) parsed : fallback;
+        } catch (NumberFormatException invalid) {
+            return fallback;
+        }
     }
 
     private Object value(Map<String, Object> payload, String key) {

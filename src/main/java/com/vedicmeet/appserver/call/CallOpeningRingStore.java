@@ -23,6 +23,8 @@ public class CallOpeningRingStore {
         @Override public String toString(){return "OpeningClock[redacted]";}
     }
     private final MongoTemplate mongo;private final CallOpeningAdmissionStore admissions;private final CallIntegrationOutboxService outbox;
+    // Node getExotelLegTimeoutSeconds: ring timeout (EXOTEL TIMEOUT_SECONDS, default 30) + 15 s grace.
+    @org.springframework.beans.factory.annotation.Value("${vedicmeet.exotel.timeout-seconds:30}") private int exotelRingSeconds = 30;
     public CallOpeningRingStore(MongoTemplate mongo,CallOpeningAdmissionStore admissions,CallIntegrationOutboxService outbox){this.mongo=mongo;this.admissions=admissions;this.outbox=outbox;}
 
     @Transactional(transactionManager="mongoTransactionManager")
@@ -66,7 +68,7 @@ public class CallOpeningRingStore {
         }
         if(existing!=null&&(!"java".equals(existing.get("owner"))||!List.of("COMPLETED","CANCELLED","FAILED","RETIRED").contains(String.valueOf(existing.get("status")))))
             throw review("CALL_OPEN_PREVIOUS_CLOCK_UNRECONCILED");
-        Date at=new Date();long seconds="exotel".equals(state.plan().get("courier"))?30:60;
+        Date at=new Date();long seconds="exotel".equals(state.plan().get("courier"))?com.vedicmeet.appserver.telephony.ExotelLegTimeout.seconds(exotelRingSeconds):60;
         Document intent=new Document("policy","opening-clock-v1").append("id","OPEN_CLOCK:"+UUID.randomUUID())
                 .append("operationId",proof.operationId()).append("admissionId",proof.admissionId()).append("attemptId",proof.attemptId())
                 .append("scheduledAt",at).append("sourceSeconds",seconds).append("dueAt",new Date(Math.addExact(at.getTime(),seconds*1000)))
@@ -104,7 +106,7 @@ public class CallOpeningRingStore {
     static List<?> steps(Document work){return work.get("completedSteps") instanceof List<?> list?list:List.of();}
     static long revision(Document timer){if(!(timer.get("revision") instanceof Number n)||n.longValue()<1)throw review("CALL_OPEN_TIMER_REVISION_INVALID");return ((Number)timer.get("revision")).longValue();}
     private Clock checked(CallOpeningAdmissionStore.Current state,CallOpeningAdmissionEvidence proof,Document intent){
-        Document anchor=doc(doc(state.row().get("session_info")).get("opening"));long seconds="exotel".equals(state.plan().get("courier"))?30:60;
+        Document anchor=doc(doc(state.row().get("session_info")).get("opening"));long seconds="exotel".equals(state.plan().get("courier"))?com.vedicmeet.appserver.telephony.ExotelLegTimeout.seconds(exotelRingSeconds):60;
         if(!"opening-clock-v1".equals(intent.get("policy"))||!proof.operationId().equals(intent.get("operationId"))
                 ||!proof.admissionId().equals(intent.get("admissionId"))||!proof.attemptId().equals(intent.get("attemptId"))
                 ||!Objects.equals(intent.get("id"),anchor.get("clockId"))||!clockDigest(intent).equals(anchor.get("clockDigest"))

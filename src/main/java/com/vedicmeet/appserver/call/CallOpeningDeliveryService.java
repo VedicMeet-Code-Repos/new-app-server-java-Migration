@@ -21,6 +21,7 @@ public class CallOpeningDeliveryService {
     private final PushNotificationService push;
     private final ExotelConsultationDialService pstn;
     private final CallAcceptService acceptance;
+    private ConsultantRingingMarker ringing;
 
     public CallOpeningDeliveryService(CallOpeningAdmissionStore admissions,CallOpeningRingStore rings,
             AtomicCallOpeningRepository runtime,CallOpeningClockRepository clocks,CallIntegrationOutboxService outbox,
@@ -28,6 +29,9 @@ public class CallOpeningDeliveryService {
         this.admissions=admissions;this.rings=rings;this.runtime=runtime;this.clocks=clocks;
         this.outbox=outbox;this.push=push;this.pstn=pstn;this.acceptance=acceptance;
     }
+
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    void setRingingMarker(ConsultantRingingMarker ringing){this.ringing=ringing;}
 
     /** Null = finished/superseded; a date = expected delayed work (not a failed attempt). */
     public Date process(CallIntegrationOutboxService.ClaimedJob job) {
@@ -121,14 +125,15 @@ public class CallOpeningDeliveryService {
         Document device=doc(actor==null?null:actor.get("device"));
         List<?> tokens=device.get("fcmToken") instanceof List<?> list?list:List.of();
         boolean ok=true;
+        // Node call.js:1111: mark the consultant as ringing (EX 45) before the pushes go out.
+        if("cons".equals(role)&&ringing!=null)ringing.mark(proof.consultantId(),proof.roomId());
         for(Object fingerprint:audience.get("fcm") instanceof List<?> list?list:List.of()) {
             String token=tokens.stream().filter(v->v instanceof String s && !s.isBlank()
                     && CallOpeningPayloads.fingerprint(role,"fcm",s).equals(fingerprint)).map(String.class::cast).findFirst().orElse(null);
             ok=sendOne(job,proof,role,"fcm",String.valueOf(fingerprint),token,payload,carrier,clock) && ok;
         }
-        if(voip && audience.get("voip") instanceof String hash
-                && ("user".equals(role)||(audience.get("fcm") instanceof List<?> original && !original.isEmpty()
-                && tokens.stream().anyMatch(v->v instanceof String s&&!s.isBlank())))) {
+        // Node 599ff96: VoIP is always sent when a voipToken exists (it used to need FCM tokens too).
+        if(voip && audience.get("voip") instanceof String hash) {
             String token=device.get("voipToken") instanceof String s && CallOpeningPayloads.fingerprint(role,"voip",s).equals(hash)?s:null;
             ok=sendOne(job,proof,role,"voip",hash,token,payload,false,clock) && ok;
         }

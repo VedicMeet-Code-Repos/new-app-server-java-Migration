@@ -45,6 +45,8 @@ public class ExotelConsultationCallbackProcessor {
     private final JavaCallTimerService timers;
     private final CallContinuationService continuation;
     private final boolean enabled;
+    // Node: leg 2 is rescheduled for EXOTEL ring timeout + 15 s (default 45 s).
+    @Value("${vedicmeet.exotel.timeout-seconds:30}") private int ringTimeoutSeconds = ExotelLegTimeout.DEFAULT_RING_SECONDS;
     public ExotelConsultationCallbackProcessor(ExotelConsultationStore store, StringRedisTemplate redis,
             CallAcceptService accept, CallCompletionService completion, CallMissedService missed,
             CallCancelService cancel, JavaCallTimerService timers, CallContinuationService continuation,
@@ -102,7 +104,7 @@ public class ExotelConsultationCallbackProcessor {
                     && !"accepted".equals(hash(room).get("status"))) {
                 Date receipt=event.getDate("receivedAt");
                 if (receipt==null) throw new IllegalStateException("EXOTEL_CALLBACK_RECEIPT_TIME_REQUIRED");
-                timers.scheduleMissedUntil(room,user,consultant,new Date(receipt.getTime()+30_000));
+                timers.scheduleMissedUntil(room,user,consultant,new Date(receipt.getTime()+ExotelLegTimeout.seconds(ringTimeoutSeconds)*1000L));
             }
         } else if ("user_answered".equals(state)) {
             if (live) return; // duplicate answered events never reset the billing clock

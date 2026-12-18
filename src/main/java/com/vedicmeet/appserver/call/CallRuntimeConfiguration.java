@@ -2,7 +2,7 @@ package com.vedicmeet.appserver.call;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.beans.factory.annotation.Value;
+import com.vedicmeet.appserver.config.AudioCourierResolver;
 import com.vedicmeet.appserver.telephony.ExotelConsultationDialService;
 
 /** Wires the pure call state machines to their concrete Mongo/Redis adapter. */
@@ -10,8 +10,8 @@ import com.vedicmeet.appserver.telephony.ExotelConsultationDialService;
 public class CallRuntimeConfiguration {
 
     @Bean CallOpenService callOpenService(CallOpeningPreparationStore store, ExotelConsultationDialService pstn,
-            @Value("${vedicmeet.session.audio-courier:}") String audioCourier) {
-        return new CallOpenService(store, pstn, audioCourier);
+            AudioCourierResolver courier) {
+        return new CallOpenService(store, pstn, courier);
     }
 
     @Bean CallAcceptService callAcceptService(MongoRedisCallRuntimeStore store) {
