@@ -26,6 +26,17 @@ public interface CallGuardStore {
     /** waitlist.findById(roomId).status — the current lifecycle status, or null. */
     String loadWaitlistStatus(String roomId);
 
+    /** waitlist.findById(roomId).lean(), or null; used for the effective-mode and offline-session checks. */
+    default Document loadWaitlist(String roomId) { return null; }
+
+    /**
+     * Node: waitlist.updateOne({_id, status:{$in:['waiting','missed']}}, {$set:{status:'canceled'},
+     * $push:{logs:'cancelled - consultant no longer available for this mode'}}).
+     */
+    default void cancelUnavailableWaitlist(String roomId) {
+        cancelWaitlist(roomId, "cancelled - consultant no longer available for this mode");
+    }
+
     /** True when the user clears the minimum-balance gate for this mode/coupon (seam over pricing). */
     boolean hasMinimumBalance(Document user, Document consultant, String callMode, String roomId);
 

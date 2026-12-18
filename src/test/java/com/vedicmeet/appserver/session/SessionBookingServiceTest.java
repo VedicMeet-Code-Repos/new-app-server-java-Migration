@@ -188,6 +188,8 @@ class SessionBookingServiceTest {
         @Override public Document loadConsultant(String consultantId) { return consultant; }
         @Override public boolean isUserBlocked(Object userId, Object consultantId) { return false; }
         @Override public boolean hasActiveWaitlist(String userId) { return active; }
+        boolean remedyBusy;
+        @Override public boolean isConsultantOnRemedyCall(String consultantId) { return remedyBusy; }
         @Override public void updateFcmTokens(Object userId, List<String> tokens) { updatedTokens = tokens; }
         @Override public String nextOrderId() { return "VM26SEP081"; }
         @Override public Lease acquire(String key, Duration ttl) { return new Lease(key, key + "-token"); }

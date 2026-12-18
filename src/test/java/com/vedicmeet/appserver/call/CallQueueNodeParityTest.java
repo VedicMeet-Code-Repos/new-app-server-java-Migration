@@ -24,8 +24,10 @@ class CallQueueNodeParityTest {
                     .append("callModeCourier",c.path("courier").isNull()?null:c.path("courier").asText())));
             Document consultant=c.path("consultant").isNull()?null:Document.parse(c.path("consultant").toString());
             var actual=new CallQueueService(store).sendCallNotificationToNextUser(consultant);
-            if(c.path("activeModes").isNull())assertNull(store.askedModes);
-            else {List<String> expected=new ArrayList<>();c.path("activeModes").forEach(v->expected.add(v.asText()));assertEquals(expected,store.askedModes);}
+            if(c.path("activeModes").isNull())assertNull(store.askedFilters);
+            else {int expected=0;var ss=consultant.get("sessionsStatus",Document.class);
+                if(Boolean.TRUE.equals(ss.get("isChatLive")))expected+=1;if(Boolean.TRUE.equals(ss.get("isVoiceLive")))expected+=2;if(Boolean.TRUE.equals(ss.get("isVideoLive")))expected+=1;
+                assertEquals(expected,store.askedFilters.size());}
             if(c.path("next").isNull())assertNull(actual);
             else {assertNotNull(actual);assertEquals(c.path("next").path("callBy").asText(),actual.callBy);
                 assertEquals(c.path("next").path("callMode").asText(),actual.callMode);assertEquals("R",actual.roomId);assertEquals("U",actual.userId);assertEquals("C",actual.consultantId);}

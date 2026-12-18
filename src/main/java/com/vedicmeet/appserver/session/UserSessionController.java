@@ -115,6 +115,10 @@ public class UserSessionController {
             Map<String,Object> response=failure("Internal server error");
             response.put("code",500);response.put("error","CHAT_SERVER_CALL_FAILED");
             return ResponseEntity.ok(response);
+        } catch (SessionBookingService.ConsultantBusyException busy) {
+            Map<String, Object> response = failure(message(busy));
+            response.put("code",409);response.put("error","CONSULTANT_BUSY");
+            return ResponseEntity.ok(response);
         } catch (SessionBookingService.ConsultantUnavailableException unavailable) {
             Map<String, Object> response = failure(message(unavailable));
             response.put("code",400);response.put("error",message(unavailable));

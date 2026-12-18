@@ -23,6 +23,12 @@ public interface SessionBookingStore {
 
     boolean hasActiveWaitlist(String userId);
 
+    /**
+     * Node 97c7dd7+: the consultant has a remedy_session audio/video waitlist in initiated or progress,
+     * created within the last 4 hours (the consultant is busy on a remedy call).
+     */
+    boolean isConsultantOnRemedyCall(String consultantId);
+
     void updateFcmTokens(Object userId, java.util.List<String> tokens);
 
     String nextOrderId();

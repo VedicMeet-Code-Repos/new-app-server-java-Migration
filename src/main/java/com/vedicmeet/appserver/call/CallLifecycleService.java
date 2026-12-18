@@ -76,9 +76,15 @@ public class CallLifecycleService {
             return InitiateOutcome.CANCELED_INSUFFICIENT_BALANCE;
         }
 
-        // (4) consultant toggled the mode off after the request
-        if (!isModeLive(consultant, callMode)) {
-            store.cancelWaitlist(roomId, "cancelled - consultant no longer available for this mode");
+        // (4) consultant toggled the mode off after the request. Node resolves the effective mode
+        // (chat + exotel courier counts as audio) and lets a consultant-driven offline session through.
+        Document waitlist = store.loadWaitlist(roomId);
+        String effectiveMode = resolveEffectiveCallMode(callMode, waitlist);
+        boolean offlineSessionPass = "cons".equals(callBy) && waitlist != null
+                && waitlist.get("session_info") instanceof Document info
+                && Boolean.TRUE.equals(info.get("isOfflineSession"));
+        if (!offlineSessionPass && !isModeLive(consultant, effectiveMode)) {
+            store.cancelUnavailableWaitlist(roomId);
             store.callToNextUser(consultantId, "consultant no longer available");
             return InitiateOutcome.CANCELED_MODE_UNAVAILABLE;
         }
@@ -97,13 +103,25 @@ public class CallLifecycleService {
         }
 
         // passed all gates → open the consultant-scoped call owner
-        store.openCallAs(callBy, roomId, userId, consultantId, callMode);
+        store.openCallAs(callBy, roomId, userId, consultantId, effectiveMode);
         return InitiateOutcome.INITIATED;
     }
 
-    /** Node: session → always true; chat/audio/video keyed off sessionsStatus flags. */
+    /** Node CallManager.resolveEffectiveCallMode: call→audio; non-remedy chat rows on the exotel courier are audio. */
+    static String resolveEffectiveCallMode(String callMode, Document waitlist) {
+        String normalized = "call".equals(callMode) ? "audio"
+                : (callMode == null || callMode.isEmpty() ? "chat" : callMode);
+        Document info = waitlist != null && waitlist.get("session_info") instanceof Document d ? d : null;
+        String courier = info == null || info.get("callModeCourier") == null
+                ? "" : String.valueOf(info.get("callModeCourier")).trim().toLowerCase();
+        boolean remedy = waitlist != null && "remedy_session".equals(waitlist.get("used_for"));
+        if (!remedy && "exotel".equals(courier) && "chat".equals(normalized)) return "audio";
+        return normalized;
+    }
+
+    /** Node CallManager.isConsultantLiveForMode: session and remedy rows always count as live. */
     static boolean isModeLive(Document consultant, String callMode) {
-        if ("session".equals(callMode)) return true;
+        if ("session".equals(callMode) || "remedy_session".equals(callMode)) return true;
         Document ss = consultant.get("sessionsStatus") instanceof Document
                 ? (Document) consultant.get("sessionsStatus") : new Document();
         switch (callMode == null ? "" : callMode) {
