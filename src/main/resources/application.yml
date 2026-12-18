@@ -233,6 +233,10 @@ vedicmeet:
     # Node 4820311: the courier now comes from masters.systemAudioUsage (default "exotel"), read per booking/call.
     # This env is only the fallback when the master field is blank; leave it empty to get the Node default.
     audio-courier: ${SYSTEM_AUDIO_USAGE:}
+    # Node 50ef736: record user_consultant_stats (relationship tier, minutes, spend) and the user spend segments
+    # in the post-call job. Node does this unconditionally, so parity default is ON; it is an idempotent
+    # (waitlist.isStatsRecorded) Mongo write with no outbound calls. Set false to freeze the collection.
+    user-consultant-stats-enabled: ${USER_CONSULTANT_STATS_ENABLED:true}
   live-event:
     # /live_event writes, private-call settlement and replay loops remain independently disabled
     # until the TEST mobile protocol, Redis timer and wallet-settlement soak tests pass.

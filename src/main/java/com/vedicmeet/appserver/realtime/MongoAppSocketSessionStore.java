@@ -10,6 +10,7 @@ import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.discovery.TimerReadService;
 import com.vedicmeet.appserver.security.Role;
+import com.vedicmeet.appserver.session.PostSessionChatRules;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,7 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -291,31 +293,177 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
     @Override
     @Transactional(transactionManager = "mongoTransactionManager")
     public MessageClaim claimWaitlistMessage(String waitlistId, String role, String actorId, String message) {
-        if (!Role.CONSULTANT.equals(role)) return null;
-        Document claimed = col(Collections.WAITLISTS).findOneAndUpdate(idFilter(waitlistId)
-                        .append("consultant_id", actorId)
-                        .append("session_info.messageLimit", new Document("$gt", 0)),
-                new Document("$inc", new Document("session_info.messageLimit", -1))
-                        .append("$set", new Document("updatedAt", new Date())),
-                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
-        if (claimed == null) return null;
-        int remaining = (int) whole(doc(claimed.get("session_info")).get("messageLimit"));
-        Document consultant = consultantDetails(actorId);
-        String consultantName = consultant == null ? "Consultant" : text(consultant.get("accountName"));
-        if (consultantName.isBlank()) consultantName = "Consultant";
-        String body = consultantName + " : " + (blank(message) ? "Sent a message" : message);
-        Document data = new Document("screen", "OnCallEndScreen")
-                .append("params", new Document("waitlistId", waitlistId)
-                        .append("roomId", claimed.get("threadId")).append("channel", "chat")
-                        .append("callStatus", claimed.get("status")))
-                .append("waitlistId", waitlistId).append("roomId", claimed.get("threadId"))
-                .append("channel", "chat").append("callStatus", claimed.get("status"))
-                .append("permissions", postChatPermissions());
-        outbox.enqueue("APP_PUSH:POST_CHAT:" + waitlistId + ":" + remaining,
-                "APP_PUSH_NOTIFICATION", new Document("targetId", claimed.get("user_id"))
-                        .append("targetType", "user").append("title", "Vedic Meet")
-                        .append("body", body).append("data", data));
+        return claimWaitlistMessage(waitlistId, role, actorId, message, Instant.now());
+    }
+
+    /**
+     * Node PostSessionChatService.validateAndRecordMessage (554e0d9): tier rules from
+     * user_consultant_stats, per-role counters, query chats, then the recipient push. The status is read,
+     * but the counter itself is claimed with a guarded atomic update, so two racing sends can never both
+     * take the last message. Both participants may send; anyone else is rejected.
+     */
+    MessageClaim claimWaitlistMessage(String waitlistId, String role, String actorId, String message, Instant now) {
+        boolean consultant = Role.CONSULTANT.equals(role);
+        if (!consultant && !Role.USER.equals(role)) return null;
+        Participants p = participants(waitlistId, role, actorId);
+        if (p == null) return rejected("Session record not found");
+        Document waitlist = p.waitlist();
+        String usedFor = text(waitlist.get("used_for"));
+        // Remedy Studio chats are governed by the remedy order state (Node RemedyStudioService), not ported yet.
+        if ("remedy_session".equals(usedFor)) return null;
+
+        boolean query = "query".equals(usedFor);
+        Document stats = query ? null : statsRow(p);
+        Map<String, Object> status = PostSessionChatRules.status(waitlist, stats, consultant ? "cons" : "user", now);
+        if (!Boolean.TRUE.equals(status.get("canSend"))) {
+            Object reason = status.get("reason");
+            return rejected(reason == null ? "Message limit reached or chat window expired" : text(reason));
+        }
+        if (query && !consultant && PostSessionChatRules.lineCount(message) > 2) {
+            return rejected(PostSessionChatRules.QUERY_TWO_LINE_REJECTION);
+        }
+
+        String side = consultant ? "consultantSent" : "userSent";
+        boolean daily = Boolean.TRUE.equals(status.get("isDaily"));
+        long sentBefore = status.get("myMessagesSent") instanceof Number n ? n.longValue() : 0;
+        String scope;
+        Document claimed;
+        if (query) {
+            scope = "q";
+            int limit = PostSessionChatRules.QUERY_MESSAGE_LIMIT;
+            Document inc = new Document("session_info.queryChat." + side, 1)
+                    .append("session_info.postSessionChat." + side, 1);
+            if (consultant) inc.append("session_info.messageLimit", -1);
+            claimed = col(Collections.WAITLISTS).findOneAndUpdate(
+                    new Document(participantFilter(waitlistId, role, actorId))
+                            .append("$or", counterGuard("session_info.queryChat." + side, limit)),
+                    new Document("$inc", inc).append("$set", new Document("updatedAt", new Date())),
+                    new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+            if (claimed != null && consultant) recordFirstQueryReply(claimed);
+        } else if (daily) {
+            String today = PostSessionChatRules.todayKeyIst(now);
+            scope = today;
+            Object userOid = id(p.userId());
+            Object consultantOid = id(p.consultantId());
+            int limit = PostSessionChatRules.rule(text(status.get("tier"))).limit(consultant);
+            col(Collections.USER_CONSULTANT_STATS).updateOne(
+                    new Document("userId", userOid).append("consultantId", consultantOid)
+                            .append("dailyChat.date", new Document("$ne", today)),
+                    new Document("$set", new Document("dailyChat.date", today)
+                            .append("dailyChat.consultantSent", 0).append("dailyChat.userSent", 0)));
+            Document statsClaim = col(Collections.USER_CONSULTANT_STATS).findOneAndUpdate(
+                    new Document("userId", userOid).append("consultantId", consultantOid)
+                            .append("dailyChat.date", today)
+                            .append("$or", counterGuard("dailyChat." + side, limit)),
+                    new Document("$inc", new Document("dailyChat." + side, 1)),
+                    new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+            claimed = statsClaim == null ? null : waitlist;
+        } else {
+            scope = "s";
+            int limit = PostSessionChatRules.rule(text(status.get("tier"))).limit(consultant);
+            Document inc = new Document("session_info.postSessionChat." + side, 1);
+            // Keep the legacy messageLimit in step for older clients (Node does the same).
+            if (consultant) inc.append("session_info.messageLimit", -1);
+            claimed = col(Collections.WAITLISTS).findOneAndUpdate(
+                    new Document(participantFilter(waitlistId, role, actorId))
+                            .append("$or", counterGuard("session_info.postSessionChat." + side, limit)),
+                    new Document("$inc", inc).append("$set", new Document("updatedAt", new Date())),
+                    new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER));
+        }
+        if (claimed == null) return rejected("Message limit reached");
+
+        long remainingBefore = status.get("myMessagesRemaining") instanceof Number n ? n.longValue() : 1;
+        int remaining = (int) Math.max(0, (remainingBefore == 0 ? 1 : remainingBefore) - 1);
+        enqueueRecipientPush(claimed, waitlistId, consultant, message, scope + ":" + side + ":" + (sentBefore + 1));
         return new MessageClaim(claimed, remaining);
+    }
+
+    /** Server-visible status for {@code room_remaining_time} on a completed session (participants only). */
+    @Override
+    public Map<String, Object> postSessionChatStatus(String waitlistId, String role, String actorId) {
+        if (!Role.CONSULTANT.equals(role) && !Role.USER.equals(role)) return null;
+        Participants p = participants(waitlistId, role, actorId);
+        if (p == null || !"completed".equals(p.waitlist().get("status"))) return null;
+        boolean query = "query".equals(p.waitlist().get("used_for"));
+        return PostSessionChatRules.status(p.waitlist(), query ? null : statsRow(p),
+                Role.CONSULTANT.equals(role) ? "cons" : "user", Instant.now());
+    }
+
+    private Document statsRow(Participants p) {
+        if (!ObjectId.isValid(p.userId()) || !ObjectId.isValid(p.consultantId())) return null;
+        return col(Collections.USER_CONSULTANT_STATS).find(new Document("userId", new ObjectId(p.userId()))
+                .append("consultantId", new ObjectId(p.consultantId()))).first();
+    }
+
+    private Document participantFilter(String waitlistId, String role, String actorId) {
+        return idFilter(waitlistId).append(Role.USER.equals(role) ? "user_id" : "consultant_id", actorId);
+    }
+
+    /** Counter below the limit, or not yet created (Node $inc creates it). */
+    private List<Document> counterGuard(String field, int limit) {
+        return List.of(new Document(field, new Document("$lt", limit)),
+                new Document(field, new Document("$exists", false)));
+    }
+
+    private MessageClaim rejected(String reason) { return new MessageClaim(null, 0, reason); }
+
+    /** Node: the first consultant reply of a query records the response time once. */
+    private void recordFirstQueryReply(Document updated) {
+        List<?> logs = updated.get("logs") instanceof List<?> l ? l : List.of();
+        boolean alreadyLogged = false;
+        Object acceptedAt = null;
+        for (Object entry : logs) {
+            if (!(entry instanceof Document log)) continue;
+            if ("consultant first message sent".equals(log.get("callStatus"))) alreadyLogged = true;
+            if (acceptedAt == null && "query accepted by consultant".equals(log.get("callStatus")))
+                acceptedAt = log.get("timestamp");
+        }
+        if (alreadyLogged) return;
+        long accepted = acceptedAt instanceof Number n ? n.longValue()
+                : acceptedAt instanceof Date d ? d.getTime()
+                : updated.get("updatedAt") instanceof Date u ? u.getTime() : System.currentTimeMillis();
+        long nowMs = System.currentTimeMillis();
+        long responseSeconds = Math.max(0, Math.round((nowMs - accepted) / 1000.0));
+        // Idempotent: only the update that still finds no such log writes it.
+        col(Collections.WAITLISTS).updateOne(
+                new Document("_id", updated.get("_id")).append("logs.callStatus",
+                        new Document("$ne", "consultant first message sent")),
+                new Document("$push", new Document("logs", new Document("callStatus", "consultant first message sent")
+                        .append("timestamp", nowMs).append("responseTimeSeconds", responseSeconds)
+                        .append("consultantId", text(updated.get("consultant_id")))))
+                        .append("$set", new Document("session_info.queryChat.firstMessageResponseTimeSeconds",
+                                responseSeconds)));
+    }
+
+    private void enqueueRecipientPush(Document claimed, String waitlistId, boolean consultantSent,
+                                      String message, String key) {
+        if (consultantSent) {
+            Document consultant = consultantDetails(text(claimed.get("consultant_id")));
+            String consultantName = consultant == null ? "Consultant" : text(consultant.get("accountName"));
+            if (consultantName.isBlank()) consultantName = "Consultant";
+            String body = consultantName + " : " + (blank(message) ? "Sent a message" : message);
+            Document data = new Document("screen", "OnCallEndScreen")
+                    .append("params", new Document("waitlistId", waitlistId)
+                            .append("roomId", claimed.get("threadId")).append("channel", "chat")
+                            .append("callStatus", claimed.get("status")))
+                    .append("waitlistId", waitlistId).append("roomId", claimed.get("threadId"))
+                    .append("channel", "chat").append("callStatus", claimed.get("status"))
+                    .append("permissions", postChatPermissions());
+            outbox.enqueue("APP_PUSH:POST_CHAT:" + waitlistId + ":" + key,
+                    "APP_PUSH_NOTIFICATION", new Document("targetId", claimed.get("user_id"))
+                            .append("targetType", "user").append("title", "Vedic Meet")
+                            .append("body", body).append("data", data));
+            return;
+        }
+        // Node: a user's follow-up now reaches the consultant as a chat_message push.
+        String userName = text(doc(claimed.get("request_form")).get("firstName"));
+        if (userName.isBlank()) userName = "User";
+        outbox.enqueue("APP_PUSH:POST_CHAT:" + waitlistId + ":" + key,
+                "APP_PUSH_NOTIFICATION", new Document("targetId", claimed.get("consultant_id"))
+                        .append("targetType", "cons").append("title", userName + " sent a message!")
+                        .append("body", blank(message) ? "You have received a new follow-up message." : message)
+                        .append("data", new Document("type", "chat_message")
+                                .append("threadId", claimed.get("threadId")).append("waitlistId", waitlistId)));
     }
 
     @Override

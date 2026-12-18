@@ -94,6 +94,41 @@ class AppSocketSessionServiceTest {
     }
 
     @Test
+    void userMayNowSendAndTheCallbackCarriesTheTierReasonAndRemainingCount() {
+        Fixture f = fixture();
+        when(f.store.claimWaitlistMessage(WAIT, Role.USER, USER, "hi"))
+                .thenReturn(new AppSocketSessionStore.MessageClaim(new Document(), 3));
+        var ok = f.service.canSendMessage(Role.USER, USER, WAIT, "hi");
+        assertEquals(Boolean.TRUE, ok.get("canSend"));
+        assertEquals("Message sent successfully", ok.get("message"));
+        assertEquals(3, ok.get("remaining"));
+
+        when(f.store.claimWaitlistMessage(WAIT, Role.USER, USER, "hi")).thenReturn(
+                new AppSocketSessionStore.MessageClaim(null, 0,
+                        "Only consultant can send post-session messages in this tier"));
+        var denied = f.service.canSendMessage(Role.USER, USER, WAIT, "hi");
+        assertEquals(Boolean.FALSE, denied.get("canSend"));
+        assertEquals("Only consultant can send post-session messages in this tier", denied.get("message"));
+    }
+
+    @Test
+    void completedRoomStatusReturnsTheStoreStatusOrNodesMinusTwoFallback() {
+        Fixture f = fixture();
+        java.util.Map<String, Object> status = java.util.Map.of("time", 120L, "canSend", true, "tier", "repeat");
+        when(f.store.postSessionChatStatus(WAIT, Role.USER, USER)).thenReturn(status);
+        assertEquals(status, f.service.completedRoomStatus(Role.USER, USER, WAIT));
+
+        when(f.store.postSessionChatStatus(WAIT, Role.USER, "stranger")).thenReturn(null);
+        var fallback = f.service.completedRoomStatus(Role.USER, "stranger", WAIT);
+        assertEquals(-2L, fallback.get("time"));
+        assertEquals(false, fallback.get("canSend"));
+
+        when(f.store.postSessionChatStatus(WAIT, Role.USER, USER)).thenThrow(new RuntimeException("boom"));
+        assertEquals(-2L, f.service.completedRoomStatus(Role.USER, USER, WAIT).get("time"));
+        assertEquals(-2L, f.service.completedRoomStatus(Role.USER, USER, null).get("time"));
+    }
+
+    @Test
     void presenceFailureIsNonFatal() {
         Fixture f = fixture();
         doThrow(new RuntimeException("Mongo unavailable")).when(f.store)

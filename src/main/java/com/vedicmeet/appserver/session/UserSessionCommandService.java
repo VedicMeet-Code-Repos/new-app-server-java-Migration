@@ -153,7 +153,10 @@ public class UserSessionCommandService {
                 .append("consultant_id", null).append("requested_time", 0).append("request_form", form)
                 .append("coupon", null).append("session_info", new Document("price", 0)
                         .append("platformShare", 0).append("mode", "chat")
-                        .append("canConsultantAccessHistory", true).append("messageLimit", 3)
+                        .append("canConsultantAccessHistory", true).append("messageLimit", 5)
+                        // Node 50ef736: queries allow 5 messages each way (counters read by PostSessionChatRules).
+                        .append("queryChat", new Document("consultantLimit", 5).append("userLimit", 5)
+                                .append("consultantSent", 0).append("userSent", 0))
                         .append("isSessionExtended", false).append("holdAmount", 0)
                         .append("bookType", "DEFAULT").append("isTriedAgainAfterMissed", false)
                         .append("isBoosted", false).append("dayKey", day))

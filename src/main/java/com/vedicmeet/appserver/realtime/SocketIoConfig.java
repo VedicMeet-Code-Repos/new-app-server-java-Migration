@@ -130,8 +130,15 @@ public class SocketIoConfig {
         app.addEventListener(SocketEvents.CHECK_CALL_STATUS, Map.class, (client, data, ack) ->
                 withClient(client, () -> ack.sendAckData(dispatcher.checkCallStatus(text(data, "roomId")))));
         app.addEventListener(SocketEvents.ROOM_REMAINING_TIME, Map.class, (client, data, ack) ->
-                withClient(client, () -> ack.sendAckData(dispatcher.roomRemainingTime(
-                        text(data, "roomId"), text(data, "callStatus")))));
+                withClient(client, () -> {
+                    // Node 554e0d9: a completed session answers with the post-session chat tier status.
+                    if ("completed".equals(text(data, "callStatus"))) {
+                        ack.sendAckData(appSessions.completedRoomStatus(
+                                clientRole(client), clientId(client), text(data, "roomId")));
+                        return;
+                    }
+                    ack.sendAckData(dispatcher.roomRemainingTime(text(data, "roomId"), text(data, "callStatus")));
+                }));
         app.addEventListener(SocketEvents.JOIN_ROOM, Map.class, (client, data, ack) -> {
             String roomId = text(data, "roomId");
             if (roomId != null && !roomId.isBlank()) client.joinRoom(roomId);

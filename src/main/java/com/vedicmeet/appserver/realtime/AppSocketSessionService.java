@@ -180,8 +180,25 @@ public class AppSocketSessionService {
                                               String message) {
         AppSocketSessionStore.MessageClaim claim = store.claimWaitlistMessage(
                 requireText(waitlistId, "waitlistId"), role, actorId, message);
-        return claim == null ? permission(false, "Message limit reached")
-                : permission(true, "Message sent successfully");
+        if (claim == null || claim.source() == null) {
+            return permission(false, claim == null || claim.rejection() == null
+                    ? "Message limit reached" : claim.rejection());
+        }
+        // Node 554e0d9 also reports how many messages the sender has left in this tier/window.
+        Map<String, Object> allowed = permission(true, "Message sent successfully");
+        allowed.put("remaining", claim.remaining());
+        return allowed;
+    }
+
+    /** Node room_remaining_time for a completed session: tier, window and remaining messages. */
+    public Map<String, Object> completedRoomStatus(String role, String actorId, String roomId) {
+        Map<String, Object> status = null;
+        try {
+            if (roomId != null && !roomId.isBlank()) status = store.postSessionChatStatus(roomId, role, actorId);
+        } catch (RuntimeException ignored) {
+            // Node answers {time:-2, canSend:false} on any failure.
+        }
+        return status != null ? status : map("time", -2L, "canSend", false);
     }
 
     public Map<String, Object> canSendLeaveMessage(String role, String actorId,

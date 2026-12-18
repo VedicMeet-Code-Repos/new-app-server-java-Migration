@@ -36,11 +36,18 @@ public class MasterService {
     private final MongoTemplate mongo;
     private final CacheService cache;
     private final AppConstants constants;
+    private RechargeOptionsService rechargeOptions;
 
     public MasterService(MongoTemplate mongo, CacheService cache, AppConstants constants) {
         this.mongo = mongo;
         this.cache = cache;
         this.constants = constants;
+        this.rechargeOptions = new RechargeOptionsService(mongo);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setRechargeOptions(RechargeOptionsService rechargeOptions) {
+        if (rechargeOptions != null) this.rechargeOptions = rechargeOptions;
     }
 
     @SuppressWarnings("unchecked")
@@ -50,6 +57,7 @@ public class MasterService {
 
         Map<String, Object> cached = cache.get(cacheKey, Map.class);
         if (cached != null) {
+            sortGiftsByCoin(cached);
             return cached;
         }
 
@@ -88,8 +96,9 @@ public class MasterService {
                 new Document("title", 1).append("createdAt", 1),
                 new Document("createdAt", -1));
 
+        // Node 554e0d9: gifts are listed cheapest first.
         List<Document> giftList = find(Collections.GIFTS,
-                new Document("status", true), null, null);
+                new Document("status", true), null, new Document("coin", 1));
 
         Document masterData = coll(Collections.MASTERS)
                 .find(new Document())
@@ -98,8 +107,12 @@ public class MasterService {
                         .append("Vimshottari", 0).append("vimShotriDasha", 0))
                 .first();
 
+        // Node 091602d: the editable per-stage recharge rules ship with the master list (seeded on first read).
+        Document rechargeOptionsConfig = rechargeOptions.getOrInitConfig(null, false);
+
         List<Document> rechargeList = find(Collections.MEMBERSHIP_DISCOUNTS,
-                new Document("status", true).append("type", "recharge").append("platform", deviceType),
+                new Document("status", true).append("type", "recharge")
+                        .append("platform", new Document("$in", List.of(deviceType, "ALL"))),
                 new Document("rechargeAmount", 1).append("rechargeCoins", 1)
                         .append("rechargeDiscount", 1).append("rechargeOfferExpiry", 1)
                         .append("discountPercentage", 1).append("applicableOnConsultationComplete", 1),
@@ -145,6 +158,7 @@ public class MasterService {
         result.put("masterData", masterData);
         result.put("giftList", giftList);
         result.put("rechargeList", rechargeList);
+        result.put("rechargeOptionsConfig", rechargeOptionsConfig);
         result.put("membershipPlans", membershipPlans);
         result.put("communityList", communityList);
         result.put("rewardUrl", constants.tagRewardsBanner);
@@ -152,6 +166,18 @@ public class MasterService {
     }
 
     // ---- helpers ----
+
+    /** Node 554e0d9 also re-sorts gifts of an already cached payload (cheapest first). */
+    @SuppressWarnings("unchecked")
+    static void sortGiftsByCoin(Map<String, Object> payload) {
+        if (!(payload.get("giftList") instanceof List<?> gifts)) return;
+        ((List<Object>) gifts).sort((a, b) -> Double.compare(coin(a), coin(b)));
+    }
+
+    private static double coin(Object gift) {
+        Object value = gift instanceof Map<?, ?> m ? m.get("coin") : null;
+        return value instanceof Number n ? n.doubleValue() : 0;
+    }
 
     private MongoCollection<Document> coll(String name) {
         return mongo.getCollection(name);
