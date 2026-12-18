@@ -54,7 +54,8 @@ public class AppConstants {
         public static final String WARNINGS = "warnings";                  // model 'warnings'
         public static final String CONSULTANT_BOOSTS = "consultant_boosts";// model 'consultant_boosts'
         public static final String STATS = "stats";                        // model 'stats'
-        public static final String SEED_MASTERS = "seed_masters";          // model 'seed_master' -> pluralized (confirmed vs Node model)
+        public static final String USER_CONSULTANT_STATS = "user_consultant_stats"; // model userConsultantStats (Node user-consultant-stats-model.js)
+        public static final String SEED_MASTERS = "seed_masters";        // model 'seed_master' -> pluralized (confirmed vs Node model)
         public static final String FEEDBACKS = "feedbacks";                // model 'feedbacks'
         public static final String HOROSCOPES = "horoscopes";              // model 'horoscopes'
         public static final String USER_INTAKE_FORMS = "user_intake_forms";// model 'user_intake_forms'
