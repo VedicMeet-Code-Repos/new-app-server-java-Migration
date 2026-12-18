@@ -145,7 +145,7 @@ class ConsultationFollowUpNotificationNodeParityTest {
         when(followUp.send(any())).thenReturn(
                 new ConsultationFollowUpNotificationService.RouteResult(503, responseBody));
         ResponseEntity<Map<String, Object>> response =
-                new NotificationOpenController(followUp).consultationFollowUp(request());
+                new NotificationOpenController(followUp, mock(QuickQueryNotificationOpenService.class)).consultationFollowUp(request());
         assertEquals(HttpStatus.SERVICE_UNAVAILABLE, response.getStatusCode());
         assertEquals(responseBody, response.getBody());
     }

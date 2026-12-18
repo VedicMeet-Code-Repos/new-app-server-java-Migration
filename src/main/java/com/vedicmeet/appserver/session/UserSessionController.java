@@ -185,8 +185,13 @@ public class UserSessionController {
         if (!commandsEnabled) return failure("Java user-session commands are disabled");
         if (!outboxWorkerEnabled) return failure("Java query integrations are not ready");
         try {
-            UserSessionCommandService.QuickQueryResult result =
-                    commands.createQuickQuery(requireUser(principal), body);
+            Document user = users.load(principal);
+            if (user == null) {
+                Map<String, Object> invalid = failure("User session is invalid. Please log in again.");
+                invalid.put("code", "INVALID_USER");
+                return invalid;
+            }
+            UserSessionCommandService.QuickQueryResult result = commands.createQuickQuery(user, body);
             Map<String, Object> data = new LinkedHashMap<>();
             data.put("id", result.id()); data.put("dayKey", result.dayKey()); data.put("status", result.status());
             Map<String, Object> response = success(data);
@@ -195,6 +200,10 @@ public class UserSessionController {
         } catch (UserSessionCommandService.DailyQueryLimitException limit) {
             Map<String, Object> response = failure(limit.getMessage());
             response.put("code", "DAILY_LIMIT");
+            return response;
+        } catch (UserSessionCommandService.QuickQueryRejectedException rejected) {
+            Map<String, Object> response = failure(rejected.getMessage());
+            response.put("code", rejected.code());
             return response;
         } catch (Exception error) { return failure(message(error)); }
     }
