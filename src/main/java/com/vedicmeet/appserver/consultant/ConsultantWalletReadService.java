@@ -67,7 +67,10 @@ public class ConsultantWalletReadService {
             if(fallback.isEmpty()||ConsultantWalletOverviewPlan.net(fallback)<=0)position=0;
         }
         Document master=mongo.getCollection(Collections.MASTERS).find().first();
-        return ConsultantWalletOverviewPlan.result(window,lifetime,weekly,earning,available,position,master);
+        Map<String,Object> result=ConsultantWalletOverviewPlan.result(window,lifetime,weekly,earning,available,position,master);
+        // Node 554e0d9: the payout period the admin chose to show on the consultant wallet
+        result.put("walletPaymentInfo",WalletPayoutVisibility.consultantInfo(mongo,consultantId));
+        return result;
     }
 
     private List<Document> overviewRows(int query,ObjectId actor,ConsultantWalletOverviewPlan.Window window) {

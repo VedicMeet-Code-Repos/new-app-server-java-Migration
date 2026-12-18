@@ -132,7 +132,107 @@ public class BannerMetricsService {
         m.put("missedGoalLabel", Math.max(0, progressMissed - GOAL_PERCENTAGE));
         m.put("conversionGoalLabel", Math.min(100, progressConv + GOAL_PERCENTAGE));
         m.put("onlineGoalHours", ONLINE_GOAL_HOURS);
+        m.putAll(loadConsultantQueryMetrics(consultantIdStr, dayStart, dayEnd));
         return m;
+    }
+
+    /**
+     * loadConsultantQueryMetrics (Node 554e0d9): quick-query counters for the "Daily Queries" card.
+     *
+     * <p>FAITHFUL(node-bug): the Node find() literal has two {@code $or} keys, so the second wins and
+     * the first (today's dayKey / createdAt / updatedAt filter) is silently dropped. The counters are
+     * therefore taken over every query the consultant was dispatched or accepted, not only today's.
+     * Kept as Node serves it so Java and Node show the same numbers; the later conversion count does
+     * keep its day filter.</p>
+     */
+    @SuppressWarnings("unchecked")
+    Map<String, Object> loadConsultantQueryMetrics(String consId, Date dayStart, Date dayEnd) {
+        String todayKey = java.time.Instant.now().toString().substring(0, 10);
+        List<Document> queries = mongo.getCollection(Collections.WAITLISTS)
+                .find(new Document("used_for", "query").append("$or", Arrays.asList(
+                        new Document("consultant_id", consId),
+                        new Document("logs.consultantId", consId))))
+                .projection(new Document("consultant_id", 1).append("logs", 1).append("user_id", 1)
+                        .append("session_info", 1).append("createdAt", 1))
+                .into(new ArrayList<>());
+
+        long queryGiven = 0, queryAccepted = 0, queryMissed = 0;
+        double totalResponseSeconds = 0;
+        long responseCount = 0;
+        java.util.Set<String> acceptedUserIds = new java.util.LinkedHashSet<>();
+        for (Document q : queries) {
+            boolean acceptedByMe = consId.equals(String.valueOf(q.get("consultant_id")));
+            List<Document> logs = documents(q.get("logs"));
+            boolean dispatchedToMe = false, missedByMe = false;
+            Document firstMessage = null;
+            for (Document l : logs) {
+                String status = l.get("callStatus") == null ? null : String.valueOf(l.get("callStatus"));
+                boolean mine = consId.equals(String.valueOf(l.get("consultantId")));
+                if ("query dispatched to consultant".equals(status) && mine) dispatchedToMe = true;
+                if ("consultant missed/timed out".equals(status) && mine) missedByMe = true;
+                if (firstMessage == null && "consultant first message sent".equals(status)) firstMessage = l;
+            }
+            if (dispatchedToMe || acceptedByMe) queryGiven++;
+            if (acceptedByMe) {
+                queryAccepted++;
+                if (q.get("user_id") != null) acceptedUserIds.add(String.valueOf(q.get("user_id")));
+                Object rt = firstMessage == null ? null : firstMessage.get("responseTimeSeconds");
+                Object queryChat = q.get("session_info") instanceof Document si ? si.get("queryChat") : null;
+                Object fallback = queryChat instanceof Document qc ? qc.get("firstMessageResponseTimeSeconds") : null;
+                if (rt instanceof Number n) {
+                    totalResponseSeconds += n.doubleValue();
+                    responseCount++;
+                } else if (fallback instanceof Number n && n.doubleValue() != 0) {
+                    totalResponseSeconds += n.doubleValue();
+                    responseCount++;
+                }
+            }
+            if (missedByMe) queryMissed++;
+        }
+
+        long totalIncomingTried = Math.max(queryGiven, queryAccepted + queryMissed);
+
+        // users who took a query with this consultant and then completed a private_call (today)
+        long queryConversions = 0;
+        if (!acceptedUserIds.isEmpty()) {
+            queryConversions = mongo.getCollection(Collections.WAITLISTS).countDocuments(
+                    new Document("used_for", "private_call").append("consultant_id", consId)
+                            .append("user_id", new Document("$in", new ArrayList<>(acceptedUserIds)))
+                            .append("status", "completed")
+                            .append("$or", Arrays.asList(
+                                    new Document("session_info.dayKey", todayKey),
+                                    new Document("createdAt", new Document("$gte", dayStart).append("$lte", dayEnd)))));
+        }
+
+        String avg = "0s";
+        if (responseCount > 0) {
+            long avgSeconds = Math.round(totalResponseSeconds / responseCount);
+            if (avgSeconds < 60) avg = avgSeconds + "s";
+            else {
+                long mins = avgSeconds / 60, secs = avgSeconds % 60;
+                avg = secs > 0 ? mins + "m " + secs + "s" : mins + "m";
+            }
+        }
+        long acceptanceRate = totalIncomingTried > 0
+                ? Math.round(queryAccepted / (double) totalIncomingTried * 100) : 100;
+        long conversionPct = queryAccepted > 0 ? Math.round(queryConversions / (double) queryAccepted * 100) : 0;
+
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("queryGiven", queryGiven);
+        out.put("queryAccepted", queryAccepted);
+        out.put("queryMissed", queryMissed);
+        out.put("totalIncomingTried", totalIncomingTried);
+        out.put("queryConversions", queryConversions);
+        out.put("conversionPct", conversionPct);
+        out.put("avgResponseTimeFormatted", avg);
+        out.put("queryAcceptanceRate", acceptanceRate);
+        return out;
+    }
+
+    private static List<Document> documents(Object value) {
+        List<Document> out = new ArrayList<>();
+        if (value instanceof List<?> list) for (Object o : list) if (o instanceof Document d) out.add(d);
+        return out;
     }
 
     private String todaySummaryFromConversionProgress(int progressConv) {
@@ -180,10 +280,40 @@ public class BannerMetricsService {
         online.put("progress", formatOnlineDurationSeconds(((Number) metrics.get("totalOnlineTime")).longValue()));
         online.put("content", data == null ? null : data.get("online_time"));
 
+        Object queryContent = data == null ? null : data.get("query_performance");
+        long given = num(metrics.get("queryGiven")), accepted = num(metrics.get("queryAccepted")),
+                missedQ = num(metrics.get("queryMissed")), tried = num(metrics.get("totalIncomingTried")),
+                conversions = num(metrics.get("queryConversions")), conversionPct = num(metrics.get("conversionPct"));
+        Object avg = metrics.get("avgResponseTimeFormatted");
+        Map<String, Object> queries = new LinkedHashMap<>();
+        queries.put("id", "query-performance");
+        queries.put("title", "Daily\nQueries");
+        queries.put("goal", "Today's Goal : 100%");
+        queries.put("progress", num(metrics.get("queryAcceptanceRate")));
+        queries.put("content", jsTruthy(queryContent) ? queryContent
+                : "Track your daily quick queries, acceptance rate, conversions to private calls, and average response time.");
+        queries.put("details", Arrays.asList(
+                detail("Query Given", given + " / " + tried),
+                detail("Query Accepted", accepted + " / " + tried),
+                detail("Query Missed", missedQ + " / " + tried),
+                detail("Query Conversion", conversions + " (" + conversionPct + "%)"),
+                detail("Query Response Time", jsTruthy(avg) ? avg : "0s")));
+
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("todaySummary", todaySummaryFromConversionProgress(progressConv));
-        out.put("bannerList", Arrays.asList(missed, conv, online));
+        out.put("bannerList", Arrays.asList(missed, conv, online, queries));
         return out;
+    }
+
+    private static long num(Object value) {
+        return value instanceof Number n ? n.longValue() : 0;
+    }
+
+    private static boolean jsTruthy(Object value) {
+        if (value == null) return false;
+        if (value instanceof Boolean b) return b;
+        if (value instanceof Number n) return n.doubleValue() != 0;
+        return !String.valueOf(value).isEmpty();
     }
 
     private Map<String, Object> detail(String label, Object value) {

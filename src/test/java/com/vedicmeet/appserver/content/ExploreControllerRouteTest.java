@@ -34,7 +34,7 @@ class ExploreControllerRouteTest {
                         ? "GET:" + String.join(",", method.getAnnotation(GetMapping.class).value())
                         : "PUT:" + String.join(",", method.getAnnotation(PutMapping.class).value()))
                 .collect(Collectors.toSet());
-        assertEquals(Set.of("GET:", "GET:/comments", "GET:/bookmark_list", "GET:/counts", "PUT:/action"),
+        assertEquals(Set.of("GET:", "GET:/comments", "GET:/bookmark_list", "GET:/counts", "PUT:/action", "PUT:/view"),
                 routes);
         for (Method method : ExploreController.class.getDeclaredMethods()) {
             if (method.isAnnotationPresent(GetMapping.class) || method.isAnnotationPresent(PutMapping.class)) {

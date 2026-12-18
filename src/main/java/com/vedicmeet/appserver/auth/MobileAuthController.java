@@ -147,8 +147,9 @@ public class MobileAuthController {
         Document appDetails = users.authAppDetails(platform, userType);
         if (principal == null) {
             if ("invalid".equals(request.getAttribute(JwtAuthFilter.AUTH_ERROR_ATTR))) {
-                return status(HttpStatus.INTERNAL_SERVER_ERROR,
-                        LegacyAuthResponse.mobile(false, null, "Failed to fetch user details", null));
+                // Node 554e0d9: a bad or expired token is 401 (it used to fall into the 500 catch-all)
+                return status(HttpStatus.UNAUTHORIZED,
+                        LegacyAuthResponse.mobile(false, null, "Invalid or expired token", null));
             }
             return ok(LegacyAuthResponse.mobile(false, null, "Authorization token required",
                     Map.of("appDetails", appDetails)));
@@ -156,6 +157,8 @@ public class MobileAuthController {
         try {
             return ok(LegacyAuthResponse.mobile(true, null, null,
                     users.verifyCurrent(principal, platform, userType)));
+        } catch (UserAuthService.AccountNotFound notFound) {
+            return ok(LegacyAuthResponse.mobile(false, null, notFound.getMessage(), null));
         } catch (Exception error) {
             return status(HttpStatus.INTERNAL_SERVER_ERROR,
                     LegacyAuthResponse.mobile(false, null, "Failed to fetch user details", null));

@@ -75,8 +75,9 @@ public class ConsultantDetailsService {
         List<Document> consultantDetails = mongo.getCollection(Collections.CONSULTANTS)
                 .aggregate(parsePipeline(mainJson)).into(new ArrayList<>());
 
+        // Node 554e0d9 (be46146): gifts are listed cheapest first.
         List<Document> giftList = mongo.getCollection(Collections.GIFTS)
-                .find(new Document("status", true)).into(new ArrayList<>());
+                .find(new Document("status", true)).sort(new Document("coin", 1)).into(new ArrayList<>());
 
         // --- 2) similar consultants: dynamic $match built from the first result ---
         Document query = new Document("status", true).append("isDeleted", false).append("isAdminVerify", true);

@@ -37,14 +37,14 @@ public class ConsultantAuthController {
         this.mapper = mapper;
     }
 
-    @PostMapping(value = "/v2/v1/cons/signUp", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value = {"/v2/v1/cons/signUp", "/v2/v1/cons/signup"}, consumes = MediaType.APPLICATION_JSON_VALUE)
     @MigrationWrite
     public ResponseEntity<LegacyAuthResponse> signUpJson(
             @RequestBody AuthRequests.ConsultantSignupRequest request) {
         return signUp(request, null);
     }
 
-    @PostMapping(value = "/v2/v1/cons/signUp", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = {"/v2/v1/cons/signUp", "/v2/v1/cons/signup"}, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @MigrationWrite
     public ResponseEntity<LegacyAuthResponse> signUpMultipart(
             @RequestParam Map<String, String> form,

@@ -237,6 +237,12 @@ vedicmeet:
     # in the post-call job. Node does this unconditionally, so parity default is ON; it is an idempotent
     # (waitlist.isStatsRecorded) Mongo write with no outbound calls. Set false to freeze the collection.
     user-consultant-stats-enabled: ${USER_CONSULTANT_STATS_ENABLED:true}
+  discovery:
+    # Node c7c8c93 and 476dd57: consultant list ranking. Online consultants are shuffled after the page is cut
+    # (a random 5 of the isTop ones first), the weekly/repeat-customer statistics no longer rank, and remedy
+    # chat sessions do not mark a consultant busy. Node does this always, so parity default is ON.
+    # It only changes read ordering. Set false for the old 735a12d ranking.
+    consultant-list-node-drift-enabled: ${CONSULTANT_LIST_NODE_DRIFT_ENABLED:true}
   live-event:
     # /live_event writes, private-call settlement and replay loops remain independently disabled
     # until the TEST mobile protocol, Redis timer and wallet-settlement soak tests pass.

@@ -89,6 +89,13 @@ public class ConsultantRecordingService {
         if (!truthy(input.get("roomName"))) throw new IllegalArgumentException("roomName required");
         String waitlistObjectId = waitlistObjectId(input);
         boolean canUpdateWaitlist = ObjectId.isValid(waitlistObjectId);
+        // Node 554e0d9: the video egress records one participant, chosen from the waitlist's consultant and user
+        Document waitlist = canUpdateWaitlist
+                ? mongo.getCollection(Collections.WAITLISTS).find(new Document("_id", new ObjectId(waitlistObjectId))).first()
+                : null;
+        String consultantIdentity = identityText(waitlist == null ? null : waitlist.get("consultant_id"));
+        if (consultantIdentity == null) consultantIdentity = identityText(actor.get("_id"));
+        String userIdentity = identityText(waitlist == null ? null : waitlist.get("user_id"));
         List<Document> activeEgresses;
         try {
             activeEgresses = liveKit.activeRecordings(roomName);
@@ -105,7 +112,7 @@ public class ConsultantRecordingService {
 
         Document recording = liveKit.startRecording(roomName,
                 waitlistObjectId.isEmpty() ? null : waitlistObjectId,
-                Boolean.TRUE.equals(input.get("isVideo")));
+                Boolean.TRUE.equals(input.get("isVideo")), consultantIdentity, userIdentity);
         String egressId = firstText(recording.get("egressId"), recording.get("egress_id"));
         String url = recordingUrl(recording);
         if (canUpdateWaitlist) {
@@ -122,6 +129,10 @@ public class ConsultantRecordingService {
                     new Document("_id", new ObjectId(waitlistObjectId)), update);
         }
         return new StartResult("Recording started successfully", recording);
+    }
+
+    private static String identityText(Object value) {
+        return value == null || String.valueOf(value).isEmpty() ? null : String.valueOf(value);
     }
 
     public StopResult stop(Document actor, Map<String, Object> input) {

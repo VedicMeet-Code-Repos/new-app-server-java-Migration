@@ -97,7 +97,7 @@ class LiveKitEgressProtocolParityTest {
         assertEquals(c.path("start").path("status").asInt(),result.status());
         assertEquals(canonical(c.path("start").path("safeBody")),canonical(MAPPER.valueToTree(result.body())),c.path("name").asText());
         assertUpdate(c.path("start").path("updates"),f,before,after);
-        verify(f.waitlists,never()).find(any(Bson.class));
+        verify(f.waitlists).find(any(Bson.class)); // Node 554e0d9 loads the waitlist first, to pick the egress identities
     }
     @ParameterizedTest(name="{index}") @MethodSource("cases")
     void stopCallbackMatchesSourceEnvelopeAndWrites(JsonNode c)throws Exception {
@@ -191,7 +191,7 @@ class LiveKitEgressProtocolParityTest {
             when(waitlists.find(any(Bson.class))).thenReturn(query);when(query.projection(any(Bson.class))).thenReturn(query);
             when(query.first()).thenReturn(new Document("egressId","EG_TEST"));
             when(provider.activeRecordings(anyString())).thenReturn(List.of());
-            when(provider.startRecording(anyString(),any(),anyBoolean())).thenReturn(result);when(provider.stopRecording(anyString())).thenReturn(result);
+            when(provider.startRecording(anyString(),any(),anyBoolean())).thenReturn(result);when(provider.startRecording(anyString(),any(),anyBoolean(),any(),any())).thenReturn(result);when(provider.stopRecording(anyString())).thenReturn(result);
         }
     }
 }

@@ -42,7 +42,9 @@ class PostCallNoticeIdentityTest {
         ObjectId id=((Document)filter.getValue()).getObjectId("_id");Document notice=((Document)update.getValue()).get("$setOnInsert",Document.class).append("_id",id);
         com.mongodb.client.FindIterable<Document> found=mock(com.mongodb.client.FindIterable.class);when(found.first()).thenReturn(notice);
         when(f.collection(Collections.NOTIFICATIONS).find(new Document("_id",id))).thenReturn(found);
+        when(f.collection(Collections.NOTIFICATIONS).updateOne(any(Bson.class),any(Bson.class))).thenReturn(com.mongodb.client.result.UpdateResult.acknowledged(0,0L,null));
         assertSame(notice,new com.vedicmeet.appserver.notification.NotificationService(f.mongo).markRead(new Document("_id",user),id.toHexString()));
-        verify(f.collection(Collections.NOTIFICATIONS)).updateOne(new Document("_id",id),new Document("$push",new Document("readByReceiver",user)));
+        // Node 554e0d9: opening the notice is the atomic first-open ($addToSet read + clicked), not a bare $push
+        verify(f.collection(Collections.NOTIFICATIONS)).updateOne(new Document("_id",id).append("clickedByReceiver",new Document("$ne",user)),new Document("$addToSet",new Document("clickedByReceiver",user).append("readByReceiver",user)));
     }
 }

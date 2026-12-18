@@ -1,6 +1,7 @@
 package com.vedicmeet.appserver.admin;
 
 import com.vedicmeet.appserver.config.AppConstants;
+import com.vedicmeet.appserver.consultant.WalletPayoutVisibility;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.springframework.beans.factory.annotation.Value;
@@ -150,6 +151,14 @@ public class AdminPayoutService {
         return PayoutMath.payable(availableBalance,payment);
     }
 
+    public Map<String, Object> walletPayoutVisibility() {
+        return WalletPayoutVisibility.get(mongo);
+    }
+
+    public Map<String, Object> setWalletPayoutVisibility(Map<String, Object> input) {
+        return WalletPayoutVisibility.set(mongo, input);
+    }
+
     public Map<String, Object> specificMonth(Map<String, String> query) {
         return listForSpecificMonth(query);
     }
@@ -175,6 +184,15 @@ public class AdminPayoutService {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("finalList", consultants);
         result.put("total", consultants.size());
+        // Node 554e0d9: which payout period the consultant wallet currently shows, and whether it is this one
+        Map<String, Object> visibility = new LinkedHashMap<>(WalletPayoutVisibility.get(mongo));
+        String thisPeriod = ((month == null ? "" : month) + " " + (year == null ? "" : year))
+                .replaceAll("\\s+", " ").trim().toLowerCase(java.util.Locale.ROOT);
+        Object shown = visibility.get("period");
+        visibility.put("isThisMonthVisible", Boolean.TRUE.equals(visibility.get("showOnWallet"))
+                && shown != null && !String.valueOf(shown).isEmpty()
+                && String.valueOf(shown).toLowerCase(java.util.Locale.ROOT).equals(thisPeriod));
+        result.put("walletPayoutVisibility", visibility);
         if (prevPayoutTrack == null) {
             result.put("prevPayoutTrack", null);
         } else {
