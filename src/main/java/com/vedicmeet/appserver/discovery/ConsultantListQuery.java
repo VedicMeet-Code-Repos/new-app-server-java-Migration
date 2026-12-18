@@ -65,7 +65,9 @@ final class ConsultantListQuery {
         if(!Set.of("CALL","CHAT").contains(mode))mode="";
         return new Parameters(match,(page-1)*limit,limit,languages,problems,mode);
     }
-    static List<Document> pipeline(Parameters p,List<ObjectId> busy) {
+    static List<Document> pipeline(Parameters p,List<ObjectId> busy) {return pipeline(p,busy,false);}
+    /** nodeDrift = Node 554e0d9: the weekly/repeat/busy-time ranking fields are gone and isTop breaks ties. */
+    static List<Document> pipeline(Parameters p,List<ObjectId> busy,boolean nodeDrift) {
         Object live=p.mode.equals("CALL")?op("$eq","$sessionsStatus.isVoiceLive",true)
             :p.mode.equals("CHAT")?op("$eq","$sessionsStatus.isChatLive",true)
             :op("$or",op("$eq","$sessionsStatus.isChatLive",true),op("$eq","$sessionsStatus.isVoiceLive",true));
@@ -80,14 +82,18 @@ final class ConsultantListQuery {
             .append("sortPriority",cond(live,cond(op("$in","$_id",busy),1,0),2))
             .append("problemPriority",cond(p.problems.isEmpty()?false:matches("$expertise",p.problems),0,1))
             .append("languagePriority",cond(matches("$language",p.languages),0,1));
-        for(String field:List.of("WeeklyCallOnline","WeeklyChatOnline","repeatCustomerCount","newCustomerCount","loyalCustomerCount","busyTimeMinutes","queryConversionCount"))
+        if(!nodeDrift)for(String field:List.of("WeeklyCallOnline","WeeklyChatOnline","repeatCustomerCount","newCustomerCount","loyalCustomerCount","busyTimeMinutes","queryConversionCount"))
             fields.put(field,op("$ifNull","$"+field,0));
         fields.put("tag","$details.tag");
         Document sort=new Document("sortPriority",1).append("rankingPriority",1).append("sortRank",1);
-        if(p.mode.equals("CALL"))sort.put("WeeklyCallOnline",-1);
-        if(p.mode.equals("CHAT"))sort.put("WeeklyChatOnline",-1);
-        sort.append("languagePriority",1).append("repeatCustomerCount",-1).append("newCustomerCount",-1)
-            .append("queryConversionCount",-1).append("loyalCustomerCount",-1).append("problemPriority",1).append("busyTimeMinutes",-1);
+        if(nodeDrift) {
+            sort.append("isTop",-1).append("languagePriority",1).append("problemPriority",1);
+        } else {
+            if(p.mode.equals("CALL"))sort.put("WeeklyCallOnline",-1);
+            if(p.mode.equals("CHAT"))sort.put("WeeklyChatOnline",-1);
+            sort.append("languagePriority",1).append("repeatCustomerCount",-1).append("newCustomerCount",-1)
+                .append("queryConversionCount",-1).append("loyalCustomerCount",-1).append("problemPriority",1).append("busyTimeMinutes",-1);
+        }
         return List.of(new Document("$match",p.match),new Document("$addFields",fields),
             new Document("$facet",new Document("list",List.of(new Document("$sort",sort),new Document("$skip",numeric(p.skip)),new Document("$limit",numeric(p.limit))))
                 .append("count",List.of(new Document("$count","total")))));

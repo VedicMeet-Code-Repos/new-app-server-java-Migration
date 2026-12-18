@@ -53,7 +53,9 @@ class ConsultantWalletOverviewNodeParityTest {
         });
         ObjectId actor=new ObjectId(FIXTURES.getString("actor"));Clock clock=Clock.fixed(Instant.parse(fixture.getString("when")),ZoneOffset.UTC);
         var service=new ConsultantWalletReadService(mongo,clock);
-        Map<String,Object> actual=service.wallet(new Document("_id",actor),(Document)fixture.get("input"));
+        Map<String,Object> actual=new java.util.LinkedHashMap<>(service.wallet(new Document("_id",actor),(Document)fixture.get("input")));
+        // Node 554e0d9 appended walletPaymentInfo (not in the 735a12d fixture); with no payout-visibility row it is the hidden default.
+        assertEquals(WalletPayoutVisibility.empty(),actual.remove("walletPaymentInfo"),name+" walletPaymentInfo");
         assertEquals(tree(fixture.get("expected")),tree(actual),name+" response");
         assertEquals(tree(fixture.get("pipelines")),tree(captured),name+" ordered queries");
         verify(ledger,times(captured.size())).aggregate(anyList());

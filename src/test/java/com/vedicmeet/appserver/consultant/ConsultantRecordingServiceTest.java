@@ -57,7 +57,10 @@ class ConsultantRecordingServiceTest {
                 .append("fileResults", List.of(new Document("location",
                         "s3://test-bucket/recordings/file name.ogg")));
         when(liveKit.activeRecordings("room-1")).thenReturn(List.of());
-        when(liveKit.startRecording("room-1", waitlistId.toHexString(), false)).thenReturn(egress);
+        ObjectId waitlistConsultant = new ObjectId(), waitlistUser = new ObjectId();
+        waitlistQueryFor(waitlistId, waitlistConsultant.toHexString(), waitlistUser.toHexString());
+        when(liveKit.startRecording("room-1", waitlistId.toHexString(), false,
+                waitlistConsultant.toHexString(), waitlistUser.toHexString())).thenReturn(egress);
 
         assertSame(egress, service.start(actor,
                 Map.of("roomName", "room-1", "waitlistId", waitlistId.toHexString())));
@@ -77,16 +80,25 @@ class ConsultantRecordingServiceTest {
         assertEquals(set.get("recordingUrl"), recording.get("url"));
         assertInstanceOf(Date.class, recording.get("startedAt"));
         assertEquals("active", recording.get("status"));
-        verify(waitlists, never()).find(any(Bson.class));
+    }
+
+    /** Node loads the waitlist first: its consultant_id / user_id become the egress identities. */
+    @SuppressWarnings("unchecked")
+    private void waitlistQueryFor(ObjectId waitlistId, String consultantId, String userId) {
+        FindIterable<Document> found = mock(FindIterable.class);
+        when(found.first()).thenReturn(new Document("_id", waitlistId)
+                .append("consultant_id", consultantId).append("user_id", userId));
+        when(waitlists.find(new Document("_id", waitlistId))).thenReturn(found);
     }
 
     @Test
     void invalidWaitlistIdIsUsedAsSessionPrefixButDoesNotUpdateWaitlist() {
         Document egress = new Document("egressId", "EG-2");
         when(liveKit.activeRecordings("room")).thenReturn(List.of());
-        when(liveKit.startRecording("room", "invalid", false)).thenReturn(egress);
+        String me = actor.getObjectId("_id").toHexString();
+        when(liveKit.startRecording("room", "invalid", false, me, null)).thenReturn(egress);
         assertSame(egress, service.start(actor, Map.of("roomName", "room", "waitlistId", "invalid")));
-        verify(liveKit).startRecording("room", "invalid", false);
+        verify(liveKit).startRecording("room", "invalid", false, me, null);
         verifyNoInteractions(waitlists);
     }
 
@@ -102,7 +114,7 @@ class ConsultantRecordingServiceTest {
         assertEquals(200, result.status());
         assertEquals("Recording already active for this room", result.body().get("message"));
         assertSame(first, result.body().get("data"));
-        verify(liveKit, never()).startRecording(anyString(), any(), anyBoolean());
+        verify(liveKit, never()).startRecording(anyString(), any(), anyBoolean(), any(), any());
         verifyNoInteractions(waitlists);
     }
 
@@ -110,11 +122,12 @@ class ConsultantRecordingServiceTest {
     void activeLookupFailureContinuesWithRequestedVideoRecording() {
         when(liveKit.activeRecordings("room")).thenThrow(new IllegalStateException("lookup failed"));
         Document egress = new Document("egressId", "EG-video");
-        when(liveKit.startRecording("room", null, true)).thenReturn(egress);
+        String me = actor.getObjectId("_id").toHexString();
+        when(liveKit.startRecording("room", null, true, me, null)).thenReturn(egress);
 
         assertSame(egress, service.start(actor, Map.of("roomName", "room", "isVideo", true)));
 
-        verify(liveKit).startRecording("room", null, true);
+        verify(liveKit).startRecording("room", null, true, me, null);
         verifyNoInteractions(waitlists);
     }
 

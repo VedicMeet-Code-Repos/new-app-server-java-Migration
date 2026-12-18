@@ -266,27 +266,36 @@ public class UserAuthService {
                 request.deviceUUID, request.deviceType, request.voipToken);
     }
 
+    /** GET /auth/verify finds no live account: Node answers HTTP 200 {success:false, message}. */
+    public static final class AccountNotFound extends AuthException {
+        public AccountNotFound(String message) { super(message); }
+    }
+
+    /**
+     * GET /auth/verify (Node 554e0d9). A consultant must be admin-verified, active and not deleted;
+     * a user must be active and not deleted. Anything else raises {@link AccountNotFound}. A token
+     * that is neither user nor consultant (admin) only gets the app details.
+     */
     public Map<String, Object> verifyCurrent(AuthPrincipal principal, String platform, String userType) {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("appDetails", authAppVersions.details(platform, userType));
         if (principal == null) return data;
-        Document account = null;
-        if (principal.getPhone() != null) {
-            account = Role.CONSULTANT.equals(principal.getRole())
-                    ? repository.findConsultantByPhone(principal.getPhone(), principal.getPhonePrefix(), false)
-                    : repository.findUserByPhone(principal.getPhone(), principal.getPhonePrefix(), false);
+        if (Role.CONSULTANT.equals(principal.getRole())) {
+            Document account = principal.getPhone() == null ? null
+                    : repository.findVerifiedActiveConsultantByPhone(principal.getPhone(), principal.getPhonePrefix());
+            if (account == null) throw new AccountNotFound("Consultant not found");
+            data.put("consultant", withMediaUrl(account));
+            data.put("hasRecentExploreContent", true);
+        } else if (Role.USER.equals(principal.getRole())) {
+            Document account = null;
+            if (principal.getEmail() != null) {
+                account = repository.findActiveUserByDetailsEmail(principal.getEmail());
+            } else if (principal.getPhone() != null) {
+                account = repository.findActiveUserByPhone(principal.getPhone(), principal.getPhonePrefix());
+            }
+            if (account == null) throw new AccountNotFound("User not found");
+            data.put("user", withMediaUrl(account));
         }
-        if (account == null && principal.getEmail() != null) {
-            account = Role.CONSULTANT.equals(principal.getRole())
-                    ? repository.findConsultantByEmail(principal.getEmail(), false)
-                    : repository.findUserByEmail(principal.getEmail(), false);
-        }
-        if (account == null) throw new AuthException(
-                Role.CONSULTANT.equals(principal.getRole()) ? "Consultant not found" : "User not found");
-        if (Role.CONSULTANT.equals(principal.getRole())) requireConsultantActive(account);
-        else requireUserActive(account);
-        data.put(Role.CONSULTANT.equals(principal.getRole()) ? "consultant" : "user",
-                withMediaUrl(account));
         return data;
     }
 

@@ -93,9 +93,20 @@ class AdminPayoutServiceTest {
         FindIterable<Document> trackIter = findReturning(List.of(new Document("month", "1").append("year", "2024")
                         .append("payoutSheet", "sheet.xlsx")));
         when(tracks.find(any(Bson.class))).thenReturn(trackIter);
+        // Node 554e0d9: the list also says which period the consultant wallet currently shows
+        MongoCollection<Document> seeds = collection(mongo, Collections.SEED_MASTERS);
+        var stub1 = findReturning(List.of(new Document("for", "consultantWalletPayoutVisibility")
+                .append("data", new Document("showOnWallet", true).append("month", "1").append("year", "2024"))));
+        when(seeds.find(any(Bson.class))).thenReturn(stub1);
 
         Map<String, Object> out = service(mongo).specificMonth(Map.of("month", "1", "year", "2024"));
 
+        Map<?, ?> visibility = (Map<?, ?>) out.get("walletPayoutVisibility");
+        assertEquals(true, visibility.get("showOnWallet"));
+        assertEquals("1 2024", visibility.get("period"));
+        assertEquals(true, visibility.get("isThisMonthVisible"));
+        assertEquals(List.of("finalList", "total", "walletPayoutVisibility", "prevPayoutTrack"),
+                new java.util.ArrayList<>(out.keySet()));
         assertEquals(1, out.get("total"));
         assertEquals(1, ((List<?>) out.get("finalList")).size());
         Document track = (Document) out.get("prevPayoutTrack");
@@ -112,9 +123,15 @@ class AdminPayoutServiceTest {
         MongoCollection<Document> tracks = collection(mongo, Collections.CONSULTANT_PAYOUT_TRACKS);
         FindIterable<Document> track = findReturning(List.of());
         when(tracks.find(any(Bson.class))).thenReturn(track);
+        MongoCollection<Document> seeds = collection(mongo, Collections.SEED_MASTERS);
+        var stub2 = findReturning(List.of());
+        when(seeds.find(any(Bson.class))).thenReturn(stub2);
 
         Map<String, Object> out = service(mongo).specificMonth(Map.of("month", "1", "year", "2024"));
 
+        Map<?, ?> visibility = (Map<?, ?>) out.get("walletPayoutVisibility");
+        assertEquals(false, visibility.get("showOnWallet"));
+        assertEquals(false, visibility.get("isThisMonthVisible"));
         assertEquals(0, out.get("total"));
         assertNull(out.get("prevPayoutTrack"));
     }

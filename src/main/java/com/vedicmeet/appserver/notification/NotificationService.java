@@ -67,11 +67,121 @@ public class NotificationService {
         Document isReadExit = mongo.getCollection(Collections.NOTIFICATIONS)
                 .find(new Document("_id", new ObjectId(notificationId))).first();
         if (isReadExit != null) {
-            mongo.getCollection(Collections.NOTIFICATIONS).updateOne(
-                    new Document("_id", new ObjectId(notificationId)),
-                    new Document("$push", new Document("readByReceiver", user.getObjectId("_id"))));
+            // Node 554e0d9: opening an inbox row is the first-open click, not a bare $push.
+            registerFirstOpen(isReadExit, user.getObjectId("_id"));
         }
         return isReadExit;
+    }
+
+    private static final long TRACK_TITLE_WINDOW_MS = 7L * 24 * 60 * 60 * 1000;
+
+    /**
+     * _registerFirstOpen (Node 554e0d9): one atomic updateOne marks the row read + clicked by this
+     * user ($addToSet, guarded by clickedByReceiver $ne). Only the call that actually flipped it
+     * counts ONE unique click for the campaign (scheduled notification clickCount, automation
+     * delivery openedAt, notification batch totalClicked), so concurrent calls never double count.
+     */
+    boolean registerFirstOpen(Document row, ObjectId userId) {
+        UpdateResult res = mongo.getCollection(Collections.NOTIFICATIONS).updateOne(
+                new Document("_id", row.get("_id")).append("clickedByReceiver", new Document("$ne", userId)),
+                new Document("$addToSet", new Document("clickedByReceiver", userId)
+                        .append("readByReceiver", userId)));
+        if (res.getModifiedCount() <= 0) return false;
+
+        Document data = row.get("data") instanceof Document d ? d : new Document();
+
+        ObjectId scheduledId = validId(data.get("scheduledNotificationId"));
+        if (scheduledId != null) {
+            mongo.getCollection(Collections.SCHEDULED_NOTIFICATIONS).updateOne(
+                    new Document("_id", scheduledId), new Document("$inc", new Document("clickCount", 1)));
+        }
+
+        ObjectId deliveryId = validId(data.get("automationDeliveryId"));
+        if (deliveryId != null) {
+            mongo.getCollection("vedicmeet_automation_deliveries").updateOne(
+                    new Document("_id", deliveryId).append("userId", userId).append("openedAt", null),
+                    new Document("$set", new Document("openedAt", new Date())));
+        }
+
+        ObjectId batchId = validId(data.get("batchId"));
+        if (batchId != null) {
+            UpdateResult tracked = mongo.getCollection("notification_trackings").updateOne(
+                    new Document("batchId", batchId).append("userId", userId)
+                            .append("clicked", new Document("$ne", true)),
+                    new Document("$set", new Document("clicked", true).append("clickedAt", new Date())));
+            if (tracked.getModifiedCount() > 0) {
+                mongo.getCollection("notification_batches").updateOne(
+                        new Document("_id", batchId), new Document("$inc", new Document("totalClicked", 1)));
+            }
+        }
+        return true;
+    }
+
+    /**
+     * trackClick (Node 554e0d9) behind POST /v1/notification/track_click: the app calls it when a push
+     * is tapped. Resolves this user's inbox row for the campaign (notificationId, else a campaign id,
+     * else title+body within 7 days) and counts a unique click. Every outcome is a normal result map.
+     */
+    public Map<String, Object> trackClick(Map<String, Object> input, Document user) {
+        ObjectId userId = user.getObjectId("_id");
+        Map<String, Object> in = input == null ? Map.of() : input;
+        ObjectId notificationId = validId(in.get("notificationId"));
+        ObjectId scheduledId = validId(in.get("scheduledNotificationId"));
+        ObjectId deliveryId = validId(in.get("automationDeliveryId"));
+        ObjectId batchId = validId(in.get("batchId"));
+        Object title = in.get("title");
+        Object body = in.get("body");
+
+        Document query = new Document("receiverId", userId);
+        String campaignField = null;
+        if (notificationId != null) {
+            query.append("_id", notificationId);
+        } else if (scheduledId != null) {
+            campaignField = "data.scheduledNotificationId";
+            query.append(campaignField, scheduledId.toHexString());
+        } else if (deliveryId != null) {
+            campaignField = "data.automationDeliveryId";
+            query.append(campaignField, deliveryId.toHexString());
+        } else if (batchId != null) {
+            campaignField = "data.batchId";
+            query.append(campaignField, batchId.toHexString());
+        } else if (truthy(title) && truthy(body)) {
+            // admin push without a campaign id: same title + message, last 7 days
+            query.append("title", String.valueOf(title)).append("message", String.valueOf(body))
+                    .append("createdAt", new Document("$gte", new Date(clock.millis() - TRACK_TITLE_WINDOW_MS)));
+        } else {
+            return trackResult(false, "no_campaign_id");
+        }
+
+        // one click per user per campaign, even when several inbox rows exist for it
+        if (campaignField != null) {
+            Document already = mongo.getCollection(Collections.NOTIFICATIONS)
+                    .find(new Document(query).append("clickedByReceiver", userId))
+                    .projection(new Document("_id", 1)).first();
+            if (already != null) return trackResult(false, "already_counted");
+        }
+
+        Document row = mongo.getCollection(Collections.NOTIFICATIONS).find(query)
+                .sort(new Document("createdAt", -1)).projection(new Document("_id", 1).append("data", 1)).first();
+        if (row == null) return trackResult(false, "inbox_row_not_found");
+
+        boolean counted = registerFirstOpen(row, userId);
+        return trackResult(counted, counted ? "counted" : "already_counted");
+    }
+
+    private static Map<String, Object> trackResult(boolean tracked, String reason) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("tracked", tracked);
+        result.put("reason", reason);
+        return result;
+    }
+
+    /** mongoose.isValidObjectId on a truthy value; returns the ObjectId or null. */
+    private static ObjectId validId(Object value) {
+        if (value == null) return null;
+        if (value instanceof ObjectId id) return id;
+        String text = String.valueOf(value);
+        return ObjectId.isValid(text) ? new ObjectId(text) : null;
     }
 
     /**

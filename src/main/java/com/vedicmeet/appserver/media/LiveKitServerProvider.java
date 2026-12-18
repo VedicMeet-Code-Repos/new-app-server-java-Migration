@@ -36,6 +36,8 @@ public class LiveKitServerProvider implements LiveKitProvider, AutoCloseable {
             .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
     private static final int MAX_ERROR_BYTES = 16 * 1024;
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LiveKitServerProvider.class);
+
     private final boolean enabled;
     private final String serverUrl;
     private final String apiKey;
@@ -93,6 +95,10 @@ public class LiveKitServerProvider implements LiveKitProvider, AutoCloseable {
         return startRecording(roomName, null, false);
     }
 
+    /**
+     * The pinned 735a12d behaviour: one room composite egress (audio-only for an audio call). The video chain
+     * of Node 554e0d9 is the 5-argument overload, which the consultant start-recording route uses.
+     */
     @Override
     public Document startRecording(String roomName, String sessionId, boolean isVideo) {
         requireReady();
@@ -114,6 +120,111 @@ public class LiveKitServerProvider implements LiveKitProvider, AutoCloseable {
                     roomName, new EncodedOutputs(output, null, null, null),
                     "", null, null, !isVideo, false, "").execute();
             return body(response, "LIVEKIT_START_RECORDING_FAILED");
+        } catch (IOException failure) {
+            throw new IllegalStateException("LIVEKIT_START_RECORDING_FAILED", failure);
+        }
+    }
+
+    /** A room participant as far as the egress choice is concerned. */
+    record ParticipantView(String identity, boolean publishesVideo) {}
+
+    /**
+     * Node target selection: the first non-egress participant publishing video, else the consultant, else
+     * the user, else the first non-egress participant, else the consultant or user identity. With no
+     * participants (or a failed lookup) the target stays the consultant identity.
+     */
+    static String pickEgressIdentity(List<ParticipantView> participants, String consultantIdentity, String userIdentity) {
+        if (participants == null || participants.isEmpty()) return consultantIdentity;
+        ParticipantView withVideo = null, firstReal = null, matchConsultant = null, matchUser = null;
+        for (ParticipantView p : participants) {
+            boolean egressBot = p.identity() != null && p.identity().startsWith("EG_");
+            if (withVideo == null && !egressBot && p.publishesVideo()) withVideo = p;
+            if (firstReal == null && !egressBot) firstReal = p;
+            if (matchConsultant == null && consultantIdentity != null && consultantIdentity.equals(p.identity())) matchConsultant = p;
+            if (matchUser == null && userIdentity != null && userIdentity.equals(p.identity())) matchUser = p;
+        }
+        if (withVideo != null) return withVideo.identity();
+        if (matchConsultant != null) return matchConsultant.identity();
+        if (matchUser != null) return matchUser.identity();
+        if (firstReal != null) return firstReal.identity();
+        if (consultantIdentity != null && !consultantIdentity.isEmpty()) return consultantIdentity;
+        return userIdentity;
+    }
+
+    // The three LiveKit calls the video chain is made of, separate so the chain can be tested.
+    List<ParticipantView> listParticipants(String roomName) throws IOException {
+        egress(); // creates the shared HTTP client
+        String httpUrl = serverUrl.replaceFirst("^wss://", "https://").replaceFirst("^ws://", "http://");
+        Response<List<livekit.LivekitModels.ParticipantInfo>> response = io.livekit.server.RoomServiceClient
+                .createClient(httpUrl, apiKey, apiSecret, () -> egressHttpClient).listParticipants(roomName).execute();
+        if (!response.isSuccessful() || response.body() == null) {
+            throw new IllegalStateException("LIVEKIT_LIST_PARTICIPANTS_FAILED_HTTP_" + response.code());
+        }
+        List<ParticipantView> views = new java.util.ArrayList<>();
+        for (livekit.LivekitModels.ParticipantInfo info : response.body()) {
+            boolean video = info.getTracksList().stream()
+                    .anyMatch(t -> t.getType() == livekit.LivekitModels.TrackType.VIDEO);
+            views.add(new ParticipantView(info.getIdentity(), video));
+        }
+        return views;
+    }
+
+    Document startParticipantEgress(String roomName, String identity, LivekitEgress.EncodedFileOutput output)
+            throws IOException {
+        return body(egress().startParticipantEgress(roomName, identity,
+                new EncodedOutputs(output, null, null, null)).execute(), "LIVEKIT_START_RECORDING_FAILED");
+    }
+
+    Document startCompositeEgress(String roomName, LivekitEgress.EncodedFileOutput output, String layout,
+                                  boolean audioOnly) throws IOException {
+        return body(egress().startRoomCompositeEgress(roomName, new EncodedOutputs(output, null, null, null),
+                layout, null, null, audioOnly, false, "").execute(), "LIVEKIT_START_RECORDING_FAILED");
+    }
+
+    @Override
+    public Document startRecording(String roomName, String sessionId, boolean isVideo,
+                                   String consultantIdentity, String userIdentity) {
+        if (!isVideo) return startRecording(roomName, sessionId, false);
+        requireReady();
+        requireS3();
+        required(roomName, "ROOM_NAME_REQUIRED");
+        LivekitEgress.S3Upload destination = LivekitEgress.S3Upload.newBuilder()
+                .setAccessKey(s3AccessKey).setSecret(s3Secret).setRegion(s3Region)
+                .setBucket(s3Bucket).build();
+        String prefix = sessionId == null || sessionId.isEmpty() ? roomName : sessionId;
+        String extension = isVideo ? "mp4" : "ogg";
+        LivekitEgress.EncodedFileType fileType = isVideo
+                ? LivekitEgress.EncodedFileType.MP4 : LivekitEgress.EncodedFileType.OGG;
+        String path = "recordings/" + prefix + "-" + System.currentTimeMillis() + "." + extension;
+        LivekitEgress.EncodedFileOutput output = LivekitEgress.EncodedFileOutput.newBuilder()
+                .setFileType(fileType).setFilepath(path).setDisableManifest(true)
+                .setS3(destination).build();
+        try {
+            // video call (Node 554e0d9): participant egress -> composite grid -> audio-only
+            String target = consultantIdentity;
+            try {
+                target = pickEgressIdentity(listParticipants(roomName), consultantIdentity, userIdentity);
+            } catch (IOException | RuntimeException listFailure) {
+                log.warn("LiveKit could not list room participants before egress: {}", listFailure.getMessage());
+            }
+            if (target != null && !target.isEmpty()) {
+                try {
+                    return startParticipantEgress(roomName, target, output);
+                } catch (IOException | RuntimeException participantFailure) {
+                    log.warn("LiveKit participant video egress failed: {}", participantFailure.getMessage());
+                }
+            }
+            try {
+                return startCompositeEgress(roomName, output, "grid", false);
+            } catch (IOException | RuntimeException compositeFailure) {
+                log.warn("LiveKit room composite video egress failed: {}", compositeFailure.getMessage());
+            }
+            log.warn("LiveKit all video egress methods failed, falling back to audio-only egress");
+            LivekitEgress.EncodedFileOutput audioOutput = LivekitEgress.EncodedFileOutput.newBuilder()
+                    .setFileType(LivekitEgress.EncodedFileType.OGG)
+                    .setFilepath("recordings/" + prefix + "-" + System.currentTimeMillis() + ".ogg")
+                    .setDisableManifest(true).setS3(destination).build();
+            return startCompositeEgress(roomName, audioOutput, "", true);
         } catch (IOException failure) {
             throw new IllegalStateException("LIVEKIT_START_RECORDING_FAILED", failure);
         }

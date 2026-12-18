@@ -54,6 +54,26 @@ public class AuthRepository {
         return collection(Collections.CONSULTANTS).find(filter).first();
     }
 
+    /** GET /auth/verify (Node 554e0d9): only a verified, active, non-deleted consultant passes. */
+    public Document findVerifiedActiveConsultantByPhone(String phone, String prefix) {
+        return collection(Collections.CONSULTANTS).find(new Document("details.phone", phone)
+                .append("details.phonePrefix", prefix).append("isAdminVerify", true)
+                .append("status", true).append("isDeleted", false)).first();
+    }
+
+    /** GET /auth/verify (Node): live user by token email, matching details.email exactly. */
+    public Document findActiveUserByDetailsEmail(String email) {
+        return collection(Collections.USERS).find(new Document("details.email", email)
+                .append("isDeleted", false).append("status", true)).first();
+    }
+
+    /** GET /auth/verify (Node): live user by token phone + prefix. */
+    public Document findActiveUserByPhone(String phone, String prefix) {
+        return collection(Collections.USERS).find(new Document("details.phone", phone)
+                .append("details.phonePrefix", prefix).append("isDeleted", false)
+                .append("status", true)).first();
+    }
+
     public Document findConsultantByPhone(String phone, boolean includeDeleted) {
         Document filter = new Document("details.phone", phone);
         if (!includeDeleted) filter.append("isDeleted", false);
