@@ -218,6 +218,13 @@ public class PushNotificationService {
                 ? "session_start.mp3" : "default");
         aps.put("badge", 1);
         if (includeNotification) aps.put("alert", mapOf("title", title, "body", body));
+        // Node 5c7e44d notification.js: the consultant no-response notice always shows an iOS banner with its
+        // "connect another consultant" action category and wakes the app (content-available).
+        if (String.valueOf(normalized.get("notificationActions")).contains("consultant_now")) {
+            aps.put("alert", mapOf("title", title, "body", body));
+            aps.put("category", "consultant_no_response_category");
+        }
+        if ("consultant_no_response".equals(normalized.get("type"))) aps.put("content-available", 1);
         Map<String, Object> apnsPayload = new LinkedHashMap<>();
         apnsPayload.put("aps", aps);
         apnsPayload.putAll(normalized);

@@ -112,6 +112,12 @@ public class MongoCallGuardStore implements CallGuardStore {
             return wallet >= required;
         }
 
+        // Node 52abc61: a discount snapshot locked at book time whose offer is no longer returned by
+        // getActiveOffer keeps gating on the booked holdAmount instead of the (now undiscounted) price.
+        if (coupon != null && !"session".equals(w.getString("used_for")) && session.get("holdAmount") != null) {
+            return wallet >= num(session.get("holdAmount"));
+        }
+
         if (coupon == null && !"session".equals(w.getString("used_for"))) {
             double requiredBalance = (requestedTime / 60.0) * pricePerUnit * 0.75;
             return wallet >= requiredBalance;

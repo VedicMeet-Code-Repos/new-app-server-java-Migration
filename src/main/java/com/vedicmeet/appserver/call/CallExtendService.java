@@ -21,6 +21,8 @@ public class CallExtendService {
     }
 
     public boolean extendCall(String roomId, long additionalSeconds) {
+        // Node 87622a7 extendTimer: floor(Number(additionalSeconds)); a non-positive extension is rejected.
+        if (additionalSeconds <= 0) return false;
         try {
             Map<String, String> callData = store.getCallHash(roomId);
             String timerKey = roomId + ":duration";

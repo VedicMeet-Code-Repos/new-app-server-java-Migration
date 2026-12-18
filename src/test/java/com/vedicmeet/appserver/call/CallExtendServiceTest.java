@@ -29,6 +29,18 @@ class CallExtendServiceTest {
     }
 
     @Test
+    void nonPositiveExtensionIsRejectedBeforeAnyRedisRead() {
+        Fake s = new Fake();
+        s.hash = new HashMap<>();
+        s.hash.put("status", "accepted");
+        s.extendOk = true;
+        assertFalse(new CallExtendService(s).extendCall("R", 0));
+        assertFalse(new CallExtendService(s).extendCall("R", -30));
+        assertNull(s.extendedKey, "Node 87622a7 extendTimer rejects <= 0 so a client cannot shrink the clock");
+        assertEquals(0, s.emits.size());
+    }
+
+    @Test
     void notAccepted_returnsFalse() {
         Fake s = new Fake();
         s.hash = new HashMap<>();

@@ -65,6 +65,18 @@ public class MongoRedisCallSocketBackend implements CallSocketBackend {
     @Override public Object handleCallTimeout(Document waitlist,String callStatus,String callEndedBy) {
         return completion.completeFromSnapshot(waitlist,callStatus,callEndedBy);
     }
+    @Override public Object handleCallTimeout(Document waitlist,String callStatus,String callEndedBy,String endReason,double noResponseSeconds) {
+        return completion.completeFromSnapshot(waitlist,callStatus,callEndedBy,
+                endReason==null?null:new CallCompletionService.NoResponseRequest(endReason,noResponseSeconds));
+    }
+    @Override public Document masterChatControl() {
+        return mongo.getCollection(Collections.MASTERS).find(new Document())
+                .projection(new Document("consultantOnGoingSessionControlChatProps",1)).first();
+    }
+    @Override public long completedPrivateCount(String userId) {
+        return mongo.getCollection(Collections.WAITLISTS).countDocuments(new Document("user_id",userId)
+                .append("used_for","private_call").append("status","completed"));
+    }
     @Override public void initiateSessionCallToConsultant(Document waitlist,String authenticatedConsultant) {
         rejoins.initiate(waitlist,authenticatedConsultant);
     }

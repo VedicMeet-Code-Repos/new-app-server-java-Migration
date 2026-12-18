@@ -182,6 +182,44 @@ class OfferConsumeServiceTest {
         for (Document stage : p) assertNotNull(stage.toJson());
     }
 
+    // ── Node 5b177ee ─────────────────────────────────────────────────────
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void applyingACouponClearsAStaleExhaustedFlagInTheSameUpsert() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        MongoCollection<Document> offerStates = mock(MongoCollection.class);
+        MongoCollection<Document> couponStates = mock(MongoCollection.class);
+        when(mongo.getCollection(Collections.USER_OFFER_STATES)).thenReturn(offerStates);
+        when(mongo.getCollection(Collections.USER_COUPON_STATES)).thenReturn(couponStates);
+        AdminCouponsV2Service coupons = mock(AdminCouponsV2Service.class);
+        Document coupon = new Document("_id", new ObjectId()).append("code", "SAVE10");
+        when(coupons.validateCouponForConsultation("SAVE10", "C1", USER_ID, null))
+                .thenReturn(Map.of("coupon", coupon));
+        OfferConsumeService service = new OfferConsumeService(mongo, mock(OfferLockService.class),
+                mock(UserSegmentService.class), coupons);
+
+        service.applyManualCoupon(USER_ID, "SAVE10", "C1");
+
+        org.mockito.ArgumentCaptor<Bson> update = org.mockito.ArgumentCaptor.forClass(Bson.class);
+        verify(couponStates).findOneAndUpdate(any(Bson.class), update.capture(),
+                any(com.mongodb.client.model.FindOneAndUpdateOptions.class));
+        Document set = ((Document) update.getValue()).get("$set", Document.class);
+        assertEquals(false, set.get("isExhausted"));
+        assertEquals(true, set.get("isActive"));
+        assertFalse(((Document) update.getValue()).get("$setOnInsert", Document.class).containsKey("isExhausted"),
+                "the same field cannot be in $set and $setOnInsert");
+    }
+
+    @Test
+    void manualCouponActivePipelineProjectsConnectButtonText() {
+        OfferConsumeService service = service(mock(MongoTemplate.class), mock(OfferLockService.class));
+        List<Document> pipeline = service.couponActivePipeline(new ObjectId(USER_ID), new Date());
+        Document offer = pipeline.get(pipeline.size() - 2).get("$project", Document.class).get("offer", Document.class);
+        assertEquals(new Document("$ifNull", List.of("$couponDetails.connectButtonText", "")),
+                offer.get("connectButtonText"));
+    }
+
     // ── mock helpers ─────────────────────────────────────────────────────
 
     @SuppressWarnings("unchecked")

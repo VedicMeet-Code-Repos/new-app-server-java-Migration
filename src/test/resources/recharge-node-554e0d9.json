@@ -1,0 +1,176 @@
+{
+ "sourceCommit": "554e0d9",
+ "evidence": "Arithmetic of origin/production 554e0d9 utils/classes/business-logics.js extendOngoingSessionTime (87622a7): price<=0 or floor(amount*60/price)<=0 returns without any write; otherwise requested_time += floor seconds, session_info.holdAmount += amount.",
+ "cases": [
+  {
+   "coins": 100,
+   "price": 20,
+   "requested": 300,
+   "hold": 100,
+   "expected": {
+    "update": {
+     "$set": {
+      "requested_time": 600,
+      "session_info.holdAmount": 200
+     },
+     "$push": {
+      "logs": {
+       "callStatus": "added_to_wallet",
+       "actionBy": "user",
+       "actionTimeAdded": 300,
+       "actionValue": 100
+      }
+     }
+    },
+    "timer": {
+     "key": "000000000000000000000031:duration",
+     "seconds": 300
+    }
+   }
+  },
+  {
+   "coins": 84.75,
+   "price": 13,
+   "requested": 300,
+   "hold": 100,
+   "expected": {
+    "update": {
+     "$set": {
+      "requested_time": 691,
+      "session_info.holdAmount": 184.75
+     },
+     "$push": {
+      "logs": {
+       "callStatus": "added_to_wallet",
+       "actionBy": "user",
+       "actionTimeAdded": 391,
+       "actionValue": 84.75
+      }
+     }
+    },
+    "timer": {
+     "key": "000000000000000000000031:duration",
+     "seconds": 391
+    }
+   }
+  },
+  {
+   "coins": 0.01,
+   "price": 7,
+   "requested": 300,
+   "hold": 100,
+   "expected": null
+  },
+  {
+   "coins": 5,
+   "price": 60,
+   "requested": 300,
+   "hold": 100,
+   "expected": {
+    "update": {
+     "$set": {
+      "requested_time": 305,
+      "session_info.holdAmount": 105
+     },
+     "$push": {
+      "logs": {
+       "callStatus": "added_to_wallet",
+       "actionBy": "user",
+       "actionTimeAdded": 5,
+       "actionValue": 5
+      }
+     }
+    },
+    "timer": {
+     "key": "000000000000000000000031:duration",
+     "seconds": 5
+    }
+   }
+  },
+  {
+   "coins": 1,
+   "price": 3,
+   "requested": 300,
+   "hold": 100,
+   "expected": {
+    "update": {
+     "$set": {
+      "requested_time": 320,
+      "session_info.holdAmount": 101
+     },
+     "$push": {
+      "logs": {
+       "callStatus": "added_to_wallet",
+       "actionBy": "user",
+       "actionTimeAdded": 20,
+       "actionValue": 1
+      }
+     }
+    },
+    "timer": {
+     "key": "000000000000000000000031:duration",
+     "seconds": 20
+    }
+   }
+  },
+  {
+   "coins": 12.5,
+   "price": 17,
+   "requested": 300,
+   "hold": 100,
+   "expected": {
+    "update": {
+     "$set": {
+      "requested_time": 344,
+      "session_info.holdAmount": 112.5
+     },
+     "$push": {
+      "logs": {
+       "callStatus": "added_to_wallet",
+       "actionBy": "user",
+       "actionTimeAdded": 44,
+       "actionValue": 12.5
+      }
+     }
+    },
+    "timer": {
+     "key": "000000000000000000000031:duration",
+     "seconds": 44
+    }
+   }
+  },
+  {
+   "coins": 0.1,
+   "price": 99,
+   "requested": 300,
+   "hold": 100,
+   "expected": null
+  },
+  {
+   "coins": 9999,
+   "price": 1,
+   "requested": 300,
+   "hold": 100,
+   "expected": {
+    "update": {
+     "$set": {
+      "requested_time": 600240,
+      "session_info.holdAmount": 10099
+     },
+     "$push": {
+      "logs": {
+       "callStatus": "added_to_wallet",
+       "actionBy": "user",
+       "actionTimeAdded": 599940,
+       "actionValue": 9999
+      }
+     }
+    },
+    "timer": {
+     "key": "000000000000000000000031:duration",
+     "seconds": 599940
+    }
+   }
+  }
+ ]
+}

@@ -39,6 +39,9 @@ public final class SocketEvents {
     public static final String USER_JOIN_WAITLIST = "user_join_waitlist";
     public static final String USER_WAITLIST_STATUS = "user_waitlist_status";
     public static final String TEST_EVENT = "test_event";
+    /** Consultant app -> server, 5 s before the 35 s no-response end (Node app.js:596 / :651). */
+    public static final String CONSULTANT_INACTIVITY_WARNING = "consultant_inactivity_warning";
+    public static final String CONSULTANT_INACTIVITY_CANCELLED = "consultant_inactivity_cancelled";
 
     // ---- outgoing (server → client), from app.js + call.js emits ----
     public static final String CALL_ERROR = "call_error";
@@ -49,6 +52,8 @@ public final class SocketEvents {
     public static final String EXTEND_CALL_FAILED = "extend_call_failed";
     public static final String LISTENING_SESSION_SWITCH_PERMISSION = "listening_session_switch_permission";
     public static final String APP_ACTION = "app_action";
+    /** Server -> user room: {@code {waitlistId, type:'warning'|'cancelled', ...}}. */
+    public static final String CONSULTANT_INACTIVITY_USER_NOTICE = "consultant_inactivity_user_notice";
 
     // ---- /live_event incoming (client -> server) ----
     public static final String GET_LIVE_EVENT = "get_live_event";

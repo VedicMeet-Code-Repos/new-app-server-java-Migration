@@ -1,6 +1,7 @@
 package com.vedicmeet.appserver.realtime;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.vedicmeet.appserver.call.ConsultantChatControl;
 import org.bson.Document;
 import org.springframework.stereotype.Component;
 
@@ -80,6 +81,12 @@ public class CallSocketDispatcher {
 
     /** end_call (L376): actor-scoped guard, the session-consultant retry quirk, then handleCallTimeout. */
     public Ack endCall(String userType, String actorId, String waitlistId, double elapsedTime) {
+        return endCall(userType, actorId, waitlistId, elapsedTime, null, 0);
+    }
+
+    /** end_call with Node 5c7e44d's optional {@code endReason:'consultant_no_response_35s', noResponseSeconds}. */
+    public Ack endCall(String userType, String actorId, String waitlistId, double elapsedTime,
+                       String endReason, double noResponseSeconds) {
         try {
             Document w = backend.findProgressWaitlistForActor(waitlistId, userType, actorId);
             if (w == null) {
@@ -102,8 +109,23 @@ public class CallSocketDispatcher {
                 return new Ack(false, "Call cannot be ended!", null);
             }
 
+            // Node: the end reason is honoured only for a consultant on a private_call that passes the
+            // eligibility rules (including the +5 s latency slack); anything else is an ordinary end.
+            String resolvedEndReason = null;
+            if (ConsultantChatControl.END_REASON.equals(endReason) && CONSULTANT.equals(userType)
+                    && "private_call".equals(w.getString("used_for"))) {
+                Object timeLap = w.get("timeLap");
+                boolean started = timeLap instanceof Document t && t.get("startTime") != null;
+                var control = ConsultantChatControl.evaluate(backend.masterChatControl(), w,
+                        backend.completedPrivateCount(str(w.get("user_id"))),
+                        started ? null : Double.valueOf(elapsedTime), true, System.currentTimeMillis());
+                if (control.isEligible()) resolvedEndReason = ConsultantChatControl.END_REASON;
+            }
+
             Object callData = forceScheduledEnd
                     ? backend.finishScheduledSession(w, actorId, false)
+                    : resolvedEndReason != null
+                    ? backend.handleCallTimeout(w,"ended",userType,resolvedEndReason,noResponseSeconds)
                     : backend.handleCallTimeout(w,"ended",userType);
             return new Ack(true, "Call ended", callData);
         } catch (RuntimeException e) {

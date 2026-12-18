@@ -74,6 +74,45 @@ class SessionBookingPricingServiceTest {
         assertNull(offers.consumed);
     }
 
+    @Test
+    void freePerMinuteCouponWithoutDurationGetsThreeHundredSeconds() {
+        FakeOffers offers = new FakeOffers();
+        Document coupon = new Document("_id", new ObjectId()).append("code", "FREE").append("discountPercent", 100);
+        offers.selected = new SessionOfferStore.Selection(SessionOfferStore.Kind.MANUAL_COUPON,
+                new ObjectId(), new ObjectId(), null, null, coupon, null, null);
+        var quote = new SessionBookingPricingService(offers).quote("chat", user(0), consultant(10), true, "FREE");
+        assertEquals(0, quote.price());
+        assertEquals(300, quote.maximumTimeSeconds());
+        assertEquals(0, quote.requiredBalance());
+        assertFalse(quote.minimumBalanceMissing());
+    }
+
+    @Test
+    void walletIsComparedToTheRoundedRequiredBalance() {
+        FakeOffers offers = new FakeOffers();
+        var service = new SessionBookingPricingService(offers);
+        assertTrue(service.quote("chat", user(16.66), consultant(3.333), false, null).minimumBalanceMissing());
+        var enough = service.quote("chat", user(16.67), consultant(3.333), false, null);
+        assertFalse(enough.minimumBalanceMissing(), "round(3.333 * 5) = 16.67 (Node roundCoins)");
+        assertEquals(16.67, enough.requiredBalance());
+    }
+
+    @Test
+    void roundCoinsMatchesNodeMathRound() {
+        assertEquals(16.67, SessionBookingPricingService.roundCoins(16.665));
+        assertEquals(0.0, SessionBookingPricingService.roundCoins(0.004));
+        assertEquals(12.35, SessionBookingPricingService.roundCoins(12.345));
+    }
+
+    @Test
+    void variantsOfAnotherModeAreNotBookable() {
+        assertTrue(MongoSessionOfferStore.variantMatchesMode(new Document("mode", "CHAT"), "chat"));
+        assertTrue(MongoSessionOfferStore.variantMatchesMode(new Document("mode", "CALL"), "audio"));
+        assertTrue(MongoSessionOfferStore.variantMatchesMode(new Document(), "video"), "a mode-less variant fits any mode");
+        assertFalse(MongoSessionOfferStore.variantMatchesMode(new Document("mode", "CALL"), "chat"),
+                "Node 52abc61 no longer falls back to the first active variant");
+    }
+
     private SessionOfferStore.Selection systemOffer(String type, double price, long seconds,
                                                      List<String> modes) {
         ObjectId ruleId = new ObjectId();

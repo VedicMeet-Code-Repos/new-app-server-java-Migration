@@ -29,6 +29,9 @@ public class CallCompletionService {
     public record Result(Outcome outcome, CallCompletionStore.Amounts amounts,
                          double actualUserDeduction) {}
 
+    /** Node handleCallTimeout({endReason, noResponseSeconds}); a server-validated socket decision, never a raw body. */
+    public record NoResponseRequest(String endReason, double noResponseSeconds) {}
+
     private final CallCompletionStore store;
     private final CallTimeoutSettlementService calculator;
     private final Clock clock;
@@ -51,10 +54,15 @@ public class CallCompletionService {
 
     /** HTTP/socket guard snapshots are server-resolved, never deserialized caller bodies. */
     public Result completeFromSnapshot(Document snapshot,String status,String endedBy){
+        return completeFromSnapshot(snapshot,status,endedBy,null);
+    }
+
+    /** Same as above plus Node's consultant_no_response_35s end (only honoured for a private_call). */
+    public Result completeFromSnapshot(Document snapshot,String status,String endedBy,NoResponseRequest noResponse){
         if(snapshot==null)return new Result(Outcome.NOT_FOUND,null,0);
         if(!"java".equals(doc(snapshot.get("session_info")).get("callOwner")))return new Result(Outcome.NOT_JAVA_OWNED,null,0);
         var original=CallCompletionEvidence.from(snapshot,new Date(clock.millis()));
-        return complete(original.roomId(),original.userId(),original.consultantId(),status,endedBy,null,null,original);
+        return complete(original.roomId(),original.userId(),original.consultantId(),status,endedBy,null,null,original,noResponse);
     }
 
     /** For authenticated provider handling ONLY. Actor IDs are always resolved from the waitlist. */
@@ -112,9 +120,14 @@ public class CallCompletionService {
     }
     private Result complete(String roomId,String userId,String consultantId,String callStatus,String callEndedBy,
             CallCompletionStore.ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer,CallCompletionEvidence original) {
+        return complete(roomId,userId,consultantId,callStatus,callEndedBy,evidence,timer,original,null);
+    }
+    private Result complete(String roomId,String userId,String consultantId,String callStatus,String callEndedBy,
+            CallCompletionStore.ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer,CallCompletionEvidence original,
+            NoResponseRequest noResponse) {
         CallCompletionEvidence pinned=original;
         for(int attempt=0;attempt<3;attempt++) {
-            try{return completeAttempt(roomId,userId,consultantId,callStatus,callEndedBy,evidence,timer,pinned);}
+            try{return completeAttempt(roomId,userId,consultantId,callStatus,callEndedBy,evidence,timer,pinned,noResponse);}
             catch(QuotedConflict conflict){
                 if(attempt==2 || org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive())throw conflict.failure;
                 // Retry outside the store's rolled-back transaction. Never follow a replacement
@@ -128,7 +141,8 @@ public class CallCompletionService {
         throw new IllegalStateException("CALL_SETTLEMENT_RETRY_EXHAUSTED");
     }
     private Result completeAttempt(String roomId,String userId,String consultantId,String callStatus,String callEndedBy,
-            CallCompletionStore.ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer,CallCompletionEvidence original) {
+            CallCompletionStore.ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer,CallCompletionEvidence original,
+            NoResponseRequest noResponse) {
         boolean forced = evidence != null && evidence.forced();
         Map<String, String> call;
         try { call = store.getCallHash(roomId); }
@@ -200,7 +214,7 @@ public class CallCompletionService {
 
         var quote=CallCompletionEvidence.from(waitlist,original==null?new Date(clock.millis()):original.endedAt());
         double durationSeconds = forced ? evidence.conversationSeconds() : quote.durationSeconds();
-        PreparedSettlement prepared=prepareSettlement(waitlist,consultant,resolvedConsultantId,durationSeconds,callEndedBy,false);
+        PreparedSettlement prepared=prepareSettlement(waitlist,consultant,resolvedConsultantId,durationSeconds,callEndedBy,false,noResponse);
         CallCompletionStore.CompletionPolicy policy=prepared.policy();
         CallCompletionStore.Amounts amounts=prepared.amounts();
         AmountGuard.requireFinite(amounts);
@@ -236,6 +250,10 @@ public class CallCompletionService {
         @Override public String toString(){return "PreparedSettlement[redacted]";}
     }
     private PreparedSettlement prepareSettlement(Document waitlist,Document consultant,String consultantId,double duration,String endedBy,boolean strict){
+        return prepareSettlement(waitlist,consultant,consultantId,duration,endedBy,strict,null);
+    }
+    private PreparedSettlement prepareSettlement(Document waitlist,Document consultant,String consultantId,double duration,String endedBy,boolean strict,
+            NoResponseRequest noResponse){
         var input=settlementInput(waitlist,consultant,consultantId,duration);input.callEndedBy=endedBy;
         if(strict){
             for(double value:new double[]{input.sessionPrice,input.basePrice,input.platformShare,input.sessionMinutes,input.consultantDefaultPrice,
@@ -244,10 +262,52 @@ public class CallCompletionService {
         }
         var calculated=calculator.compute(input);var policy=store.evaluateCompletionPolicy(consultantId,endedBy,waitlist);
         if(policy==null)throw new IllegalStateException("CALL_COMPLETION_POLICY_MISSING");
+        CallCompletionStore.NoResponse noResponseEvidence=null;
+        if(noResponse!=null&&ConsultantChatControl.END_REASON.equals(noResponse.endReason())
+                &&"private_call".equals(waitlist.getString("used_for"))){
+            // Node computeNoResponseSettlement: the user is charged for the effective (served) time only.
+            var config=ConsultantChatControl.resolve(store.findMaster());
+            long resolvedSeconds=ConsultantChatControl.resolveNoResponseSeconds(noResponse.noResponseSeconds(),config);
+            var split=noResponseSplit(waitlist,consultant,consultantId,duration,endedBy,resolvedSeconds,calculated);
+            noResponseEvidence=new CallCompletionStore.NoResponse(ConsultantChatControl.END_REASON,resolvedSeconds,split.credit(),split.effectiveDuration());
+            calculated=split.effective();
+        }
         return new PreparedSettlement(new CallCompletionStore.Amounts(calculated.baseAmount,calculated.platformAmount,
                 policy.blockConsultantPayout()?0:calculated.consultantWallet,calculated.userWallet,calculated.extraDuration,
-                calculated.extraDurationAmount,calculated.typeOfSession,duration),policy);
+                calculated.extraDurationAmount,calculated.typeOfSession,duration,noResponseEvidence),policy);
     }
+    private record NoResponseSplit(CallTimeoutSettlementService.CallTimeoutSettlement full,
+                                  CallTimeoutSettlementService.CallTimeoutSettlement effective,
+                                  double credit,double effectiveDuration,double unservedSeconds){}
+
+    /** Node computeNoResponseSettlement: full vs effective (duration minus the unserved no-response window). */
+    private NoResponseSplit noResponseSplit(Document waitlist,Document consultant,String consultantId,double duration,String endedBy,
+            double noResponseSeconds,CallTimeoutSettlementService.CallTimeoutSettlement full){
+        double[] split=ConsultantChatControl.splitDuration(duration,noResponseSeconds);
+        double unserved=split[0],effectiveDuration=split[1];
+        CallTimeoutSettlementService.CallTimeoutSettlement effective;
+        if(effectiveDuration<=0){
+            effective=new CallTimeoutSettlementService.CallTimeoutSettlement();
+            effective.typeOfSession=full.typeOfSession;effective.platformFeeRate=full.platformFeeRate;
+        }else{
+            var effectiveInput=settlementInput(waitlist,consultant,consultantId,effectiveDuration);effectiveInput.callEndedBy=endedBy;
+            effective=calculator.compute(effectiveInput);
+        }
+        double credit=ConsultantChatControl.creditAmount(full.baseAmount,effective.baseAmount,unserved,waitlist,consultant);
+        return new NoResponseSplit(full,effective,credit,effectiveDuration,unserved);
+    }
+
+    /**
+     * Read-only refund preview for the consultant_inactivity_warning socket event (Node app.js:596): the coins that
+     * would be credited back if the consultant stays silent until {@code noResponseSeconds}. Moves no money.
+     */
+    public double previewNoResponseCredit(Document waitlist,Document consultant,String consultantId,
+            double projectedDurationSeconds,double noResponseSeconds){
+        var input=settlementInput(waitlist,consultant,consultantId,Math.max(0,projectedDurationSeconds));input.callEndedBy="consultant";
+        var full=calculator.compute(input);
+        return noResponseSplit(waitlist,consultant,consultantId,projectedDurationSeconds,"consultant",noResponseSeconds,full).credit();
+    }
+
     private static final class AmountGuard {
         static void requireFinite(CallCompletionStore.Amounts a){
             for(double value:new double[]{a.baseAmount(),a.platformAmount(),a.consultantAmount(),a.userAmount(),a.extraDuration(),a.extraDurationAmount(),a.callDurationSeconds()})
@@ -298,7 +358,8 @@ public class CallCompletionService {
             if (v2 != null && "CONSULTANT".equals(v2.getString("type"))
                     && "CONSULTATION".equals(v2.getString("appliesOn"))
                     && consultantId.equals(String.valueOf(v2.get("consultantId")))
-                    && number(v2.get("consultantShare")) != 0) {
+                    // Node 52abc61: consultantShare != null, so an explicit 0 (100% platform fee) is honoured.
+                    && v2.get("consultantShare") != null) {
                 in.consultantShareOverride = number(v2.get("consultantShare"));
             }
         }

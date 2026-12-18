@@ -206,12 +206,26 @@ public class AdminCouponsV2Service {
             throw new IllegalStateException("This coupon is not applicable on recharges.");
         }
 
+        // Node 52abc61 (coupon-v2.service.js validateCouponForRecharge): min/max recharge amount are enforced.
+        if (coupon.get("minAmount") != null && number(coupon.get("minAmount")) > 0
+                && rechargeBaseAmount < number(coupon.get("minAmount"))) {
+            throw new IllegalStateException("Minimum recharge amount of \u20b9" + jsNumber(coupon.get("minAmount"))
+                    + " is required to use this coupon.");
+        }
+        if (coupon.get("maxAmount") != null && number(coupon.get("maxAmount")) > 0
+                && rechargeBaseAmount > number(coupon.get("maxAmount"))) {
+            throw new IllegalStateException("Maximum recharge amount for this coupon is \u20b9"
+                    + jsNumber(coupon.get("maxAmount")) + ".");
+        }
+
         Document influencer = mongo.getCollection(Collections.INFLUENCERS)
                 .find(new Document("_id", coupon.get("influencerId")).append("isActive", true)).first();
         if (influencer == null) throw new IllegalStateException("This coupon is linked to an inactive influencer.");
 
-        // FAITHFUL(node-quirk): coupon-v2.service.js:89-97 min/max amount validations are commented out.
         double extraCoins = round2(rechargeBaseAmount * (number(coupon.get("discountPercent")) / 100.0));
+        if (coupon.get("maxDiscountAmount") != null && number(coupon.get("maxDiscountAmount")) > 0) {
+            extraCoins = Math.min(extraCoins, number(coupon.get("maxDiscountAmount")));
+        }
         double discountAmount = 0;
         double finalAmountPaid = round2(rechargeBaseAmount + gstAmount);
         double influencerEarning = round2(rechargeBaseAmount * (number(influencer.get("sharePercent")) / 100.0));
@@ -227,6 +241,9 @@ public class AdminCouponsV2Service {
         result.put("finalAmountPaid", finalAmountPaid);
         result.put("influencerEarning", influencerEarning);
         result.put("influencerSharePercent", influencer.get("sharePercent"));
+        result.put("minAmount", truthy(coupon.get("minAmount")) ? coupon.get("minAmount") : 0);
+        result.put("maxAmount", truthy(coupon.get("maxAmount")) ? coupon.get("maxAmount") : null);
+        result.put("maxDiscountAmount", truthy(coupon.get("maxDiscountAmount")) ? coupon.get("maxDiscountAmount") : null);
         return result;
     }
 
@@ -391,6 +408,12 @@ public class AdminCouponsV2Service {
     private static Date dateOrNull(Object value) {
         if (value instanceof Date d) return d;
         return null;
+    }
+
+    /** JS template-literal rendering of a number: whole values print without a decimal point. */
+    public static String jsNumber(Object value) {
+        double v = number(value);
+        return v == Math.rint(v) && !Double.isInfinite(v) ? String.valueOf((long) v) : String.valueOf(v);
     }
 
     private static double round2(double value) {

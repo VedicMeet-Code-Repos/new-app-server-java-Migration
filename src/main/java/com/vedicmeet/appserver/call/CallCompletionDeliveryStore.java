@@ -8,6 +8,7 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Date;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -58,6 +59,25 @@ public class CallCompletionDeliveryStore {
             new Document("$inc",new Document("session_info.completionEffectsRevision",1L))).getMatchedCount()!=1)throw new Superseded();}
     private static Document filter(CallCompletionEvidence p){return new Document("_id",id(p.roomId())).append("status","completed").append("user_id",p.userId()).append("consultant_id",p.consultantId())
             .append("session_info.callOwner","java").append("session_info.callAttemptId",p.attemptId()).append("session_info.completionId",p.id());}
+    /**
+     * Node handleCallTimeout (consultant_no_response_35s): persist the "Consultant Unavailable" inbox row.
+     * Deterministic _id, so a retried delivery step never creates a second notification.
+     */
+    public void saveNoResponseNotice(CallCompletionEvidence p,String title,String body,Map<String,Object> data){
+        ObjectId notificationId;
+        try{notificationId=new ObjectId(java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(
+                ("CONSULTANT_NO_RESPONSE_NOTICE_V1\n"+p.roomId()+"\n"+p.userId()).getBytes(java.nio.charset.StandardCharsets.UTF_8))).substring(0,24));}
+        catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
+        Date now=new Date();
+        Document set=new Document("userType","user").append("senderType","system").append("type","call")
+                .append("title",title).append("message",body).append("data",new Document(data))
+                .append("isRead",false).append("status",true).append("readByReceiver",java.util.List.of())
+                .append("createdAt",now).append("updatedAt",now).append("expireAt",new Date(now.getTime()+86_400_000L));
+        if(ObjectId.isValid(p.consultantId()))set.append("senderId",new ObjectId(p.consultantId()));
+        if(ObjectId.isValid(p.userId()))set.append("receiverId",new ObjectId(p.userId()));
+        mongo.getCollection(Collections.NOTIFICATIONS).updateOne(new Document("_id",notificationId),
+                new Document("$setOnInsert",set),new UpdateOptions().upsert(true));
+    }
     public Document find(String collection,String key){return mongo.getCollection(collection).find(new Document("_id",id(key))).first();}
     static Document doc(Object value){return value instanceof Document d?d:new Document();}
     private static Object id(String value){return ObjectId.isValid(value)?new ObjectId(value):value;}

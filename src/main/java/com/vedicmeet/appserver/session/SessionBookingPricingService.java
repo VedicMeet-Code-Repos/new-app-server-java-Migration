@@ -32,11 +32,7 @@ public class SessionBookingPricingService {
 
         SessionOfferStore.Selection selection = applyOffer
                 ? offers.select(user, consultant, requestedMode, couponCode) : null;
-        if (selection == null) {
-            long maximum = (long) Math.floor((wallet / base) * 60);
-            return new Quote(base, base, false, null, wallet / base < 5,
-                    base * 5, maximum, null, null);
-        }
+        if (selection == null) return baseQuote(base, wallet);
 
         if (selection.kind() == SessionOfferStore.Kind.MANUAL_COUPON) {
             Document coupon = selection.coupon();
@@ -53,26 +49,27 @@ public class SessionBookingPricingService {
                     double discounted = base * (1 - discount / 100.0);
                     // Node parseFloat(number.toFixed(2)): round the binary double, not its display text.
                     price = new BigDecimal(discounted).setScale(2, RoundingMode.HALF_UP).doubleValue();
-                    maximum = duration != 0 ? duration : (long) Math.floor((wallet / divisor(price)) * 60);
+                    // Node 52abc61: a free (price 0) per-minute coupon without a duration gets 300 s.
+                    maximum = duration != 0 ? duration
+                            : price > 0 ? (long) Math.floor((wallet / price) * 60) : 300;
                     minimumMinutes = duration != 0 ? duration / 60.0 : 5;
-                    required = price * minimumMinutes;
+                    required = roundCoins(price * minimumMinutes);
                 }
                 case "FIXED" -> {
-                    price = coupon.get("fixedPrice") == null ? base : number(coupon.get("fixedPrice"));
+                    price = roundCoins(coupon.get("fixedPrice") == null ? base : number(coupon.get("fixedPrice")));
                     maximum = duration != 0 ? duration : 300;
                     minimumMinutes = maximum / 60.0;
-                    required = price;
+                    required = roundCoins(price);
                 }
                 case "PERCENT" -> {
-                    price = base * (1 - discount / 100.0);
+                    price = roundCoins(base * (1 - discount / 100.0));
                     maximum = duration != 0 ? duration : 300;
                     minimumMinutes = maximum / 60.0;
-                    required = price * minimumMinutes;
+                    required = roundCoins(price * minimumMinutes);
                 }
                 default -> throw new IllegalStateException("Unsupported consultation coupon type");
             }
-            boolean missing = "FIXED".equals(type) ? wallet < required
-                    : wallet / divisor(price) < minimumMinutes;
+            boolean missing = wallet < required;
             Document snapshot = new Document("source", "COUPON").append("code", coupon.get("code"))
                     .append("couponId", coupon.get("_id")).append("type", type).append("pricingType", type)
                     .append("price", price).append("duration", maximum)
@@ -88,37 +85,29 @@ public class SessionBookingPricingService {
 
         Document rule = selection.rule();
         Document variant = selection.variant();
-        if (!applicable(rule, variant, consultant, requestedMode)) {
-            long maximum = (long) Math.floor((wallet / base) * 60);
-            return new Quote(base, base, false, null, wallet / base < 5,
-                    base * 5, maximum, null, null);
-        }
+        if (!applicable(rule, variant, consultant, requestedMode)) return baseQuote(base, wallet);
 
         String type = text(variant.get("type"));
         double configuredPrice = number(variant.get("price"));
         long duration = Math.max(0L, whole(variant.get("duration")));
-        double price = configuredPrice;
+        double price = roundCoins(configuredPrice);
         double required;
         boolean missing;
         long maximum = duration > 0 ? duration : 300;
         switch (type) {
             case "PER_MINUTE" -> {
                 double minutes = duration > 0 ? Math.round(duration) / 60.0 : 5;
-                required = price * minutes;
-                missing = wallet / divisor(price) < minutes;
+                required = roundCoins(price * minutes);
             }
-            case "FIXED" -> {
-                required = price;
-                missing = wallet < price;
-            }
+            case "FIXED" -> required = roundCoins(price);
             case "PERCENT" -> {
                 double minutes = duration > 0 ? Math.round(duration) / 60.0 : 5;
-                price = base * (1 - configuredPrice / 100.0);
-                required = price * minutes;
-                missing = wallet / divisor(price) < minutes;
+                price = roundCoins(base * (1 - configuredPrice / 100.0));
+                required = roundCoins(price * minutes);
             }
             default -> throw new IllegalStateException("Unsupported consultation offer type");
         }
+        missing = wallet < required;
         Document snapshot = new Document("source", "OFFER").append("offerId", selection.offerRuleId())
                 .append("variantId", selection.variantId()).append("type", type).append("pricingType", type)
                 .append("price", price).append("duration", maximum)
@@ -161,7 +150,15 @@ public class SessionBookingPricingService {
         return mode == null ? "" : mode.toUpperCase(Locale.ROOT);
     }
 
-    private static double divisor(double price) { return price == 0 ? 1 : price; }
+    /** Node pricing.service buildBasePricing: gate is wallet >= round(base * 5). */
+    private static Quote baseQuote(double base, double wallet) {
+        double required = roundCoins(base * 5);
+        long maximum = base > 0 ? (long) Math.floor((wallet / base) * 60) : 0;
+        return new Quote(base, base, false, null, wallet < required, required, maximum, null, null);
+    }
+
+    /** Node roundCoins: Math.round(x * 100) / 100. */
+    static double roundCoins(double value) { return Math.round(value * 100) / 100.0; }
 
     private static List<?> values(Object value) { return value instanceof List<?> list ? list : List.of(); }
     private static List<String> strings(Object value) {

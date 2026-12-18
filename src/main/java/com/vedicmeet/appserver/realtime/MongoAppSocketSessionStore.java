@@ -53,6 +53,18 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
     }
 
     @Override
+    public Document masterChatControl() {
+        return col(Collections.MASTERS).find(new Document())
+                .projection(new Document("consultantOnGoingSessionControlChatProps", 1)).first();
+    }
+
+    @Override
+    public long completedPrivateCount(String userId) {
+        return col(Collections.WAITLISTS).countDocuments(new Document("user_id", userId)
+                .append("used_for", "private_call").append("status", "completed"));
+    }
+
+    @Override
     public Participants participants(String waitlistId, String role, String actorId) {
         Document filter = idFilter(waitlistId);
         if (Role.USER.equals(role)) filter.append("user_id", actorId);

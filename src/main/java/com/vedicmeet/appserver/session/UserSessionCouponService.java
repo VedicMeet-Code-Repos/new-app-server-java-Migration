@@ -1,5 +1,6 @@
 package com.vedicmeet.appserver.session;
 
+import com.vedicmeet.appserver.admin.AdminCouponsV2Service;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.bson.types.ObjectId;
@@ -72,6 +73,17 @@ public class UserSessionCouponService {
         if (!"RECHARGE".equals(coupon.getString("appliesOn"))) {
             throw new IllegalArgumentException("This coupon is not applicable on recharges.");
         }
+        // Node 52abc61: min/max recharge amount are enforced before the influencer lookup.
+        if (coupon.get("minAmount") != null && number(coupon.get("minAmount")) > 0
+                && base < number(coupon.get("minAmount"))) {
+            throw new IllegalArgumentException("Minimum recharge amount of \u20b9"
+                    + AdminCouponsV2Service.jsNumber(coupon.get("minAmount")) + " is required to use this coupon.");
+        }
+        if (coupon.get("maxAmount") != null && number(coupon.get("maxAmount")) > 0
+                && base > number(coupon.get("maxAmount"))) {
+            throw new IllegalArgumentException("Maximum recharge amount for this coupon is \u20b9"
+                    + AdminCouponsV2Service.jsNumber(coupon.get("maxAmount")) + ".");
+        }
         Document influencer = findById(Collections.INFLUENCERS, coupon.get("influencerId"),
                 new Document("isActive", true));
         if (influencer == null) {
@@ -79,13 +91,20 @@ public class UserSessionCouponService {
         }
         double discount = number(coupon.get("discountPercent"));
         double share = number(influencer.get("sharePercent"));
+        double extra = money(base * discount / 100.0);
+        if (coupon.get("maxDiscountAmount") != null && number(coupon.get("maxDiscountAmount")) > 0) {
+            extra = Math.min(extra, number(coupon.get("maxDiscountAmount")));
+        }
         return new Document("coupon", coupon).append("influencer", influencer)
                 .append("discountPercent", discount)
-                .append("extraCoins", money(base * discount / 100.0))
+                .append("extraCoins", extra)
                 .append("discountAmount", 0.0).append("gstAmount", gst)
                 .append("rechargeBaseAmount", base).append("finalAmountPaid", money(base + gst))
                 .append("influencerEarning", money(base * share / 100.0))
-                .append("influencerSharePercent", share);
+                .append("influencerSharePercent", share)
+                .append("minAmount", number(coupon.get("minAmount")) != 0 ? coupon.get("minAmount") : 0)
+                .append("maxAmount", number(coupon.get("maxAmount")) != 0 ? coupon.get("maxAmount") : null)
+                .append("maxDiscountAmount", number(coupon.get("maxDiscountAmount")) != 0 ? coupon.get("maxDiscountAmount") : null);
     }
 
     private Document validateConsultation(String rawCode, String consultantId, Object userId) {

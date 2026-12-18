@@ -31,6 +31,23 @@ public interface CallSocketBackend {
     /** {@code CallManager.handleCallTimeout({...})}; returns the settlement result payload (may be null). */
     Object handleCallTimeout(Document originalWaitlist,String callStatus,String callEndedBy);
 
+    /**
+     * {@code CallManager.handleCallTimeout({..., endReason, noResponseSeconds})}: Node 5c7e44d consultant
+     * no-response (35 s) end. Backends that predate the feature fall back to the ordinary settlement only
+     * when no end reason was requested; they must never silently drop a requested no-response refund.
+     */
+    default Object handleCallTimeout(Document originalWaitlist,String callStatus,String callEndedBy,
+                                     String endReason,double noResponseSeconds) {
+        if (endReason == null) return handleCallTimeout(originalWaitlist, callStatus, callEndedBy);
+        throw new UnsupportedOperationException("consultant no-response settlement is not supported by this backend");
+    }
+
+    /** {@code models.master.findOne({}, {consultantOnGoingSessionControlChatProps: 1})}. */
+    default Document masterChatControl() { return null; }
+
+    /** {@code models.waitlist.countDocuments({user_id, used_for:'private_call', status:'completed'})}. */
+    default long completedPrivateCount(String userId) { return 0; }
+
     /** {@code CallManager.initiateSessionCallToConsultant({...})} — the consultant-retry path. */
     void initiateSessionCallToConsultant(Document waitlist,String authenticatedConsultant);
 
