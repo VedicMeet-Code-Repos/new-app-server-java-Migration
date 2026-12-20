@@ -46,7 +46,7 @@ public class ExotelDirectWebhookService {
         // Deliberately do not store callback tokens or full phone-bearing provider payloads.
         Document audit = new Document("EventType", payload.get("EventType")).append("Status", payload.get("Status"))
                 .append("ConversationDuration", duration).append("CallSid", sid)
-                .append("Legs[0][Status]", payload.get("Legs[0][Status]")).append("Legs[1][Status]", payload.get("Legs[1][Status]"));
+                .append("Legs[0][Status]", legValue(payload, 0, "Status")).append("Legs[1][Status]", legValue(payload, 1, "Status"));
         Document fields = new Document("metadata.callStatus", callStatus).append("metadata.lastWebhookPayload", audit).append("updatedAt", new Date());
         if (!"initiated".equals(target)) fields.append("status", target);
         if (!sid.isBlank()) fields.append("callSid", sid);
@@ -71,7 +71,7 @@ public class ExotelDirectWebhookService {
     /** Exact classification precedence from pinned Node webhook.js; no caller-supplied callStatus. */
     public static String classify(Map<String, Object> payload) {
         String event = norm(payload.get("EventType")), status = norm(payload.get("Status"));
-        String consultant = norm(payload.get("Legs[0][Status]")), user = norm(payload.get("Legs[1][Status]"));
+        String consultant = norm(legValue(payload, 0, "Status")), user = norm(legValue(payload, 1, "Status"));
         if (number(payload.get("ConversationDuration")) > 0) return "call_completed";
         if ("terminal".equals(event)) {
             if (List.of("busy", "canceled", "cancelled").contains(consultant)) return "consultant_declined";
@@ -81,11 +81,30 @@ public class ExotelDirectWebhookService {
             if ("completed".equals(consultant) && "completed".equals(user)) return "call_completed";
             return "terminal_" + (status.isEmpty() ? "unknown" : status);
         }
-        if ("answered".equals(event) && "in-progress".equals(consultant) && user.isEmpty()) return "consultant_answered";
         if ("answered".equals(event) && "in-progress".equals(consultant) && "in-progress".equals(user)) return "user_answered";
+        // Node 9711863: consultant_answered also fires while the user leg is ringing or queued.
+        if ("answered".equals(event) && "in-progress".equals(consultant)
+                && (user.isEmpty() || "ringing".equals(user) || "queued".equals(user))) return "consultant_answered";
         if ("ringing".equals(status) && "in-progress".equals(consultant) && "in-progress".equals(user)) return "user_ringing";
         if ("in-progress".equals(consultant) && user.isEmpty()) return "consultant_ringing";
         return !status.isEmpty() ? status : !event.isEmpty() ? event : "unknown";
+    }
+    /**
+     * Node 9711863 getLegDetails: Exotel may send Legs as JSON (array, or an object keyed "0"/"1")
+     * instead of the flat Legs[i][Field] keys. Returns the raw value, or null when absent.
+     * Field is "Status" or "OnCallDuration"; the lower-camel alias is also accepted like Node.
+     */
+    public static Object legValue(Map<String, Object> payload, int index, String field) {
+        Object legs = payload.get("Legs");
+        Object leg = null;
+        if (legs instanceof List<?> list) leg = index < list.size() ? list.get(index) : null;
+        else if (legs instanceof Map<?, ?> map) leg = map.get(String.valueOf(index)) != null ? map.get(String.valueOf(index)) : map.get(index);
+        if (leg instanceof Map<?, ?> fields) {
+            Object value = fields.get(field);
+            if (value == null) value = fields.get(Character.toLowerCase(field.charAt(0)) + field.substring(1));
+            if (value != null) return value;
+        }
+        return payload.get("Legs[" + index + "][" + field + "]");
     }
     private static String first(Object... values) { for (Object value : values) if (value != null && !value.toString().isEmpty()) return value.toString(); return ""; }
     private static String norm(Object value) { return value == null ? "" : value.toString().trim().toLowerCase(java.util.Locale.ROOT); }

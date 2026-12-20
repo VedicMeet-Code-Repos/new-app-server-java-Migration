@@ -11,7 +11,10 @@ import java.util.List;
 public interface AppSocketSessionStore {
 
     record Participants(Document waitlist, String userId, String consultantId) {}
-    record MessageClaim(Document source, int remaining) {}
+    /** {@code source == null} is a rejection; {@code rejection} is the Node reason shown to the client. */
+    record MessageClaim(Document source, int remaining, String rejection) {
+        public MessageClaim(Document source, int remaining) { this(source, remaining, null); }
+    }
 
     Participants participants(String waitlistId, String role, String actorId);
 
@@ -43,7 +46,19 @@ public interface AppSocketSessionStore {
 
     MessageClaim claimWaitlistMessage(String waitlistId, String role, String actorId, String message);
 
+    /**
+     * Node PostSessionChatService.getSessionChatStatus for a completed session the actor took part in;
+     * null when the waitlist is not a completed session of this actor.
+     */
+    default java.util.Map<String, Object> postSessionChatStatus(String waitlistId, String role, String actorId) { return null; }
+
     MessageClaim claimLeaveMessage(String consultantId, String userId, String role, String actorId);
+
+    /** masters.consultantOnGoingSessionControlChatProps projection (Node 5c7e44d); null when no master row. */
+    default Document masterChatControl() { return null; }
+
+    /** Completed private_call count for a user (consultant inactivity eligibility). */
+    default long completedPrivateCount(String userId) { return 0; }
 
     void updatePresence(String role, String actorId, String status, double connectionSeconds);
 }

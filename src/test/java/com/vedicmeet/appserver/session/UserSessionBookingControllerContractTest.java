@@ -93,6 +93,22 @@ class UserSessionBookingControllerContractTest {
         assertFalse(response.getBody().containsKey("data"));assertEquals(4,response.getBody().size());
     }
 
+    @Test
+    void remedyBusyConsultantPreservesNodeHttp200WithBusiness409() {
+        Fixture f = fixture(true, true, true, true, true, true);
+        when(f.bookings.book(any(), any())).thenThrow(
+                new SessionBookingService.ConsultantBusyException("Consultant is busy on another session."));
+
+        ResponseEntity<Map<String, Object>> response = f.controller.book(PRINCIPAL, request("audio"));
+
+        assertEquals(200, response.getStatusCode().value());
+        assertEquals(false, response.getBody().get("success"));
+        assertEquals(409, response.getBody().get("code"));
+        assertEquals("CONSULTANT_BUSY", response.getBody().get("error"));
+        assertEquals("Consultant is busy on another session.", response.getBody().get("message"));
+        assertFalse(response.getBody().containsKey("data"));
+    }
+
     private static Fixture fixture(boolean booking, boolean call, boolean socket, boolean timer,
                                    boolean outbox, boolean chatReady) {
         UserSessionReadService reads = mock(UserSessionReadService.class);

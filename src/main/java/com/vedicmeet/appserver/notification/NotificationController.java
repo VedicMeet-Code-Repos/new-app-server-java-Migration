@@ -90,6 +90,23 @@ public class NotificationController {
         }
     }
 
+    /**
+     * POST /track_click — Node 554e0d9. Plain JSON body (no reqData): any of notificationId,
+     * scheduledNotificationId, automationDeliveryId, batchId, or title + body. Counts one unique click.
+     */
+    @PostMapping("/track_click")
+    @MigrationWrite
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> trackClick(@CurrentUser AuthPrincipal principal,
+                                     @RequestBody(required = false) Map<String, Object> body) {
+        try {
+            Document user = authUserService.load(principal);
+            return ApiResponse.ok("Click tracked", service.trackClick(body, user));
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
     /** POST /mark_all_read — no body; marks all of the caller's notifications read. */
     @PostMapping("/mark_all_read")
     @MigrationWrite

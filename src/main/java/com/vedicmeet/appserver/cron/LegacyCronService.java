@@ -180,6 +180,8 @@ public class LegacyCronService {
             Document consultant = findById(Collections.CONSULTANTS, consultantId);
             String mode = text(doc(waitlist.get("session_info")).get("mode"));
             if (mode.isBlank()) mode = "chat";
+            // Node jobs.js: exotel audio is stored as chat; retry it (and check availability) as audio.
+            if ("chat".equals(mode) && "exotel".equals(doc(waitlist.get("session_info")).get("callModeCourier"))) mode = "audio";
             if (consultant == null || !modeAvailable(consultant, mode)) continue;
 
             Document session = doc(waitlist.get("session_info"));

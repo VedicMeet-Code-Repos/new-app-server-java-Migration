@@ -58,15 +58,23 @@ class RechargeExtensionStoreTest {
     long stage(){return store.stage(ledgerId,user,100);}
     Document lease(){stage();work.put("status","RUNNING");work.put("claimToken","T");return new Document(work);}
     void pendingTimer(){var u=ArgumentCaptor.forClass(Bson.class);verify(collection(Collections.JAVA_CALL_TIMERS)).updateOne(any(Bson.class),u.capture());timer.putAll(((Document)u.getValue()).get("$set",Document.class));}
-    @Test void stagesFractionalSourceIncrementsWithLedgerAndAttemptProof(){WaitlistEntryTrackingService tracking=mock(WaitlistEntryTrackingService.class);
+    @Test void stagesFlooredWholeSecondIncrementsWithLedgerAndAttemptProof(){WaitlistEntryTrackingService tracking=mock(WaitlistEntryTrackingService.class);
         when(tracking.beforeUpdate(any(Bson.class))).thenReturn(row);store.setWaitlistTracking(tracking);
-        assertEquals(Math.round(100*60.0/13*1000),stage());
+        assertEquals(Math.floor(100*60.0/13)*1000,stage()); // Node 87622a7 floors the added seconds
         assertEquals("PENDING",work.get("status"));assertEquals(ledgerId,work.get("ledgerId"));assertEquals(100.0,work.get("coins"));assertEquals(105.0,work.get("ledgerCoins"));assertEquals(13.0,work.get("sourcePrice"));
         var f=ArgumentCaptor.forClass(Bson.class);var u=ArgumentCaptor.forClass(Bson.class);verify(collection(Collections.WAITLISTS)).findOneAndUpdate(f.capture(),u.capture(),any(FindOneAndUpdateOptions.class));
         assertEquals("A",((Document)f.getValue()).get("session_info.callAttemptId"));assertEquals("java",((Document)f.getValue()).get("session_info.callOwner"));
-        Document update=(Document)u.getValue();assertEquals(100*60.0/13,update.get("$inc",Document.class).get("requested_time"));assertEquals(100.0,update.get("$inc",Document.class).get("session_info.holdAmount"));
+        Document update=(Document)u.getValue();assertEquals(Math.floor(100*60.0/13),update.get("$inc",Document.class).get("requested_time"));
+        assertEquals(Math.floor(100*60.0/13),update.get("$push",Document.class).get("logs",Document.class).get("actionTimeAdded"));assertEquals(100.0,update.get("$inc",Document.class).get("session_info.holdAmount"));
         assertEquals("added_to_wallet",update.get("$push",Document.class).get("logs",Document.class).get("callStatus"));
         verify(tracking).beforeUpdate(f.getValue());verify(tracking).updated(row,update);
+    }
+    @Test void creditBuyingLessThanOneWholeSecondGrantsNoTimeAndNoHoldChange(){
+        when(find(Collections.CONSULTANTS).first()).thenReturn(new Document("price",new Document("default",9000.0)));
+        assertEquals(0,store.stage(ledgerId,user,100)); // 100 * 60 / 9000 = 0.67 s
+        assertEquals("NO_EXTENSION",work.get("status"));assertEquals("ADDED_SECONDS_BELOW_ONE",work.get("reason"));
+        verify(collection(Collections.WAITLISTS),never()).findOneAndUpdate(any(Bson.class),any(Bson.class),any(FindOneAndUpdateOptions.class));
+        verify(collection(Collections.JAVA_CALL_TIMERS),never()).updateOne(any(Bson.class),any(Bson.class));
     }
     @Test void timeoutLeaseIsInvalidatedInTheFinancialTransaction(){stage();var u=ArgumentCaptor.forClass(Bson.class);var f=ArgumentCaptor.forClass(Bson.class);verify(collection(Collections.JAVA_CALL_TIMERS)).updateOne(f.capture(),u.capture());
         assertEquals("G",((Document)f.getValue()).get("generation"));assertEquals("RUNNING",((Document)f.getValue()).get("status"));Document d=(Document)u.getValue();

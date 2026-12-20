@@ -454,8 +454,10 @@ public class OfferConsumeService {
                         .append("couponCode", coupon.get("code"))
                         // FAITHFUL(mongoose-setDefaultsOnInsert + timestamps): defaults Mongoose would add.
                         .append("type", "MANUAL_COUPON").append("timesUsed", 0)
-                        .append("isExhausted", false).append("createdAt", now))
-                        .append("$set", new Document("isActive", true).append("couponId", coupon.get("_id"))
+                        .append("createdAt", now))
+                        // Node 5b177ee: re-applying a coupon clears a stale isExhausted flag.
+                        .append("$set", new Document("isActive", true).append("isExhausted", false)
+                                .append("couponId", coupon.get("_id"))
                                 .append("lastUsedAt", now).append("updatedAt", now)),
                 new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER).upsert(true));
 
@@ -491,7 +493,8 @@ public class OfferConsumeService {
                                 .append("pricingType", ifNull("$couponDetails.pricingType", "PER_MINUTE"))
                                 .append("fixedPrice", "$couponDetails.fixedPrice")
                                 .append("applicableModes", ifNull("$couponDetails.applicableModes", List.of()))
-                                .append("duration", "$couponDetails.duration"))),
+                                .append("duration", "$couponDetails.duration")
+                                .append("connectButtonText", ifNull("$couponDetails.connectButtonText", "")))),
                 new Document("$limit", 1));
     }
 

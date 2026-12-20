@@ -125,6 +125,132 @@ class CallCompletionServiceTest {
         verify(store,times(1)).claimBoundAndApply(anyString(),anyString(),anyString(),anyString(),anyString(),any(),any(),any(),any(),any(),any());
     }
 
+    private static final java.time.Clock CLOCK = java.time.Clock.fixed(
+            java.time.Instant.ofEpochMilli(1_800_000_060_000L), java.time.ZoneOffset.UTC);
+
+    private CallCompletionService fixedClockService(CallCompletionStore store) {
+        return new CallCompletionService(store, new CallTimeoutSettlementService(), CLOCK);
+    }
+
+    private Document minuteLongWaitlist() {
+        Document row = waitlist();
+        row.put("timeLap", new Document("startTime", new java.util.Date(1_800_000_000_000L)));
+        return row;
+    }
+
+    private CallCompletionStore.Amounts settleNoResponse(CallCompletionStore store, Document row,
+                                                          CallCompletionService.NoResponseRequest request) {
+        when(store.findWaitlist("R")).thenReturn(row);
+        when(store.claimBoundAndApply(anyString(), anyString(), anyString(), anyString(), anyString(),
+                any(), any(), any(), any(), any(), any()))
+                .thenReturn(new CallCompletionStore.ApplyResult(true, 4.17, row));
+        assertEquals(CallCompletionService.Outcome.COMPLETED,
+                fixedClockService(store).completeFromSnapshot(row, "ended", "consultant", request).outcome());
+        ArgumentCaptor<CallCompletionStore.Amounts> amounts = ArgumentCaptor.forClass(CallCompletionStore.Amounts.class);
+        verify(store).claimBoundAndApply(eq("R"), eq("U"), eq("C"), eq("ended"), eq("consultant"),
+                amounts.capture(), any(), any(), any(), any(), any());
+        return amounts.getValue();
+    }
+
+    @Test void consultantNoResponseEndChargesOnlyTheServedSecondsAndReportsTheCredit() {
+        CallCompletionStore store = readyStore();
+        var amounts = settleNoResponse(store, minuteLongWaitlist(),
+                new CallCompletionService.NoResponseRequest(ConsultantChatControl.END_REASON, 35));
+        // 60 s call at 10/min: full base 10; 35 s unserved => 25 s billed = 4.17; credit = 10 - 4.17.
+        assertEquals(4.17, amounts.baseAmount(), 0.0001);
+        assertEquals(1.67, amounts.platformAmount(), 0.0001);
+        assertEquals(2.5, amounts.consultantAmount(), 0.0001);
+        assertEquals(60, amounts.callDurationSeconds(), 0.0001, "onCompletion keeps the real call duration");
+        assertNotNull(amounts.noResponse());
+        assertEquals(35, amounts.noResponse().noResponseSeconds(), 0.0001);
+        assertEquals(5.83, amounts.noResponse().creditCoins(), 0.0001);
+        assertEquals(25, amounts.noResponse().effectiveDurationSeconds(), 0.0001);
+    }
+
+    @Test void noResponseSecondsDefaultToMasterMaximumPlusGrace() {
+        CallCompletionStore store = readyStore();
+        when(store.findMaster()).thenReturn(new Document("consultantOnGoingSessionControlChatProps",
+                new Document("maximumTime", 20).append("graceSeconds", 10)));
+        var amounts = settleNoResponse(store, minuteLongWaitlist(),
+                new CallCompletionService.NoResponseRequest(ConsultantChatControl.END_REASON, 0));
+        assertEquals(30, amounts.noResponse().noResponseSeconds(), 0.0001);
+        assertEquals(30, amounts.noResponse().effectiveDurationSeconds(), 0.0001);
+        assertEquals(5, amounts.baseAmount(), 0.0001);
+    }
+
+    @Test void callShorterThanTheNoResponseWindowIsFreeAndRefundsTheWholeBase() {
+        CallCompletionStore store = readyStore();
+        Document row = minuteLongWaitlist();
+        row.put("timeLap", new Document("startTime", new java.util.Date(1_800_000_040_000L))); // 20 s call
+        var amounts = settleNoResponse(store, row,
+                new CallCompletionService.NoResponseRequest(ConsultantChatControl.END_REASON, 35));
+        assertEquals(0, amounts.baseAmount(), 0.0001);
+        assertEquals(0, amounts.consultantAmount(), 0.0001);
+        assertEquals(0, amounts.noResponse().effectiveDurationSeconds(), 0.0001);
+        assertEquals(3.33, amounts.noResponse().creditCoins(), 0.0001);
+        assertEquals(20, amounts.callDurationSeconds(), 0.0001);
+    }
+
+    @Test void noResponseReasonIsIgnoredForAnythingButAPrivateCall() {
+        CallCompletionStore store = readyStore();
+        Document row = minuteLongWaitlist();
+        row.put("used_for", "session");
+        var amounts = settleNoResponse(store, row,
+                new CallCompletionService.NoResponseRequest(ConsultantChatControl.END_REASON, 35));
+        assertNull(amounts.noResponse());
+    }
+
+    @Test void unknownEndReasonSettlesOrdinarily() {
+        CallCompletionStore store = readyStore();
+        var amounts = settleNoResponse(store, minuteLongWaitlist(),
+                new CallCompletionService.NoResponseRequest("something_else", 35));
+        assertNull(amounts.noResponse());
+        assertEquals(10, amounts.baseAmount(), 0.0001);
+    }
+
+    @Test void explicitZeroConsultantShareOnAConsultantCouponIsHonouredAsFullPlatformFee() {
+        CallCompletionStore store = readyStore();
+        Document row = minuteLongWaitlist();
+        row.put("coupon", new Document("couponId", "V2").append("code", "CONS"));
+        when(store.findV2Coupon("V2")).thenReturn(new Document("type", "CONSULTANT").append("appliesOn", "CONSULTATION")
+                .append("consultantId", "C").append("consultantShare", 0));
+        when(store.findWaitlist("R")).thenReturn(row);
+        when(store.claimBoundAndApply(anyString(), anyString(), anyString(), anyString(), anyString(),
+                any(), any(), any(), any(), any(), any()))
+                .thenReturn(new CallCompletionStore.ApplyResult(true, 10, row));
+        fixedClockService(store).completeFromSnapshot(row, "ended", "user");
+        ArgumentCaptor<CallCompletionStore.Amounts> amounts = ArgumentCaptor.forClass(CallCompletionStore.Amounts.class);
+        verify(store).claimBoundAndApply(eq("R"), eq("U"), eq("C"), eq("ended"), eq("user"),
+                amounts.capture(), any(), any(), any(), any(), any());
+        assertEquals(10, amounts.getValue().platformAmount(), 0.0001, "100 - consultantShare(0) = 100% platform");
+        assertEquals(0, amounts.getValue().consultantAmount(), 0.0001);
+    }
+
+    @Test void consultantCouponWithoutAShareKeepsTheConsultantPlatformShare() {
+        CallCompletionStore store = readyStore();
+        Document row = minuteLongWaitlist();
+        row.put("coupon", new Document("couponId", "V2").append("code", "CONS"));
+        when(store.findV2Coupon("V2")).thenReturn(new Document("type", "CONSULTANT").append("appliesOn", "CONSULTATION")
+                .append("consultantId", "C"));
+        when(store.findWaitlist("R")).thenReturn(row);
+        when(store.claimBoundAndApply(anyString(), anyString(), anyString(), anyString(), anyString(),
+                any(), any(), any(), any(), any(), any()))
+                .thenReturn(new CallCompletionStore.ApplyResult(true, 10, row));
+        fixedClockService(store).completeFromSnapshot(row, "ended", "user");
+        ArgumentCaptor<CallCompletionStore.Amounts> amounts = ArgumentCaptor.forClass(CallCompletionStore.Amounts.class);
+        verify(store).claimBoundAndApply(eq("R"), eq("U"), eq("C"), eq("ended"), eq("user"),
+                amounts.capture(), any(), any(), any(), any(), any());
+        assertEquals(4, amounts.getValue().platformAmount(), 0.0001, "platformShare 60 => 40% platform fee");
+    }
+
+    @Test void refundPreviewReportsTheCreditWithoutTouchingAnyStoreWrite() {
+        CallCompletionStore store = readyStore();
+        double credit = fixedClockService(store).previewNoResponseCredit(minuteLongWaitlist(),
+                new Document("_id", "C").append("price", new Document("platformShare", 60)), "C", 60, 35);
+        assertEquals(5.83, credit, 0.0001);
+        verify(store, never()).claimBoundAndApply(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any());
+    }
+
     private Document waitlist() {
         return new Document("_id", "R").append("status", "progress")
                 .append("user_id", "U").append("consultant_id", "C")

@@ -10,10 +10,10 @@ import java.util.List;
  * Exotel audio sessions are stored as chat; voice availability must include that stored mode and
  * restore audio before dialing. The source propagates DB failures, rather than declaring no caller.
  *
- * <p>Exactly as Node: only if the consultant has a live mode; the active modes are
- * {@code [chat|audio|video]} filtered by the {@code isChatLive/isVoiceLive/isVideoLive} flags; the
- * waitlist is matched on {@code status:'waiting', used_for:'private_call', session_info.mode ∈ activeModes},
- * sorted {@code priority desc, createdAt asc}, and the first entry becomes the next caller.</p>
+ * <p>As Node production (97c7dd7+): only if the consultant has a live mode; the waitlist is matched on
+ * {@code status:'waiting', used_for:'private_call'} plus {@code $or} per-mode filters: chat-live matches chat rows
+ * that are not exotel, voice-live matches audio rows and chat rows on exotel, video-live matches video rows.
+ * Sorted {@code priority desc, createdAt asc}; the first entry becomes the next caller.</p>
  */
 public class CallQueueService {
 
@@ -41,14 +41,18 @@ public class CallQueueService {
                 return null;
             }
 
-            List<String> activeModes = new ArrayList<>();
-            if (chat) activeModes.add("chat");
-            if (voice) activeModes.add("audio");
-            if (video) activeModes.add("video");
-            if (voice) activeModes.add("chat"); // source intentionally keeps a duplicate when chat is also live
+            List<Document> modeFilters = new ArrayList<>();
+            if (chat) modeFilters.add(new Document("session_info.mode", "chat")
+                    .append("session_info.callModeCourier", new Document("$ne", "exotel")));
+            if (voice) {
+                modeFilters.add(new Document("session_info.mode", "audio"));
+                modeFilters.add(new Document("session_info.mode", "chat")
+                        .append("session_info.callModeCourier", "exotel"));
+            }
+            if (video) modeFilters.add(new Document("session_info.mode", "video"));
 
             String consultantId = String.valueOf(cons.get("_id"));
-            List<Document> entries = store.findWaitingPrivateCalls(consultantId, activeModes);
+            List<Document> entries = store.findWaitingPrivateCalls(consultantId, modeFilters);
             if (entries != null && !entries.isEmpty()) {
                 Document first = entries.get(0);
                 Document sessionInfo = first.get("session_info") instanceof Document

@@ -44,7 +44,8 @@ public class ExotelConsultationWebhookService {
         if (boundSid != null && !sid.equals(boundSid)) return rejected("STALE_CALL_SID_IGNORED");
         Map<String,Object> safe = new LinkedHashMap<>();
         for (String field : new String[]{"EventType", "Status", "Legs[0][Status]", "Legs[1][Status]"}) {
-            Object value = payload.get(field);
+            // Node 9711863: Legs may arrive as JSON (array/object) as well as flat Legs[i][Status] keys.
+            Object value = field.startsWith("Legs[") ? ExotelDirectWebhookService.legValue(payload, field.charAt(5) - '0', "Status") : payload.get(field);
             if (value != null) {
                 if (!(value instanceof String) || value.toString().length() > 80 || value.toString().chars().anyMatch(c -> c < 32)) {
                     throw new IllegalArgumentException("INVALID_EXOTEL_CALLBACK");

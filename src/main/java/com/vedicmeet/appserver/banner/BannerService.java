@@ -162,7 +162,11 @@ public class BannerService {
             Object videoReviewsFromMaster = settingsData == null || !truthy(settingsData.get("videoReviews"))
                     ? null : settingsData.get("videoReviews");
 
-            if (dynamicBannerList instanceof List && !((List<?>) dynamicBannerList).isEmpty()) {
+            // Node 554e0d9: a non-empty banner list from the DB is used as-is; the dynamic list or the
+            // problem-filtered fallback applies only when it is empty.
+            if (!list.isEmpty()) {
+                // keep the stored banner list
+            } else if (dynamicBannerList instanceof List && !((List<?>) dynamicBannerList).isEmpty()) {
                 list = (List<Document>) dynamicBannerList;
             } else {
                 List<Object> problems = (List<Object>) user.get("problems");
@@ -495,7 +499,8 @@ public class BannerService {
           "videoThumbnail": { "$cond": [ { "$eq": ["$videoThumbnail", ""] }, "", { "$concat": ["__MEDIA_URL__", "$videoThumbnail"] } ] },
           "totalLikes": { "$size": "$likes" },
           "totalComments": { "$size": "$commentsList" },
-          "commentsList": 1
+          "commentsList": 1,
+          "views": { "$ifNull": ["$views", 0] }
         } },
 { "$sort": { "_id": -1 } },
 { "$limit": 1 }

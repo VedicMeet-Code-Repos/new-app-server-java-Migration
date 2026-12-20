@@ -33,6 +33,32 @@ class OfferControllerNodeParityTest {
     private final OfferController controller = new OfferController(analytics, engine, consume, coupons);
 
     @Test
+    void rechargeValidationExposesTheCouponLimits() {
+        Document coupon = new Document("_id", new ObjectId()).append("code", "WELCOME").append("type", "INFLUENCER")
+                .append("appliesOn", "RECHARGE").append("minAmount", 200).append("maxAmount", 0);
+        Map<String, Object> validated = new LinkedHashMap<>();
+        validated.put("coupon", coupon);
+        validated.put("discountPercent", 10);
+        validated.put("discountAmount", 0);
+        validated.put("finalAmountPaid", 1000.0);
+        validated.put("extraCoins", 100.0);
+        when(coupons.validateCouponForRecharge("WELCOME", 1000.0, 0, null)).thenReturn(validated);
+        Map<String, Object> body = new HashMap<>();
+        body.put("code", "WELCOME");
+        body.put("context", "RECHARGE");
+        body.put("rechargeAmount", "1000");
+
+        ResponseEntity<Map<String, Object>> response = controller.validateCoupon(body, principal());
+
+        assertEquals(200, response.getStatusCode().value());
+        @SuppressWarnings("unchecked") Map<String, Object> data = (Map<String, Object>) response.getBody().get("data");
+        assertEquals(200, data.get("minAmount"));
+        assertEquals(null, data.get("maxAmount"), "Node: coupon.maxAmount || null");
+        assertEquals(null, data.get("maxDiscountAmount"));
+        assertEquals(100.0, data.get("extraCoins"));
+    }
+
+    @Test
     void applyCouponRejectsFalsyCodeWithHttp400BeforeServiceCall() {
         Map<String, Object> body = new HashMap<>();
         body.put("code", "");

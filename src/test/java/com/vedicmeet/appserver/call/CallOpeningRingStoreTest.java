@@ -65,9 +65,9 @@ class CallOpeningRingStoreTest {
         assertEquals(7000,clock.consultantAt().getTime()-clock.intent().getDate("scheduledAt").getTime());
         assertEquals(53000,clock.dueAt().getTime()-clock.consultantAt().getTime());
     }
-    @Test void carrierInitialClockIsThirtySecondsAndLaterCallbackClockIsInherited(){
+    @Test void carrierInitialClockIsFortyFiveSecondsAndLaterCallbackClockIsInherited(){
         f.plan.put("courier","exotel");var clock=store.schedule(f.job,f.proof);
-        assertEquals(30000,clock.dueAt().getTime()-clock.intent().getDate("scheduledAt").getTime());
+        assertEquals(45000,clock.dueAt().getTime()-clock.intent().getDate("scheduledAt").getTime());
         timer.put("revision",2L);timer.put("generation","callback-generation");timer.put("dueAt",new Date(System.currentTimeMillis()+60000));
         var advanced=store.read(f.job,f.proof);assertTrue(advanced.inherited());assertEquals(timer.get("dueAt"),advanced.dueAt());
     }

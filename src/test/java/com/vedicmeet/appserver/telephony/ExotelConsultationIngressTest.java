@@ -30,6 +30,15 @@ class ExotelConsultationIngressTest {
         assertFalse(event.getValue().toJson().contains("do-not-store"));
         assertNotNull(event.getValue().getDate("receivedAt"));
     }
+    @Test void jsonLegsAreClassifiedWithoutStoringTheLegObjects(){
+        // Node 9711863: Exotel may post Legs as JSON; consultant_answered also covers a ringing user leg.
+        when(store.waitlist(ROOM)).thenReturn(row());var payload=input();payload.remove("ConversationDuration");
+        payload.put("EventType","answered");payload.put("Legs",java.util.List.of(Map.of("Status","in-progress","From","do-not-store-phone"),Map.of("Status","ringing")));
+        assertEquals(Map.of("success",true),service().receive(payload));
+        var event=ArgumentCaptor.forClass(Document.class);verify(store).enqueueCallback(eq(ROOM),eq(ATTEMPT),eq(SID),anyString(),event.capture());
+        assertEquals("consultant_answered",event.getValue().getString("callStatus"));
+        assertFalse(event.getValue().toJson().contains("do-not-store"));
+    }
     @Test void repeatedIdenticalCallbackUsesSameDurableJobId(){
         when(store.waitlist(ROOM)).thenReturn(row());service().receive(input());service().receive(input());
         var ids=ArgumentCaptor.forClass(String.class);verify(store,times(2)).enqueueCallback(eq(ROOM),eq(ATTEMPT),eq(SID),ids.capture(),any());

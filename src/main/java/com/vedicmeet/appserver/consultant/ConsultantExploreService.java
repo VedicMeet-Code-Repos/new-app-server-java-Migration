@@ -88,17 +88,21 @@ public class ConsultantExploreService {
             post.put("isScheduled", false);
             post.put("scheduledAt", null);
             post.put("publishedAt", new Date());
-            post.put("status", true);
+            // Node 554e0d9: consultant uploads are never public directly; they wait for approval
+            post.put("status", false);
         }
         Date now = new Date();
         post.put("createdAt", now);
         post.put("updatedAt", now);
         mongo.getCollection(Collections.EXPLORES).insertOne(post);
         cache.invalidate("explore:list:*");
-        outbox.enqueue("EXPLORE_CREATED:" + post.getObjectId("_id"), "CONSULTANT_EXPLORE_CREATED",
-                new Document("consultantId", consultantId.toHexString())
-                        .append("exploreId", post.getObjectId("_id").toHexString())
-                        .append("title", text(post.get("title"))));
+        // Node notifies followers only for a published post (status true), so not for a pending one
+        if (Boolean.TRUE.equals(post.get("status"))) {
+            outbox.enqueue("EXPLORE_CREATED:" + post.getObjectId("_id"), "CONSULTANT_EXPLORE_CREATED",
+                    new Document("consultantId", consultantId.toHexString())
+                            .append("exploreId", post.getObjectId("_id").toHexString())
+                            .append("title", text(post.get("title"))));
+        }
         return post;
     }
 

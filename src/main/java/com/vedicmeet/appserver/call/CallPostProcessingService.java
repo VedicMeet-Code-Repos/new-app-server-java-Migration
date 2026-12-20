@@ -3,8 +3,11 @@ package com.vedicmeet.appserver.call;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.integrations.CleverTapClient;
 import com.vedicmeet.appserver.notification.PushNotificationService;
+import com.vedicmeet.appserver.session.UserConsultantStatsService;
 import com.vedicmeet.appserver.support.ChatServerClient;
 import org.bson.Document;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -29,10 +32,23 @@ public class CallPostProcessingService {
     private final PushNotificationService push;
     private final CleverTapClient cleverTap;
     private final ChatServerClient chat;
+    private final UserConsultantStatsService stats;
+    private final boolean statsEnabled;
 
     public CallPostProcessingService(CallPostCallStore store, CallIntegrationOutboxService outbox,
                                      CallPostCallMoneyService money, PushNotificationService push,
                                      CleverTapClient cleverTap, ChatServerClient chat) {
+        this(store, outbox, money, push, cleverTap, chat, null, false);
+    }
+
+    @Autowired
+    public CallPostProcessingService(CallPostCallStore store, CallIntegrationOutboxService outbox,
+                                     CallPostCallMoneyService money, PushNotificationService push,
+                                     CleverTapClient cleverTap, ChatServerClient chat,
+                                     UserConsultantStatsService stats,
+                                     @Value("${vedicmeet.session.user-consultant-stats-enabled:true}") boolean statsEnabled) {
+        this.stats = stats;
+        this.statsEnabled = statsEnabled;
         this.store = store;
         this.outbox = outbox;
         this.money = money;
@@ -51,6 +67,9 @@ public class CallPostProcessingService {
         couponNotifications(job,user,failures);
         attempt(failures,()->step(job, "clevertap", () -> cleverTapEvent(payload, user, waitlist)));
         attempt(failures,()->step(job, "chat-summary", () -> chatSummary(payload, waitlist)));
+        // Node call.js:2892 (50ef736): relationship stats + user spend segments. Idempotent on waitlist.isStatsRecorded.
+        // A Mongo failure is retried by the job (unlike the provider calls above, it is not isolated).
+        if (statsEnabled && stats != null) step(job, "user-consultant-stats", () -> recordStats(payload));
         if(!failures.isEmpty())throw new IncompleteDelivery("DELIVERY_INCOMPLETE",failures.get(0));
         store.finish(job);
     }
@@ -103,6 +122,16 @@ public class CallPostProcessingService {
                 Map.of("action", "consultation_completed", "timestamp", new Date().toInstant().toString(),
                         "source", "server", "amount", firstPurchase ? 0 : number(doc(payload.get("amounts")).get("base"))));}
         catch(RuntimeException error){throw new IncompleteDelivery("CLEVERTAP_FAILED",error);}
+    }
+
+    private void recordStats(Document payload) {
+        Document timing = doc(payload.get("sessionTiming"));
+        // Node: deduction is 0 for session bookings (their money moves through the amounts block).
+        double amount = "session".equals(payload.getString("usedFor")) ? 0 : number(payload.get("actualUserDeduction"));
+        Object ended = timing.get("endTime");
+        stats.recordConsultation(text(payload.get("waitlistId")), text(payload.get("userId")),
+                text(payload.get("consultantId")), Math.round(number(payload.get("callDurationSeconds")) / 60.0 * 100.0) / 100.0,
+                amount, ended instanceof Date at ? at : new Date());
     }
 
     private void chatSummary(Document payload, Document waitlist) {

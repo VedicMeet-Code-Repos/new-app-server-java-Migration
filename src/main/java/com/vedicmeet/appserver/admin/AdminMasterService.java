@@ -53,7 +53,7 @@ public class AdminMasterService {
                 Arrays.asList(match(new Document("status", true)), sortCreatedAtDesc(), projectTitleImage(true)));
         List<Document> languageList = find(Collections.LANGUAGES, new Document("status", true),
                 new Document("title", 1).append("createdAt", 1), new Document("createdAt", -1));
-        List<Document> giftList = find(Collections.GIFTS, new Document("status", true), null, null);
+        List<Document> giftList = find(Collections.GIFTS, new Document("status", true), null, new Document("coin", 1)); // Node 554e0d9: cheapest first
         Document masterData = coll(Collections.MASTERS).find(new Document())
                 .projection(new Document("_id", 0).append("__v", 0).append("vastuLogic", 0)
                         .append("applicationDetails", 0).append("Vimshottari", 0).append("vimShotriDasha", 0))

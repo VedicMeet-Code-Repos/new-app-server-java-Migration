@@ -60,6 +60,23 @@ class FcmPushClientTest {
         assertTrue(http.requests.isEmpty());
     }
 
+    @Test
+    void sendDetailed_reportsFirebaseErrorCodeForAnUnregisteredToken() throws Exception {
+        Path credentials = serviceAccountFile();
+        FakeHttp http = new FakeHttp();
+        http.responses.add(new NotificationHttpTransport.Response(200,
+                "{\"access_token\":\"local-test-token\",\"expires_in\":3600}"));
+        http.responses.add(new NotificationHttpTransport.Response(404,
+                "{\"error\":{\"code\":404,\"status\":\"NOT_FOUND\",\"details\":[{\"errorCode\":\"UNREGISTERED\"}]}}"));
+        FcmPushClient client = new FcmPushClient(mapper, http, true,
+                credentials.toString(), credentials.toString(),
+                "https://oauth.test/token", "https://fcm.test",
+                Clock.fixed(Instant.ofEpochSecond(1_800_000_000L), ZoneOffset.UTC));
+        var result = client.sendDetailed("cons", Map.of("message", Map.of("token", "dead")));
+        assertFalse(result.sent());
+        assertEquals("messaging/registration-token-not-registered", result.errorCode());
+    }
+
     private Path serviceAccountFile() throws Exception {
         var generator = KeyPairGenerator.getInstance("RSA");
         generator.initialize(2048);

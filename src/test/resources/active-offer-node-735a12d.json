@@ -4,6 +4,7 @@
   "joiVersion": "17.13.3",
   "mongooseVersion": "8.14.1",
   "mongooseNpmLockIntegrityMatched": true,
+  "delta554e0d9": "Mechanical delta on top of the 735a12d capture: Node 5b177ee added offer.connectButtonText ($ifNull couponDetails.connectButtonText, empty string) to the manual-coupon $project in getActiveOffer. The 5b177ee Promise.all/projection restructuring does not change the returned value and is intentionally not mirrored.",
   "evidence": "Actual extracted getActiveOffer and throwError plus source controller/Joi and Mongoose populate; synthetic models and consume/segment adapters, captured query shapes; no native aggregation, lock, counter or datastore/provider execution.",
   "actor": "507f1f77bcf86cd799439011",
   "sourceHashes": {
@@ -207,7 +208,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -802,7 +809,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -1022,7 +1035,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -1422,7 +1441,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -2172,7 +2197,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -2854,7 +2885,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -3521,7 +3558,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -4176,7 +4219,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -4870,7 +4919,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -5547,7 +5602,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -6168,7 +6229,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -6853,7 +6920,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -7482,7 +7555,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -8111,7 +8190,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -8736,7 +8821,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -9363,7 +9454,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -9990,7 +10087,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -10615,7 +10718,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -11629,7 +11738,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -11882,7 +11997,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -12260,7 +12381,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -12642,7 +12769,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -13293,7 +13426,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -13958,7 +14097,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -14644,7 +14789,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -15352,7 +15503,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -15974,7 +16131,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -16200,7 +16363,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -16602,7 +16771,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -17352,7 +17527,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -18047,7 +18228,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -18658,7 +18845,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -19484,7 +19677,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -20148,7 +20347,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },
@@ -21109,7 +21314,13 @@
                       []
                     ]
                   },
-                  "duration": "$couponDetails.duration"
+                  "duration": "$couponDetails.duration",
+                  "connectButtonText": {
+                    "$ifNull": [
+                      "$couponDetails.connectButtonText",
+                      ""
+                    ]
+                  }
                 }
               }
             },

@@ -110,6 +110,30 @@ class SessionBookingServiceTest {
         assertFalse(result.getBoolean("isConsultantJustReadyToConnect"));
     }
 
+    @Test
+    void callModeIsNormalizedToAudioBeforeTheExotelCheck() {
+        // Node 4820311: sesionMode (call->audio) feeds the exotel check; previously "call" skipped it.
+        Fixture f = fixture("exotel", true);
+        Document info = f.service.book(f.store.user, request("call")).data().get("session_info", Document.class);
+        assertEquals("chat", info.getString("mode"));
+        assertEquals("audio", info.getString("requestedMode"));
+        assertEquals("exotel", info.getString("callModeCourier"));
+    }
+
+    @Test
+    void courierIsReadFromTheResolverOnEveryBookingAndDefaultsToExotel() {
+        Fixture f = fixture("exotel", true);
+        var resolver = mock(com.vedicmeet.appserver.config.AudioCourierResolver.class);
+        when(resolver.current()).thenReturn("livekit", "exotel");
+        var service = new SessionBookingService(f.store, f.pricing, f.chat, resolver, mock(SessionBookingSafetyGuard.class));
+        Document first = service.book(f.store.user, request("audio")).data();
+        assertEquals("audio", first.get("session_info", Document.class).getString("mode"));
+        f.store.active = false;
+        Document second = service.book(f.store.user, request("audio")).data();
+        assertEquals("chat", second.get("session_info", Document.class).getString("mode"));
+        verify(resolver, times(2)).current();
+    }
+
     @SuppressWarnings("unchecked")
     private Fixture fixture(String courier, boolean live) {
         FakeStore store = new FakeStore(live);
@@ -164,6 +188,8 @@ class SessionBookingServiceTest {
         @Override public Document loadConsultant(String consultantId) { return consultant; }
         @Override public boolean isUserBlocked(Object userId, Object consultantId) { return false; }
         @Override public boolean hasActiveWaitlist(String userId) { return active; }
+        boolean remedyBusy;
+        @Override public boolean isConsultantOnRemedyCall(String consultantId) { return remedyBusy; }
         @Override public void updateFcmTokens(Object userId, List<String> tokens) { updatedTokens = tokens; }
         @Override public String nextOrderId() { return "VM26SEP081"; }
         @Override public Lease acquire(String key, Duration ttl) { return new Lease(key, key + "-token"); }

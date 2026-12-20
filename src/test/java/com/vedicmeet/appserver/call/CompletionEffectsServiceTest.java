@@ -42,6 +42,32 @@ class CompletionEffectsServiceTest {
         verify(push).send(eq("cons"),eq("fake-cons-device"),eq("Call Ended"),eq("Caller ended the call"),argThat(d->"session_ended".equals(d.get("type"))&&"R".equals(d.get("sessionId"))),isNull(),eq(false),eq(Map.of()));
         verify(push).send(eq("user"),eq("fake-user-device"),eq("Call Ended"),eq("Consultant ended the call"),any(),isNull(),eq(false),eq(Map.of()));verify(store).finish(job);
     }
+    private void noResponseRow(){
+        row.put("coupon",new Document("code","OFFER"));
+        row.get("session_info",Document.class).put("mode","chat");
+        row.put("onCompletion",new Document("endReason","consultant_no_response_35s").append("noResponseCreditAmount",5.83));
+    }
+    @Test void consultantNoResponseEndCarriesRefundFieldsPersistsTheNoticeAndPushesIt(){noResponseRow();service.process(job);
+        Map<String,Object> payload=new java.util.LinkedHashMap<>();payload.put("roomId","THREAD");payload.put("waitlistId","R");payload.put("callEndedBy","user");
+        payload.put("isNeedToShowAgainFirstConsultation",true);payload.put("consultantId","C");payload.put("endReason","consultant_no_response_35s");payload.put("refundCoins",5.83);
+        payload.put("sameOfferApplies",true);payload.put("consultantName","Consultant");
+        verify(events).emitTerminalToRoom("U","leave_call_room",payload);verify(events).emitTerminalToRoom("C","leave_call_room",payload);
+        verify(store).saveNoResponseNotice(any(),eq("Consultant Unavailable"),contains("5.83 coins that were deducted have been credited back"),
+                argThat(d->"consultant_no_response".equals(d.get("type"))&&"consultant_now".equals(d.get("notificationActions"))&&"ConsultantDetailPage".equals(d.get("screen"))
+                        &&"consultant_no_response_R".equals(d.get("notificationId"))&&"5.83".equals(d.get("refundCoins"))&&"true".equals(d.get("sameOfferApplies"))&&"C".equals(d.get("consultantId"))));
+        verify(push).send(eq("user"),eq("fake-user-device"),eq("Consultant Unavailable"),contains("same offer will still apply"),
+                argThat(d->"consultant_no_response".equals(d.get("type"))),isNull(),eq(false),eq(Map.of()));
+        verify(push,never()).send(eq("user"),any(),eq("Call Ended"),any(),any(),any(),anyBoolean(),any());
+    }
+    @Test void noResponseEndKeepsTheConsultantCallEndedPushOnAudio(){noResponseRow();row.get("session_info",Document.class).put("mode","audio");service.process(job);
+        verify(push).send(eq("cons"),eq("fake-cons-device"),eq("Call Ended"),eq("Caller ended the call"),any(),isNull(),eq(false),eq(Map.of()));
+        verify(push,never()).send(eq("user"),any(),eq("Call Ended"),any(),any(),any(),anyBoolean(),any());}
+    @Test void wholeCoinRefundIsFormattedWithoutDecimalsAndNoticeStepIsNotRepeated(){noResponseRow();row.get("onCompletion",Document.class).put("noResponseCreditAmount",10.0);
+        when(outbox.stepCompleted(eq(job),eq("no-response-notice"))).thenReturn(true);service.process(job);
+        verify(store,never()).saveNoResponseNotice(any(),any(),any(),any());
+        verify(push).send(eq("user"),any(),eq("Consultant Unavailable"),contains("the 10 coins that were deducted"),any(),isNull(),eq(false),eq(Map.of()));}
+    @Test void ordinaryCompletionNeverWritesTheNoResponseNotice(){service.process(job);verify(store,never()).saveNoResponseNotice(any(),any(),any(),any());
+        verify(push,never()).send(any(),any(),eq("Consultant Unavailable"),any(),any(),any(),anyBoolean(),any());}
     @Test void runtimeFailureCannotCheckpointClocksOrPushAsDone(){doThrow(new IllegalStateException("runtime owner changed")).when(runtime).clean(any());assertThrows(IllegalStateException.class,()->service.process(job));verifyNoInteractions(timers,events,push);verify(store,never()).finish(any());}
     @Test void failedPushIsRetriedWithoutRerunningMoneyOrPretendingDeliverySucceeded(){when(push.send(eq("cons"),any(),any(),any(),any(),any(),anyBoolean(),any())).thenReturn(false);
         assertThrows(IllegalStateException.class,()->service.process(job));verify(outbox,never()).markStep(eq(job),startsWith("push-cons-"));verify(store,never()).finish(any());}

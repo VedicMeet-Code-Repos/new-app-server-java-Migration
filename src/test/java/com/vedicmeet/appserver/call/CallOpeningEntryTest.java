@@ -9,11 +9,11 @@ import static org.mockito.ArgumentMatchers.*;
 
 class CallOpeningEntryTest {
     @Test void productionBeanUsesTransactionalPreparationNotLegacyRuntimeStore()throws Exception{
-        var method=CallRuntimeConfiguration.class.getDeclaredMethod("callOpenService",CallOpeningPreparationStore.class,ExotelConsultationDialService.class,String.class);
+        var method=CallRuntimeConfiguration.class.getDeclaredMethod("callOpenService",CallOpeningPreparationStore.class,ExotelConsultationDialService.class,com.vedicmeet.appserver.config.AudioCourierResolver.class);
         assertNotNull(method.getAnnotation(org.springframework.context.annotation.Bean.class));
         var store=mock(CallOpeningPreparationStore.class);var request=CallOpeningPreparationStoreTest.request();
         when(store.prepareReady(any())).thenReturn(new Document("roomId",request.roomId()).append("userId",request.userId()).append("consultantId",request.consultantId()).append("attemptId","A"));
-        var service=new CallRuntimeConfiguration().callOpenService(store,null,"");
+        var service=new CallRuntimeConfiguration().callOpenService(store,null,com.vedicmeet.appserver.config.AudioCourierResolver.fixed(""));
         var result=service.openCall("user",request.userId(),request.consultantId(),request.roomId(),"chat",true);
         verify(store).prepareReady(request);verify(store,never()).prepare(any());assertEquals("A",result.get("attemptId"));
     }

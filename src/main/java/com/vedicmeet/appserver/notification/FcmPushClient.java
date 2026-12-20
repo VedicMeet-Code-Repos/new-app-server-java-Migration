@@ -67,8 +67,17 @@ public class FcmPushClient {
         this.clock = clock;
     }
 
+    /** Outcome of one FCM send. errorCode mirrors firebase-admin error.code (Node notification.send). */
+    public record Result(boolean sent, String errorCode) {
+        public static final Result FAILED = new Result(false, null);
+    }
+
     public boolean send(String userType, Map<String, Object> payload) {
-        if (!isReadyFor(userType) || payload == null) return false;
+        return sendDetailed(userType, payload).sent();
+    }
+
+    public Result sendDetailed(String userType, Map<String, Object> payload) {
+        if (!isReadyFor(userType) || payload == null) return Result.FAILED;
         try {
             Credentials credentials = load(credentialsPath(userType));
             String accessToken = accessToken(credentials);
@@ -78,12 +87,43 @@ public class FcmPushClient {
                     "application/json", mapper.writeValueAsString(payload));
             if (!response.is2xx()) {
                 log.warn("FCM send rejected userType={} status={}", normalized(userType), response.statusCode());
+                return new Result(false, errorCode(response));
             }
-            return response.is2xx();
+            return new Result(true, null);
         } catch (Exception error) {
             log.warn("FCM send failed userType={} reason={}", normalized(userType), safeMessage(error));
-            return false;
+            return Result.FAILED;
         }
+    }
+
+    /**
+     * Maps an FCM HTTP v1 error body to the firebase-admin error.code Node tests against:
+     * UNREGISTERED -> messaging/registration-token-not-registered, and an INVALID_ARGUMENT that names
+     * the registration token -> messaging/invalid-registration-token. Anything else -> null/other.
+     */
+    static String errorCode(NotificationHttpTransport.Response response) {
+        String fcmError = "";
+        String status = "";
+        String message = "";
+        try {
+            JsonNode error = new ObjectMapper().readTree(response.body()).path("error");
+            status = error.path("status").asText("");
+            message = error.path("message").asText("");
+            for (JsonNode detail : error.path("details")) {
+                String code = detail.path("errorCode").asText("");
+                if (!code.isEmpty()) fcmError = code;
+            }
+        } catch (Exception unreadable) {
+            // fall through to the HTTP status
+        }
+        if ("UNREGISTERED".equals(fcmError) || (fcmError.isEmpty() && response.statusCode() == 404)) {
+            return "messaging/registration-token-not-registered";
+        }
+        if ("INVALID_ARGUMENT".equals(fcmError.isEmpty() ? status : fcmError)
+                && message.toLowerCase(java.util.Locale.ROOT).contains("registration token")) {
+            return "messaging/invalid-registration-token";
+        }
+        return fcmError.isEmpty() ? null : "messaging/" + fcmError.toLowerCase(java.util.Locale.ROOT).replace('_', '-');
     }
 
     public boolean isReady() {

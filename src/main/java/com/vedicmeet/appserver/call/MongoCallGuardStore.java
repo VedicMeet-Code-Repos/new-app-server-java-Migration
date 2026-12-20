@@ -112,6 +112,12 @@ public class MongoCallGuardStore implements CallGuardStore {
             return wallet >= required;
         }
 
+        // Node 52abc61: a discount snapshot locked at book time whose offer is no longer returned by
+        // getActiveOffer keeps gating on the booked holdAmount instead of the (now undiscounted) price.
+        if (coupon != null && !"session".equals(w.getString("used_for")) && session.get("holdAmount") != null) {
+            return wallet >= num(session.get("holdAmount"));
+        }
+
         if (coupon == null && !"session".equals(w.getString("used_for"))) {
             double requiredBalance = (requestedTime / 60.0) * pricePerUnit * 0.75;
             return wallet >= requiredBalance;
@@ -132,6 +138,22 @@ public class MongoCallGuardStore implements CallGuardStore {
                         .append("status", new Document("$in", Arrays.asList("progress", "initiated")))))).first();
         if (busy == null) return null;
         return userId.equals(busy.getString("user_id")) ? "user" : "consultant";
+    }
+
+    @Override
+    public Document loadWaitlist(String roomId) {
+        return mongo.getCollection(Collections.WAITLISTS).find(new Document("_id", new ObjectId(roomId))).first();
+    }
+
+    @Override
+    public void cancelUnavailableWaitlist(String roomId) {
+        mongo.getCollection(Collections.WAITLISTS).updateOne(
+                new Document("_id", new ObjectId(roomId))
+                        .append("status", new Document("$in", Arrays.asList("waiting", "missed"))),
+                new Document("$set", new Document("status", "canceled"))
+                        .append("$push", new Document("logs", new Document("callStatus",
+                                "cancelled - consultant no longer available for this mode")
+                                .append("timestamp", new Date().getTime()))));
     }
 
     @Override
@@ -169,7 +191,9 @@ public class MongoCallGuardStore implements CallGuardStore {
         Document consultant = loadConsultant(consultantId);
         CallQueueService.NextCaller next = consultant == null ? null : queue.sendCallNotificationToNextUser(consultant);
         CallLifecycleService lifecycle = lifecycleProvider.getIfAvailable();
-        if (next != null && lifecycle != null) {
+        // Node callToNextUser: the next caller is checked against its own mode before initiating.
+        boolean live = next != null && CallLifecycleService.isModeLive(consultant, next.callMode);
+        if (next != null && live && lifecycle != null) {
             lifecycle.initiateCallAs(next.callBy, next.userId, next.consultantId, next.roomId, next.callMode);
         } else {
             log.debug("no next waiting user consultantId={} reason={}", consultantId, reason);

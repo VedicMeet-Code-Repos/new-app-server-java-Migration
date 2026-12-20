@@ -89,7 +89,7 @@ class ConsultantSessionControllerTest {
     }
 
     @Test
-    void acceptQueryBusinessFailuresStayHttp200ButUnexpectedErrorsUseHttp500() {
+    void acceptQueryFailuresAreAlwaysHttp200LikeNode554e0d9() {
         ConsultantSessionController controller = controller(true, true, false);
         ResponseEntity<Map<String, Object>> invalid = controller.acceptQuery(principal, Map.of("waitlistId", "bad"));
         assertEquals(200, invalid.getStatusCode().value());
@@ -99,7 +99,7 @@ class ConsultantSessionControllerTest {
                 .thenThrow(new IllegalStateException("database unavailable"));
         ResponseEntity<Map<String, Object>> error = controller.acceptQuery(principal,
                 Map.of("waitlistId", "507f1f77bcf86cd799439011"));
-        assertEquals(500, error.getStatusCode().value());
+        assertEquals(200, error.getStatusCode().value());
         assertEquals(false, error.getBody().get("success"));
         assertEquals("database unavailable", error.getBody().get("message"));
     }

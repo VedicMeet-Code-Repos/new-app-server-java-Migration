@@ -108,6 +108,17 @@ vedicmeet:
     ecommerce-events: ${VEDICMEET_OWNERSHIP_ECOMMERCE_EVENTS:}
     ecommerce-shipping: ${VEDICMEET_OWNERSHIP_ECOMMERCE_SHIPPING:}
     ecommerce-shipping-webhook: ${VEDICMEET_OWNERSHIP_ECOMMERCE_SHIPPING_WEBHOOK:}
+  # Remedy Studio (Node 554e0d9 remedy-studio.js). Catalog/order/wallet code is plain Mongo and active like Node;
+  # writes still sit behind vedicmeet.migration.writes-enabled. Everything outbound is OFF by default.
+  remedy:
+    # Chat-server REST (thread create, system messages, shared-remedy cards), FCM push, in-app notification rows and
+    # socket events. Off: threads/messages fall back to direct Mongo writes exactly as Node does without a chat URL.
+    outbound-enabled: ${REMEDY_OUTBOUND_ENABLED:false}
+    # Proxy to the separate payment-service (/api/payment/remedy/create|confirm|fail). Payments stay in that service.
+    online-payment-enabled: ${REMEDY_ONLINE_PAYMENT_ENABLED:false}
+    payment-service-url: ${REMEDY_PAYMENT_SERVICE_URL:}
+    # POST /v1/remedy-studio/internal/order-sync. Blank = route disabled (Node's hard-coded fallback key is NOT copied).
+    internal-api-key: ${INTERNAL_API_KEY:}
   ecommerce:
     shipping-enabled: ${ECOMMERCE_SHIPPING_ENABLED:false}
     shipping-admission-enabled: ${ECOMMERCE_SHIPPING_ADMISSION_ENABLED:false}
@@ -230,7 +241,19 @@ vedicmeet:
     # lighter history/screenshot/query commands.
     commands-enabled: ${USER_SESSION_COMMANDS_ENABLED:false}
     fixed-booking-enabled: ${USER_FIXED_SESSION_BOOKING_ENABLED:false}
+    # Node 4820311: the courier now comes from masters.systemAudioUsage (default "exotel"), read per booking/call.
+    # This env is only the fallback when the master field is blank; leave it empty to get the Node default.
     audio-courier: ${SYSTEM_AUDIO_USAGE:}
+    # Node 50ef736: record user_consultant_stats (relationship tier, minutes, spend) and the user spend segments
+    # in the post-call job. Node does this unconditionally, so parity default is ON; it is an idempotent
+    # (waitlist.isStatsRecorded) Mongo write with no outbound calls. Set false to freeze the collection.
+    user-consultant-stats-enabled: ${USER_CONSULTANT_STATS_ENABLED:true}
+  discovery:
+    # Node c7c8c93 and 476dd57: consultant list ranking. Online consultants are shuffled after the page is cut
+    # (a random 5 of the isTop ones first), the weekly/repeat-customer statistics no longer rank, and remedy
+    # chat sessions do not mark a consultant busy. Node does this always, so parity default is ON.
+    # It only changes read ordering. Set false for the old 735a12d ranking.
+    consultant-list-node-drift-enabled: ${CONSULTANT_LIST_NODE_DRIFT_ENABLED:true}
   live-event:
     # /live_event writes, private-call settlement and replay loops remain independently disabled
     # until the TEST mobile protocol, Redis timer and wallet-settlement soak tests pass.
@@ -264,6 +287,7 @@ vedicmeet:
     caller-id: ${EXOTEL_CALLER_ID:}
     record: ${EXOTEL_RECORD_CALL:true}
     call-type: ${EXOTEL_CALL_TYPE:trans}
+    # Exotel ring timeout. The missed-call timer for an Exotel leg is this + 15 s grace (45 s by default), as in Node 599ff96.
     timeout-seconds: ${EXOTEL_TIMEOUT_SECONDS:30}
     status-callback-url: ${EXOTEL_STATUS_CALLBACK_URL:}
     direct-webhook-enabled: ${EXOTEL_DIRECT_WEBHOOK_ENABLED:false}
