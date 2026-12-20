@@ -209,11 +209,11 @@ class AppCallsValidationParityTest {
         AuthPrincipal p = principal();
         assertRejected("\"actionType\" is required", () -> c.action(p, map()));
         assertRejected("\"actionType\" must be one of "
-                        + "[like, notIntrest, notRecommand, bookmark, comments, reply, commentLike, report]",
+                        + "[like, notIntrest, notRecommand, bookmark, comments, reply, commentLike, report, block, blockConsultant]",
                 () -> c.action(p, map("actionType", "foo", "exploreId", "e")));
         assertValid(() -> c.action(p, map("actionType", "like", "exploreId", "e")));
-        assertRejected("\"reason\" is required",
-                () -> c.action(p, map("actionType", "report", "exploreId", "e")));
+        // Node 554e0d9: reason is a free optional string for every action, report included
+        assertValid(() -> c.action(p, map("actionType", "report", "exploreId", "e")));
         assertValid(() -> c.action(p, map("actionType", "report", "exploreId", "e", "reason", "Spam")));
     }
 

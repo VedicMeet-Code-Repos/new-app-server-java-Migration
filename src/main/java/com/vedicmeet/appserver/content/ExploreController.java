@@ -149,6 +149,10 @@ public class ExploreController {
         JoiValidation.requireString(input, "exploreId");
         // Node 554e0d9: reason is a free optional string for every action (report included)
         if (input != null && input.containsKey("reason")) {
+            // Joi: an explicit null on an optional string is "must be a string", not "is required"
+            if (input.get("reason") == null) {
+                throw JoiValidation.mustBe("reason", "a string");
+            }
             JoiValidation.requireString(input, "reason");
         }
         if ("comments".equals(actionType)) {
