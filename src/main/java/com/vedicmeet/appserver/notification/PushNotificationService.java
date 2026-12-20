@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.LinkedHashMap;
@@ -25,6 +26,8 @@ public class PushNotificationService {
     private final FcmPushClient fcm;
     private final ApnsVoipPushClient apns;
     private FcmDeadTokenSink deadTokens;
+    /** Default true = Java refuses to own calls unless iOS VoIP (APNs) is also configured. */
+    private boolean apnsRequired = true;
 
     /** Pure-payload constructor retained for isolated unit tests. */
     public PushNotificationService(ObjectMapper mapper) {
@@ -252,8 +255,18 @@ public class PushNotificationService {
     }
 
     /** Startup gate: both Firebase projects and APNs PushKit must be configured for call ownership. */
+    /**
+     * Call ownership needs Android push (FCM). iOS VoIP (APNs) is also needed unless
+     * CALL_APNS_REQUIRED=false (Android-only test): sendVoip() already returns false when APNs is absent.
+     */
     public boolean callTransportReady() {
-        return fcm != null && apns != null && fcm.isReady() && apns.isReady();
+        if (fcm == null || !fcm.isReady()) return false;
+        return !apnsRequired || (apns != null && apns.isReady());
+    }
+
+    @Value("${vedicmeet.call.apns-required:true}")
+    void setApnsRequired(boolean apnsRequired) {
+        this.apnsRequired = apnsRequired;
     }
 
     // ----- backward-compatible overloads used by existing callers -----
