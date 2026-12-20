@@ -28,12 +28,18 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /** Exact consultant Explore route family: /explore/add|list|status|delete. */
 @RestController
 @RequestMapping("/v2/v1/cons/explore")
 public class ConsultantExploreController {
+
+    /** Node 554e0d9: published as soon as consultant uploads; a post waits for admin approval. */
+    static final String ADD_MESSAGE = "Video uploaded successfully and is waiting for approval";
+    /** Node 554e0d9: 40 MB cap on an uploaded video. */
+    static final long MAX_VIDEO_BYTES = 40L * 1024 * 1024;
 
     private final ConsultantExploreService service;
     private final AuthUserService users;
@@ -53,7 +59,7 @@ public class ConsultantExploreController {
     @MigrationWrite
     public ApiResponse<?> addJson(@CurrentUser AuthPrincipal principal,
                                   @RequestBody(required = false) Map<String, Object> body) {
-        return execute("Explore post added successfully", () -> service.add(
+        return execute(ADD_MESSAGE, () -> service.add(
                 actor(principal), map(body), List.of(), null, null, null));
     }
 
@@ -66,7 +72,14 @@ public class ConsultantExploreController {
                                        @RequestPart(value = "exploreAudio", required = false) MultipartFile audio,
                                        @RequestPart(value = "videoThumbnail", required = false) MultipartFile thumbnail,
                                        @RequestPart(value = "exploreImage", required = false) MultipartFile exploreImage) {
-        return execute("Explore post added successfully", () -> {
+        return execute(ADD_MESSAGE, () -> {
+            // checked before anything is uploaded, like Node does before ExploreService.add
+            if (files != null) for (MultipartFile file : files) {
+                if (file != null && file.getSize() > MAX_VIDEO_BYTES) {
+                    throw new TooLargeUpload(String.format(Locale.ROOT,
+                            "Video size (%.1f MB) exceeds the 40 MB limit.", file.getSize() / (1024.0 * 1024.0)));
+                }
+            }
             List<String> keys = new ArrayList<>();
             if (files != null) for (MultipartFile file : files) {
                 if (file != null && !file.isEmpty()) keys.add(media.upload(file, "explore"));
@@ -84,7 +97,7 @@ public class ConsultantExploreController {
                                @RequestParam(required = false) Boolean all,
                                @RequestParam(required = false) Boolean includeInactive) {
         return execute("Explore posts fetched successfully", () -> service.list(actor(principal), page, limit,
-                Boolean.TRUE.equals(all) || Boolean.TRUE.equals(includeInactive)));
+                includeAll(all, includeInactive)));
     }
 
     @PatchMapping("/status")
@@ -104,6 +117,11 @@ public class ConsultantExploreController {
         return execute("Explore post deleted successfully", () -> service.delete(actor(principal), postId));
     }
 
+    /** Node 554e0d9: GET /list defaults to all:true (pending and hidden posts included). */
+    static boolean includeAll(Boolean all, Boolean includeInactive) {
+        return all == null || all || Boolean.TRUE.equals(includeInactive);
+    }
+
     private Document actor(AuthPrincipal principal) {
         Document result = users.load(principal);
         if (result == null) throw new IllegalStateException("Invalid token");
@@ -120,10 +138,17 @@ public class ConsultantExploreController {
     private String text(Object value) { return value == null ? "" : String.valueOf(value); }
     private ApiResponse<?> execute(String message, Work work) {
         try { return ApiResponse.ok(message, work.run()); }
+        catch (TooLargeUpload failure) {
+            // Node answers HTTP 200 with code 400 for an oversize video
+            return new ApiResponse<>(false, 400, failure.getMessage(), Collections.emptyMap());
+        }
         catch (RuntimeException failure) {
             return new ApiResponse<>(false, 500,
                     failure.getMessage() == null ? "Internal server error" : failure.getMessage(), null);
         }
+    }
+    private static final class TooLargeUpload extends RuntimeException {
+        TooLargeUpload(String message) { super(message); }
     }
     @FunctionalInterface private interface Work { Object run(); }
 }

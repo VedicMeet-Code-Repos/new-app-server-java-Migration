@@ -50,11 +50,14 @@ public class ExploreController {
                                @RequestParam(required = false) Integer page,
                                @RequestParam(required = false) Integer limit,
                                @RequestParam(required = false) String search,
-                               @RequestParam(required = false) String exploreId) {
+                               @RequestParam(required = false) String exploreId,
+                               @RequestParam(required = false) String refresh,
+                               @RequestParam(required = false) String following) {
         try {
             Document caller = authUserService.load(principal);
             ObjectId userId = caller == null ? null : caller.getObjectId("_id");
-            Map<String, Object> result = exploreService.listExplore(userId, page, limit, search, exploreId);
+            Map<String, Object> result = exploreService.listExplore(userId, page, limit, search, exploreId,
+                    refresh, following);
             return ApiResponse.ok("Explore list fetched successfully", result);
         } catch (Exception error) {
             return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
@@ -141,12 +144,15 @@ public class ExploreController {
             }
         }
         String actionType = JoiValidation.requireEnum(input, "actionType",
-                "like", "notIntrest", "notRecommand", "bookmark", "comments", "reply", "commentLike", "report");
+                "like", "notIntrest", "notRecommand", "bookmark", "comments", "reply", "commentLike", "report",
+                "block", "blockConsultant");
         JoiValidation.requireString(input, "exploreId");
-        if ("report".equals(actionType)) {
-            JoiValidation.requireEnum(input, "reason",
-                    "Spam", "Abuse", "Harassment", "Fake Profile", "Sexual Content", "Violence", "Other");
-        } else if (input != null && input.containsKey("reason")) {
+        // Node 554e0d9: reason is a free optional string for every action (report included)
+        if (input != null && input.containsKey("reason")) {
+            // Joi: an explicit null on an optional string is "must be a string", not "is required"
+            if (input.get("reason") == null) {
+                throw JoiValidation.mustBe("reason", "a string");
+            }
             JoiValidation.requireString(input, "reason");
         }
         if ("comments".equals(actionType)) {
@@ -162,6 +168,36 @@ public class ExploreController {
             Document caller = authUserService.load(principal);
             exploreService.action(input, caller);
             return ApiResponse.ok("Explore action performed successfully", Collections.emptyMap());
+        } catch (Exception error) {
+            return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
+        }
+    }
+
+    /**
+     * PUT /view — Node 554e0d9: the app calls it after a reel has been watched for 15 seconds; adds 1
+     * to its view count. Body (AES reqData or plain): { exploreId }. Failures are HTTP 200 with
+     * code 500, like every other route in this controller.
+     */
+    @PutMapping("/view")
+    @MigrationWrite
+    @RequireRole({Role.USER, Role.CONSULTANT})
+    public ApiResponse<?> view(@CurrentUser AuthPrincipal principal,
+                               @RequestBody(required = false) Map<String, Object> body) {
+        Map<String, Object> input = body;
+        if (body != null && body.get("reqData") instanceof String) {
+            try {
+                input = cryptoService.decryptToMap((String) body.get("reqData"));
+            } catch (Exception e) {
+                return new ApiResponse<>(false, 500, "Internal server error during validation",
+                        Collections.emptyMap());
+            }
+        }
+        String exploreId = JoiValidation.requireString(input, "exploreId");
+        try {
+            Document caller = authUserService.load(principal);
+            ObjectId userId = caller == null ? null : caller.getObjectId("_id");
+            Map<String, Object> result = exploreService.addView(exploreId, userId);
+            return ApiResponse.ok("Explore view added successfully", result);
         } catch (Exception error) {
             return new ApiResponse<>(false, 500, error.getMessage(), Collections.emptyMap());
         }

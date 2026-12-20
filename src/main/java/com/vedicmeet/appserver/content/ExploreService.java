@@ -5,15 +5,19 @@ import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+import com.mongodb.client.model.FindOneAndUpdateOptions;
+import com.mongodb.client.model.ReturnDocument;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Faithful port of Node ExploreService.listExplore (utils/classes/explore.js),
@@ -95,10 +99,25 @@ public class ExploreService {
                         new Document("$pull", new Document("reports", new Document("userId", userId))));
                 col(Collections.EXPLORES).updateOne(new Document("_id", exploreId),
                         new Document("$push", new Document("reports", new Document("userId", userId)
-                                .append("reason", input.get("reason")).append("reportedAt", new Date())))
+                                .append("reason", reportReason(input.get("reason"))).append("reportedAt", new Date())))
                                 .append("$addToSet", new Document("notRecommed", userId)));
                 cache.invalidate("explore:list:" + userId.toHexString() + ":*");
                 break;
+            case "block":
+            case "blockConsultant": {
+                // Node 554e0d9: hide every post of the owning consultant from this user (or just this
+                // post when it has no consultant). $addToSet, so a repeated block is a no-op.
+                Object consultantId = exploreExist.get("consultantId");
+                if (consultantId != null) {
+                    col(Collections.EXPLORES).updateMany(new Document("consultantId", consultantId),
+                            new Document("$addToSet", new Document("notRecommed", userId)));
+                } else {
+                    col(Collections.EXPLORES).findOneAndUpdate(new Document("_id", exploreId),
+                            new Document("$addToSet", new Document("notRecommed", userId)));
+                }
+                cache.invalidate("explore:list:" + userId.toHexString() + ":*");
+                break;
+            }
             case "bookmark":
                 toggleMembership(Collections.EXPLORES, exploreId, "bookmark", userId);
                 break;
@@ -158,6 +177,11 @@ public class ExploreService {
         return doc;
     }
 
+    /** reports.reason no longer has an enum in Node 554e0d9; the schema default is "Other". */
+    static String reportReason(Object reason) {
+        return reason == null ? "Other" : String.valueOf(reason);
+    }
+
     /** Node pattern for scalar-array membership fields (notIntrest / notRecommed / bookmark). */
     private void toggleMembership(String collection, ObjectId exploreId, String field, ObjectId userId) {
         Document present = col(collection)
@@ -181,21 +205,71 @@ public class ExploreService {
         return o == null ? null : String.valueOf(o);
     }
 
-    @SuppressWarnings("unchecked")
+    /** Backwards-compatible entry point: no refresh, no following filter. */
     public Map<String, Object> listExplore(ObjectId userId, Integer pageParam, Integer limitParam,
                                            String search, String exploreId) {
+        return listExplore(userId, pageParam, limitParam, search, exploreId, null, null);
+    }
+
+    /** Node accepts the string "true" or boolean true for the refresh / following query flags. */
+    static boolean flag(String value) {
+        return "true".equals(value);
+    }
+
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> listExplore(ObjectId userId, Integer pageParam, Integer limitParam,
+                                           String search, String exploreId, String refreshParam,
+                                           String followingParam) {
         int page = pageParam == null ? 1 : pageParam;
         int limit = limitParam == null ? 10 : limitParam;
         int skipIndex = (page - 1) * limit;
         String searchStr = search == null ? "" : search;
+        boolean isRefresh = flag(refreshParam);
+        boolean isFollowing = flag(followingParam);
+        String userHex = userId.toHexString();
 
-        String cacheKey = searchStr.isEmpty()
-                ? "explore:list:" + userId.toHexString() + ":" + page + ":" + limit
-                : null;
+        // refresh wipes this user's cached lists so old cached reels are not served again
+        if (isRefresh) {
+            cache.invalidate("explore:list:" + userHex + ":*");
+        }
+
+        // The user's followed consultants (<= 20), returned to the app and used by the following tab.
+        List<Document> followedConsultants = new ArrayList<>();
+        List<ObjectId> followedConsIds = new ArrayList<>();
+        try {
+            followedConsultants = mongo.getCollection(Collections.FOLLOWS)
+                    .aggregate(followedConsultantsPipeline(userId)).into(new ArrayList<>());
+            for (Document f : followedConsultants) {
+                Object id = f.get("_id");
+                if (id instanceof ObjectId oid) followedConsIds.add(oid);
+            }
+        } catch (RuntimeException e) {
+            // Node logs and carries on with no followed consultants
+            followedConsultants = new ArrayList<>();
+            followedConsIds = new ArrayList<>();
+        }
+
+        if (isFollowing && followedConsIds.isEmpty()) {
+            Map<String, Object> empty = new LinkedHashMap<>();
+            empty.put("list", new ArrayList<>());
+            empty.put("total", 0);
+            empty.put("followedConsultants", new ArrayList<>());
+            return empty;
+        }
+
+        Set<String> followedSet = new HashSet<>();
+        for (ObjectId id : followedConsIds) followedSet.add(id.toHexString());
+
+        String keyBase = "explore:list:" + userHex + ":" + (isFollowing ? "following:" : "") + page + ":" + limit;
+        // never read the cache when searching or refreshing
+        String cacheKey = (!searchStr.isEmpty() || isRefresh) ? null : keyBase;
         if (cacheKey != null) {
             Map<String, Object> cached = cache.get(cacheKey, Map.class);
             if (cached != null) {
-                return cached;
+                enrichItems(cached.get("list"), followedSet);
+                Map<String, Object> hit = new LinkedHashMap<>(cached);
+                hit.put("followedConsultants", followedConsultants);
+                return hit;
             }
         }
 
@@ -204,6 +278,9 @@ public class ExploreService {
                 .append("notIntrest", new Document("$nin", Arrays.asList(userId)))
                 .append("notRecommed", new Document("$nin", Arrays.asList(userId)))
                 .append("reports.userId", new Document("$ne", userId));
+        if (isFollowing) {
+            params.append("consultantId", new Document("$in", followedConsIds));
+        }
         if (exploreId != null && !exploreId.isEmpty()) {
             params.append("_id", new ObjectId(exploreId));
         }
@@ -214,22 +291,26 @@ public class ExploreService {
                     new Document("hastag", new Document("$regex", ".*" + s + ".*").append("$options", "i"))));
         }
 
+        // Node 554e0d9: the page is cut inside $facet in random order ($rand), then enriched.
+        List<Document> listStages = new ArrayList<>();
+        listStages.add(new Document("$addFields", new Document("rand", new Document("$rand", new Document()))));
+        listStages.add(new Document("$sort", new Document("rand", 1)));
+        listStages.add(new Document("$skip", skipIndex));
+        listStages.add(new Document("$limit", limit));
+        listStages.add(parse(LOOKUP_CONSULTANTS));
+        listStages.add(parse(ADDFIELDS_CONSULTANT));
+        listStages.add(parse(PROJECT_DROP_JOIN));
+        listStages.add(parse(LOOKUP_COMMENTS));
+        listStages.add(isInAddField("isLiked", userId, "$likes.userId"));
+        listStages.add(isInAddField("isBookmark", userId, "$bookmark"));
+        listStages.add(parse(ADDFIELDS_MEDIA));
+        listStages.add(parse(FINAL_PROJECT));
+
         List<Document> pipeline = new ArrayList<>();
         pipeline.add(new Document("$match", params));
-        pipeline.add(parse(LOOKUP_CONSULTANTS));
-        pipeline.add(parse(ADDFIELDS_CONSULTANT));
-        pipeline.add(parse(PROJECT_DROP_JOIN));
-        pipeline.add(parse(LOOKUP_COMMENTS));
-        pipeline.add(isInAddField("isLiked", userId, "$likes.userId"));
-        pipeline.add(isInAddField("isBookmark", userId, "$bookmark"));
-        pipeline.add(parse(ADDFIELDS_MEDIA));
-        pipeline.add(parse(FINAL_PROJECT));
         pipeline.add(new Document("$facet", new Document()
-                .append("list", Arrays.asList(
-                        new Document("$sort", new Document("createdAt", -1)),
-                        new Document("$skip", skipIndex),
-                        new Document("$limit", limit)))
-                .append("count", Arrays.asList(new Document("$count", "total")))));
+                .append("count", Arrays.asList(new Document("$count", "total")))
+                .append("list", listStages)));
 
         List<Document> facetResult = mongo.getCollection(Collections.EXPLORES)
                 .aggregate(pipeline).into(new ArrayList<>());
@@ -246,14 +327,81 @@ public class ExploreService {
                 total = t == null ? 0 : t.longValue();
             }
         }
+        enrichItems(list, followedSet);
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("list", list);
         result.put("total", total);
+        result.put("followedConsultants", followedConsultants);
 
-        if (cacheKey != null) {
-            cache.set(cacheKey, result, CACHE_TTL_SECONDS);
+        // refresh still stores its fresh result (Node only skips the read); a search is never stored
+        if (searchStr.isEmpty()) {
+            cache.set(keyBase, result, CACHE_TTL_SECONDS);
         }
+        return result;
+    }
+
+    /** Node enrichItems: item.isFollowed and item.consultant.isFollowed from the followed-consultant set. */
+    @SuppressWarnings("unchecked")
+    static void enrichItems(Object items, Set<String> followedSet) {
+        if (!(items instanceof List<?> list)) return;
+        for (Object o : list) {
+            if (!(o instanceof Map)) continue;
+            Map<String, Object> item = (Map<String, Object>) o;
+            Object consultant = item.get("consultant");
+            String cId = idText(item.get("consultantId"));
+            if (cId == null && consultant instanceof Map<?, ?> cm) cId = idText(cm.get("_id"));
+            boolean isFollowed = cId != null && followedSet.contains(cId);
+            if (consultant instanceof Map) {
+                ((Map<String, Object>) consultant).put("isFollowed", isFollowed);
+            }
+            item.put("isFollowed", isFollowed);
+        }
+    }
+
+    private static String idText(Object id) {
+        if (id == null) return null;
+        if (id instanceof ObjectId oid) return oid.toHexString();
+        if (id instanceof Map<?, ?> m && m.get("$oid") != null) return String.valueOf(m.get("$oid"));
+        return String.valueOf(id);
+    }
+
+    /** Node: followed consultants of the user, newest follow first, capped at 20. */
+    List<Document> followedConsultantsPipeline(ObjectId userId) {
+        return Arrays.asList(
+                new Document("$match", new Document("userId", userId).append("status", true)),
+                new Document("$sort", new Document("updatedAt", -1)),
+                new Document("$limit", 20),
+                new Document("$lookup", new Document("from", "consultants").append("localField", "consultantId")
+                        .append("foreignField", "_id").append("as", "consultant")),
+                new Document("$unwind", "$consultant"),
+                parse(FOLLOWED_PROJECT));
+    }
+
+    /**
+     * addView(input, user) — Node explore.js: add 1 view to a reel with an atomic $inc (never an
+     * overwrite) so views from many users at the same moment are all counted. Then the caller's
+     * cached lists are cleared; a cache failure does not fail the saved view.
+     */
+    public Map<String, Object> addView(String exploreId, ObjectId userId) {
+        if (exploreId == null || !ObjectId.isValid(exploreId)) throw new RuntimeException("EXPLORE_NOT_EXIST");
+        Document updated = col(Collections.EXPLORES).findOneAndUpdate(
+                new Document("_id", new ObjectId(exploreId)),
+                new Document("$inc", new Document("views", 1)),
+                new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER)
+                        .projection(new Document("views", 1)));
+        if (updated == null) throw new RuntimeException("EXPLORE_NOT_EXIST");
+        if (userId != null) {
+            try {
+                cache.invalidate("explore:list:" + userId.toHexString() + ":*");
+            } catch (RuntimeException ignored) {
+                // the view is already saved
+            }
+        }
+        Number views = updated.get("views", Number.class);
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("exploreId", updated.getObjectId("_id").toHexString());
+        result.put("views", views == null ? 0 : views.longValue());
         return result;
     }
 
@@ -475,19 +623,31 @@ public class ExploreService {
         { "$project": { "_consultantJoin": 0 } }
         """;
 
+    // Node 554e0d9 only counts the comments of the page (the comment list is no longer returned here).
     private static final String LOOKUP_COMMENTS = """
         { "$lookup": { "from": "comments", "let": { "exploreId": "$_id" },
           "pipeline": [
-            { "$match": { "$expr": { "$eq": ["$$exploreId", "$exploreId"] } } },
-            { "$lookup": { "from": "users", "localField": "userId", "foreignField": "_id", "as": "user" } },
-            { "$unwind": "$user" },
-            { "$project": { "_id": 1, "comment": 1, "createdAt": 1,
-              "user": { "_id": 1, "name": 1, "profileImage": { "$cond": [
-                { "$eq": ["$user.profileImage", ""] }, "",
-                { "$concat": ["__MEDIA_URL__", "$user.profileImage"] }
-              ] } } } },
-            { "$sort": { "createdAt": -1 } }
-          ], "as": "commentsList" } }
+            { "$match": { "$expr": { "$eq": ["$exploreId", "$exploreId"] } } },
+            { "$count": "count" }
+          ], "as": "_commentsCount" } }
+        """;
+
+    private static final String FOLLOWED_PROJECT = """
+        { "$project": {
+          "_id": "$consultant._id",
+          "name": { "$ifNull": ["$consultant.userName", "$consultant.name"] },
+          "accountName": "$consultant.accountName",
+          "profileImage": { "$cond": [
+            { "$eq": [ { "$ifNull": ["$consultant.profileImage", ""] }, "" ] }, "",
+            { "$cond": [
+              { "$or": [
+                { "$eq": [ { "$substrCP": [ { "$toString": "$consultant.profileImage" }, 0, 7 ] }, "http://" ] },
+                { "$eq": [ { "$substrCP": [ { "$toString": "$consultant.profileImage" }, 0, 8 ] }, "https://" ] }
+              ] },
+              "$consultant.profileImage",
+              { "$concat": ["__MEDIA_URL__", "$consultant.profileImage"] }
+            ] }
+          ] } } }
         """;
 
     private static final String ADDFIELDS_MEDIA = """
@@ -543,8 +703,8 @@ public class ExploreService {
           "media": 1, "createdAt": 1, "isLiked": 1, "isBookmark": 1,
           "videoThumbnail": { "$cond": [ { "$eq": ["$videoThumbnail", ""] }, "", { "$concat": ["__MEDIA_URL__", "$videoThumbnail"] } ] },
           "totalLikes": { "$size": "$likes" },
-          "totalComments": { "$size": "$commentsList" },
-          "commentsList": 1
+          "totalComments": { "$ifNull": [ { "$arrayElemAt": ["$_commentsCount.count", 0] }, 0 ] },
+          "views": { "$ifNull": ["$views", 0] }
         } }
         """;
 

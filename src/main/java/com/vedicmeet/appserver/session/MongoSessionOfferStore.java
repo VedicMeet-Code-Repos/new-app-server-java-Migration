@@ -43,7 +43,7 @@ public class MongoSessionOfferStore implements SessionOfferStore {
                         .append("isExhausted", new Document("$ne", true)))
                 .sort(new Document("lastUsedAt", -1)).first();
         if (activeState != null) {
-            Selection selected = selectionFromState(userId, activeState);
+            Selection selected = selectionFromState(userId, activeState, requestedMode);
             if (selected != null && ruleEligible(selected.rule(), user, consultationCount(user))
                     && usageEligible(selected.rule(), activeState)) {
                 return selected;
@@ -67,7 +67,8 @@ public class MongoSessionOfferStore implements SessionOfferStore {
             }
             for (Object variantId : values(rule.get("variants"))) {
                 Document variant = findById(Collections.OFFER_VARIANTS, variantId);
-                if (variant != null && Boolean.TRUE.equals(variant.get("isActive"))) {
+                if (variant != null && Boolean.TRUE.equals(variant.get("isActive"))
+                        && variantMatchesMode(variant, requestedMode)) {
                     eligible.add(new Selection(Kind.SYSTEM_OFFER, userId, null,
                             rule.get("_id"), variant.get("_id"), null, rule, variant));
                 }
@@ -118,13 +119,19 @@ public class MongoSessionOfferStore implements SessionOfferStore {
         return limit == null || integer(state.get("timesUsed")) < limit.intValue();
     }
 
-    private Selection selectionFromState(Object userId, Document state) {
+    private Selection selectionFromState(Object userId, Document state, String requestedMode) {
         Document rule = findById(Collections.OFFER_RULES, state.get("offerRuleId"));
         if (rule == null) return null;
         Object variantId = state.get("variantId");
         Document variant = variantId == null ? firstActiveVariant(rule)
                 : findById(Collections.OFFER_VARIANTS, variantId);
         if (variant == null || !Boolean.TRUE.equals(variant.get("isActive"))) return null;
+        if (!variantMatchesMode(variant, requestedMode)) {
+            // Node pickVariantForMode (52abc61): the stored variant is for another mode, so look for a
+            // variant of this rule for the requested mode (or a mode-less one); never fall back to active[0].
+            variant = pickVariantForMode(rule, requestedMode);
+            if (variant == null) return null;
+        }
         return new Selection(Kind.SYSTEM_OFFER, userId, state.get("_id"), rule.get("_id"),
                 variant.get("_id"), null, rule, variant);
     }
@@ -287,6 +294,26 @@ public class MongoSessionOfferStore implements SessionOfferStore {
             if (age <= 24L * 60 * 60 * 1000) out.add("REGISTRATION_24H");
             if (age <= 48L * 60 * 60 * 1000) out.add("REGISTRATION_48H");
         }
+    }
+
+    /** Node pickVariantForMode: active variant for the mode, else active mode-less variant, else none. */
+    Document pickVariantForMode(Document rule, String requestedMode) {
+        String mode = SessionBookingPricingService.normalizeMode(requestedMode);
+        Document modeless = null;
+        for (Object id : values(rule.get("variants"))) {
+            Document variant = findById(Collections.OFFER_VARIANTS, id);
+            if (variant == null || !Boolean.TRUE.equals(variant.get("isActive"))) continue;
+            String variantMode = text(variant.get("mode"));
+            if (mode.equals(variantMode)) return variant;
+            if (variantMode.isBlank() && modeless == null) modeless = variant;
+        }
+        return modeless;
+    }
+
+    /** A variant can be booked in a mode only if it is for that mode or has no mode. */
+    static boolean variantMatchesMode(Document variant, String requestedMode) {
+        String variantMode = text(variant.get("mode"));
+        return variantMode.isBlank() || variantMode.equals(SessionBookingPricingService.normalizeMode(requestedMode));
     }
 
     private Document firstActiveVariant(Document rule) {

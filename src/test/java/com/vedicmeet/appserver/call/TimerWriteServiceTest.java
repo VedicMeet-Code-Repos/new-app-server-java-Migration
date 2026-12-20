@@ -34,6 +34,17 @@ class TimerWriteServiceTest {
     }
 
     @Test
+    void extendTimer_rejectsNonPositiveSeconds() {
+        FakeClock c = new FakeClock();
+        c.ttl.put("R:duration", 100L);
+        TimerWriteService svc = new TimerWriteService(c);
+
+        assertFalse(svc.extendTimer("R:duration", 0));
+        assertFalse(svc.extendTimer("R:duration", -40));
+        assertEquals(100, svc.getRemainingTime("R:duration"), "Node 87622a7: a <= 0 extension never moves the clock");
+    }
+
+    @Test
     void extendTimer_isNoOp_whenExpiredOrMissing() {
         FakeClock c = new FakeClock();
         TimerWriteService svc = new TimerWriteService(c);

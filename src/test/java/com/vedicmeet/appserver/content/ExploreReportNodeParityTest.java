@@ -96,16 +96,25 @@ class ExploreReportNodeParityTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", ",\"reason\":null", ",\"reason\":\"\"", ",\"reason\":\"spam\"",
-            ",\"reason\":5"})
-    void reportReasonValidationUsesNodeJoiMessagesAndHttp400(String reasonField) throws Exception {
+    @ValueSource(strings = {",\"reason\":null", ",\"reason\":\"\"", ",\"reason\":5"})
+    void reportReasonMustBeAStringAsNode554e0d9(String reasonField) throws Exception {
+        // Node 554e0d9: reason is a free optional string for every action; only the type is validated
         ExploreService delegate = mock(ExploreService.class);
         mvc(delegate).perform(put("/v2/v1/explore/action").contentType("application/json")
                         .content("{\"actionType\":\"report\",\"exploreId\":\"" + exploreId + "\"" + reasonField + "}"))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error").value(false))
-                .andExpect(jsonPath("$.message").value(reasonField.isEmpty() ? "\"reason\" is required"
-                        : "\"reason\" must be one of [Spam, Abuse, Harassment, Fake Profile, Sexual Content, Violence, Other]"));
+                .andExpect(jsonPath("$.message").value(reasonField.contains("\"\"")
+                        ? "\"reason\" is not allowed to be empty" : "\"reason\" must be a string"));
         verifyNoInteractions(delegate);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", ",\"reason\":\"spam\""})
+    void reportWithoutAllowListedReasonIsAccepted(String reasonField) throws Exception {
+        ExploreService delegate = mock(ExploreService.class);
+        mvc(delegate).perform(put("/v2/v1/explore/action").contentType("application/json")
+                        .content("{\"actionType\":\"report\",\"exploreId\":\"" + exploreId + "\"" + reasonField + "}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.success").value(true));
     }
 
     @Test

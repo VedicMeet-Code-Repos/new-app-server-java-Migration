@@ -37,6 +37,16 @@ public class UserSessionCommandService {
 
     public record QuickQueryResult(String id, String dayKey, String status) {}
 
+    /** Node 554e0d9 create-query business rejection that carries a machine-readable {@code code}. */
+    public static class QuickQueryRejectedException extends IllegalArgumentException {
+        private final String code;
+        public QuickQueryRejectedException(String code, String message) {
+            super(message);
+            this.code = code;
+        }
+        public String code() { return code; }
+    }
+
     private final MongoTemplate mongo;
     private final CallIntegrationOutboxService outbox;
     private final LiveKitProvider liveKit;
@@ -121,13 +131,17 @@ public class UserSessionCommandService {
 
     @Transactional(transactionManager = "mongoTransactionManager")
     public QuickQueryResult createQuickQuery(Document actor, Map<String, Object> input) {
-        Object actorId = requiredActor(actor);
+        if (actor == null || actor.get("_id") == null) {
+            throw new QuickQueryRejectedException("INVALID_USER", "User session is invalid. Please log in again.");
+        }
+        Object actorId = actor.get("_id");
         Object rawQuery = input == null ? null : input.get("queryText");
         String query = rawQuery instanceof String value ? value.trim() : "";
-        if (query.isBlank()) throw new IllegalArgumentException("Query is required");
+        if (query.isBlank()) throw new QuickQueryRejectedException("INVALID_QUERY_TEXT", "Query is required");
         if (query.length() >= 60) {
-            throw new IllegalArgumentException("Query must be less than 60 characters");
+            throw new QuickQueryRejectedException("INVALID_QUERY_TEXT", "Query must be less than 60 characters");
         }
+        Document form = QuickQueryRequestForm.normalize(input.get("requestForm"), query);
         String day = LocalDate.now(ZoneOffset.UTC).toString();
         String userId = text(actorId);
 
@@ -146,14 +160,15 @@ public class UserSessionCommandService {
                 new FindOneAndUpdateOptions().upsert(true).returnDocument(ReturnDocument.AFTER));
         if (claim == null || !token.equals(claim.getString("token"))) throw new DailyQueryLimitException();
 
-        Document form = doc(input == null ? null : input.get("requestForm"));
-        form.put("concern", query);
         Date now = new Date();
         Document waitlist = new Document("_id", new ObjectId()).append("user_id", userId)
                 .append("consultant_id", null).append("requested_time", 0).append("request_form", form)
                 .append("coupon", null).append("session_info", new Document("price", 0)
                         .append("platformShare", 0).append("mode", "chat")
-                        .append("canConsultantAccessHistory", true).append("messageLimit", 3)
+                        .append("canConsultantAccessHistory", true).append("messageLimit", 5)
+                        // Node 50ef736: queries allow 5 messages each way (counters read by PostSessionChatRules).
+                        .append("queryChat", new Document("consultantLimit", 5).append("userLimit", 5)
+                                .append("consultantSent", 0).append("userSent", 0))
                         .append("isSessionExtended", false).append("holdAmount", 0)
                         .append("bookType", "DEFAULT").append("isTriedAgainAfterMissed", false)
                         .append("isBoosted", false).append("dayKey", day))
@@ -161,7 +176,9 @@ public class UserSessionCommandService {
                 .append("onCompletion", new Document("baseAmount", 0).append("amountToDeduct", 0)
                         .append("platformAmount", 0).append("consultantAmount", 0)
                         .append("callDurationInSeconds", 0).append("isAmountRefunded", false))
-                .append("logs", new ArrayList<>()).append("priority", 1).append("threadId", null)
+                .append("logs", new ArrayList<>(List.of(new Document("callStatus", "query created by user")
+                        .append("userId", userId).append("userName", queryUserName(actor, form))
+                        .append("timestamp", System.currentTimeMillis())))).append("priority", 1).append("threadId", null)
                 .append("orderId", null).append("deviceUsedToken", null).append("trafficSource", null)
                 .append("createdAt", now).append("updatedAt", now)
                 .append("timeLap", new Document("startTime", now).append("endTime", now));
@@ -175,6 +192,16 @@ public class UserSessionCommandService {
         outbox.enqueue("USER_QUERY_CREATED:" + waitlist.get("_id"), "USER_QUERY_CREATED",
                 new Document("waitlistId", text(waitlist.get("_id"))));
         return new QuickQueryResult(text(waitlist.get("_id")), day, "pending");
+    }
+
+    /** Node: req.user.name || req.user.details.firstName || requestForm.firstName || 'User'. */
+    private String queryUserName(Document actor, Document form) {
+        String name = text(actor.get("name"));
+        if (!name.isBlank()) return name;
+        name = text(doc(actor.get("details")).get("firstName"));
+        if (!name.isBlank()) return name;
+        name = text(form.get("firstName"));
+        return name.isBlank() ? "User" : name;
     }
 
     public Document uploadPlaystoreScreenshot(Document actor, String type, MultipartFile file) {

@@ -41,6 +41,23 @@ public class AdminPayoutController {
     public ResponseEntity<?> list(@RequestParam Map<String,String> query){return response("Payout list fetched successfully",()->{validate(query);return service.list(query);});}
     @GetMapping("/specific-month")
     public ResponseEntity<?> specificMonth(@RequestParam Map<String,String> query){return response("Payout list fetched successfully",()->{validate(query);return service.specificMonth(query);});}
+    /** Node 554e0d9 GET /wallet-visibility. (Java keeps the class-level admin auth; Node left it open.) */
+    @GetMapping("/wallet-visibility")
+    public ResponseEntity<?> walletVisibility(){
+        return response("Consultant wallet payout visibility fetched",service::walletPayoutVisibility);
+    }
+    /** Node 554e0d9 POST /wallet-visibility {month, year, showOnWallet}; the message depends on the outcome. */
+    @PostMapping("/wallet-visibility")
+    @MigrationWrite
+    public ResponseEntity<?> setWalletVisibility(@RequestBody(required=false)Map<String,Object> body){
+        try{
+            Map<String,Object> result=service.setWalletPayoutVisibility(body);
+            String message=Boolean.TRUE.equals(result.get("showOnWallet"))
+                    ?"Consultant wallet will show "+result.get("period")+" payout"
+                    :"Consultant wallet payout details are hidden";
+            return ResponseEntity.ok(Map.of("code",200,"success",true,"message",message,"result",result));
+        }catch(RuntimeException failure){return failure(failure);}
+    }
     private ResponseEntity<?> download(Supplier<AdminPayoutWorkbookService.Export> work){
         try{var file=work.get();return ResponseEntity.ok().contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
                 .header(HttpHeaders.CONTENT_DISPOSITION,ContentDisposition.attachment().filename(file.filename(),StandardCharsets.UTF_8).build().toString()).body(file.bytes());}

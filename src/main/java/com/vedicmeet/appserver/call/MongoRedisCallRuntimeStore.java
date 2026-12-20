@@ -196,6 +196,14 @@ public class MongoRedisCallRuntimeStore implements CallOpenStore, CallAcceptStor
 
     @Override public Map<String, String> readCallHash(String roomId) { return getCallHash(roomId); }
 
+
+    @Override
+    public void clearConsultantRinging(String consultantId) {
+        if (consultantId == null || consultantId.isBlank()) return;
+        try { redis.delete(ConsultantRingingMarker.ringingKey(consultantId)); }
+        catch (RuntimeException unavailable) { /* fire-and-forget, as in Node */ }
+    }
+
     // ---- acceptance ----
 
     @Override
@@ -467,10 +475,10 @@ public class MongoRedisCallRuntimeStore implements CallOpenStore, CallAcceptStor
     }
 
     @Override
-    public List<Document> findWaitingPrivateCalls(String consultantId, List<String> activeModes) {
+    public List<Document> findWaitingPrivateCalls(String consultantId, List<Document> modeFilters) {
         return mongo.getCollection(Collections.WAITLISTS).find(new Document("consultant_id", consultantId)
                         .append("status", "waiting").append("used_for", "private_call")
-                        .append("session_info.mode", new Document("$in", activeModes)))
+                        .append("$or", modeFilters))
                 .sort(new Document("priority", -1).append("createdAt", 1)).into(new ArrayList<>());
     }
 

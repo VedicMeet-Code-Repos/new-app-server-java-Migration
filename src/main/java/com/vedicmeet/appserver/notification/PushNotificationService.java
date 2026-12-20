@@ -24,6 +24,7 @@ public class PushNotificationService {
     private final ObjectMapper mapper;
     private final FcmPushClient fcm;
     private final ApnsVoipPushClient apns;
+    private FcmDeadTokenSink deadTokens;
 
     /** Pure-payload constructor retained for isolated unit tests. */
     public PushNotificationService(ObjectMapper mapper) {
@@ -158,16 +159,36 @@ public class PushNotificationService {
         if(fcm==null||token==null||token.isBlank()||expiresAt<=System.currentTimeMillis())return false;
         try {
             long remaining=Math.max(1,expiresAt-System.currentTimeMillis());
-            Map<String,Object> payload=buildDirectFcmMessage(token,title,body,data,null,true,
+            // Node 599ff96: the consultant incoming-call push is data-only (includeNotification:false) so
+            // Android always reaches the app's own handler. The APNs alert in the payload stays, as in Node.
+            boolean dataOnly="cons".equals(userType);
+            Map<String,Object> payload=buildDirectFcmMessage(token,title,body,data,null,!dataOnly,
                     Map.of("ttl",java.math.BigDecimal.valueOf(remaining,3).toPlainString()+"s"));
+            @SuppressWarnings("unchecked") Map<String,Object> message=(Map<String,Object>)payload.get("message");
+            @SuppressWarnings("unchecked") Map<String,Object> apns=(Map<String,Object>)message.get("apns");
+            if(dataOnly) {
+                @SuppressWarnings("unchecked") Map<String,Object> apsPayload=(Map<String,Object>)apns.get("payload");
+                @SuppressWarnings("unchecked") Map<String,Object> aps=(Map<String,Object>)apsPayload.get("aps");
+                aps.put("alert",mapOf("title",title,"body",body));
+            }
             if(!carrier) {
-                @SuppressWarnings("unchecked") Map<String,Object> message=(Map<String,Object>)payload.get("message");
-                @SuppressWarnings("unchecked") Map<String,Object> apns=(Map<String,Object>)message.get("apns");
                 apns.put("headers",Map.of("apns-priority","10","apns-push-type","alert","apns-expiration",String.valueOf(expiresAt/1000)));
             }
-            return fcm.send(userType,payload);
+            FcmPushClient.Result result=fcm.sendDetailed(userType,payload);
+            if(!result.sent()&&dataOnly&&isDeadToken(result.errorCode())&&deadTokens!=null) {
+                try{deadTokens.consultantTokenDead(token);}catch(RuntimeException ignored){log.warn("dead FCM token prune failed");}
+            }
+            return result.sent();
         }catch(RuntimeException failure){log.warn("opening FCM failed userType={}",userType);return false;}
     }
+
+    private static boolean isDeadToken(String errorCode) {
+        return "messaging/registration-token-not-registered".equals(errorCode)
+                || "messaging/invalid-registration-token".equals(errorCode);
+    }
+
+    @Autowired(required = false)
+    void setDeadTokenSink(FcmDeadTokenSink deadTokens) { this.deadTokens = deadTokens; }
 
     public Map<String, Object> buildDirectFcmMessage(String token, String title, String body,
                                                       Map<String, Object> data, String channel,
@@ -197,6 +218,13 @@ public class PushNotificationService {
                 ? "session_start.mp3" : "default");
         aps.put("badge", 1);
         if (includeNotification) aps.put("alert", mapOf("title", title, "body", body));
+        // Node 5c7e44d notification.js: the consultant no-response notice always shows an iOS banner with its
+        // "connect another consultant" action category and wakes the app (content-available).
+        if (String.valueOf(normalized.get("notificationActions")).contains("consultant_now")) {
+            aps.put("alert", mapOf("title", title, "body", body));
+            aps.put("category", "consultant_no_response_category");
+        }
+        if ("consultant_no_response".equals(normalized.get("type"))) aps.put("content-available", 1);
         Map<String, Object> apnsPayload = new LinkedHashMap<>();
         apnsPayload.put("aps", aps);
         apnsPayload.putAll(normalized);

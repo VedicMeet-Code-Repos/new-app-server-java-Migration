@@ -1,9 +1,10 @@
 package com.vedicmeet.appserver.session;
 
+import com.vedicmeet.appserver.config.AudioCourierResolver;
 import com.vedicmeet.appserver.support.ChatServerClient;
 import org.bson.Document;
 import org.bson.types.ObjectId;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -28,6 +29,11 @@ public class SessionBookingService {
         public ConsultantUnavailableException(String message) { super(message); }
     }
 
+    /** Node CONSULTANT_BUSY (code 409): consultant is on a remedy audio/video call. */
+    public static class ConsultantBusyException extends RuntimeException {
+        public ConsultantBusyException(String message) { super(message); }
+    }
+
     private static final Set<String> MODES = Set.of("chat", "audio", "call", "video", "session-book");
     private static final Set<String> RESERVED_BODY_FIELDS = Set.of(
             "sessionMeta", "fcmToken", "isOfferApply", "couponCode", "trafficSource");
@@ -35,18 +41,25 @@ public class SessionBookingService {
     private final SessionBookingStore store;
     private final SessionBookingPricingService pricing;
     private final ChatServerClient chat;
-    private final String audioCourier;
+    private final AudioCourierResolver courier;
     private final SessionBookingSafetyGuard guard;
 
+    @Autowired
     public SessionBookingService(SessionBookingStore store, SessionBookingPricingService pricing,
-                                 ChatServerClient chat,
-                                 @Value("${vedicmeet.session.audio-courier:}") String audioCourier,
+                                 ChatServerClient chat, AudioCourierResolver courier,
                                  SessionBookingSafetyGuard guard) {
         this.store = store;
         this.pricing = pricing;
         this.chat = chat;
-        this.audioCourier = audioCourier == null ? "" : audioCourier;
+        this.courier = courier;
         this.guard=guard;
+    }
+
+    /** Fixed-courier constructor (tests). */
+    public SessionBookingService(SessionBookingStore store, SessionBookingPricingService pricing,
+                                 ChatServerClient chat, String audioCourier,
+                                 SessionBookingSafetyGuard guard) {
+        this(store, pricing, chat, AudioCourierResolver.fixed(audioCourier), guard);
     }
 
     public BookingResult book(Document authenticatedUser, Map<String, Object> request) {
@@ -62,6 +75,8 @@ public class SessionBookingService {
         if (requestedMode.isBlank()) requestedMode = "chat";
         if (!MODES.contains(requestedMode)) throw new IllegalArgumentException("Invalid session mode");
 
+        // Node 4820311: masters.systemAudioUsage is read once per book.
+        String audioCourier = courier.current();
         String userId = text(authenticatedUser.get("_id"));
         SessionBookingStore.Lease userLease = store.acquire("user:" + userId, Duration.ofMinutes(2));
         if (userLease == null) throw new IllegalStateException("Your booking is already being processed. Please wait.");
@@ -78,6 +93,8 @@ public class SessionBookingService {
                 throw new IllegalStateException("Consultant is blocked for you!");
             }
             if (store.hasActiveWaitlist(userId)) throw new IllegalStateException("You are already in waitlist!");
+            if (store.isConsultantOnRemedyCall(consultantId)) throw new ConsultantBusyException(
+                    "Consultant is busy on another session. Please be patient or connect with another consultant.");
 
             normalizeFcm(user, input.get("fcmToken"));
             boolean scheduled = "session-book".equals(requestedMode);
@@ -101,7 +118,7 @@ public class SessionBookingService {
             BookingCommitAuthority authority=BookingCommitAuthority.capture(userLease,consultantLease,user,consultant,form);
             String threadId = createThread(user, consultant);
             Document waitlist = waitlist(user, consultant, sessionMeta, requestedMode, quote,
-                    scheduledCharge, form, threadId, input.get("trafficSource"));
+                    scheduledCharge, form, threadId, input.get("trafficSource"), audioCourier);
 
             SessionBookingStore.PersistResult persisted = persist(waitlist,quote,scheduledCharge,
                     modeLive,text(user.get("name")),text(consultant.get("accountName")),authority);
@@ -146,22 +163,23 @@ public class SessionBookingService {
     private Document waitlist(Document user, Document consultant, Document sessionMeta,
                               String requestedMode, SessionBookingPricingService.Quote quote,
                               SessionBookingStore.ScheduledCharge scheduled, Document form,
-                              String threadId, Object trafficSource) {
+                              String threadId, Object trafficSource, String audioCourier) {
         boolean isScheduled = scheduled != null;
         String normalizedMode = "call".equals(requestedMode) ? "audio" : requestedMode;
-        String storedMode = isScheduled || ("audio".equals(requestedMode)
+        // Node 4820311: call->audio is normalized before the exotel check.
+        String storedMode = isScheduled || ("audio".equals(normalizedMode)
                 && "exotel".equalsIgnoreCase(audioCourier)) ? "chat" : normalizedMode;
         Document price = doc(consultant.get("price"));
         Document session = new Document("price", isScheduled
                 ? scheduledPrice(quote.basePrice(), scheduled.discountPercentage()) : quote.price())
                 .append("basePrice", quote.basePrice()).append("platformShare", price.get("platformShare"))
                 .append("mode", storedMode).append("requestedMode", normalizedMode)
-                .append("callModeCourier", "audio".equals(requestedMode) ? blankToNull(audioCourier) : null)
+                .append("callModeCourier", "audio".equals(normalizedMode) ? blankToNull(audioCourier) : null)
                 .append("canConsultantAccessHistory", true).append("messageLimit", 3)
                 .append("isSessionExtended", false)
                 .append("holdAmount", isScheduled ? scheduled.amount() : quote.requiredBalance())
                 .append("bookType", quote.bookType()).append("isTriedAgainAfterMissed", false)
-                .append("makeConsultantNotToCancel", canConsultantCancel(consultant, quote))
+                .append("makeConsultantNotToCancel", canConsultantCancel(consultant, quote, audioCourier))
                 .append("isBoosted", boosted(consultant, normalizedMode));
         if (isScheduled) {
             session.append("sessionMeta", new Document("isUserCancelled", false)
@@ -237,7 +255,7 @@ public class SessionBookingService {
         };
     }
 
-    private boolean canConsultantCancel(Document consultant, SessionBookingPricingService.Quote quote) {
+    private boolean canConsultantCancel(Document consultant, SessionBookingPricingService.Quote quote, String audioCourier) {
         return bool(doc(consultant.get("sessionsStatus")).get("canEndTheCall"))
                 || (quote.couponSnapshot() != null
                     && "first_purchase".equals(quote.couponSnapshot().getString("type")))

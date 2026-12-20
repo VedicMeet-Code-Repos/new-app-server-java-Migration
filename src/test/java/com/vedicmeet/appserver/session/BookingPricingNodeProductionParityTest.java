@@ -20,11 +20,12 @@ class BookingPricingNodeProductionParityTest {
     Stream<DynamicTest> purePriceBuildersMatchNodeProduction() throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root;
-        try (InputStream input = getClass().getResourceAsStream("/pricing-node-735a12d.json")) {
+        try (InputStream input = getClass().getResourceAsStream("/pricing-node-554e0d9.json")) {
             assertNotNull(input);
             root = mapper.readTree(input);
         }
-        assertEquals(221, root.path("fixtures").size());
+        // 221 fixtures replayed from the 735a12d oracle (re-run against 554e0d9) + 13 rounding/free-coupon additions.
+        assertEquals(234, root.path("fixtures").size());
         return StreamSupport.stream(root.path("fixtures").spliterator(), false).map(fixture ->
                 DynamicTest.dynamicTest(fixture.path("name").asText(), () -> {
                     JsonNode input = fixture.path("input");

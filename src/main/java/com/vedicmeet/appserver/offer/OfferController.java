@@ -196,6 +196,10 @@ public class OfferController {
                 data.put("finalAmountPaid", result.get("finalAmountPaid"));
                 data.put("couponId", coupon.get("_id"));
                 data.put("extraCoins", result.get("extraCoins"));
+                // Node 52abc61: the validate response now carries the coupon's recharge limits.
+                data.put("minAmount", truthy(coupon.get("minAmount")) ? coupon.get("minAmount") : 0);
+                data.put("maxAmount", truthy(coupon.get("maxAmount")) ? coupon.get("maxAmount") : null);
+                data.put("maxDiscountAmount", truthy(coupon.get("maxDiscountAmount")) ? coupon.get("maxDiscountAmount") : null);
                 return ResponseEntity.status(200).body(ok2("Coupon is valid for recharge.", data));
             } else if ("CONSULTATION".equals(context)) {
                 Map<String, Object> result = couponsV2.validateCouponForConsultation(

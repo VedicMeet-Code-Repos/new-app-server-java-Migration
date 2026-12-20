@@ -403,7 +403,7 @@
       },
       "expected": {
         "wireMode": "chat",
-        "timeout": 30,
+        "timeout": 45,
         "user": {
           "sentAt": 1700000000000,
           "type": "incoming_call",
@@ -463,7 +463,7 @@
       },
       "expected": {
         "wireMode": "chat",
-        "timeout": 30,
+        "timeout": 45,
         "user": {
           "sentAt": 1700000000000,
           "type": "incoming_call",
@@ -523,7 +523,7 @@
       },
       "expected": {
         "wireMode": "chat",
-        "timeout": 30,
+        "timeout": 45,
         "user": {
           "sentAt": 1700000000000,
           "type": "incoming_call",

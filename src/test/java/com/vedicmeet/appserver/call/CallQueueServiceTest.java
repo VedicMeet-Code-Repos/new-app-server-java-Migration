@@ -15,7 +15,7 @@ class CallQueueServiceTest {
         Fake s = new Fake();
         Document cons = new Document("_id", "C").append("sessionsStatus", new Document("isChatLive", false));
         assertNull(new CallQueueService(s).sendCallNotificationToNextUser(cons));
-        assertNull(s.askedModes, "no aggregation when no mode live");
+        assertNull(s.askedFilters, "no aggregation when no mode live");
     }
 
     @Test
@@ -34,8 +34,10 @@ class CallQueueServiceTest {
         assertEquals("C", next.consultantId);
         assertEquals("W1", next.roomId);
         assertEquals("chat", next.callMode);
-        assertTrue(s.askedModes.contains("chat") && s.askedModes.contains("video"));
-        assertFalse(s.askedModes.contains("audio"), "voice not live → no audio mode");
+        assertEquals(2, s.askedFilters.size(), "chat + video live -> two filters");
+        assertEquals(new Document("session_info.mode", "chat").append("session_info.callModeCourier", new Document("$ne", "exotel")), s.askedFilters.get(0));
+        assertEquals(new Document("session_info.mode", "video"), s.askedFilters.get(1));
+        
     }
 
     @Test
@@ -44,15 +46,16 @@ class CallQueueServiceTest {
         s.entries = List.of();
         Document cons = new Document("_id", "C").append("sessionsStatus", new Document("isVoiceLive", true));
         assertNull(new CallQueueService(s).sendCallNotificationToNextUser(cons));
-        assertTrue(s.askedModes.contains("audio"));
+        assertEquals(List.of(new Document("session_info.mode", "audio"),
+                new Document("session_info.mode", "chat").append("session_info.callModeCourier", "exotel")), s.askedFilters);
     }
 
     static class Fake implements CallQueueStore {
         List<Document> entries;
-        List<String> askedModes;
+        List<Document> askedFilters;
 
-        @Override public List<Document> findWaitingPrivateCalls(String consultantId, List<String> activeModes) {
-            askedModes = activeModes;
+        @Override public List<Document> findWaitingPrivateCalls(String consultantId, List<Document> modeFilters) {
+            askedFilters = modeFilters;
             return entries;
         }
     }

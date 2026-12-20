@@ -60,6 +60,28 @@ class ApnsVoipPushClientTest {
         assertNull(http.url);
     }
 
+    @Test
+    void send_carriesTypeTtlAndPayloadTtlExpiryLikeNode() throws Exception {
+        Path key = signingKey();
+        FakeHttp http = new FakeHttp();
+        ApnsVoipPushClient client = new ApnsVoipPushClient(mapper, http, true,
+                key.toString(), "TEAM_TEST", "KEY_TEST", "user.bundle.voip",
+                "consultant.bundle.voip", "https://api.sandbox.push.apple.com",
+                Clock.fixed(Instant.ofEpochSecond(1_800_000_000L), ZoneOffset.UTC));
+        // No ttl/type in the payload: type defaults to incoming_call, data.ttl to "45", expiry to 30 s.
+        assertTrue(client.send("t", "cons", Map.of("callId", "room-1")));
+        JsonNode body = mapper.readTree(http.body);
+        assertEquals("incoming_call", body.path("type").asText());
+        assertEquals("45", body.path("ttl").asText());
+        assertEquals("1800000030", http.headers.get("apns-expiration"));
+        // An explicit payload ttl drives the expiration and is echoed as a string.
+        assertTrue(client.send("t", "cons", Map.of("callId", "room-1", "ttl", 45, "type", "query")));
+        body = mapper.readTree(http.body);
+        assertEquals("query", body.path("type").asText());
+        assertEquals("45", body.path("ttl").asText());
+        assertEquals("1800000045", http.headers.get("apns-expiration"));
+    }
+
     private Path signingKey() throws Exception {
         KeyPairGenerator generator = KeyPairGenerator.getInstance("EC");
         generator.initialize(new ECGenParameterSpec("secp256r1"));

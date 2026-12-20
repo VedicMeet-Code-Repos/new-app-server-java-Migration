@@ -3,6 +3,7 @@ package com.vedicmeet.appserver.call;
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
+import com.mongodb.client.model.ReturnDocument;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import org.bson.Document;
 import org.bson.conversions.Bson;
@@ -58,6 +59,9 @@ class ConsultationDiscountFinalizerTest {
         assertTrue(options.getValue().isUpsert());
         assertEquals(1, ((Document) update.getValue()).get("$inc", Document.class).get("timesUsed"));
         assertEquals(false, ((Document) update.getValue()).get("$set", Document.class).get("isActive"));
+        assertFalse(((Document) update.getValue()).get("$set", Document.class).containsKey("isExhausted"),
+                "Node 5b177ee marks the per-user state exhausted only after perUserLimit is reached");
+        assertEquals(ReturnDocument.AFTER, options.getValue().getReturnDocument());
         verify(collection(Collections.V2_COUPONS)).updateOne(eq(new Document("_id", couponId)),
                 eq(new Document("$inc", new Document("usageCount", 1))));
         verify(collection(Collections.V2_COUPON_REDEMPTION_LOGS)).insertOne(argThat(row ->
@@ -65,14 +69,40 @@ class ConsultationDiscountFinalizerTest {
     }
 
     @Test
-    void exhaustedOfferIsScopedToUserRuleAndVariant() {
+    void couponIsExhaustedOncePerUserLimitDefaultOneIsReached() {
+        ObjectId state = new ObjectId();
+        first.put(Collections.V2_COUPONS, new Document("_id", couponId).append("code", "FAKE"));
+        when(collection(Collections.USER_COUPON_STATES).findOneAndUpdate(any(Bson.class), any(Bson.class),
+                any(FindOneAndUpdateOptions.class))).thenReturn(new Document("_id", state).append("timesUsed", 1));
+        finalizer.finish(waitlist(couponSnapshot()), amounts());
+        verify(collection(Collections.USER_COUPON_STATES)).updateOne(eq(new Document("_id", state)),
+                eq(new Document("$set", new Document("isExhausted", true))));
+    }
+
+    @Test
+    void couponWithHigherPerUserLimitStaysUsableUntilTheLimit() {
+        ObjectId state = new ObjectId();
+        first.put(Collections.V2_COUPONS, new Document("_id", couponId).append("code", "FAKE").append("perUserLimit", 3));
+        when(collection(Collections.USER_COUPON_STATES).findOneAndUpdate(any(Bson.class), any(Bson.class),
+                any(FindOneAndUpdateOptions.class))).thenReturn(new Document("_id", state).append("timesUsed", 2));
+        finalizer.finish(waitlist(couponSnapshot()), amounts());
+        verify(collection(Collections.USER_COUPON_STATES), never()).updateOne(any(Bson.class), any(Bson.class));
+        when(collection(Collections.USER_COUPON_STATES).findOneAndUpdate(any(Bson.class), any(Bson.class),
+                any(FindOneAndUpdateOptions.class))).thenReturn(new Document("_id", state).append("timesUsed", 3));
+        finalizer.finish(waitlist(couponSnapshot()), amounts());
+        verify(collection(Collections.USER_COUPON_STATES)).updateOne(eq(new Document("_id", state)),
+                eq(new Document("$set", new Document("isExhausted", true))));
+    }
+
+    @Test
+    void exhaustedOfferIsScopedToUserAndRuleNotVariant() {
         ObjectId variant = new ObjectId(), state = new ObjectId();
         first.put(Collections.OFFER_RULES, new Document("frequency", new Document("maxUseCount", 2)));
         when(collection(Collections.USER_OFFER_STATES).findOneAndUpdate(any(Bson.class), any(Bson.class),
                 any(FindOneAndUpdateOptions.class))).thenReturn(new Document("_id", state).append("timesUsed", 2));
         finalizer.finish(waitlist(new Document("offerId", ruleId).append("variantId", variant)), amounts());
         verify(collection(Collections.USER_OFFER_STATES)).findOneAndUpdate(
-                eq(new Document("userId", userId).append("offerRuleId", ruleId).append("variantId", variant)),
+                eq(new Document("userId", userId).append("offerRuleId", ruleId)),
                 any(Bson.class), any(FindOneAndUpdateOptions.class));
         verify(collection(Collections.USER_OFFER_STATES)).updateOne(eq(new Document("_id", state)),
                 eq(new Document("$set", new Document("isExhausted", true))));

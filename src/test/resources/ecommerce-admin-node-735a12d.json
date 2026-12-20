@@ -5732,7 +5732,7 @@
         "code": 400,
         "success": false,
         "error": false,
-        "message": "\"type\" must be one of [category, product, banner, offer, coupon, review, order, tracking]",
+        "message": "\"type\" must be one of [category, product, banner, section, delivery, offer, coupon, review, order, tracking]",
         "result": []
       },
       "after": {

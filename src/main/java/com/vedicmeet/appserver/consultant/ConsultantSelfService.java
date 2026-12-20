@@ -192,7 +192,9 @@ public class ConsultantSelfService {
         Date start = actor.get("createdAt") instanceof Date date ? date : new Date(0);
         Date end = Date.from(LocalDate.now(INDIA).plusDays(1).atStartOfDay(INDIA).toInstant());
         Document match = new Document("createdAt", new Document("$gte", start).append("$lte", end))
-                .append("$or", List.of(new Document("consultantId", id), new Document("userType", "cons")));
+                // Node c450766: only this consultant's own notices or global ones (no consultantId at all)
+                .append("$or", List.of(new Document("consultantId", id),
+                        new Document("userType", "cons").append("consultantId", null)));
         List<Document> list = mongo.getCollection(Collections.NOTICE_BOARDS).find(match)
                 .sort(new Document("createdAt", -1)).skip(Math.max(0, page - 1) * safeLimit)
                 .limit(safeLimit).into(new ArrayList<>());

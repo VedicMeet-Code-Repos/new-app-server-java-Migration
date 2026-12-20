@@ -3,7 +3,9 @@ package com.vedicmeet.appserver.session;
 import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.mongodb.client.MongoCollection;
+import com.vedicmeet.appserver.master.RechargeOptionsService;
 import com.vedicmeet.appserver.support.ChatServerClient;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -31,11 +33,18 @@ public class UserSessionReadService {
     private final MongoTemplate mongo;
     private final AppConstants constants;
     private final ChatServerClient chat;
+    private RechargeOptionsService rechargeOptions;
 
     public UserSessionReadService(MongoTemplate mongo, AppConstants constants, ChatServerClient chat) {
         this.mongo = mongo;
         this.constants = constants;
         this.chat = chat;
+        this.rechargeOptions = new RechargeOptionsService(mongo);
+    }
+
+    @Autowired(required = false)
+    public void setRechargeOptions(RechargeOptionsService rechargeOptions) {
+        if (rechargeOptions != null) this.rechargeOptions = rechargeOptions;
     }
 
     /** Node GET request-forms L213-257. */
@@ -68,23 +77,26 @@ public class UserSessionReadService {
         Object userObjectId = user.get("_id");
         String deviceUuid = latestString(nested(user, "device", "uuid"));
 
-        // Node prod (735a12d): count by device when the user has one, else by user_id.
+        // Node 554e0d9 (091602d): completed private calls of this user (no longer counted per device).
         long completedOnDevice = collection(Collections.WAITLISTS)
-                .countDocuments(completedWaitlistQuery(deviceUuid, userId));
+                .countDocuments(completedWaitlistQuery(userId));
         long walletTopups = collection(Collections.WALLET_TRANSACTIONS)
                 .countDocuments(new Document("userId", userObjectId).append("transactionFor", "topup"));
         boolean onCall = collection(Collections.WAITLISTS)
-                .countDocuments(new Document("user_id", userId).append("status", "progress")) > 0;
+                .countDocuments(new Document("user_id", userId).append("status", "progress")
+                        .append("used_for", new Document("$ne", "remedy_session"))) > 0;
 
         Document minimum = seed("forFirstEndlessConsultation");
         Document free = seed("android".equals(platform)
                 ? "firstFreeConsultantForAndroid" : "firstFreeConsultantForIos");
         Document settings = seed("userMasterSettings");
+        Document rechargeSeed = seed("rechargeOptionsConfig");
         Document review = collection(Collections.PLAYSTORE_REVIEW_UPLOADS)
                 .find(new Document("userId", userObjectId)).first();
 
         List<Document> completed = collection(Collections.WAITLISTS).aggregate(List.of(
-                new Document("$match", new Document("user_id", userId).append("status", "completed")),
+                new Document("$match", new Document("user_id", userId).append("status", "completed")
+                        .append("used_for", new Document("$ne", "remedy_session"))),
                 new Document("$project", new Document("consultant_id", 1).append("createdAt", 1)
                         .append("onCompletion", 1).append("deviceUsedToken", 1)),
                 new Document("$sort", new Document("createdAt", -1)),
@@ -93,7 +105,8 @@ public class UserSessionReadService {
 
         List<Document> canceled = collection(Collections.WAITLISTS).aggregate(List.of(
                 new Document("$match", new Document("user_id", userId)
-                        .append("status", new Document("$in", List.of("canceled")))),
+                        .append("status", new Document("$in", List.of("canceled")))
+                        .append("used_for", new Document("$ne", "remedy_session"))),
                 new Document("$sort", new Document("createdAt", -1)),
                 new Document("$limit", 1),
                 new Document("$project", new Document("consultant_id", 1)
@@ -102,6 +115,7 @@ public class UserSessionReadService {
 
         boolean firstChatCanceled = !completed.isEmpty() && deviceUuid != null
                 && (deviceUuid + "_previous_taken").equals(completed.get(0).getString("deviceUsedToken"));
+        RechargeOptionsService.Resolved recharge = rechargeOptions.resolve(completedOnDevice, platform, rechargeSeed);
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("totalWalletTransactions", walletTopups);
         result.put("totalConsultationTaken", completedOnDevice);
@@ -113,6 +127,8 @@ public class UserSessionReadService {
         result.put("userMasterSettings", data(settings));
         result.put("isUserAlreadyHasPlaystoreReview", completedOnDevice == 1 ? review != null : true);
         result.put("firstMinimumConsultancyMinutes", data(minimum));
+        result.put("rechargeOptions", recharge.rechargeOptions());
+        result.put("rechargeOptionsConfig", recharge.rechargeOptionsConfig());
         return result;
     }
 
@@ -264,11 +280,9 @@ public class UserSessionReadService {
         return latest == null ? null : latest.toString();
     }
 
-    /** Node waitlist-status completedWaitlistQuery. */
-    static Document completedWaitlistQuery(String deviceUsedToken, String userId) {
-        return deviceUsedToken != null
-                ? new Document("deviceUsedToken", deviceUsedToken).append("status", "completed")
-                : new Document("user_id", userId).append("status", "completed");
+    /** Node 554e0d9 waitlist-status completedWaitlistQuery: private calls only, by user. */
+    static Document completedWaitlistQuery(String userId) {
+        return new Document("user_id", userId).append("status", "completed").append("used_for", "private_call");
     }
 
     /** Node DEFAULT_WAITLIST_STATUS_DATA, sent with every failed waitlist-status answer. */
@@ -284,6 +298,8 @@ public class UserSessionReadService {
         data.put("userMasterSettings", null);
         data.put("isUserAlreadyHasPlaystoreReview", true);
         data.put("firstMinimumConsultancyMinutes", null);
+        data.put("rechargeOptions", new ArrayList<>());
+        data.put("rechargeOptionsConfig", RechargeOptionsService.defaultConfig());
         return data;
     }
 }

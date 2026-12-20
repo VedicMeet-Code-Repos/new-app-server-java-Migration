@@ -17,6 +17,7 @@ public class ConsultantSessionExtrasController {
     private final AuthUserService users;
     private final ConsultantDirectCallService direct;
     private final ConsultantStoreCouponService coupons;
+    private ConsultantUserStatsService userStats;
     private final boolean sessionsEnabled, directEnabled, couponsEnabled;
     public ConsultantSessionExtrasController(AuthUserService users, ConsultantDirectCallService direct,
             ConsultantStoreCouponService coupons,
@@ -26,6 +27,34 @@ public class ConsultantSessionExtrasController {
         this.users = users; this.direct = direct; this.coupons = coupons;
         this.sessionsEnabled = sessionsEnabled; this.directEnabled = directEnabled; this.couponsEnabled = couponsEnabled;
     }
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setUserStats(ConsultantUserStatsService userStats) { this.userStats = userStats; }
+
+    /**
+     * Node GET /cons/session/user_stats (554e0d9): per-user relationship tiers and spend for the consultant.
+     * A read, so it is not behind the execution switches. Errors use Node next(error) = HTTP 500.
+     */
+    @GetMapping("/user_stats")
+    public ResponseEntity<Map<String, Object>> userStats(@CurrentUser AuthPrincipal principal,
+            @RequestParam(required = false) String timeframe, @RequestParam(required = false) String tier,
+            @RequestParam(required = false) String sortBy, @RequestParam(required = false) String sortOrder,
+            @RequestParam(required = false) String page, @RequestParam(required = false) String limit,
+            @RequestParam(required = false) String search) {
+        Object id = principal == null ? null : principal.getId();
+        if (id == null || !org.bson.types.ObjectId.isValid(String.valueOf(id)) || userStats == null) {
+            return ResponseEntity.status(401).body(Map.of("success", false, "message", "Unauthorized"));
+        }
+        try {
+            var query = new ConsultantUserStatsService.Query(timeframe == null ? "all" : timeframe,
+                    tier == null ? "all" : tier, sortBy == null ? "recent" : sortBy, sortOrder, page, limit,
+                    search == null ? "" : search);
+            return ResponseEntity.ok(Map.of("success", true, "data", userStats.userStats(
+                    new org.bson.types.ObjectId(String.valueOf(id)), query, java.time.Instant.now())));
+        } catch (RuntimeException failure) {
+            return ResponseEntity.status(500).body(Map.of("success", false, "message", "Internal server error"));
+        }
+    }
+
     @PostMapping("/call_user_now")
     @MigrationWrite
     public ResponseEntity<Map<String, Object>> call(@CurrentUser AuthPrincipal principal,

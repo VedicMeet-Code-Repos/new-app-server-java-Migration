@@ -82,6 +82,11 @@ public class ChatServerClient {
         return post("/chats/create-thread-for-query", payload);
     }
 
+    /** Node remedy-studio.js resolveSharedThread: create the private remedy thread for a user/consultant pair. */
+    public Map<String, Object> createThreadForRemedy(Map<String, Object> payload) {
+        return post("/chats/create-thread-for-remedy", payload);
+    }
+
     /** Node quick-query claim: send the consultant's first greeting through chat-server. */
     public Map<String, Object> sendMessageUsingRestApi(Map<String, Object> payload) {
         return post("/chats/send-message-using-rest-api", payload);

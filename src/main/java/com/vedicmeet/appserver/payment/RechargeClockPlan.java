@@ -25,8 +25,12 @@ public record RechargeClockPlan(String roomId, String userId, String consultantI
                 integer(timer.get("rechargeSequence")),integer(p.get("baseSequence")),text(p,"groupId"),
                 integer(p.get("anchorMillis")),integer(p.get("totalMillis")),timer.getDate("dueAt").getTime());
     }
+    /** Node 87622a7: added call time is floored to whole seconds (see {@link #wholeSeconds}). */
+    public static double wholeSeconds(double coins,double price) {
+        return Math.floor(coins*60.0/price);
+    }
     public static double seconds(double coins,double price) {
-        double seconds=coins*60.0/price;
+        double seconds=wholeSeconds(coins,price);
         if(!Double.isFinite(coins)||coins<=0||!Double.isFinite(price)||price<=0||!Double.isFinite(seconds)
                 || seconds<=0 || Math.round(seconds*1000)<1 || seconds*1000>MAX_SAFE) throw review("DURATION_INVALID");
         return seconds;

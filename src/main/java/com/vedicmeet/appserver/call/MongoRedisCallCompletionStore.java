@@ -71,6 +71,10 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
     @Override public Document findConsultant(String consultantId) { return findById(Collections.CONSULTANTS, consultantId); }
     @Override public Document findOfferVariant(Object variantId) { return findById(Collections.OFFER_VARIANTS, variantId); }
     @Override public Document findV2Coupon(Object couponId) { return findById(Collections.V2_COUPONS, couponId); }
+    @Override public Document findMaster() {
+        return mongo.getCollection(Collections.MASTERS).find(new Document())
+                .projection(new Document("consultantOnGoingSessionControlChatProps", 1)).first();
+    }
 
     @Override
     public CompletionPolicy evaluateCompletionPolicy(String consultantId, String callEndedBy,
@@ -189,6 +193,9 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
                                    String callStatus, String callEndedBy, Amounts amounts,
                                    Document waitlist, Document user, Document consultant,
                                    CompletionPolicy policy, ExotelCompletion evidence,JavaCallTimerService.ClaimedTimer timer,TerminalCompletion terminal,CallCompletionEvidence original) {
+        // Node: a consultant no-response end never finalizes the coupon/offer, never counts first_purchase and
+        // never cancels the user's other waiting coupon bookings, so the same offer still applies next time.
+        final boolean noResponse = amounts.noResponse() != null;
         CallCompletionEvidence proof=terminal!=null?null:original==null?CallCompletionEvidence.from(waitlist,new Date()):original;
         if(proof!=null && (!roomId.equals(proof.roomId())||!userId.equals(proof.userId())||!consultantId.equals(proof.consultantId())))
             throw new IllegalArgumentException("COMPLETION_ARGUMENT_BINDING_MISMATCH");
@@ -198,9 +205,15 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
                 .append("platformAmount", amounts.platformAmount())
                 .append("consultantAmount", amounts.consultantAmount())
                 .append("callDurationInSeconds", amounts.callDurationSeconds())
-                .append("isAmountRefunded", false)
+                .append("isAmountRefunded", noResponse)
                 .append("extraDuration", amounts.extraDuration())
                 .append("extraDurationAmount", amounts.extraDurationAmount());
+        if (noResponse) {
+            completion.append("endReason", amounts.noResponse().endReason())
+                    .append("noResponseSeconds", amounts.noResponse().noResponseSeconds())
+                    .append("noResponseCreditAmount", amounts.noResponse().creditCoins())
+                    .append("effectiveDurationSeconds", amounts.noResponse().effectiveDurationSeconds());
+        }
         Document logEntry = new Document("callStatus", callStatus)
                 .append("callEndedBy", callEndedBy).append("timestamp", System.currentTimeMillis());
 
@@ -212,6 +225,12 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
                     .append("timestamp", System.currentTimeMillis()));
         }
         completionLogs.add(logEntry);
+        if (noResponse) {
+            completionLogs.add(new Document("callStatus", "ended")
+                    .append("callEndedBy", callEndedBy == null ? "consultant" : callEndedBy)
+                    .append("reason", "consultant didnt respond in 35 seconds")
+                    .append("timestamp", System.currentTimeMillis()));
+        }
         Document completionSet = new Document("status", "completed")
                 .append("timeLap.endTime", endedAt).append("onCompletion", completion);
         if (policy.replacementDeviceToken() != null) {
@@ -283,7 +302,7 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
 
         if(terminal!=null)new CallTerminalAvailabilityStore(mongo).recordBusy(consultantId,doc(waitlist.get("session_info")).getString("mode"),
                 doc(waitlist.get("timeLap")).getDate("startTime"),endedAt,amounts.callDurationSeconds(),roomId);
-        new ConsultationDiscountFinalizer(mongo).finish(completed, amounts);
+        if (!noResponse) new ConsultationDiscountFinalizer(mongo).finish(completed, amounts);
 
         Document coupon = doc(waitlist.get("coupon"));
         Document consultantInc = new Document("wallet", Math.max(0, amounts.consultantAmount()));
@@ -294,7 +313,7 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
             consultantInc.append("limit.flags.current", 1);
         }
         Document consultantUpdate = new Document("$inc", consultantInc);
-        if ("first_purchase".equals(coupon.getString("type"))) {
+        if (!noResponse && "first_purchase".equals(coupon.getString("type"))) {
             consultantUpdate.append("$inc", consultantInc.append("quickStats.first_purchase", 1));
         }
         var consultantChanged=mongo.getCollection(Collections.CONSULTANTS).updateOne(new Document("_id", id(consultantId)), consultantUpdate);
@@ -313,7 +332,7 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
         }
 
         Object couponId = coupon.get("couponId");
-        if (couponId != null) {
+        if (couponId != null && !noResponse) {
             mongo.getCollection(Collections.WAITLISTS).updateMany(
                     new Document("coupon.couponId", couponId).append("status", "waiting")
                             .append("user_id", userId),

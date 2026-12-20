@@ -32,12 +32,19 @@ final class ConsultationDiscountFinalizer {
                     .find(new Document("_id", id(snapshot.get("couponId")))).first();
             if (coupon == null) return;
             MongoDiscountWriteFence.touch(mongo,userId);
-            mongo.getCollection(Collections.USER_COUPON_STATES).findOneAndUpdate(
+            // Node: exhaust the per-user state only once perUserLimit (default 1) is reached.
+            double perUserLimit = coupon.get("perUserLimit") != null ? number(coupon.get("perUserLimit")) : 1;
+            Document userState = mongo.getCollection(Collections.USER_COUPON_STATES).findOneAndUpdate(
                     new Document("userId", userId).append("couponCode", snapshot.get("code")),
                     new Document("$inc", new Document("timesUsed", 1))
                             .append("$set", new Document("lastUsedAt", now).append("isActive", false)
-                                    .append("isExhausted", true).append("couponId", coupon.get("_id"))),
-                    new FindOneAndUpdateOptions().upsert(true));
+                                    .append("couponId", coupon.get("_id"))),
+                    new FindOneAndUpdateOptions().upsert(true).returnDocument(ReturnDocument.AFTER));
+            if (userState != null && number(userState.get("timesUsed")) >= perUserLimit) {
+                mongo.getCollection(Collections.USER_COUPON_STATES).updateOne(
+                        new Document("_id", userState.get("_id")),
+                        new Document("$set", new Document("isExhausted", true)));
+            }
             mongo.getCollection(Collections.V2_COUPONS).updateOne(
                     new Document("_id", coupon.get("_id")),
                     new Document("$inc", new Document("usageCount", 1)));
@@ -80,7 +87,8 @@ final class ConsultationDiscountFinalizer {
         Document frequency = doc(rule == null ? null : rule.get("frequency"));
         double maxUse = frequency.get("maxUseCount") == null ? 1 : number(frequency.get("maxUseCount"));
         Document filter = new Document("userId", userId).append("offerRuleId", ruleId);
-        if (snapshot.get("variantId") != null) filter.append("variantId", id(snapshot.get("variantId")));
+        // Node keys UserOfferState by (userId, offerRuleId) only; a multi-variant rule may have stored
+        // another variantId on consume, so the snapshot variantId is deliberately not part of the filter.
         Document state = mongo.getCollection(Collections.USER_OFFER_STATES).findOneAndUpdate(filter,
                 new Document("$inc", new Document("timesUsed", 1))
                         .append("$set", new Document("lastUsedAt", now).append("isActive", false)),

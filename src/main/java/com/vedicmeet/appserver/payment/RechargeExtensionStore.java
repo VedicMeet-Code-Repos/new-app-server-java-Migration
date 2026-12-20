@@ -76,6 +76,9 @@ public class RechargeExtensionStore {
         Document consultant=mongo.getCollection(Collections.CONSULTANTS).find(new Document("_id",oid(cons))).first();
         double rate=number(doc(consultant==null?null:consultant.get("price")).get("default"));
         if(!Double.isFinite(rate)||rate<=0){record(id,"REVIEW_REQUIRED","PRICE_INVALID");return 0;}
+        // Node 87622a7: Math.floor(amount * 60 / price); fewer than one whole second buys no call time
+        // (no requested_time/holdAmount change, no log) although the wallet credit itself stands.
+        if(!(wholeSeconds(coins,rate)>=1)){record(id,"NO_EXTENSION","ADDED_SECONDS_BELOW_ONE");return 0;}
         double seconds=seconds(coins,rate);
         long delta=millis(seconds),sequence=Math.addExact(sequence(timer,"rechargeSequence"),1);
         if(sequence>MAX_SAFE)throw review("SEQUENCE_OVERFLOW");

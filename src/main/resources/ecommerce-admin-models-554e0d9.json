@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "554e0d9",
+  "mongoose": "utils/models/ecommerce-delivery.js, utils/models/ecommerce-section.js at origin/production 554e0d9 (added after the 735a12d baseline)",
+  "models": {
+    "delivery": {
+      "collection": "ecommerce_deliveries",
+      "virtuals": false,
+      "fields": [
+        {"name": "title", "type": "String", "required": true, "trim": true},
+        {"name": "subtitle", "type": "String", "default": ""},
+        {"name": "price", "type": "Number", "default": 0},
+        {"name": "sortOrder", "type": "Number", "default": 0},
+        {"name": "status", "type": "Boolean", "default": true},
+        {"name": "isDeleted", "type": "Boolean", "default": false},
+        {"name": "_id", "type": "ObjectId", "defaultKind": "AUTO_ID"},
+        {"name": "createdAt", "type": "Date"},
+        {"name": "updatedAt", "type": "Date"},
+        {"name": "__v", "type": "Number"}
+      ],
+      "indexes": [[{"status": 1, "isDeleted": 1, "sortOrder": 1}, {"background": true}]]
+    },
+    "section": {
+      "collection": "ecommerce_sections",
+      "virtuals": false,
+      "fields": [
+        {"name": "title", "type": "String", "required": true, "trim": true},
+        {"name": "subtitle", "type": "String", "default": ""},
+        {"name": "layout", "type": "String", "enum": ["POPULAR", "RANKED"], "default": "POPULAR"},
+        {"name": "productIds", "type": "Array", "defaultKind": "ARRAY", "element": {"type": "ObjectId", "trim": false}},
+        {"name": "sortOrder", "type": "Number", "default": 0},
+        {"name": "status", "type": "Boolean", "default": true},
+        {"name": "isDeleted", "type": "Boolean", "default": false},
+        {"name": "_id", "type": "ObjectId", "defaultKind": "AUTO_ID"},
+        {"name": "createdAt", "type": "Date"},
+        {"name": "updatedAt", "type": "Date"},
+        {"name": "__v", "type": "Number"}
+      ],
+      "indexes": [[{"status": 1, "isDeleted": 1, "sortOrder": 1}, {"background": true}]]
+    }
+  }
+}

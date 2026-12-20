@@ -57,7 +57,7 @@ public class ConsultantIntegrationService {
             step(job, "next-call", () -> initiateNext(consultant));
             step(job, "online-notifications", () -> notifyOnline(consultant, key, job.id()));
         } else {
-            step(job, "cancel-rings", () -> cancelRings(consultantId));
+            step(job, "cancel-rings", () -> cancelRings(consultantId, key));
             step(job, "offline-notifications", () -> notifyOffline(consultant, job.id()));
         }
     }
@@ -143,18 +143,8 @@ public class ConsultantIntegrationService {
                     .append("acceptedByConsultantId", consultantId)
                     .append("acceptedByConsultantName", consultantName);
             events.emitToNamespace("app", "pending_quick_queries_refresh", refresh);
-            for (Document consultant : mongo.getCollection(Collections.CONSULTANTS).find(
-                    new Document("sessionsStatus.isChatLive", true).append("isDeleted", false)
-                            .append("status", true).append("_id", new Document("$ne", objectIdOrString(consultantId))))) {
-                for (String token : tokens(consultant)) {
-                    push.send("cons", token, "Query Already Accepted",
-                            "Accepted by " + consultantName + ".",
-                            Map.of("type", "query_dismiss", "queryId", waitlistId,
-                                    "acceptedByConsultantId", consultantId,
-                                    "acceptedByConsultantName", consultantName),
-                            null, false, Map.of());
-                }
-            }
+            // Node 554e0d9 removed the broadcast query_dismiss: only the shared pool refreshes; the
+            // per-consultant window ends through the 20 s shift or the accept path itself.
         });
         step(job, "user-accepted", () -> events.emitToRoom(userId, "quick_query_accepted",
                 new Document("waitlistId", waitlistId)
@@ -186,7 +176,50 @@ public class ConsultantIntegrationService {
         if (next != null) lifecycle.initiateCall(next.userId, next.consultantId, next.roomId, next.callMode);
     }
 
-    private void cancelRings(String consultantId) {
+    /** Node: key→mode of the toggle that just went off. */
+    static String toggledOffMode(String key) {
+        return "isChatLive".equals(key) ? "chat" : "isVoiceLive".equals(key) ? "audio" : "video";
+    }
+
+    /** Node matchesToggledOffEntry: effective mode of a waitlist/ring entry (chat + exotel counts as audio). */
+    static boolean matchesToggledOffMode(Document entry, String toggledOffMode) {
+        Document info = entry.get("session_info") instanceof Document d ? d : new Document();
+        Document consultantPayload = entry.get("consultantPayload") instanceof Document d ? d : new Document();
+        Document userPayload = entry.get("userPayload") instanceof Document d ? d : new Document();
+        Object raw = firstPresent(info.get("mode"), consultantPayload.get("callMode"), userPayload.get("callMode"));
+        String rawMode = raw == null ? "chat" : String.valueOf(raw);
+        String effective = "chat".equals(rawMode) && "exotel".equals(info.get("callModeCourier")) ? "audio" : rawMode;
+        return effective.equals(toggledOffMode);
+    }
+
+    private static Object firstPresent(Object... values) {
+        for (Object v : values) if (v != null && !String.valueOf(v).isEmpty()) return v;
+        return null;
+    }
+
+    private void cancelWentOfflineLog(String roomId) {
+        mongo.getCollection(Collections.WAITLISTS).updateOne(
+                new Document("_id", objectIdOrString(roomId)).append("status", new Document("$in", List.of("initiated", "waiting"))),
+                new Document("$set", new Document("status", "canceled"))
+                        .append("$push", new Document("logs", new Document("callStatus",
+                                "cancelled - consultant went offline").append("timestamp", System.currentTimeMillis()))));
+    }
+
+    private void cancelRings(String consultantId, String key) {
+        String mode = toggledOffMode(key);
+        Set<String> handled = new LinkedHashSet<>();
+        // Initiated private_call rows whose effective mode just went offline (consultant payload may not exist yet).
+        for (Document wl : mongo.getCollection(Collections.WAITLISTS).find(new Document("consultant_id", consultantId)
+                .append("used_for", "private_call").append("status", "initiated"))) {
+            if (!matchesToggledOffMode(wl, mode)) continue;
+            String roomId = text(wl.get("_id"));
+            handled.add(roomId);
+            Document info = doc(wl.get("session_info"));
+            if (!"java".equals(info.get("callOwner")) || !(info.get("callAttemptId") instanceof String attempt)
+                    || attempt.isBlank()) continue;
+            cancel.cancelPendingAttempt(roomId, text(wl.get("user_id")), consultantId, attempt);
+            cancelWentOfflineLog(roomId);
+        }
         Document filter = new Document("consultantId", consultantId)
                 .append("isAcceptedByConsultant", false);
         for (Document ring : mongo.getCollection(Collections.CALL_INITIATED).find(filter)) {
@@ -194,7 +227,9 @@ public class ConsultantIntegrationService {
             String roomId = text(ring.get("roomId"));
             if (roomId.isBlank()) roomId = text(doc(ring.get("consultantPayload")).get("sessionId"));
             if (roomId.isBlank()) roomId = text(doc(ring.get("userPayload")).get("sessionId"));
-            if (!roomId.isBlank()) cancel.cancelPendingAttempt(roomId, null, consultantId,attempt);
+            if (roomId.isBlank() || handled.contains(roomId)) continue;
+            cancel.cancelPendingAttempt(roomId, null, consultantId,attempt);
+            cancelWentOfflineLog(roomId);
         }
     }
 
