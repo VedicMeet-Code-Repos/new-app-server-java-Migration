@@ -216,6 +216,9 @@ vedicmeet:
     # be true before Java can bind the /app namespace. Keep false until timer, FCM and settlement
     # adapters pass the TEST-environment lifecycle/soak gate.
     execution-enabled: ${CALL_EXECUTION_ENABLED:false}
+    # true (default): CALL_EXECUTION_ENABLED also needs APNs (iOS VoIP) configured. false: FCM alone is enough,
+    # for an Android-only test. VoIP sends are skipped when APNs is not ready.
+    apns-required: ${CALL_APNS_REQUIRED:true}
     # Java-owned durable timer callback worker. Required together with call execution; left off
     # during shadow reads so Node remains the sole missed-call/billing-timeout owner.
     timer-worker-enabled: ${CALL_TIMER_WORKER_ENABLED:false}
