@@ -207,7 +207,7 @@ public class RemedySuggestionService {
         if (resolvedThread.isEmpty() && consultant.get("_id") != null) {
             Document latest = store.findOne(RemedyStudioStore.WAITLISTS, new Document("user_id", cleanUser)
                     .append("consultant_id", String.valueOf(consultant.get("_id")))
-                    .append("threadId", new Document("$exists", true).append("$nin", List.of("", null))),
+                    .append("threadId", new Document("$exists", true).append("$nin", java.util.Arrays.asList("", null))),
                     new Document("createdAt", -1), RemedyStudioStore.fields("threadId"));
             resolvedThread = latest == null ? "" : str(latest.get("threadId")).strip();
         }

@@ -4,6 +4,10 @@ import com.corundumstudio.socketio.Configuration;
 import com.corundumstudio.socketio.SocketIOClient;
 import com.corundumstudio.socketio.SocketIONamespace;
 import com.corundumstudio.socketio.SocketIOServer;
+import com.corundumstudio.socketio.listener.DataListener;
+import com.corundumstudio.socketio.protocol.JacksonJsonSupport;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.vedicmeet.appserver.config.JacksonConfig;
 import com.vedicmeet.appserver.security.AuthPrincipal;
 import com.vedicmeet.appserver.security.AuthUserService;
 import com.vedicmeet.appserver.notification.PushNotificationService;
@@ -98,6 +102,13 @@ public class SocketIoConfig {
         if(callExecutionEnabled&&!events.joinAckOwnershipApproved())throw new IllegalStateException("CALL_EXECUTION_ENABLED requires approved Java socket ACK ownership");
         Configuration config = new Configuration();
         config.setPort(port);
+        config.setJsonSupport(new JacksonJsonSupport() {
+            @Override
+            protected void init(ObjectMapper mapper) {
+                super.init(mapper);
+                JacksonConfig.configureSocketMapper(mapper);
+            }
+        });
 
         server = new SocketIOServer(config);
         SocketIONamespace app = server.addNamespace(SocketEvents.NAMESPACE_APP);
@@ -120,16 +131,16 @@ public class SocketIoConfig {
         });
 
         // Event catalog (SocketEvents). Read-only call events are safe to shadow and contract-test.
-        app.addEventListener(SocketEvents.TEST_EVENT, Object.class, (client, data, ack) ->
+        onAuthenticated(app, SocketEvents.TEST_EVENT, Object.class, (client, data, ack) ->
                 CompletableFuture.delayedExecutor(12, TimeUnit.SECONDS).execute(() ->
                         client.sendEvent(SocketEvents.TEST_EVENT,
                                 Map.of("message", "Test event received"))));
 
-        app.addEventListener(SocketEvents.VERIFY_END_CALL, Map.class, (client, data, ack) ->
+        onAuthenticated(app, SocketEvents.VERIFY_END_CALL, Map.class, (client, data, ack) ->
                 withClient(client, () -> ack.sendAckData(dispatcher.verifyEndCall(text(data, "roomId")))));
-        app.addEventListener(SocketEvents.CHECK_CALL_STATUS, Map.class, (client, data, ack) ->
+        onAuthenticated(app, SocketEvents.CHECK_CALL_STATUS, Map.class, (client, data, ack) ->
                 withClient(client, () -> ack.sendAckData(dispatcher.checkCallStatus(text(data, "roomId")))));
-        app.addEventListener(SocketEvents.ROOM_REMAINING_TIME, Map.class, (client, data, ack) ->
+        onAuthenticated(app, SocketEvents.ROOM_REMAINING_TIME, Map.class, (client, data, ack) ->
                 withClient(client, () -> {
                     // Node 554e0d9: a completed session answers with the post-session chat tier status.
                     if ("completed".equals(text(data, "callStatus"))) {
@@ -139,7 +150,7 @@ public class SocketIoConfig {
                     }
                     ack.sendAckData(dispatcher.roomRemainingTime(text(data, "roomId"), text(data, "callStatus")));
                 }));
-        app.addEventListener(SocketEvents.JOIN_ROOM, Map.class, (client, data, ack) -> {
+        onAuthenticated(app, SocketEvents.JOIN_ROOM, Map.class, (client, data, ack) -> {
             String roomId = text(data, "roomId");
             if (roomId != null && !roomId.isBlank()) client.joinRoom(roomId);
         });
@@ -147,7 +158,7 @@ public class SocketIoConfig {
             Object room = client.get("userId");
             if (room != null) client.leaveRoom(String.valueOf(room));
         });
-        app.addEventListener(SocketEvents.LEAVE_ROOM, Map.class, (client, data, ack) -> {
+        onAuthenticated(app, SocketEvents.LEAVE_ROOM, Map.class, (client, data, ack) -> {
             String roomId = text(data, "roomId");
             if (roomId != null && !roomId.isBlank()) client.leaveRoom(roomId);
         });
@@ -168,17 +179,17 @@ public class SocketIoConfig {
         }
 
         if (callExecutionEnabled) {
-            app.addEventListener(SocketEvents.ACCEPT_CALL, Map.class, (client, data, ack) ->
+            onAuthenticated(app, SocketEvents.ACCEPT_CALL, Map.class, (client, data, ack) ->
                     withClient(client, () -> dispatcher.acceptCall(clientRole(client), clientId(client),
                             text(data, "roomId"), text(data, "type"))));
-            app.addEventListener(SocketEvents.CANCEL_CALL, Map.class, (client, data, ack) ->
+            onAuthenticated(app, SocketEvents.CANCEL_CALL, Map.class, (client, data, ack) ->
                     withClient(client, () -> dispatcher.cancelCall(clientRole(client), clientId(client),
                             text(data, "roomId"), bool(data, "isCallSessionType"))));
-            app.addEventListener(SocketEvents.END_CALL, Map.class, (client, data, ack) ->
+            onAuthenticated(app, SocketEvents.END_CALL, Map.class, (client, data, ack) ->
                     withClient(client, () -> ack.sendAckData(dispatcher.endCall(clientRole(client),
                             clientId(client), text(data, "waitlistId"), decimal(data, "elapsedTime"),
                             text(data, "endReason"), decimal(data, "noResponseSeconds")))));
-            app.addEventListener(SocketEvents.EXTEND_CALL, Map.class, (client, data, ack) ->
+            onAuthenticated(app, SocketEvents.EXTEND_CALL, Map.class, (client, data, ack) ->
                     withClient(client, () -> dispatcher.extendCall(text(data, "roomId"),
                             whole(data, "additionalSeconds"))));
         }
@@ -214,6 +225,17 @@ public class SocketIoConfig {
         return client.getHandshakeData().getSingleUrlParam("token");
     }
 
+    /**
+     * Registers an event handler for authenticated clients only. {@code client.disconnect()} just asks the
+     * client to leave, so a refused client could otherwise keep sending events.
+     */
+    private <T> void onAuthenticated(SocketIONamespace namespace, String event, Class<T> type,
+                                     DataListener<T> listener) {
+        namespace.addEventListener(event, type, (client, data, ack) -> {
+            if (client.get("userId") != null) listener.onData(client, data, ack);
+        });
+    }
+
     private void authenticateClient(SocketIOClient client) {
         String token = handshakeToken(client);
         try {
@@ -235,14 +257,16 @@ public class SocketIoConfig {
                 appSessions.presence(principal.getRole(), room, "online", 0);
             }
         } catch (RuntimeException authFailed) {
-            log.debug("socket auth rejected: {}", authFailed.getMessage());
+            log.warn("socket auth rejected: {}", authFailed.getMessage());
+            client.del("userId");
+            client.getAllRooms().forEach(client::leaveRoom);
             client.disconnect();
         }
     }
 
     @SuppressWarnings("unchecked")
     private void registerAppSessionHandlers(SocketIONamespace namespace) {
-        namespace.addEventListener(SocketEvents.SESSION_SWITCH_PERMISSION, Map.class,
+        onAuthenticated(namespace, SocketEvents.SESSION_SWITCH_PERMISSION, Map.class,
                 (client, data, ack) -> appFire(client, () -> {
                     AppSocketSessionService.Dispatch dispatch = appSessions.sessionSwitchPermission(
                             clientRole(client), clientId(client), text(data, "waitlistId"),
@@ -251,24 +275,24 @@ public class SocketIoConfig {
                             SocketEvents.LISTENING_SESSION_SWITCH_PERMISSION, dispatch.payload()));
                 }));
 
-        namespace.addEventListener(SocketEvents.SESSION_SWITCH_LOGS, Map.class,
+        onAuthenticated(namespace, SocketEvents.SESSION_SWITCH_LOGS, Map.class,
                 (client, data, ack) -> appWriteFire(client, () -> appSessions.sessionSwitchLog(
                         clientRole(client), clientId(client), text(data, "waitlistId"),
                         text(data, "channel"))));
 
-        namespace.addEventListener(SocketEvents.GET_CONSULTANT_DETAILS, Map.class,
+        onAuthenticated(namespace, SocketEvents.GET_CONSULTANT_DETAILS, Map.class,
                 (client, data, ack) -> appAck(ack, () -> successData(
                         appSessions.consultantDetails(clientRole(client), clientId(client),
                                 text(data, "waitlistId"))), "Failed to get consultant details"));
 
-        namespace.addEventListener(SocketEvents.GET_SESSION_DETAILS, Map.class,
+        onAuthenticated(namespace, SocketEvents.GET_SESSION_DETAILS, Map.class,
                 (client, data, ack) -> appAck(ack, () -> successData(
                         appSessions.sessionDetails(clientRole(client), clientId(client),
                                 text(data, "waitlistId"))), "Failed to get session details"));
 
         // Node 5c7e44d: consultant inactivity (35 s no-response) relays to the user's room. They only forward
         // a notice and move no money; the refund itself happens in end_call.
-        namespace.addEventListener(SocketEvents.CONSULTANT_INACTIVITY_WARNING, Map.class,
+        onAuthenticated(namespace, SocketEvents.CONSULTANT_INACTIVITY_WARNING, Map.class,
                 (client, data, ack) -> appFire(client, () -> {
                     AppSocketSessionService.Dispatch dispatch = appSessions.inactivityWarning(
                             clientRole(client), clientId(client), text(data, "waitlistId"),
@@ -277,7 +301,7 @@ public class SocketIoConfig {
                             SocketEvents.CONSULTANT_INACTIVITY_USER_NOTICE, dispatch.payload()));
                 }));
 
-        namespace.addEventListener(SocketEvents.CONSULTANT_INACTIVITY_CANCELLED, Map.class,
+        onAuthenticated(namespace, SocketEvents.CONSULTANT_INACTIVITY_CANCELLED, Map.class,
                 (client, data, ack) -> appFire(client, () -> {
                     AppSocketSessionService.Dispatch dispatch = appSessions.inactivityCancelled(
                             clientRole(client), clientId(client), text(data, "waitlistId"));
@@ -285,16 +309,16 @@ public class SocketIoConfig {
                             SocketEvents.CONSULTANT_INACTIVITY_USER_NOTICE, dispatch.payload()));
                 }));
 
-        namespace.addEventListener(SocketEvents.GET_BLOCKED_CHATS_RANGES, Map.class,
+        onAuthenticated(namespace, SocketEvents.GET_BLOCKED_CHATS_RANGES, Map.class,
                 (client, data, ack) -> appAck(ack, () -> successData(
                         appSessions.blockedChatRanges(clientRole(client), clientId(client),
                                 text(data, "waitlistId"))), "No completed waitlists found"));
 
-        namespace.addEventListener(SocketEvents.USER_WAITLIST_STATUS, Object.class,
+        onAuthenticated(namespace, SocketEvents.USER_WAITLIST_STATUS, Object.class,
                 (client, data, ack) -> appAck(ack, () -> appSessions.waitlistStatus(
                         clientRole(client), clientId(client)), "Failed to get waitlist status"));
 
-        namespace.addEventListener(SocketEvents.ON_GOING_SESSION_ACTIVITY, Map.class,
+        onAuthenticated(namespace, SocketEvents.ON_GOING_SESSION_ACTIVITY, Map.class,
                 (client, data, ack) -> appFire(client, () -> {
                     AppSocketSessionService.Dispatch dispatch = appSessions.ongoingActivity(
                             clientRole(client), clientId(client), text(data, "waitlistId"),
@@ -303,7 +327,7 @@ public class SocketIoConfig {
                             SocketEvents.ON_GOING_SESSION_ACTIVITY, dispatch.payload()));
                 }));
 
-        namespace.addEventListener(SocketEvents.GET_LAST_CALL_MODE, Map.class,
+        onAuthenticated(namespace, SocketEvents.GET_LAST_CALL_MODE, Map.class,
                 (client, data, ack) -> appFire(client, () -> {
                     AppSocketSessionService.Dispatch dispatch = appSessions.lastCallMode(
                             clientRole(client), clientId(client), text(data, "waitlistId"),
@@ -312,22 +336,23 @@ public class SocketIoConfig {
                             SocketEvents.GET_LAST_CALL_MODE, dispatch.payload()));
                 }));
 
-        namespace.addEventListener(SocketEvents.USER_CANCEL_SESSION, Map.class,
+        onAuthenticated(namespace, SocketEvents.USER_CANCEL_SESSION, Map.class,
                 (client, data, ack) -> appWriteAck(ack, () -> appSessions.cancelSession(
                         clientRole(client), clientId(client), text(data, "waitlistId"),
                         text(data, "reason"), text(data, "used_for"))));
 
-        namespace.addEventListener(SocketEvents.USER_JOIN_WAITLIST, Map.class,
+        onAuthenticated(namespace, SocketEvents.USER_JOIN_WAITLIST, Map.class,
                 (client, data, ack) -> appWriteAck(ack, () -> appSessions.rejoinWaitlist(
                         clientRole(client), clientId(client), text(data, "consultantId"),
                         text(data, "roomId"))));
 
-        namespace.addEventListener(SocketEvents.CAN_SEND_MESSAGE, Map.class,
+        onAuthenticated(namespace, SocketEvents.CAN_SEND_MESSAGE, Map.class,
                 (client, data, ack) -> appWriteAck(ack, () -> appSessions.canSendMessage(
                         clientRole(client), clientId(client), text(data, "waitlistId"),
-                        text(data, "message"))));
+                        text(data, "message"), Boolean.parseBoolean(text(data, "isRemedySession")),
+                        text(data, "remedyOrderId"), text(data, "threadId"))));
 
-        namespace.addEventListener(SocketEvents.CAN_SEND_MESSAGE_IN_LEAVE_FOR_CONSULTANT, Map.class,
+        onAuthenticated(namespace, SocketEvents.CAN_SEND_MESSAGE_IN_LEAVE_FOR_CONSULTANT, Map.class,
                 (client, data, ack) -> appWriteAck(ack, () -> appSessions.canSendLeaveMessage(
                         clientRole(client), clientId(client), text(data, "consultantId"),
                         text(data, "userId"))));
@@ -363,10 +388,10 @@ public class SocketIoConfig {
 
     @SuppressWarnings("unchecked")
     private void registerLiveEventHandlers(SocketIONamespace namespace) {
-        namespace.addEventListener(SocketEvents.GET_LIVE_EVENT, Object.class,
+        onAuthenticated(namespace, SocketEvents.GET_LIVE_EVENT, Object.class,
                 (client, data, ack) -> liveAck(ack, () -> liveEvents.events()));
 
-        namespace.addEventListener(SocketEvents.JOIN_LIVE_EVENT, Map.class, (client, data, ack) ->
+        onAuthenticated(namespace, SocketEvents.JOIN_LIVE_EVENT, Map.class, (client, data, ack) ->
                 liveAck(ack, () -> {
                     String eventId = text(data, "event_id");
                     List<Document> messages = liveEvents.joinEvent(eventId, clientId(client),
@@ -375,7 +400,7 @@ public class SocketIoConfig {
                     return Map.of("messages", messages);
                 }));
 
-        namespace.addEventListener(SocketEvents.GET_ROOM_USERS, Map.class, (client, data, ack) ->
+        onAuthenticated(namespace, SocketEvents.GET_ROOM_USERS, Map.class, (client, data, ack) ->
                 liveAck(ack, () -> {
                     String eventId = text(data, "event_id");
                     List<String> blocked = liveEvents.blockedUsers(eventId);
@@ -384,11 +409,11 @@ public class SocketIoConfig {
                     return Map.of("users", usersInRoom);
                 }));
 
-        namespace.addEventListener(SocketEvents.GET_WAITLIST_USERS, Map.class, (client, data, ack) ->
+        onAuthenticated(namespace, SocketEvents.GET_WAITLIST_USERS, Map.class, (client, data, ack) ->
                 liveAck(ack, () -> success("Waitlist users fetched successfully",
                         liveEvents.waitlist(clientId(client), clientRole(client), text(data, "eventId")))));
 
-        namespace.addEventListener(SocketEvents.EVENT_CONSULTANT_ACTION, Map.class, (client, data, ack) ->
+        onAuthenticated(namespace, SocketEvents.EVENT_CONSULTANT_ACTION, Map.class, (client, data, ack) ->
                 liveWriteAck(ack, () -> {
                     if (!"block_status".equals(text(data, "actionType"))) {
                         throw new IllegalStateException("Unsupported consultant action");
@@ -402,7 +427,7 @@ public class SocketIoConfig {
                     return Map.of("blockStatus", status);
                 }));
 
-        namespace.addEventListener(SocketEvents.SEND_MESSAGE, Map.class, (client, data, ack) ->
+        onAuthenticated(namespace, SocketEvents.SEND_MESSAGE, Map.class, (client, data, ack) ->
                 liveWriteAck(ack, () -> {
                     Document actor = client.get("authDocument");
                     String actorName = actor == null ? "" : string(actor.get("name"),
@@ -414,7 +439,7 @@ public class SocketIoConfig {
                     return "message sent";
                 }));
 
-        namespace.addEventListener(SocketEvents.JOIN_WAITLIST_LIVE_EVENT, Map.class, (client, data, ack) ->
+        onAuthenticated(namespace, SocketEvents.JOIN_WAITLIST_LIVE_EVENT, Map.class, (client, data, ack) ->
                 liveWriteAck(ack, () -> {
                     LiveEventService.JoinResult joined = liveEvents.joinWaitlist(clientId(client),
                             clientRole(client), text(data, "eventId"), data.get("formData"));
@@ -426,7 +451,7 @@ public class SocketIoConfig {
                                     "roomId", joined.roomId()));
                 }));
 
-        namespace.addEventListener(SocketEvents.CALL_NEXT_USER, Map.class, (client, data, ack) ->
+        onAuthenticated(namespace, SocketEvents.CALL_NEXT_USER, Map.class, (client, data, ack) ->
                 liveWriteAck(ack, () -> {
                     LiveEventService.JoinResult joined = liveEvents.callNext(clientId(client),
                             clientRole(client), text(data, "eventId"));
@@ -438,7 +463,7 @@ public class SocketIoConfig {
                                     "roomId", joined.roomId()));
                 }));
 
-        namespace.addEventListener(SocketEvents.LEAVE_LIVE_EVENT, Map.class, (client, data, ack) -> {
+        onAuthenticated(namespace, SocketEvents.LEAVE_LIVE_EVENT, Map.class, (client, data, ack) -> {
             String eventId = text(data, "event_id");
             try { liveEvents.leaveEvent(eventId, clientId(client), clientRole(client),
                     liveEventExecutionEnabled); }

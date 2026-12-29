@@ -9,6 +9,7 @@ import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
 import com.vedicmeet.appserver.config.AppConstants;
 import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.discovery.TimerReadService;
+import com.vedicmeet.appserver.remedystudio.RemedyStudioStore;
 import com.vedicmeet.appserver.security.Role;
 import com.vedicmeet.appserver.session.PostSessionChatRules;
 import org.bson.Document;
@@ -92,7 +93,7 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
     public Document consultantDetails(String consultantId) {
         return col(Collections.CONSULTANTS).find(new Document("_id", id(consultantId)))
                 .projection(new Document("_id", 1).append("name", 1).append("accountName", 1)
-                        .append("profileImage", 1)).first();
+                        .append("profileImage", 1).append("sessionsStatus", 1)).first();
     }
 
     @Override public Document sessionUser(String userId) {
@@ -296,6 +297,59 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
         return claimWaitlistMessage(waitlistId, role, actorId, message, Instant.now());
     }
 
+    @Override
+    public Map<String, Object> remedyMessagePermission(String waitlistId, String role, String actorId,
+                                                        boolean remedy, String orderId, String threadId) {
+        if (!blank(waitlistId)) {
+            Participants participants = participants(waitlistId, role, actorId);
+            if (participants == null) return Map.of("canSend", false, "message", "Session record not found");
+            Document waitlist = participants.waitlist();
+            if (!"remedy_session".equals(waitlist.get("used_for"))) return null;
+            String savedOrder = text(waitlist.get("orderId"));
+            String savedThread = text(waitlist.get("threadId"));
+            if ((!blank(orderId) && !blank(savedOrder) && !orderId.equals(savedOrder))
+                    || (!blank(threadId) && !blank(savedThread) && !threadId.equals(savedThread))) {
+                return Map.of("canSend", false, "message", "Remedy session does not match");
+            }
+            if (blank(orderId)) orderId = savedOrder;
+            if (blank(threadId)) threadId = savedThread;
+            remedy = true;
+        }
+        if (!remedy && blank(orderId)) return null;
+        if ((!Role.USER.equals(role) && !Role.CONSULTANT.equals(role))
+                || blank(actorId) || !ObjectId.isValid(actorId)) {
+            return Map.of("canSend", false, "message", "Remedy session not found");
+        }
+        Document filter = new Document("paymentStatus", "PAID")
+                .append("orderStatus", new Document("$in", List.of("CONFIRMED", "COMPLETED")));
+        if (!blank(orderId)) {
+            if (!ObjectId.isValid(orderId)) return Map.of("canSend", false, "message", "Remedy session not found");
+            filter.put("_id", new ObjectId(orderId));
+        } else if (blank(threadId)) {
+            return Map.of("canSend", false, "message", "Remedy session not found");
+        }
+        if (!blank(threadId)) {
+            Object thread = ObjectId.isValid(threadId)
+                    ? new Document("$in", List.of(threadId, new ObjectId(threadId))) : threadId;
+            filter.put("threadId", thread);
+        }
+        ObjectId actor = new ObjectId(actorId);
+        if (Role.USER.equals(role)) filter.put("userId", actor);
+        else filter.put("$or", List.of(new Document("performerConsultantId", actor),
+                new Document("performerMode", "SELF").append("referringConsultantId", actor)));
+        Document order = col(RemedyStudioStore.ORDERS).find(filter)
+                .sort(new Document("orderStatus", -1).append("createdAt", -1)).first();
+        if (order == null) return Map.of("canSend", false, "message", "Remedy session not found");
+        if ("COMPLETED".equals(order.get("orderStatus"))) {
+            return Map.of("canSend", false, "isReadOnly", true, "isRemedySession", true,
+                    "message", "This remedy service has been completed and chat is now read-only.");
+        }
+        if (!"CONFIRMED".equals(order.get("orderStatus"))) {
+            return Map.of("canSend", false, "message", "Remedy session is not active");
+        }
+        return Map.of("canSend", true, "isRemedySession", true, "remainingMessages", -1);
+    }
+
     /**
      * Node PostSessionChatService.validateAndRecordMessage (554e0d9): tier rules from
      * user_consultant_stats, per-role counters, query chats, then the recipient push. The status is read,
@@ -309,7 +363,7 @@ public class MongoAppSocketSessionStore implements AppSocketSessionStore {
         if (p == null) return rejected("Session record not found");
         Document waitlist = p.waitlist();
         String usedFor = text(waitlist.get("used_for"));
-        // Remedy Studio chats are governed by the remedy order state (Node RemedyStudioService), not ported yet.
+        // Remedy chats are authorized separately using the order state.
         if ("remedy_session".equals(usedFor)) return null;
 
         boolean query = "query".equals(usedFor);

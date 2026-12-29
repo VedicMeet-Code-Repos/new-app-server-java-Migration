@@ -5,6 +5,7 @@ import org.bson.Document;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -91,6 +92,24 @@ class AppSocketSessionServiceTest {
                 .thenReturn(null);
         assertEquals("Message limit reached", f.service.canSendMessage(
                 Role.CONSULTANT, CONS, WAIT, "hello").get("message"));
+    }
+
+    @Test
+    void remedyContextUsesOrderPermissionAndOrdinarySessionsKeepTheirLimits() {
+        Fixture f = fixture();
+        Map<String, Object> permitted = Map.of("canSend", true, "isRemedySession", true, "remainingMessages", -1);
+        when(f.store.remedyMessagePermission(null, Role.CONSULTANT, CONS, true, "order", "thread"))
+                .thenReturn(permitted);
+        assertEquals(permitted, f.service.canSendMessage(Role.CONSULTANT, CONS, null, "hello",
+                true, "order", "thread"));
+        verify(f.store, never()).claimWaitlistMessage(any(), any(), any(), any());
+
+        when(f.store.remedyMessagePermission(WAIT, Role.CONSULTANT, CONS, true, "order", "thread"))
+                .thenReturn(null);
+        when(f.store.claimWaitlistMessage(WAIT, Role.CONSULTANT, CONS, "hello"))
+                .thenReturn(new AppSocketSessionStore.MessageClaim(null, 0, "Message limit reached"));
+        assertEquals(false, f.service.canSendMessage(Role.CONSULTANT, CONS, WAIT, "hello",
+                true, "order", "thread").get("canSend"));
     }
 
     @Test

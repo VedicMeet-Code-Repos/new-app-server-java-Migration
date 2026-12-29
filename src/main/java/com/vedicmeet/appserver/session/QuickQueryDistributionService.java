@@ -256,12 +256,19 @@ public class QuickQueryDistributionService {
                 .append("group", groupName).append("cycle", cycle)
                 .append("timeoutSeconds", TIMEOUT_SECONDS).append("timestamp", System.currentTimeMillis()));
 
-        sendQueryNotification(selected, query);
-
         List<String> nextTried = new ArrayList<>(tried);
         nextTried.add(selected.id());
-        scheduleShift(queryId, effectiveDayKey, selectedGroupIndex, selected.id(), selectedName, groupName,
-                nextTried, cycle, TIMEOUT_SECONDS);
+        if (sendQueryNotification(selected, query)) {
+            scheduleShift(queryId, effectiveDayKey, selectedGroupIndex, selected.id(), selectedName, groupName,
+                    nextTried, cycle, TIMEOUT_SECONDS);
+        } else {
+            log.warn("quick-query notification not accepted by any transport query={} consultant={}", queryId, selected.id());
+            pushWaitlistLog(queryId, new Document("callStatus", "query notification delivery failed")
+                    .append("consultantId", selected.id()).append("timestamp", System.currentTimeMillis()));
+            releaseRingingLock(selected.id(), queryId);
+            scheduleShift(queryId, effectiveDayKey, selectedGroupIndex, null, null, null,
+                    nextTried, cycle, RINGING_RETRY_DELAY_SECONDS);
+        }
     }
 
     /**
@@ -329,7 +336,8 @@ public class QuickQueryDistributionService {
     // ---------------------------------------------------------------- notifications
 
     /** Node sendQueryNotificationToConsultant: data-only FCM {@code incoming_query} (20 s ttl) plus iOS VoIP. */
-    private void sendQueryNotification(Candidate consultant, Document query) {
+    private boolean sendQueryNotification(Candidate consultant, Document query) {
+        boolean accepted = false;
         try {
             String firstName = "User";
             String userImage = "";
@@ -371,7 +379,7 @@ public class QuickQueryDistributionService {
             data.put("styledActionSecondary", "<p style=\"color: #f44336;\"><b>Decline</b></p>");
 
             for (String token : new LinkedHashSet<>(tokens(consultant.doc()))) {
-                push.sendWithTtl("cons", token, cleanTitle, cleanBody, data, null, false, TIMEOUT_SECONDS);
+                accepted |= push.sendWithTtl("cons", token, cleanTitle, cleanBody, data, null, false, TIMEOUT_SECONDS);
             }
 
             String voipToken = text(doc(consultant.doc().get("device")).get("voipToken"));
@@ -392,11 +400,12 @@ public class QuickQueryDistributionService {
                 voip.put("concern", concern);
                 voip.put("consultantId", consultant.id());
                 voip.put("ttl", ttl);
-                push.sendVoip(voipToken, "cons", voip);
+                accepted |= push.sendVoip(voipToken, "cons", voip);
             }
         } catch (RuntimeException error) {
-            log.warn("quick-query notification failed query={} consultant={}", query.get("_id"), consultant.id());
+            log.warn("quick-query notification failed query={} consultant={}", query.get("_id"), consultant.id(), error);
         }
+        return accepted;
     }
 
     /** Node dismissNotificationsForConsultants: data-only {@code query_dismiss} (no VoIP: PushKit would revoke). */

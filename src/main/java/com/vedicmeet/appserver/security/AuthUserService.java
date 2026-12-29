@@ -76,7 +76,7 @@ public class AuthUserService {
             return null;
         }
         Document cached = cache == null ? null : cache.get(principal, socket);
-        if (cached != null && accountStateValid(principal, cached)) return cached;
+        if (cached != null && sameAccount(principal, cached) && accountStateValid(principal, cached)) return cached;
 
         Document found;
         if (Role.CONSULTANT.equals(principal.getRole())) {
@@ -86,10 +86,9 @@ public class AuthUserService {
                             new Document("email", principal.getEmail())))
                     : new Document("details.phone", principal.getPhone())
                             .append("details.phonePrefix", principal.getPhonePrefix());
-            found = mongo.getCollection(Collections.CONSULTANTS)
-                    .find(identity.append("isDeleted", false).append("status", true)
-                            .append("isAdminVerify", true))
-                    .first();
+            found = findAccount(Collections.CONSULTANTS, principal,
+                    identity.append("isDeleted", false).append("status", true)
+                            .append("isAdminVerify", true));
         } else if (Role.ADMIN.equals(principal.getRole()) || Role.SUB_ADMIN.equals(principal.getRole())) {
             if (principal.getId() == null || !ObjectId.isValid(principal.getId())) return null;
             found = mongo.getCollection(Collections.ADMINS)
@@ -108,10 +107,30 @@ public class AuthUserService {
                         .append("isDeleted", false);
             }
             if (requireActiveUser) filter.append("status", true);
-            found = mongo.getCollection(Collections.USERS).find(filter).first();
+            found = findAccount(Collections.USERS, principal, filter);
         }
         if (found != null && cache != null) cache.put(principal, socket, found);
         return found;
+    }
+
+    /**
+     * Several accounts can share one email or phone. Prefer the account the token was issued for;
+     * a stale or absent signed _id keeps the identity-only lookup.
+     */
+    private Document findAccount(String collection, AuthPrincipal principal, Document identity) {
+        String id = principal.getId();
+        if (id != null && ObjectId.isValid(id)) {
+            Document exact = mongo.getCollection(collection)
+                    .find(new Document(identity).append("_id", new ObjectId(id))).first();
+            if (exact != null) return exact;
+        }
+        return mongo.getCollection(collection).find(identity).first();
+    }
+
+    /** Cache keys hold only the email or phone, so an entry may belong to another account sharing it. */
+    private boolean sameAccount(AuthPrincipal principal, Document cached) {
+        String id = principal.getId();
+        return id == null || !ObjectId.isValid(id) || id.equalsIgnoreCase(String.valueOf(cached.get("_id")));
     }
 
     public boolean tokenVersionValid(AuthPrincipal principal, Document account) {

@@ -1,6 +1,7 @@
 package com.vedicmeet.appserver.payment;
 
 import org.bson.Document;
+import org.bson.types.ObjectId;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -82,6 +83,25 @@ class PaymentFromWalletServiceTest {
 
         assertEquals(1, pfw.comments.size());
         assertEquals("Buyer gifted Rose", pfw.comments.get(0).getString("comment"));
+    }
+
+    @Test
+    void giftSentAsFormTextReachesTheConsultantWallet() {
+        ObjectId consultant = new ObjectId();
+        WalletServiceTest.FakeWalletStore ws = new WalletServiceTest.FakeWalletStore();
+        ws.userWallets.put("U", 100.0);
+        ws.consultantWallets.put(consultant, 0.0);
+        ws.consultantPrice.put(consultant, 30.0);
+
+        build(ws, new FakePfwStore()).paymentFromWallet(
+                new Document("coins", "10").append("transactionFor", "gift")
+                        .append("consultantId", consultant.toHexString()).append("meta", "{\"a\":1}"),
+                new Document("_id", "U").append("name", "Buyer"));
+
+        assertEquals(90.0, ws.userWallets.get("U"));
+        assertEquals(3.0, ws.consultantWallets.get(consultant));
+        assertEquals(java.util.Set.of(consultant), ws.consultantWallets.keySet());
+        assertTrue(ws.ledgers.stream().allMatch(row -> consultant.equals(row.get("consultantId"))));
     }
 
     static class FakePfwStore implements PaymentFromWalletStore {

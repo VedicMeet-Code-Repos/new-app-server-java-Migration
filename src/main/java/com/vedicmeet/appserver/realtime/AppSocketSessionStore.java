@@ -46,6 +46,10 @@ public interface AppSocketSessionStore {
 
     MessageClaim claimWaitlistMessage(String waitlistId, String role, String actorId, String message);
 
+    /** Null means this is an ordinary session and its normal message rules must apply. */
+    java.util.Map<String, Object> remedyMessagePermission(String waitlistId, String role, String actorId,
+                                                           boolean remedy, String orderId, String threadId);
+
     /**
      * Node PostSessionChatService.getSessionChatStatus for a completed session the actor took part in;
      * null when the waitlist is not a completed session of this actor.

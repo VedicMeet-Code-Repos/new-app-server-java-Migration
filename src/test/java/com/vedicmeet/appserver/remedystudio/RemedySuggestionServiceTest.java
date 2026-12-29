@@ -130,6 +130,18 @@ class RemedySuggestionServiceTest {
     }
 
     @Test
+    void shareFindsLatestConsultationThreadWhenNoThreadWasSupplied() {
+        when(store.findOne(eq("waitlists"), any(), any(), any()))
+                .thenReturn(new Document("threadId", "thread-9"));
+        when(threads.sendChatMessage(anyMap())).thenReturn(Map.of("success", true));
+        service.shareRemedies(consultant, userId, null, null, null, 0, List.of(custom("Remedy", 500)));
+        ArgumentCaptor<Document> inserted = ArgumentCaptor.forClass(Document.class);
+        verify(t.col("remedy_suggestions")).insertOne(inserted.capture());
+        assertEquals("thread-9", inserted.getValue().get("threadId"));
+        verify(threads).sendChatMessage(anyMap());
+    }
+
+    @Test
     void sharingProductsAndServicesSendsTwoSeparateChatCards() {
         ObjectId product = new ObjectId();
         when(store.findOne(eq("products"), any(), any(), any())).thenReturn(null);

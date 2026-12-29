@@ -37,14 +37,18 @@ public class AtomicCallOpeningRepository {
               if redis.call('HGET',KEYS[1],'openingId')~=ARGV[1] or redis.call('HGET',KEYS[1],'openingAdmissionId')~=ARGV[5]
                 or redis.call('HGET',KEYS[1],'openingDigest')~=ARGV[6] or redis.call('HGET',KEYS[1],'timestamp')~=ARGV[7]
                 or redis.call('PTTL',KEYS[1])<=0 then return reply('CONFLICT') end
+              local caller=redis.call('HGET',KEYS[1],'callBy')
+              if caller and caller~=ARGV[10] then return reply('CONFLICT') end
             elseif lease and proof~=ARGV[9] then return reply('CONFLICT') end
             if proof and proof~=ARGV[9] then return reply('CONFLICT') end
             if lease and redis.call('PTTL',KEYS[2])<=0 then return reply('CONFLICT') end
             local created=kind=='none'
             if created then
               redis.call('HSET',KEYS[1],'userId',ARGV[2],'consultantId',ARGV[3],'roomId',KEYS[1],'status','initiated',
-                'owner','java','attemptId',ARGV[4],'timestamp',ARGV[7],'openingId',ARGV[1],'openingAdmissionId',ARGV[5],'openingDigest',ARGV[6])
+                'owner','java','attemptId',ARGV[4],'timestamp',ARGV[7],'openingId',ARGV[1],'openingAdmissionId',ARGV[5],'openingDigest',ARGV[6],'callBy',ARGV[10])
               redis.call('PEXPIRE',KEYS[1],remaining);kind='hash'
+            else
+              redis.call('HSETNX',KEYS[1],'callBy',ARGV[10])
             end
             if not lease then redis.call('SET',KEYS[2],KEYS[1],'PX',remaining) end
             redis.call('SET',KEYS[4],ARGV[9],'PX',remaining)
@@ -77,7 +81,7 @@ public class AtomicCallOpeningRepository {
         List<?> result=redis.execute(ADMIT,List.of(proof.roomId(),"lock:consultant-call:"+proof.consultantId(),
                 CallAcceptanceEvidence.retirementKey(proof.roomId(),proof.attemptId()),runtimeProofKey(proof)),
                 proof.operationId(),proof.userId(),proof.consultantId(),proof.attemptId(),proof.admissionId(),proof.planDigest(),
-                String.valueOf(proof.startedAt().getTime()),String.valueOf(now),proof.token());
+                String.valueOf(proof.startedAt().getTime()),String.valueOf(now),proof.token(),proof.callBy());
         if(result==null||result.isEmpty())throw new IllegalStateException("CALL_OPEN_REDIS_ADMISSION_UNKNOWN");
         Kind kind;try{kind=Kind.valueOf(String.valueOf(result.get(0)));}catch(IllegalArgumentException e){throw new IllegalStateException("CALL_OPEN_REDIS_REPLY_INVALID");}
         Map<String,String> values=new LinkedHashMap<>();for(int i=1;i+1<result.size();i+=2)values.put(String.valueOf(result.get(i)),String.valueOf(result.get(i+1)));

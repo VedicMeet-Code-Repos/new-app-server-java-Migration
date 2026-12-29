@@ -15,6 +15,7 @@ class ChatServerClientTest {
 
     private HttpServer server;
     private String lastPath;
+    private String lastQuery;
 
     @AfterEach
     void stop() {
@@ -59,10 +60,22 @@ class ChatServerClientTest {
         assertTrue(client.isReady());
     }
 
+    @Test
+    void previousMessagesUsesConfiguredNewServerAndEncodesThread() throws Exception {
+        start(200, "{\"success\":true,\"data\":{\"chats\":[]}}");
+        ChatServerClient client = new ChatServerClient("", baseUrl(), new ObjectMapper(),
+                java.net.http.HttpClient.newHttpClient());
+        assertTrue(client.isNewServerReady());
+        assertEquals(true, client.previousMessages("thread 1").get("success"));
+        assertEquals("/api/chats/previous-messages", lastPath);
+        assertEquals("threadId=thread+1&page=1", lastQuery);
+    }
+
     private void start(int status, String body) throws Exception {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", exchange -> {
             lastPath = exchange.getRequestURI().getPath();
+            lastQuery = exchange.getRequestURI().getRawQuery();
             byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
             exchange.sendResponseHeaders(status, bytes.length);
             exchange.getResponseBody().write(bytes);

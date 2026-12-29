@@ -31,6 +31,8 @@ class ConsultantToggleOffCancelTest {
     MongoTemplate mongo = mock(MongoTemplate.class);
     CallIntegrationOutboxService outbox = mock(CallIntegrationOutboxService.class);
     CallCancelService cancel = mock(CallCancelService.class);
+    CallQueueService queue = mock(CallQueueService.class);
+    CallLifecycleService lifecycle = mock(CallLifecycleService.class);
     MongoCollection<Document> consultants = collection(), waitlists = collection(), rings = collection();
     List<Document> initiatedWaitlists = new ArrayList<>(), ringRows = new ArrayList<>();
     ConsultantIntegrationService service;
@@ -66,8 +68,8 @@ class ConsultantToggleOffCancelTest {
             return iterable("initiated".equals(q.get("status")) ? initiatedWaitlists : List.of());
         });
         when(rings.find(any(Bson.class))).thenAnswer(i -> iterable(ringRows));
-        service = new ConsultantIntegrationService(mongo, outbox, mock(CallQueueService.class),
-                mock(CallLifecycleService.class), cancel, mock(PushNotificationService.class),
+        service = new ConsultantIntegrationService(mongo, outbox, queue,
+                lifecycle, cancel, mock(PushNotificationService.class),
                 mock(SocketEventPublisher.class));
     }
 
@@ -81,6 +83,25 @@ class ConsultantToggleOffCancelTest {
     private void toggleOff(String key) {
         service.availabilityChanged(new CallIntegrationOutboxService.ClaimedJob("job-1", "CONSULTANT_AVAILABILITY_CHANGED",
                 new Document("consultantId", CONS).append("key", key).append("value", false), 0, List.of(), new Document()));
+    }
+
+    @Test void goingOnlineRingsWaitingUserAsConsultantWithoutAutoAcceptingUser() {
+        CallQueueService.NextCaller next = new CallQueueService.NextCaller();
+        next.callBy = "cons";
+        next.userId = "user-1";
+        next.consultantId = CONS;
+        next.roomId = "room-1";
+        next.callMode = "audio";
+        when(queue.sendCallNotificationToNextUser(any(Document.class))).thenReturn(next);
+        when(outbox.stepCompleted(any(), eq("online-notifications"))).thenReturn(true);
+
+        service.availabilityChanged(new CallIntegrationOutboxService.ClaimedJob("job-1", "CONSULTANT_AVAILABILITY_CHANGED",
+                new Document("consultantId", CONS).append("key", "isVoiceLive").append("value", true),
+                0, List.of(), new Document()));
+
+        verify(lifecycle).initiateCallAs("cons", "user-1", CONS, "room-1", "audio");
+        assertEquals("false", com.vedicmeet.appserver.call.CallOpeningPayloads.user(
+                "room-1", next.callBy, next.callMode, false, new Document(), 1).get("autoAccept"));
     }
 
     @Test void helperResolvesToggledOffModeAndExotelAsAudio() {

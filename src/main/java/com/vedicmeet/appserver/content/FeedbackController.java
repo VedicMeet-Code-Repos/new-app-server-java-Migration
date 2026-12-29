@@ -8,6 +8,7 @@ import org.bson.Document;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
@@ -24,12 +25,14 @@ public class FeedbackController {
     @MigrationWrite
     public ApiResponse<?> add(@CurrentUser AuthPrincipal principal,
                               @RequestBody(required = false) Map<String, Object> body) {
-        JoiValidation.requireInteger(body, "rating");
+        long rating = JoiValidation.requireInteger(body, "rating");
         JoiValidation.requireString(body, "review");
         try {
             Document actor = users.load(principal);
             if (actor == null) throw new IllegalStateException("ACCOUNT_NOT_FOUND");
-            service.add(body == null ? Map.of() : body, actor,
+            Map<String, Object> input = new LinkedHashMap<>(body);
+            input.put("rating", (int) rating); // the app's form sends "5" as text
+            service.add(input, actor,
                     Role.CONSULTANT.equals(principal.getRole()) ? "cons" : "user");
             return ApiResponse.ok("Feedback added successfully", Collections.emptyMap());
         } catch (Exception e) {

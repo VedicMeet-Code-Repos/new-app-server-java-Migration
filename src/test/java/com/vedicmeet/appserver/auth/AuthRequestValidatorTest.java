@@ -51,14 +51,18 @@ class AuthRequestValidatorTest {
     }
 
     @Test
-    void logoutSingleRequiresTokensButLogoutAllDoesNot() {
+    void logoutWorksWithoutSavedTokensButNeedsAKnownTarget() {
         AuthRequests.LogoutRequest request = new AuthRequests.LogoutRequest();
         request.userType = "user";
         request.logOutFrom = "single";
-        assertThrows(AuthException.class, () -> validator.logout(request));
+        request.deviceToken = "";
+        assertDoesNotThrow(() -> validator.logout(request));
 
         request.logOutFrom = "all";
         assertDoesNotThrow(() -> validator.logout(request));
+
+        request.logOutFrom = "other";
+        assertThrows(AuthException.class, () -> validator.logout(request));
     }
 
     @Test

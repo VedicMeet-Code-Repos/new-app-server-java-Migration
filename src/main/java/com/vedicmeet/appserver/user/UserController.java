@@ -62,21 +62,20 @@ public class UserController {
 
     /**
      * PUT /update — write. Node modules/user/index.js L19 is a multer
-     * (multipart/form-data) route: a `reqData` text field (encrypted) plus an optional
-     * `profileImage` file. We decrypt reqData via CryptoService and resolve the file via
-     * MediaUploadService (a seam until the S3 client is wired). Returns the updated user in the
-     * standard envelope.
+     * (multipart/form-data) route: plain form fields or an encrypted `reqData` field, plus an
+     * optional `profileImage` file.
      */
     @PutMapping(value = "/update", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @MigrationWrite
     @RequireRole(Role.USER)
     public ApiResponse<?> update(@CurrentUser AuthPrincipal principal,
-                                 @RequestParam(required = false) String reqData,
+                                 @RequestParam Map<String, String> form,
                                  @RequestPart(required = false) MultipartFile profileImage) {
         try {
             Document user = authUserService.load(principal);
+            String reqData = form.get("reqData");
             Map<String, Object> input = (reqData != null && !reqData.isEmpty())
-                    ? cryptoService.decryptToMap(reqData) : new java.util.LinkedHashMap<>();
+                    ? cryptoService.decryptToMap(reqData) : new java.util.LinkedHashMap<>(form);
             String profileImageUrl = (profileImage != null && !profileImage.isEmpty())
                     ? mediaUploadService.upload(profileImage, "user") : null;
             Document updated = service.updateUser(input, user, profileImageUrl);

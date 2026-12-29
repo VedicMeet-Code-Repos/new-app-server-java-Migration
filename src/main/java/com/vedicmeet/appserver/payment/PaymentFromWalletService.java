@@ -1,8 +1,11 @@
 package com.vedicmeet.appserver.payment;
 
 import org.bson.Document;
+import org.bson.types.ObjectId;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 /**
  * ⚠ SHADOW-ONLY — HUMAN REVIEW REQUIRED. Faithful port of Node
@@ -29,6 +32,11 @@ public class PaymentFromWalletService {
         Object meta = input.get("meta");
         if (meta instanceof String) {
             input.put("meta", Document.parse((String) meta));
+        }
+
+        // The app sends ids as text; the collections are keyed by ObjectId (Mongoose cast them in Node).
+        for (String key : List.of("consultantId", "broadcastId", "giftId")) {
+            if (input.get(key) instanceof String id && ObjectId.isValid(id)) input.put(key, new ObjectId(id));
         }
 
         // Can't spend while a call is live.
