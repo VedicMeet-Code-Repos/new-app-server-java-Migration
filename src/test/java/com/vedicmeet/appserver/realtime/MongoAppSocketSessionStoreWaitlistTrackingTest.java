@@ -1,6 +1,7 @@
 package com.vedicmeet.appserver.realtime;
 
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.FindIterable;
 import com.mongodb.client.model.FindOneAndUpdateOptions;
 import com.vedicmeet.appserver.admin.WaitlistEntryTrackingService;
 import com.vedicmeet.appserver.call.CallIntegrationOutboxService;
@@ -22,6 +23,26 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class MongoAppSocketSessionStoreWaitlistTrackingTest {
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void consultantDetailsIncludeSessionAvailabilityForWaitingCards() {
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        MongoCollection<Document> consultants = mock(MongoCollection.class);
+        FindIterable<Document> result = mock(FindIterable.class);
+        when(mongo.getCollection(Collections.CONSULTANTS)).thenReturn(consultants);
+        when(consultants.find(any(Bson.class))).thenReturn(result);
+        when(result.projection(any(Bson.class))).thenReturn(result);
+        Document availability = new Document("isChatLive", true);
+        when(result.first()).thenReturn(new Document("sessionsStatus", availability));
+        MongoAppSocketSessionStore store = new MongoAppSocketSessionStore(mongo,
+                mock(TimerReadService.class), mock(AppConstants.class), mock(CallIntegrationOutboxService.class));
+
+        assertEquals(availability, store.consultantDetails(new ObjectId().toHexString()).get("sessionsStatus"));
+        ArgumentCaptor<Bson> projection = ArgumentCaptor.forClass(Bson.class);
+        verify(result).projection(projection.capture());
+        assertEquals(1, ((Document) projection.getValue()).get("sessionsStatus"));
+    }
 
     @Test
     void userCancellationTracksTheStatusAndLogUpdate() {

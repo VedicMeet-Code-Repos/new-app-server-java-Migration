@@ -4,6 +4,8 @@ import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.support.ChatServerClient;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +25,7 @@ import java.util.Map;
 @Service
 public class ConsultantSessionReadService {
 
+    private static final Logger log = LoggerFactory.getLogger(ConsultantSessionReadService.class);
     private final MongoTemplate mongo;
     private final ChatServerClient chat;
     private final Clock clock;
@@ -56,7 +59,70 @@ public class ConsultantSessionReadService {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("threadId", response.get("data"));
         result.put("consultantMasterSettings", settings == null ? null : settings.get("data"));
+        addLastSessionReminder(actor, result);
         return result;
+    }
+
+    private void addLastSessionReminder(Document actor, Map<String, Object> result) {
+        Object consultantId = actor.get("_id");
+        Document waitlist = mongo.getCollection(Collections.WAITLISTS).find(
+                new Document("consultant_id", new Document("$in", MongoIds.variants(consultantId)))
+                        .append("status", "completed")
+                        .append("threadId", new Document("$exists", true).append("$nin", Arrays.asList(null, "")))
+                        .append("createdAt", new Document("$gte", Date.from(clock.instant().minus(3, ChronoUnit.HOURS)))))
+                .sort(new Document("timeLap.endTime", -1).append("updatedAt", -1).append("createdAt", -1)).first();
+        boolean consultantLast = true;
+        Map<String, Object> reminder = null;
+        if (waitlist != null && !blank(text(waitlist.get("threadId")))) {
+            Map<?, ?> message = lastThreadMessage(text(waitlist.get("threadId")));
+            Object from = message.get("from");
+            Object sender = from instanceof Map<?, ?> map ? map.get("id") : null;
+            if (sender == null && from instanceof Map<?, ?> map) sender = map.get("_id");
+            if (sender == null) sender = message.get("senderId");
+            if (sender == null) sender = message.get("userId");
+            consultantLast = sender != null && text(sender).equals(text(consultantId));
+            Document session = doc(waitlist.get("session_info"));
+            if (!consultantLast && !Boolean.FALSE.equals(session.get("canConsultantAccessHistory"))) {
+                Document user = mongo.getCollection(Collections.USERS)
+                        .find(new Document("_id", MongoIds.id(waitlist.get("user_id")))).first();
+                if (user == null || !Boolean.TRUE.equals(user.get("isDeleted"))) {
+                    Document form = doc(waitlist.get("request_form"));
+                    String name = (text(form.get("firstName")) + " " + text(form.get("lastName"))).trim();
+                    reminder = new LinkedHashMap<>();
+                    reminder.put("waitlistId", text(waitlist.get("_id")));
+                    reminder.put("threadId", text(waitlist.get("threadId")));
+                    reminder.put("customerName", name.isEmpty() ? "Customer" : name);
+                    reminder.put("status", waitlist.get("status"));
+                    reminder.put("mode", blank(text(session.get("mode"))) ? "chat" : session.get("mode"));
+                }
+            }
+        }
+        result.put("isConsultantLeftLastMessage", consultantLast);
+        result.put("lastSessionReminder", reminder);
+    }
+
+    private Map<?, ?> lastThreadMessage(String threadId) {
+        if (chat.isNewServerReady()) {
+            try {
+                Map<?, ?> latest = lastMessage(chat.previousMessages(threadId), "chats");
+                if (!latest.isEmpty()) return latest;
+            } catch (ChatServerClient.ChatServerException failure) {
+                log.warn("New chat server could not load last session message: {}", failure.getMessage());
+            }
+        }
+        try {
+            return lastMessage(chat.threadMessages(threadId, 1, 20), "messages");
+        } catch (ChatServerClient.ChatServerException failure) {
+            log.warn("Legacy chat server could not load last session message: {}", failure.getMessage());
+            return Map.of();
+        }
+    }
+
+    private Map<?, ?> lastMessage(Map<String, Object> response, String key) {
+        if (response != null && Boolean.TRUE.equals(response.get("success")) && response.get("data") instanceof Map<?, ?> data
+                && data.get(key) instanceof List<?> messages && !messages.isEmpty()
+                && messages.get(messages.size() - 1) instanceof Map<?, ?> message) return message;
+        return Map.of();
     }
 
     public Object liveEvent(Document actor, String eventId) {

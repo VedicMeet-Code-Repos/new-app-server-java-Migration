@@ -23,6 +23,7 @@ import java.time.YearMonth;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.LinkedHashMap;
@@ -292,7 +293,7 @@ public class ConsultantMobileReadService {
                         .append("localField", "_id").append("foreignField", "reviewRatingId")
                         .append("as", "reviewReplyArray")), unwind("reviewReplyArray", true),
                 new Document("$addFields", new Document("reviewReply", "$reviewReplyArray")
-                        .append("isReplyByConsultant", new Document("$ne", List.of("$reviewReplyArray", null))))
+                        .append("isReplyByConsultant", new Document("$ne", Arrays.asList("$reviewReplyArray", null))))
         )).into(new ArrayList<>());
         long total = mongo.getCollection(Collections.REVIEW_AND_RATINGS)
                 .countDocuments(new Document(match).append("status", true));
@@ -412,7 +413,7 @@ public class ConsultantMobileReadService {
     private Document mediaExpression(String field) {
         return new Document("$cond", List.of(
                 new Document("$or", List.of(new Document("$eq", List.of(field, "")),
-                        new Document("$eq", List.of(field, null)),
+                        new Document("$eq", Arrays.asList(field, null)),
                         new Document("$regexMatch", new Document("input", new Document("$ifNull", List.of(field, "")))
                                 .append("regex", "^https")))),
                 new Document("$ifNull", List.of(field, "")),

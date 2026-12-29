@@ -28,7 +28,7 @@ class CallOpeningDeliveryServiceTest {
         clocks=mock(CallOpeningClockRepository.class);outbox=mock(CallIntegrationOutboxService.class);push=mock(PushNotificationService.class);
         pstn=mock(ExotelConsultationDialService.class);acceptance=mock(CallAcceptService.class);
         proof=new CallOpeningAdmissionEvidence(CallOpeningPreparationStore.TYPE+":"+CallOpeningPreparationStoreTest.R+":A","OPEN_ADMISSION:test",
-                CallOpeningPreparationStoreTest.R,CallOpeningPreparationStoreTest.U,CallOpeningPreparationStoreTest.C,"A","a".repeat(64),new Date());
+                CallOpeningPreparationStoreTest.R,CallOpeningPreparationStoreTest.U,CallOpeningPreparationStoreTest.C,"A","a".repeat(64),new Date(),"user");
         user=new Document("name","User").append("device",new Document("fcmToken",List.of("test-user")).append("voipToken","test-u-voip"));
         cons=new Document("accountName","Consultant").append("device",new Document("fcmToken",List.of("test-cons")).append("voipToken","test-c-voip"));
         plan=new Document("courier","app").append("needLatency",false)

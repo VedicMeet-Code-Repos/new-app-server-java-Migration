@@ -126,7 +126,11 @@ class WalletServiceTest {
 
         // newCoins = 100*30/100 + 10 = 40 ; coins reassigned to 30 ; ledger (cons+gift) coins = 30
         assertEquals(40.0, store.consultantWallets.get("C"));
-        assertEquals(30.0, ((Number) store.ledgers.get(0).get("coins")).doubleValue());
+        Document ledger = store.ledgers.get(0);
+        assertEquals(30.0, ((Number) ledger.get("coins")).doubleValue());
+        assertEquals("C", ledger.get("consultantId"));
+        assertInstanceOf(java.util.Date.class, ledger.get("createdAt"));
+        assertEquals(ledger.get("createdAt"), ledger.get("updatedAt"));
     }
 
     // ---- in-memory store ----

@@ -137,6 +137,7 @@ public class WalletService {
     }
 
     private Document baseLedger(Document input, Object userId, Object consultantId, String userType, Object invoiceURI) {
+        Date now = new Date();
         Document d = new Document("userId", userId)
                 .append("consultantId", consultantId)
                 .append("transactionId", input.get("transactionId"))
@@ -148,7 +149,8 @@ public class WalletService {
                 .append("planDuration", input.get("planDuration") == null ? 1 : input.get("planDuration"))
                 .append("discountPercentage", input.get("discountPercentage") == null ? 0 : input.get("discountPercentage"))
                 .append("isConsTransfer", input.get("isConsTransfer") == null ? false : input.get("isConsTransfer"))
-                .append("meta", input.get("meta"));
+                .append("meta", input.get("meta"))
+                .append("createdAt", now).append("updatedAt", now);
         if (invoiceURI != null || input.containsKey("invoiceURI")) d.append("invoiceURI", invoiceURI);
         if ("membership".equals(input.getString("transactionFor"))) {
             d.append("planType", input.get("planType") == null ? "OTHERS" : input.get("planType"));

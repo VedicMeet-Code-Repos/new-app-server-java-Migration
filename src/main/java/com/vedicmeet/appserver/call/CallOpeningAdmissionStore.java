@@ -96,7 +96,8 @@ public class CallOpeningAdmissionStore {
                 ||!(admission.get("startedAt") instanceof Date at)||at.getTime()<=0||at.getTime()>System.currentTimeMillis()+1000)
             throw review("CALL_OPEN_ADMISSION_CHECKPOINT_INVALID");
         return new CallOpeningAdmissionEvidence(plan.getString("id"),admission.getString("id"),plan.getString("roomId"),
-                plan.getString("userId"),plan.getString("consultantId"),plan.getString("attemptId"),digest(plan),at);
+                plan.getString("userId"),plan.getString("consultantId"),plan.getString("attemptId"),digest(plan),at,
+                plan.getString("callBy"));
     }
     static String admissionDigest(Document value){return CallOpeningPayloads.fingerprint("opening","admission",value.toJson());}
 }

@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class GatewayService {
 
-    private static final List<String> VALID = List.of("paytm", "phonepe", "razorpay");
+    private static final List<String> VALID = List.of("paytm", "phonepe", "razorpay", "payu");
     private static final List<String> DEFAULT = List.of("paytm", "phonepe", "razorpay");
 
     private final GatewayStore store;

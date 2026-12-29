@@ -67,7 +67,9 @@ class ScheduledTerminalMoneyStoreTest {
         verify(collection(Collections.CONSULTANTS)).updateOne(new Document("_id","C"),new Document("$inc",new Document("wallet",12.0)));
         var ledger=ArgumentCaptor.forClass(Document.class);verify(collection(Collections.WALLET_TRANSACTIONS),times(2)).insertOne(ledger.capture());
         Document userLedger=ledger.getAllValues().get(0);assertEquals("consult",userLedger.get("transactionFor"));assertEquals(130.0,userLedger.get("coins"));assertEquals(0,userLedger.get("transactionType"));
-        assertEquals(12.0,ledger.getAllValues().get(1).get("coins"));assertEquals("cons",ledger.getAllValues().get(1).get("userType"));
+        Document consultantLedger=ledger.getAllValues().get(1);
+        assertEquals(12.0,consultantLedger.get("coins"));assertEquals("cons",consultantLedger.get("userType"));
+        assertEquals("C",consultantLedger.get("consultantId"));assertNull(consultantLedger.get("userId"));
         verify(collection(Collections.USERS),never()).findOneAndUpdate(any(Bson.class),any(Bson.class),any(FindOneAndUpdateOptions.class));
     }
     @Test void overtimeRemainsASignedUserDeltaNotACappedPrivateCallDebit(){amounts=new CallCompletionStore.Amounts(170,68,102,-20,0,0,"SESSION",960);execute();

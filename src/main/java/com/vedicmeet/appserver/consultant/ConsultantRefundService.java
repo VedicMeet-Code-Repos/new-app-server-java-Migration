@@ -139,12 +139,14 @@ public class ConsultantRefundService {
         return result;
     }
 
-    private Document ledger(Document waitlist, Object userId, String userType, double coins,
+    private Document ledger(Document waitlist, Object actorId, String userType, double coins,
                             int transactionType, Date now) {
         Document request = doc(waitlist.get("request_form"));
         Document info = doc(waitlist.get("session_info"));
         Document completion = doc(waitlist.get("onCompletion"));
-        return new Document("_id", new ObjectId()).append("userId", userId)
+        boolean consultant = "cons".equals(userType);
+        return new Document("_id", new ObjectId()).append("userId", consultant ? null : actorId)
+                .append("consultantId", consultant ? actorId : null)
                 .append("userType", userType).append("transactionFor", "refund")
                 .append("coins", coins).append("transactionType", transactionType)
                 .append("isConsTransfer", false)

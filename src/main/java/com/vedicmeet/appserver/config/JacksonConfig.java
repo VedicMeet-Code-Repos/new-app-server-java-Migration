@@ -3,6 +3,8 @@ package com.vedicmeet.appserver.config;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import org.bson.types.ObjectId;
@@ -11,6 +13,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.TimeZone;
 
 /**
  * Makes Jackson serialize Mongo documents the way Node/Express does, so ported read
@@ -27,8 +31,7 @@ import java.io.IOException;
 @Configuration
 public class JacksonConfig {
 
-    @Bean
-    public Jackson2ObjectMapperBuilderCustomizer mongoJsonCustomizer() {
+    private static SimpleModule mongoModule() {
         SimpleModule module = new SimpleModule();
         module.addSerializer(org.bson.Document.class,new JsonSerializer<org.bson.Document>() {
             @Override @SuppressWarnings("unchecked")
@@ -43,8 +46,13 @@ public class JacksonConfig {
                 gen.writeString(value.toHexString());
             }
         });
+        return module;
+    }
+
+    @Bean
+    public Jackson2ObjectMapperBuilderCustomizer mongoJsonCustomizer() {
         return builder -> {
-            builder.modules(module);
+            builder.modules(mongoModule());
             // Omit unset POJO envelope fields, but retain explicit BSON/Map null values.
             builder.postConfigurer(mapper -> mapper.setDefaultPropertyInclusion(
                     JsonInclude.Value.construct(JsonInclude.Include.NON_NULL, JsonInclude.Include.ALWAYS)));
@@ -55,5 +63,17 @@ public class JacksonConfig {
             builder.simpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
             builder.timeZone(java.util.TimeZone.getTimeZone("UTC"));
         };
+    }
+
+    /** Socket.IO builds its own mapper; give it the same Node-compatible output as HTTP. */
+    public static void configureSocketMapper(ObjectMapper mapper) {
+        mapper.registerModule(mongoModule());
+        mapper.setDefaultPropertyInclusion(
+                JsonInclude.Value.construct(JsonInclude.Include.NON_NULL, JsonInclude.Include.ALWAYS));
+        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        SimpleDateFormat dates = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
+        dates.setTimeZone(TimeZone.getTimeZone("UTC"));
+        mapper.setDateFormat(dates);
+        mapper.setTimeZone(TimeZone.getTimeZone("UTC"));
     }
 }

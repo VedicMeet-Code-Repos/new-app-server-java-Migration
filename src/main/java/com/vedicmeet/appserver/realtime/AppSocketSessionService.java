@@ -190,6 +190,13 @@ public class AppSocketSessionService {
         return allowed;
     }
 
+    public Map<String, Object> canSendMessage(String role, String actorId, String waitlistId, String message,
+                                              boolean remedy, String orderId, String threadId) {
+        Map<String, Object> remedyPermission = store.remedyMessagePermission(
+                waitlistId, role, actorId, remedy, orderId, threadId);
+        return remedyPermission != null ? remedyPermission : canSendMessage(role, actorId, waitlistId, message);
+    }
+
     /** Node room_remaining_time for a completed session: tier, window and remaining messages. */
     public Map<String, Object> completedRoomStatus(String role, String actorId, String roomId) {
         Map<String, Object> status = null;

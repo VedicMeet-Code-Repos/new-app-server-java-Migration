@@ -411,7 +411,7 @@ public class MongoRedisCallCompletionStore implements CallCompletionStore {
                 .append("mode", doc(waitlist.get("session_info")).get("mode"))
                 .append("callDuration", amounts.callDurationSeconds() / 60.0);
         mongo.getCollection(Collections.WALLET_TRANSACTIONS).insertOne(
-                new Document("userId", id(consultantId)).append("userType", "cons")
+                new Document("consultantId", id(consultantId)).append("userId", null).append("userType", "cons")
                         .append("transactionFor", "consult").append("coins", amounts.consultantAmount())
                         .append("transactionType", 0).append("isConsTransfer", false)
                         .append("meta", meta).append("createdAt", new Date()).append("updatedAt", new Date()));

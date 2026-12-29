@@ -85,10 +85,7 @@ public class AuthRequestValidator {
         if (!"single".equals(request.logOutFrom) && !"all".equals(request.logOutFrom)) {
             throw new AuthException("LOG_OUT_DEVICE_NOT_MATCH");
         }
-        if ("single".equals(request.logOutFrom)) {
-            required(request.fcmToken, "fcmToken is required");
-            required(request.deviceToken, "deviceToken is required");
-        }
+        // The app sends blank tokens when it has none saved; that must not keep the person logged in.
     }
 
     public void consultantSignup(AuthRequests.ConsultantSignupRequest request) {

@@ -225,7 +225,8 @@ public class NotificationService {
                         new Document("receiverId", userId),
                         new Document("adminReceiverId", new Document("$in", Arrays.asList(userId)))))),
                 new Document("$addFields", new Document("isRead", new Document("$cond",
-                        new Document("if", new Document("$in", Arrays.asList(userId, "$readByReceiver")))
+                        new Document("if", new Document("$in", Arrays.asList(userId,
+                                new Document("$ifNull", Arrays.asList("$readByReceiver", List.of())))))
                                 .append("then", true).append("else", false)))),
                 new Document("$project", new Document("title", 1).append("message", 1)
                         .append("createdAt", 1).append("isRead", 1).append("data", 1)),

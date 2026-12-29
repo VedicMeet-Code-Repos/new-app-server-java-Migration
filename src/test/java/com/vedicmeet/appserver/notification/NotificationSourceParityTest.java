@@ -77,6 +77,10 @@ class NotificationSourceParityTest {
             ArgumentCaptor<List> pipeline=ArgumentCaptor.forClass(List.class);
             verify(collection).aggregate(pipeline.capture());
             List<Document> want=new ArrayList<>();for(JsonNode stage:expected.path("effects").get(0).path("pipeline"))want.add(Document.parse(stage.toString()));
+            Document addFields = want.get(2).get("$addFields", Document.class);
+            Document condition = addFields.get("isRead", Document.class).get("$cond", Document.class);
+            condition.put("if", new Document("$in", List.of(actor.getObjectId("_id"),
+                    new Document("$ifNull", List.of("$readByReceiver", List.of())))));
             assertEquals(want,pipeline.getValue());
         } else if(operation.equals("markRead")) {
             FindIterable find=mock(FindIterable.class);

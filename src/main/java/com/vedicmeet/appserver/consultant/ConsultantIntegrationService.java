@@ -173,7 +173,7 @@ public class ConsultantIntegrationService {
 
     private void initiateNext(Document consultant) {
         CallQueueService.NextCaller next = queue.sendCallNotificationToNextUser(consultant);
-        if (next != null) lifecycle.initiateCall(next.userId, next.consultantId, next.roomId, next.callMode);
+        if (next != null) lifecycle.initiateCallAs(next.callBy, next.userId, next.consultantId, next.roomId, next.callMode);
     }
 
     /** Node: key→mode of the toggle that just went off. */

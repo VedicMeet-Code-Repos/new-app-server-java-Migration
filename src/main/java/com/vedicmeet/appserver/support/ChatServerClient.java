@@ -28,21 +28,36 @@ import java.util.Map;
  */
 @Component
 public class ChatServerClient {
+    public static class ChatServerException extends RuntimeException {
+        ChatServerException(String message) { super(message); }
+        ChatServerException(String message, Throwable cause) { super(message, cause); }
+    }
 
     private static final Logger log = LoggerFactory.getLogger(ChatServerClient.class);
 
     private final String baseUrl;
+    private final String newBaseUrl;
     private final ObjectMapper mapper;
     private final HttpClient http;
 
     @Autowired
     public ChatServerClient(@Value("${vedicmeet.chat.server-url:}") String baseUrl,
+                            @Value("${vedicmeet.chat.new-server-url:}") String newBaseUrl,
                             ObjectMapper mapper) {
-        this(baseUrl, mapper, HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build());
+        this(baseUrl, newBaseUrl, mapper, HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build());
+    }
+
+    public ChatServerClient(String baseUrl, ObjectMapper mapper) {
+        this(baseUrl, "", mapper, HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build());
     }
 
     ChatServerClient(String baseUrl, ObjectMapper mapper, HttpClient http) {
+        this(baseUrl, "", mapper, http);
+    }
+
+    ChatServerClient(String baseUrl, String newBaseUrl, ObjectMapper mapper, HttpClient http) {
         this.baseUrl = baseUrl == null ? "" : baseUrl.replaceAll("/+$", "");
+        this.newBaseUrl = newBaseUrl == null ? "" : newBaseUrl.replaceAll("/+$", "");
         this.mapper = mapper;
         this.http = http;
     }
@@ -115,6 +130,13 @@ public class ChatServerClient {
         return get("/chats/get-thread-messages" + query);
     }
 
+    public Map<String, Object> previousMessages(String threadId) {
+        String query = "?threadId=" + URLEncoder.encode(threadId, StandardCharsets.UTF_8) + "&page=1";
+        return get(newBaseUrl, "/chats/previous-messages" + query);
+    }
+
+    public boolean isNewServerReady() { return !newBaseUrl.isBlank(); }
+
     public boolean isReady() {
         return !baseUrl.isBlank();
     }
@@ -159,21 +181,26 @@ public class ChatServerClient {
 
     @SuppressWarnings("unchecked")
     private Map<String, Object> get(String path) {
+        return get(baseUrl, path);
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> get(String serverUrl, String path) {
         try {
-            if (baseUrl.isBlank()) throw new IllegalStateException("CHAT_SERVER_URL_NOT_CONFIGURED");
-            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(baseUrl + path))
+            if (serverUrl.isBlank()) throw new ChatServerException("CHAT_SERVER_URL_NOT_CONFIGURED");
+            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(serverUrl + path))
                     .timeout(Duration.ofSeconds(8)).GET().build();
             HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                throw new IllegalStateException("CHAT_SERVER_HTTP_" + response.statusCode());
+                throw new ChatServerException("CHAT_SERVER_HTTP_" + response.statusCode());
             }
             return mapper.readValue(response.body(), Map.class);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new RuntimeException("CHAT_SERVER_CALL_INTERRUPTED", e);
-        } catch (Exception e) {
-            log.warn("chat-server GET {} failed: {}", path, e.getMessage());
-            throw new RuntimeException("CHAT_SERVER_CALL_FAILED", e);
+        } catch (java.io.IOException e) {
+            log.warn("chat-server GET {} failed: {}", path, e.getClass().getSimpleName());
+            throw new ChatServerException("CHAT_SERVER_CALL_FAILED", e);
         }
     }
 

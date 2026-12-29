@@ -140,6 +140,56 @@ class QuickQueryDistributionServiceTest {
     }
 
     @Test
+    void failedNotificationMovesOnWithoutPenalizingTheConsultant() {
+        ObjectId queryId = new ObjectId();
+        ObjectId consultantId = new ObjectId("000000000000000000000001");
+        ObjectId nextConsultantId = new ObjectId("000000000000000000000002");
+        Fixture fixture = fixture(query(queryId, "Career?"), master(List.of("CQ"), 2),
+                Map.of("CQ", List.of(consultant(consultantId, "Astro A", "token-A", null),
+                        consultant(nextConsultantId, "Astro B", "token-B", null))),
+                List.of(), List.of());
+        when(fixture.push.sendWithTtl(any(), eq("token-A"), any(), any(), any(), isNull(), anyBoolean(), anyInt()))
+                .thenReturn(false);
+
+        fixture.service.start(job("USER_QUERY_CREATED", new Document("waitlistId", queryId.toHexString())));
+
+        ArgumentCaptor<Document> payload = ArgumentCaptor.forClass(Document.class);
+        ArgumentCaptor<Date> due = ArgumentCaptor.forClass(Date.class);
+        verify(fixture.outbox).enqueueDelayed(any(), eq("USER_QUERY_DISTRIBUTION_SHIFT"), payload.capture(), due.capture());
+        assertEquals(null, payload.getValue().get("currentConsultantId"));
+        assertEquals(List.of(consultantId.toHexString()), payload.getValue().get("triedConsultantIdsInGroup"));
+        assertTrue(due.getValue().getTime() - System.currentTimeMillis() <= 4_500);
+        assertTrue(fixture.logs().contains("query notification delivery failed"));
+        verify(fixture.redis).execute(any(org.springframework.data.redis.core.script.RedisScript.class),
+                eq(List.of("query_dist_ringing:" + consultantId.toHexString())), eq(queryId.toHexString()));
+
+        fixture.service.shift(job("USER_QUERY_DISTRIBUTION_SHIFT", payload.getValue()));
+
+        verify(fixture.push).sendWithTtl(eq("cons"), eq("token-B"), any(), any(), any(), isNull(), eq(false), eq(20));
+        verify(fixture.values, never()).increment(any(String.class));
+    }
+
+    @Test
+    void acceptedVoipStillGivesConsultantTheFullAnswerWindowWhenFcmFails() {
+        ObjectId queryId = new ObjectId();
+        ObjectId consultantId = new ObjectId();
+        Fixture fixture = fixture(query(queryId, "Career?"), master(List.of("CQ"), 2),
+                Map.of("CQ", List.of(consultant(consultantId, "Astro A", "token-A", "voip-A"))),
+                List.of(), List.of());
+        when(fixture.push.sendWithTtl(any(), any(), any(), any(), any(), isNull(), anyBoolean(), anyInt()))
+                .thenReturn(false);
+        when(fixture.push.sendVoip(eq("voip-A"), eq("cons"), any())).thenReturn(true);
+
+        fixture.service.start(job("USER_QUERY_CREATED", new Document("waitlistId", queryId.toHexString())));
+
+        ArgumentCaptor<Document> payload = ArgumentCaptor.forClass(Document.class);
+        ArgumentCaptor<Date> due = ArgumentCaptor.forClass(Date.class);
+        verify(fixture.outbox).enqueueDelayed(any(), eq("USER_QUERY_DISTRIBUTION_SHIFT"), payload.capture(), due.capture());
+        assertEquals(consultantId.toHexString(), payload.getValue().get("currentConsultantId"));
+        assertTrue(due.getValue().getTime() - System.currentTimeMillis() > 15_000);
+    }
+
+    @Test
     void consultantAtTheDailyCapIsSkippedOnCycleOneButUsedOnceOverQuotaIsAllowed() {
         ObjectId queryId = new ObjectId();
         ObjectId consultantId = new ObjectId();
@@ -327,6 +377,7 @@ class QuickQueryDistributionServiceTest {
         MongoTemplate mongo = mock(MongoTemplate.class);
         CallIntegrationOutboxService outbox = mock(CallIntegrationOutboxService.class);
         PushNotificationService push = mock(PushNotificationService.class);
+        when(push.sendWithTtl(any(), any(), any(), any(), any(), isNull(), anyBoolean(), anyInt())).thenReturn(true);
         StringRedisTemplate redis = mock(StringRedisTemplate.class);
         ValueOperations<String, String> values = mock(ValueOperations.class);
         when(redis.opsForValue()).thenReturn(values);

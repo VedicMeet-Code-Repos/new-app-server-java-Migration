@@ -26,6 +26,13 @@ class GatewayServiceTest {
     }
 
     @Test
+    void activeGateways_keepsPayu() {
+        Fake s = new Fake();
+        s.raw = List.of("razorpay", "payu");
+        assertEquals(List.of("razorpay", "payu"), new GatewayService(s).getActivePaymentGateways());
+    }
+
+    @Test
     void activeGateways_allInvalid_fallsBackToDefault() {
         Fake s = new Fake();
         s.raw = List.of("bitcoin");
