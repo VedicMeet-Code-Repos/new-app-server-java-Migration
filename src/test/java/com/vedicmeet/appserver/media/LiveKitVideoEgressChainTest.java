@@ -71,6 +71,27 @@ class LiveKitVideoEgressChainTest {
         }
     }
 
+    /** Node livekit.js: AWS_REGION || 'ap-south-1' and AWS_S3_BUCKET || 'vedicmeet-recordings'. */
+    @Test
+    void anUnsetRegionAndBucketUseTheNodeRecordingDefaults() {
+        List<LivekitEgress.EncodedFileOutput> outputs = new ArrayList<>();
+        LiveKitServerProvider provider = new LiveKitServerProvider(true, "wss://lk.example", "key", "secret", 1,
+                "ak", "sk", "", "") {
+            @Override
+            List<ParticipantView> listParticipants(String roomName) { return List.of(p("c1", true)); }
+
+            @Override
+            Document startParticipantEgress(String roomName, String identity, LivekitEgress.EncodedFileOutput output) {
+                outputs.add(output);
+                return new Document("egressId", "participant");
+            }
+        };
+        provider.startRecording("room", "S1", true, "c1", "u1");
+        assertEquals("ap-south-1", outputs.get(0).getS3().getRegion());
+        assertEquals("vedicmeet-recordings", outputs.get(0).getS3().getBucket());
+        assertEquals(true, outputs.get(0).getFilepath().matches("recordings/S1-\\d+\\.mp4"));
+    }
+
     @Test
     void aVideoRecordingStartsParticipantEgressFirst() {
         Scripted provider = new Scripted();

@@ -68,8 +68,10 @@ public class LiveKitServerProvider implements LiveKitProvider, AutoCloseable {
         this.ttlMillis = Duration.ofHours(Math.max(1, ttlHours)).toMillis();
         this.s3AccessKey = value(s3AccessKey);
         this.s3Secret = value(s3Secret);
-        this.s3Region = value(s3Region);
-        this.s3Bucket = value(s3Bucket);
+        // Node livekit.js: region is AWS_REGION || 'ap-south-1', and the recordings bucket is
+        // AWS_S3_BUCKET || 'vedicmeet-recordings' (not the 'vedic-meet-bucket' media default).
+        this.s3Region = value(s3Region).isEmpty() ? "ap-south-1" : value(s3Region);
+        this.s3Bucket = value(s3Bucket).isEmpty() ? "vedicmeet-recordings" : value(s3Bucket);
     }
 
     @Override
