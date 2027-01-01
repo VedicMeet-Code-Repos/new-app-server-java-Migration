@@ -99,6 +99,11 @@ public class MediaUploadService {
 
     /** Mirrors awsUpload({file, type}) -> stores the object and returns its S3 key. */
     public String upload(MultipartFile file, String type) {
+        return upload(file, type, maximumBytes);
+    }
+
+    /** Uploads media with a route-specific byte limit while preserving the shared default for other callers. */
+    public String upload(MultipartFile file, String type, long byteLimit) {
         if (!enabled) throw new IllegalStateException("Java media upload execution is disabled");
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("Either file or buffer must be provided for upload");
@@ -107,13 +112,13 @@ public class MediaUploadService {
         String key;
         String contentType = file.getContentType() != null ? file.getContentType() : "application/octet-stream";
         try {
-            if (file.getSize() > maximumBytes) throw new IllegalArgumentException("Media upload byte limit exceeded");
+            if (file.getSize() > byteLimit) throw new IllegalArgumentException("Media upload byte limit exceeded");
             byte[] bytes = file.getBytes();
-            if (bytes.length > maximumBytes) throw new IllegalArgumentException("Media upload byte limit exceeded");
+            if (bytes.length > byteLimit) throw new IllegalArgumentException("Media upload byte limit exceeded");
             if ("support/chat".equals(type)
                     && (".m4a".equalsIgnoreCase(extension) || ".mp4".equalsIgnoreCase(extension))) {
                 try {
-                    bytes = audio.convert(bytes, extension, maximumBytes);
+                    bytes = audio.convert(bytes, extension, byteLimit);
                     extension = ".mp3";
                     contentType = "audio/mpeg";
                 } catch (IOException | IllegalStateException conversion) {
@@ -126,7 +131,7 @@ public class MediaUploadService {
                 }
             }
             bytes = LegacyImageProcessor.prepare(bytes, extension, maximumPixels);
-            if (bytes.length > maximumBytes) throw new IllegalArgumentException("Processed media byte limit exceeded");
+            if (bytes.length > byteLimit) throw new IllegalArgumentException("Processed media byte limit exceeded");
             key = projectName + "/" + type + "/" + UUID.randomUUID() + extension;
             s3().putObject(
                     PutObjectRequest.builder().bucket(bucket).key(key).contentType(contentType).build(),

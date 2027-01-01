@@ -5,6 +5,8 @@ import com.vedicmeet.appserver.config.AppConstants.Collections;
 import com.vedicmeet.appserver.notification.PushNotificationService;
 import com.vedicmeet.appserver.realtime.SocketEventPublisher;
 import org.bson.Document;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
@@ -20,6 +22,7 @@ import java.util.Map;
 /** Recoverable delivery only; never recalculates or moves money. Every step is claim-fenced. */
 @Service
 public class CallCompletionEffectsService {
+    private static final Logger log=LoggerFactory.getLogger(CallCompletionEffectsService.class);
     private static final DefaultRedisScript<Long> REMOVE_OBSERVED=new DefaultRedisScript<>("if redis.call('GET',KEYS[1])==ARGV[1] then return redis.call('DEL',KEYS[1]) else return 0 end",Long.class);
     private final CallCompletionDeliveryStore store;private final CallCompletionRuntimeRepository runtime;private final JavaCallTimerService timers;
     private final CallIntegrationOutboxService outbox;private final SocketEventPublisher events;private final PushNotificationService push;private final StringRedisTemplate redis;
@@ -93,7 +96,9 @@ public class CallCompletionEffectsService {
     }
     private void endedPush(CallIntegrationOutboxService.ClaimedJob job,String role,String actor,Document row,String caller,String room){
         for(String token:CallTerminalNotificationStore.tokens(row))step(job,"push-"+role+"-"+fingerprint(token),()->{
-            if(!push.send(role,token,"Call Ended",caller+" ended the call",Map.of("sentAt",System.currentTimeMillis(),"type","session_ended","sessionId",room),null,false,Map.of()))throw new IllegalStateException("COMPLETION_PUSH_NOT_DELIVERED");
+            if(!push.send(role,token,"Call Ended",caller+" ended the call",Map.of("sentAt",System.currentTimeMillis(),"type","session_ended","sessionId",room),null,false,Map.of())) {
+                log.warn("Call completion push delivery failed role={} event=call-ended",role);
+            }
         });
     }
     private void continueCalls(CallIntegrationOutboxService.ClaimedJob job,Document row,Document consultant,String endedBy){

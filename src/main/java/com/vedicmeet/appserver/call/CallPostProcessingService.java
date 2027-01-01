@@ -6,6 +6,8 @@ import com.vedicmeet.appserver.notification.PushNotificationService;
 import com.vedicmeet.appserver.session.UserConsultantStatsService;
 import com.vedicmeet.appserver.support.ChatServerClient;
 import org.bson.Document;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -22,6 +24,7 @@ import java.util.ArrayList;
 /** Ports the best-effort post-call block in Node call.js handleCallTimeout. */
 @Service
 public class CallPostProcessingService {
+    private static final Logger log = LoggerFactory.getLogger(CallPostProcessingService.class);
     private static final class IncompleteDelivery extends IllegalStateException {
         IncompleteDelivery(String code,Throwable cause){super("POST_CALL_"+code,cause);}
     }
@@ -63,8 +66,8 @@ public class CallPostProcessingService {
         Document consultant=store.actor(Collections.CONSULTANTS,payload.get("consultantId"));
         double reward = money.apply(job);
         List<IncompleteDelivery> failures=new ArrayList<>();
-        walletNotifications(job,payload,user,consultant,reward,failures);
-        couponNotifications(job,user,failures);
+        walletNotifications(job,payload,user,consultant,reward);
+        couponNotifications(job,user);
         attempt(failures,()->step(job, "clevertap", () -> cleverTapEvent(payload, user, waitlist)));
         attempt(failures,()->step(job, "chat-summary", () -> chatSummary(payload, waitlist)));
         // Node call.js:2892 (50ef736): relationship stats + user spend segments. Idempotent on waitlist.isStatsRecorded.
@@ -75,41 +78,41 @@ public class CallPostProcessingService {
     }
 
     private void walletNotifications(CallIntegrationOutboxService.ClaimedJob job, Document payload, Document user,
-                                     Document consultant, double reward,List<IncompleteDelivery> failures) {
+                                     Document consultant, double reward) {
         Document amounts = doc(payload.get("amounts"));
         double consultantAmount = number(amounts.get("consultant"));
         if (consultantAmount > 0) {
             walletNotification(job, "consultant-credit", consultant, "cons",
-                    consultantAmount, true,failures);
+                    consultantAmount, true);
         }
         double userAmount = number(amounts.get("user"));
         if ("session".equals(payload.getString("usedFor")) && userAmount != 0) {
             walletNotification(job, "session-user", user, "user", userAmount,
-                    userAmount > 0,failures);
+                    userAmount > 0);
         }
         double deducted = number(payload.get("actualUserDeduction"));
         if (!"session".equals(payload.getString("usedFor")) && deducted > 0
                 && !"CHAT_AUDIO_LIMITLESS".equals(payload.getString("sessionType"))) {
-            walletNotification(job, "user-debit", user, "user", deducted, false,failures);
+            walletNotification(job, "user-debit", user, "user", deducted, false);
         }
         if (reward > 0) {
-            walletNotification(job, "special-reward", user, "user", reward, true,failures);
+            walletNotification(job, "special-reward", user, "user", reward, true);
         }
     }
 
     private void walletNotification(CallIntegrationOutboxService.ClaimedJob job,String step, Document actor, String userType,
-                                    double coins, boolean added,List<IncompleteDelivery> failures) {
-        deliverNotice(job,step,actor,userType,PostCallNotificationTemplates.wallet(coins,added),true,failures);
+                                    double coins, boolean added) {
+        deliverNotice(job,step,actor,userType,PostCallNotificationTemplates.wallet(coins,added),true);
     }
 
-    private void couponNotifications(CallIntegrationOutboxService.ClaimedJob job, Document user,List<IncompleteDelivery> failures) {
+    private void couponNotifications(CallIntegrationOutboxService.ClaimedJob job, Document user) {
         Document saved=PostCallEvidence.doc(job.raw().get("work"));Object selected=saved.get("completedCount");
         long count;
         if(selected instanceof Number n)count=n.longValue();
         else {store.validate(job);count=store.completedCount(user.get("_id"));outbox.updateWork(job,"completedCount",count);}
         if (count != 1 && count != 2) return;
-        deliverNotice(job,"consultation-coupon",user,"user",PostCallNotificationTemplates.coupon(count,false),true,failures);
-        deliverNotice(job,"consultation-cashback",user,"user",PostCallNotificationTemplates.coupon(count,true),false,failures);
+        deliverNotice(job,"consultation-coupon",user,"user",PostCallNotificationTemplates.coupon(count,false),true);
+        deliverNotice(job,"consultation-cashback",user,"user",PostCallNotificationTemplates.coupon(count,true),false);
     }
 
     private void cleverTapEvent(Document payload, Document user, Document waitlist) {
@@ -159,16 +162,13 @@ public class CallPostProcessingService {
         outbox.markStep(job, name);
     }
 
-    private void deliverNotice(CallIntegrationOutboxService.ClaimedJob job,String name,Document actor,String role,PostCallNotificationTemplates.Notice notice,boolean persist,List<IncompleteDelivery> failures){
-        // Source history is independent of asynchronous FCM. A bad token must not
-        // prevent the earned-wallet notice appearing in the app's inbox.
+    private void deliverNotice(CallIntegrationOutboxService.ClaimedJob job,String name,Document actor,String role,PostCallNotificationTemplates.Notice notice,boolean persist){
         if(persist)step(job,name+"-history",()->store.saveNotification(job,job.id()+":"+name,actor.get("_id"),role,notice.title(),notice.body(),notice.data()));
-        for(String token:tokens(actor))attempt(failures,()->step(job,name+"-push-"+fingerprint(token),()->{
-            boolean sent;
-            try{sent=push.sendNotificationAndCons(role,token,notice.body(),notice.data(),notice.title(),notice.type());}
-            catch(RuntimeException error){throw new IncompleteDelivery("PUSH_FAILED",error);}
-            if(!sent)throw new IncompleteDelivery("PUSH_NOT_DELIVERED",null);
-        }));
+        for(String token:tokens(actor))step(job,name+"-push-"+fingerprint(token),()->{
+            if(!push.sendNotificationAndCons(role,token,notice.body(),notice.data(),notice.title(),notice.type())) {
+                log.warn("Post-call push delivery failed role={} notice={}",role,name);
+            }
+        });
     }
     /** Only provider failures are isolated. Receipt, lease and database failures stop work. */
     private void attempt(List<IncompleteDelivery> failures,Runnable action){try{action.run();}catch(IncompleteDelivery failure){failures.add(failure);}}
