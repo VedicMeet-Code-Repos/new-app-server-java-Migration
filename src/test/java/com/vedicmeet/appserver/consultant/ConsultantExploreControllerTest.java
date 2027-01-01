@@ -7,6 +7,7 @@ import com.vedicmeet.appserver.security.AuthUserService;
 import com.vedicmeet.appserver.web.ApiResponse;
 import org.bson.Document;
 import org.bson.types.ObjectId;
+import org.springframework.mock.web.MockMultipartFile;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -25,15 +26,65 @@ class ConsultantExploreControllerTest {
     private final Document actor = new Document("_id", new ObjectId());
     private ConsultantExploreService service;
     private AuthUserService users;
+    private MediaUploadService media;
     private ConsultantExploreController controller;
 
     @BeforeEach
     void setUp() {
         service = mock(ConsultantExploreService.class);
         users = mock(AuthUserService.class);
+        media = mock(MediaUploadService.class);
         when(users.load(principal)).thenReturn(actor);
-        controller = new ConsultantExploreController(service, users,
-                mock(MediaUploadService.class), new ObjectMapper());
+        controller = new ConsultantExploreController(service, users, media, new ObjectMapper());
+    }
+
+    @Test
+    void videoPostUploadsUseTheFullRouteVideoLimit() {
+        MockMultipartFile video = new MockMultipartFile(
+                "exploreMedia", "clip.mp4", "video/mp4", new byte[]{1});
+        when(media.upload(video, "explore", ConsultantExploreController.MAX_VIDEO_BYTES))
+                .thenReturn("Vedic_Meet/explore/clip.mp4");
+        when(service.add(eq(actor), anyMap(), eq(List.of("Vedic_Meet/explore/clip.mp4")),
+                isNull(), isNull(), isNull())).thenReturn(new Document("postType", "video"));
+
+        ApiResponse<?> response = controller.addMultipart(principal, Map.of("postType", "video"),
+                List.of(video), null, null, null);
+
+        assertEquals(200, response.getCode());
+        verify(media).upload(video, "explore", ConsultantExploreController.MAX_VIDEO_BYTES);
+        verify(media, never()).upload(video, "explore");
+    }
+
+    @Test
+    void nonVideoPostsKeepTheSharedUploadLimit() {
+        MockMultipartFile image = new MockMultipartFile(
+                "exploreMedia", "photo.jpg", "image/jpeg", new byte[]{1});
+        when(media.upload(image, "explore")).thenReturn("Vedic_Meet/explore/photo.jpg");
+        when(service.add(eq(actor), anyMap(), eq(List.of("Vedic_Meet/explore/photo.jpg")),
+                isNull(), isNull(), isNull())).thenReturn(new Document("postType", "image"));
+
+        ApiResponse<?> response = controller.addMultipart(principal, Map.of("postType", "image"),
+                List.of(image), null, null, null);
+
+        assertEquals(200, response.getCode());
+        verify(media).upload(image, "explore");
+        verify(media, never()).upload(image, "explore", ConsultantExploreController.MAX_VIDEO_BYTES);
+    }
+
+    @Test
+    void videoAboveRouteLimitIsRejectedBeforeUpload() {
+        MockMultipartFile video = new MockMultipartFile(
+                "exploreMedia", "clip.mp4", "video/mp4", new byte[]{1}) {
+            @Override public long getSize() {
+                return ConsultantExploreController.MAX_VIDEO_BYTES + 1;
+            }
+        };
+
+        ApiResponse<?> response = controller.addMultipart(principal, Map.of("postType", "video"),
+                List.of(video), null, null, null);
+
+        assertEquals(400, response.getCode());
+        verifyNoInteractions(media, service);
     }
 
     @Test

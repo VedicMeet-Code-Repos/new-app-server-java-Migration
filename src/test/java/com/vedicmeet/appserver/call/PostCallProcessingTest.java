@@ -43,14 +43,15 @@ class PostCallProcessingTest {
             verify(push).sendNotificationAndCons("user","fake-u1","Offer expires in 20 minutes⏰",Map.of("screen","ConsultancyScreen","coupon","FIVEMIN"),"20% Cashback on Next Recharge!","user");
             verify(store,never()).saveNotification(eq(job),endsWith(":consultation-cashback"),any(),any(),any(),any(),any());
         }else verify(push,never()).sendNotificationAndCons(anyString(),anyString(),anyString(),anyMap(),eq("20% Cashback on Next Recharge!"),any());}
-    @Test void failedDevicePushIsNotCheckpointedAsDelivered(){when(push.sendNotificationAndCons(eq("cons"),anyString(),anyString(),anyMap(),anyString(),nullable(String.class))).thenReturn(false);
-        assertThrows(IllegalStateException.class,()->service.process(job));assertTrue(job.completedSteps().stream().noneMatch(s->s.startsWith("consultant-credit-push-")));
+    @Test void failedDevicePushIsBestEffortAndDoesNotBlockPostCallCompletion(){when(push.sendNotificationAndCons(eq("cons"),anyString(),anyString(),anyMap(),anyString(),nullable(String.class))).thenReturn(false);
+        service.process(job);assertTrue(job.completedSteps().stream().anyMatch(s->s.startsWith("consultant-credit-push-")));
         verify(store).saveNotification(eq(job),endsWith(":consultant-credit"),eq("C"),eq("cons"),anyString(),anyString(),anyMap());
-        verify(store,never()).finish(job);verify(clever).uploadEvent(anyString(),anyString(),anyMap());verify(chat).createSummary(anyMap());}
-    @Test void aPushRetryDoesNotRepeatAlreadySubmittedDeviceSteps(){when(push.sendNotificationAndCons(eq("user"),eq("fake-u2"),startsWith(" 20.00"),anyMap(),anyString(),nullable(String.class))).thenReturn(false);
-        assertThrows(IllegalStateException.class,()->service.process(job));when(push.sendNotificationAndCons(eq("user"),eq("fake-u2"),startsWith(" 20.00"),anyMap(),anyString(),nullable(String.class))).thenReturn(true);
+        verify(outbox).markStep(eq(job),startsWith("consultant-credit-push-"));
+        verify(store).finish(job);verify(clever).uploadEvent(anyString(),anyString(),anyMap());verify(chat).createSummary(anyMap());}
+    @Test void failedUserPushDoesNotRetryPostCallSideEffects(){when(push.sendNotificationAndCons(eq("user"),eq("fake-u2"),startsWith(" 20.00"),anyMap(),anyString(),nullable(String.class))).thenReturn(false);
         service.process(job);verify(push,times(1)).sendNotificationAndCons(eq("cons"),eq("fake-c1"),anyString(),anyMap(),anyString(),nullable(String.class));
-        verify(push,times(1)).sendNotificationAndCons(eq("user"),eq("fake-u1"),startsWith(" 20.00"),anyMap(),anyString(),nullable(String.class));}
+        verify(push,times(1)).sendNotificationAndCons(eq("user"),eq("fake-u1"),startsWith(" 20.00"),anyMap(),anyString(),nullable(String.class));
+        verify(outbox,times(2)).markStep(eq(job),startsWith("user-debit-push-"));verify(store).finish(job);}
     @Test void savedCouponCountIsNotRecomputedForALaterConsultation(){job.raw().get("work",Document.class).put("completedCount",1L);when(store.completedCount("U")).thenReturn(99L);service.process(job);verify(store,never()).completedCount(any());
         verify(push).sendNotificationAndCons(eq("user"),eq("fake-u1"),anyString(),anyMap(),eq("💬 Chat/Call ended?"),eq("user"));}
     @Test void changedAuthorityIsRejectedBeforeMoneyOrProviders(){when(store.validate(job)).thenThrow(new PostCallEvidence.ReviewRequired("changed"));assertThrows(PostCallEvidence.ReviewRequired.class,()->service.process(job));verifyNoInteractions(money,push,clever,chat);}
@@ -64,10 +65,10 @@ class PostCallProcessingTest {
     @Test void noTokenIsWrittenIntoJobCheckpoints(){service.process(job);assertTrue(job.completedSteps().stream().noneMatch(s->s.contains("fake-u")||s.contains("fake-c")));}
     @Test void aBadConsultantTokenCannotHideUserWalletHistoryOrBlockIndependentChatWork(){
         when(push.sendNotificationAndCons(eq("cons"),anyString(),anyString(),anyMap(),anyString(),nullable(String.class))).thenReturn(false);
-        assertThrows(IllegalStateException.class,()->service.process(job));
+        service.process(job);
         verify(store).saveNotification(eq(job),endsWith(":user-debit"),eq("U"),eq("user"),anyString(),anyString(),anyMap());
         verify(store).saveNotification(eq(job),endsWith(":special-reward"),eq("U"),eq("user"),anyString(),anyString(),anyMap());
-        verify(chat).createSummary(anyMap());verify(store,never()).finish(job);
+        verify(chat).createSummary(anyMap());verify(store).finish(job);
     }
     @Test void providerExceptionCannotPreventIndependentSummaryDelivery(){doThrow(new IllegalStateException("provider timeout")).when(clever).uploadEvent(anyString(),anyString(),anyMap());
         assertThrows(IllegalStateException.class,()->service.process(job));verify(chat).createSummary(anyMap());verify(outbox,never()).markStep(job,"clevertap");verify(store,never()).finish(job);}

@@ -86,8 +86,10 @@ public class FcmPushClient {
                     Map.of("Authorization", "Bearer " + accessToken),
                     "application/json", mapper.writeValueAsString(payload));
             if (!response.is2xx()) {
-                log.warn("FCM send rejected userType={} status={}", normalized(userType), response.statusCode());
-                return new Result(false, errorCode(response));
+                String errorCode = errorCode(response);
+                log.warn("FCM send rejected userType={} status={} errorCode={}",
+                        normalized(userType), response.statusCode(), errorCode == null ? "unclassified" : errorCode);
+                return new Result(false, errorCode);
             }
             return new Result(true, null);
         } catch (Exception error) {

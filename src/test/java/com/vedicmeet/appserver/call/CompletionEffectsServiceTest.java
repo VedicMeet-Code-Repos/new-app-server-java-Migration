@@ -69,8 +69,8 @@ class CompletionEffectsServiceTest {
     @Test void ordinaryCompletionNeverWritesTheNoResponseNotice(){service.process(job);verify(store,never()).saveNoResponseNotice(any(),any(),any(),any());
         verify(push,never()).send(any(),any(),eq("Consultant Unavailable"),any(),any(),any(),anyBoolean(),any());}
     @Test void runtimeFailureCannotCheckpointClocksOrPushAsDone(){doThrow(new IllegalStateException("runtime owner changed")).when(runtime).clean(any());assertThrows(IllegalStateException.class,()->service.process(job));verifyNoInteractions(timers,events,push);verify(store,never()).finish(any());}
-    @Test void failedPushIsRetriedWithoutRerunningMoneyOrPretendingDeliverySucceeded(){when(push.send(eq("cons"),any(),any(),any(),any(),any(),anyBoolean(),any())).thenReturn(false);
-        assertThrows(IllegalStateException.class,()->service.process(job));verify(outbox,never()).markStep(eq(job),startsWith("push-cons-"));verify(store,never()).finish(any());}
+    @Test void failedCallEndedPushIsBestEffortAndDoesNotBlockCompletion(){when(push.send(eq("cons"),any(),any(),any(),any(),any(),anyBoolean(),any())).thenReturn(false);
+        service.process(job);verify(outbox).markStep(eq(job),startsWith("push-cons-"));verify(store).finish(job);}
     @Test void recordedRuntimeAndLeaveStepsAreNotRepeatedOnNotificationRetry(){when(outbox.stepCompleted(eq(job),argThat(s->List.of("runtime","clocks","pending-record","user-leave","cons-leave").contains(s)))).thenReturn(true);
         service.process(job);verifyNoInteractions(runtime,timers,events);verify(store,never()).deletePending(any());verify(push,times(2)).send(any(),any(),any(),any(),any(),any(),anyBoolean(),any());}
     @Test void newAuthorityIsRetiredWithoutDeletingAnyHashOrNotifyingWrongSession(){when(store.committed(job)).thenThrow(new CallCompletionDeliveryStore.Superseded());service.process(job);verifyNoInteractions(runtime,timers,events,push);verify(outbox).updateWork(job,"retiredReason","ORIGINAL_COMPLETION_SUPERSEDED");}

@@ -82,7 +82,11 @@ public class ConsultantExploreController {
             }
             List<String> keys = new ArrayList<>();
             if (files != null) for (MultipartFile file : files) {
-                if (file != null && !file.isEmpty()) keys.add(media.upload(file, "explore"));
+                if (file != null && !file.isEmpty()) {
+                    keys.add(isVideoPost(form)
+                            ? media.upload(file, "explore", MAX_VIDEO_BYTES)
+                            : media.upload(file, "explore"));
+                }
             }
             return service.add(actor(principal), form(form), keys, upload(audio, "music"),
                     upload(thumbnail, "explore"), upload(exploreImage, "explore"));
@@ -129,6 +133,9 @@ public class ConsultantExploreController {
     }
     private String upload(MultipartFile file, String type) {
         return file == null || file.isEmpty() ? null : media.upload(file, type);
+    }
+    private boolean isVideoPost(Map<String, String> form) {
+        return form != null && "video".equalsIgnoreCase(form.get("postType"));
     }
     private Map<String, Object> form(Map<String, String> values) {
         if (values == null) return new LinkedHashMap<>();
